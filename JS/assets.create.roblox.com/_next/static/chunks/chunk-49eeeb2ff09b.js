@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "544c1220-39c2-b31b-6eed-ca64d68f3fc1")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "9b430e92-89d5-ef5b-03e3-42d42b67df6d")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -10560,7 +10560,7 @@
         };
         var kF = a.i(37819),
             kG = a.i(673386);
-        let kH = "".concat("".concat("https://assets.create.roblox.com/8dc8ab9396ecbc7bd4fdfe77fe353093fff3d271/assets", "/opengraph"), "/global_og_image.png"),
+        let kH = "".concat("".concat("https://assets.create.roblox.com/72ccd41db9cdfeb8c13bbce30d3f6df784205020/assets", "/opengraph"), "/global_og_image.png"),
             kI = (0, g$.K)(a => {
                 let {
                     openGraphMetadata: {
@@ -16428,5 +16428,4 @@
     })
 }]);
 
-//# debugId=544c1220-39c2-b31b-6eed-ca64d68f3fc1
-//# sourceMappingURL=0evlg9f4752fp.js.map
+//# debugId=9b430e92-89d5-ef5b-03e3-42d42b67df6d
