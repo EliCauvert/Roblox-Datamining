@@ -1,0 +1,29 @@
+.sso-linked-snackbar.sso-linked-snackbar {
+    min-width: 0;
+    min-height: 0
+}
+
+.sso-linked-snackbar>div:last-child:not(:first-child):not(:has(*)) {
+    display: none
+}
+
+.sso-linked-snackbar>div:first-of-type {
+    gap: var(--size-200)
+}
+
+.sso-linked-snackbar>div:first-of-type>.icon {
+    width: var(--size-500);
+    height: var(--size-500)
+}
+
+.sso-linked-snackbar .icon-filled-google {
+    background-image: var(--sso-linked-google-logo);
+    background-color: #0000;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    -webkit-mask-image: none;
+    mask-image: none
+}
+
+/*# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/10x82qnax_pw7.css.map*/

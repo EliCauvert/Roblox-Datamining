@@ -1,0 +1,15 @@
+.site-alert {
+    text-align: center;
+    border: 0;
+    margin: 0;
+    padding: 12px 0;
+    font-size: 20px;
+    line-height: 1.4em
+}
+
+.site-alert a {
+    color: inherit;
+    font-weight: 500
+}
+
+/*# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/05_~o5x8n3cfx.css.map*/
