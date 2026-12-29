@@ -1,13 +1,20 @@
-Production channels (5 flag change(s))
-Checked 2026-12-28T17:36:53Z
+Production channels (12 flag change(s))
+Checked 2026-12-29T15:25:48Z
 
-  zproduction : Zproduction, 27761 flag(s), flipped 2026-12-27T00:02:56.979Z, flag repo 4691437e1154
+  zproduction : Zproduction, 27769 flag(s), flipped 2026-12-29T15:02:43.642Z, flag repo c4f786540de2
 
 Flag changes
-  ~ zproduction DFStringFlagRepoGitHashDynamicString: 0822d7c9f598e6c1e0f7a019fdabbf6f1d3b9003 -> 4691437e11540c3ce55d9e1039ce51f826fccd98
-  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-19T07:02:41.556Z -> 2026-12-27T00:02:56.979Z
-  + zproduction FFlagCLI245944 = True
-  ~ zproduction FStringFlagRepoGitHashFastString: 0822d7c9f598e6c1e0f7a019fdabbf6f1d3b9003 -> 4691437e11540c3ce55d9e1039ce51f826fccd98
-  ~ zproduction FStringFlipTimeStampFastString: 2026-12-19T07:02:41.556Z -> 2026-12-27T00:02:56.979Z
+  + zproduction DFFlagCLI246236 = True
+  + zproduction DFFlagCLI247349 = True
+  ~ zproduction DFStringFlagRepoGitHashDynamicString: 4691437e11540c3ce55d9e1039ce51f826fccd98 -> c4f786540de23a7007bfc4dad054eef4aefcbf0c
+  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-27T00:02:56.979Z -> 2026-12-29T15:02:43.642Z
+  + zproduction FFlagCLI243605 = True
+  + zproduction FFlagCLI248258 = True
+  + zproduction FFlagCLI251220 = True
+  + zproduction FFlagHSRDecodeValidateIndices = True
+  + zproduction FFlagLuauBoundedErrorStack = True
+  + zproduction FFlagRbsConfigVmPointerEncoding = True
+  ~ zproduction FStringFlagRepoGitHashFastString: 4691437e11540c3ce55d9e1039ce51f826fccd98 -> c4f786540de23a7007bfc4dad054eef4aefcbf0c
+  ~ zproduction FStringFlipTimeStampFastString: 2026-12-27T00:02:56.979Z -> 2026-12-29T15:02:43.642Z
 
 Channel list: 234 channel(s), list in channel-list.json / channels.txt
