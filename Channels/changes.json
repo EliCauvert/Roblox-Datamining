@@ -1,5 +1,5 @@
 {
-    "checkedAt":  "2026-12-29T20:33:52Z",
+    "checkedAt":  "2026-12-30T16:56:17Z",
     "channelCount":  234,
     "channelsAdded":  [
 
@@ -10,31 +10,38 @@
     "flagChanges":  [
                         {
                             "channel":  "zproduction",
+                            "flag":  "DFFlagEnableAuthService",
+                            "kind":  "changed",
+                            "before":  "True",
+                            "after":  "False"
+                        },
+                        {
+                            "channel":  "zproduction",
                             "flag":  "DFStringFlagRepoGitHashDynamicString",
                             "kind":  "changed",
-                            "before":  "c4f786540de23a7007bfc4dad054eef4aefcbf0c",
-                            "after":  "db20b3c8b7de4236a60e520455207151a19ee6a2"
+                            "before":  "db20b3c8b7de4236a60e520455207151a19ee6a2",
+                            "after":  "3428accb906f9ac67512b046fd55a821681fd471"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "DFStringFlipTimeStampDynamicString",
                             "kind":  "changed",
-                            "before":  "2026-12-29T15:02:43.642Z",
-                            "after":  "2026-12-29T20:12:33.312Z"
+                            "before":  "2026-12-29T20:12:33.312Z",
+                            "after":  "2026-12-30T07:02:41.022Z"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "FStringFlagRepoGitHashFastString",
                             "kind":  "changed",
-                            "before":  "c4f786540de23a7007bfc4dad054eef4aefcbf0c",
-                            "after":  "db20b3c8b7de4236a60e520455207151a19ee6a2"
+                            "before":  "db20b3c8b7de4236a60e520455207151a19ee6a2",
+                            "after":  "3428accb906f9ac67512b046fd55a821681fd471"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "FStringFlipTimeStampFastString",
                             "kind":  "changed",
-                            "before":  "2026-12-29T15:02:43.642Z",
-                            "after":  "2026-12-29T20:12:33.312Z"
+                            "before":  "2026-12-29T20:12:33.312Z",
+                            "after":  "2026-12-30T07:02:41.022Z"
                         }
                     ]
 }

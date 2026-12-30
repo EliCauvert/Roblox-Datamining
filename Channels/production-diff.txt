@@ -1,12 +1,13 @@
-Production channels (4 flag change(s))
-Checked 2026-12-29T20:33:52Z
+Production channels (5 flag change(s))
+Checked 2026-12-30T16:56:17Z
 
-  zproduction : Zproduction, 27769 flag(s), flipped 2026-12-29T20:12:33.312Z, flag repo db20b3c8b7de
+  zproduction : Zproduction, 27769 flag(s), flipped 2026-12-30T07:02:41.022Z, flag repo 3428accb906f
 
 Flag changes
-  ~ zproduction DFStringFlagRepoGitHashDynamicString: c4f786540de23a7007bfc4dad054eef4aefcbf0c -> db20b3c8b7de4236a60e520455207151a19ee6a2
-  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-29T15:02:43.642Z -> 2026-12-29T20:12:33.312Z
-  ~ zproduction FStringFlagRepoGitHashFastString: c4f786540de23a7007bfc4dad054eef4aefcbf0c -> db20b3c8b7de4236a60e520455207151a19ee6a2
-  ~ zproduction FStringFlipTimeStampFastString: 2026-12-29T15:02:43.642Z -> 2026-12-29T20:12:33.312Z
+  ~ zproduction DFFlagEnableAuthService: True -> False
+  ~ zproduction DFStringFlagRepoGitHashDynamicString: db20b3c8b7de4236a60e520455207151a19ee6a2 -> 3428accb906f9ac67512b046fd55a821681fd471
+  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-29T20:12:33.312Z -> 2026-12-30T07:02:41.022Z
+  ~ zproduction FStringFlagRepoGitHashFastString: db20b3c8b7de4236a60e520455207151a19ee6a2 -> 3428accb906f9ac67512b046fd55a821681fd471
+  ~ zproduction FStringFlipTimeStampFastString: 2026-12-29T20:12:33.312Z -> 2026-12-30T07:02:41.022Z
 
 Channel list: 234 channel(s), list in channel-list.json / channels.txt
