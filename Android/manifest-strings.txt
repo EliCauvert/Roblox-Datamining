@@ -16,11 +16,12 @@
 :isolate
 :personaIsolate
 16
-2.750.2046
+2.751.1608
 9.0.0
 action
 activity
 activity-alias
+AF_COLLECT_FACEBOOK_ATTR_ID
 allowBackup
 alwaysRetainTaskState
 android
@@ -121,7 +122,6 @@ authorities
 autoVerify
 backend:com.google.android.datatransport.cct.CctBackendFactory
 base,personasdk
-base__abi
 ca-app-pub-6934957019599250~2990093015
 category
 cct
@@ -135,11 +135,7 @@ com.android.vending.BILLING
 com.android.vending.billing.InAppBillingService.BIND
 com.android.vending.derived.apk.id
 com.android.vending.splits
-com.android.vending.splits.required
-com.appsflyer.referrer.INSTALL_PROVIDER
 com.facebook.ads.AudienceNetworkActivity
-com.facebook.katana
-com.facebook.lite
 com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND
 com.google.android.c2dm.intent.RECEIVE
 com.google.android.c2dm.permission.RECEIVE
@@ -191,7 +187,6 @@ com.google.firebase.MESSAGING_EVENT
 com.google.firebase.provider.FirebaseInitProvider
 com.google.mlkit.common.internal.MlKitComponentDiscoveryService
 com.google.mlkit.vision.DEPENDENCIES
-com.instagram.android
 com.roblox.client
 com.roblox.client.ActivityNativeMain
 com.roblox.client.ActivityProtocolLaunch
@@ -226,7 +221,6 @@ com.roblox.client.pushnotification.ossettingsreporting.NotificationOSSettingsBro
 com.roblox.client.pushnotification.v2.CallActionReceiver
 com.roblox.client.pushnotification.v2.receiver.Sendr1PushNotificationReceiver
 com.roblox.client.pushnotification.v2.SendrChatMessageReplyHandler
-com.roblox.client.realtime.RealtimeService
 com.roblox.client.RobloxApplication
 com.roblox.client.RobloxWebActivity
 com.roblox.client.ShareAppChosenReceiver
@@ -241,8 +235,7 @@ com.roblox.client.startup.MainGameActivity
 com.roblox.client.widgets.friends.FriendsWidgetProvider
 com.roblox.client.widgets.friends.FriendsWidgetRefreshReceiver
 com.roblox.client.widgets.RecentlyPlayedWidgetProvider
-com.samsung.android.mapsagent
-com.samsung.android.mapsagent.permission.READ_APP_INFO
+com.roblox.client.widgets.recommended.RecommendedWidgetProvider
 com.withpersona.sdk2.inquiry.DocumentFileProvider
 com.withpersona.sdk2.inquiry.internal.InquiryActivity
 compileSdkVersion
@@ -305,7 +298,6 @@ provider
 queries
 receiver
 required
-requiredSplitTypes
 requiresSmallestWidthDp
 resizeableActivity
 resource
@@ -322,8 +314,7 @@ showForAllUsers
 showOnLockScreen
 smallScreens
 sms
-splitTypes
-STAMP_TYPE_DISTRIBUTION_APK
+STAMP_TYPE_STANDALONE_APK
 stateNotNeeded
 supports-screens
 targetActivity
