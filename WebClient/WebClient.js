@@ -5119,7 +5119,7 @@ var createWebClient = (() => {
         f.cwrap = sp, f.UTF8ToString = C;
         var cp = [Er, Et, Ot, Wt, Lt, jt, Pt, Zt, an, sn, cn, ln, fn, dn, mn, gn, fr, bn, yn, wn, Cn, Sn, Tn, An, En, Fn, In, Dn, Mn, On, Rn, Wn, Ln, jn, Pn, Gn, Hn, zn, $n, qn, Xn, Kn, Yn, Qn, Zn, ea, ra, ta],
             zr = {
-                9369940: (e, r, t, n) => {
+                9370516: (e, r, t, n) => {
                     const a = e,
                         i = r,
                         o = t,
@@ -5135,26 +5135,26 @@ var createWebClient = (() => {
                         }
                     })
                 },
-                9370431: () => {
+                9371007: () => {
                     f.installMicroProfileBrowserStreamSupport(f)
                 },
-                9370494: () => {
+                9371070: () => {
                     f.activeMicroProfileCaptureRequest = void 0
                 },
-                9370554: () => {
+                9371130: () => {
                     f.onMicroProfileRecordingEnded?.()
                 },
-                9370602: e => {
+                9371178: e => {
                     const r = e;
                     queueMicrotask(() => {
                         const t = globalThis.__cancelMicroProfileStreamDownload;
                         t && t(r)
                     })
                 },
-                9370746: () => {
+                9371322: () => {
                     f.onMicroProfileRecordingAutoEnabled()
                 },
-                9370798: (e, r) => {
+                9371374: (e, r) => {
                     const t = e,
                         n = r;
                     queueMicrotask(() => {
@@ -5162,10 +5162,10 @@ var createWebClient = (() => {
                         (!a || !a(t, n)) && console.error("[MicroProfiler] unable to commit streamed capture")
                     })
                 },
-                9371049: () => {
+                9371625: () => {
                     f.onMicroProfileRecordingEnded = void 0
                 },
-                9371105: (e, r, t, n, a, i) => {
+                9371681: (e, r, t, n, a, i) => {
                     const o = e,
                         s = r,
                         c = t,
@@ -5182,74 +5182,74 @@ var createWebClient = (() => {
                         }
                     })
                 },
-                9371677: () => typeof f.installMicroProfileBrowserStreamSupport == "function",
-                9371761: e => {
+                9372253: () => typeof f.installMicroProfileBrowserStreamSupport == "function",
+                9372337: e => {
                     f.activeMicroProfileCaptureRequest = re.toValue(e)
                 },
-                9371829: () => {
+                9372405: () => {
                     window.__resolveGameExit({
                         reason: "leave"
                     })
                 },
-                9371880: () => {
+                9372456: () => {
                     window.__resolveGameExit({
                         reason: "native_exit"
                     })
                 },
-                9371937: e => {
+                9372513: e => {
                     window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
                 },
-                9372029: e => {
+                9372605: e => {
                     window.__resolveGameExit({
                         reason: "join_failed",
                         statusCode: e
                     })
                 },
-                9372102: (e, r, t, n, a) => {
+                9372678: (e, r, t, n, a) => {
                     var i = {};
                     i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
                 },
-                9372388: e => {
+                9372964: e => {
                     window.__onExperienceJoined && window.__onExperienceJoined(e)
                 },
-                9372458: () => {
+                9373034: () => {
                     var e = performance.now(),
                         r = window.__wasmPreInitTime || 0;
                     console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
                 },
-                9372623: () => performance.now(),
-                9372653: () => {
+                9373199: () => performance.now(),
+                9373229: () => {
                     window.__resolveGameExit({
                         reason: "native_exit"
                     })
                 },
-                9372710: e => {
+                9373286: e => {
                     window.__onDefaultLoadingScreenRemoved && window.__onDefaultLoadingScreenRemoved(e)
                 },
-                9372802: e => {
+                9373378: e => {
                     window.__resolveGameExit({
                         reason: C(e)
                     })
                 },
-                9372862: e => {
+                9373438: e => {
                     window.__onExperienceLeft && window.__onExperienceLeft(e)
                 },
-                9372928: () => navigator.webdriver ? 1 : 0,
-                9372968: e => {
+                9373504: () => navigator.webdriver ? 1 : 0,
+                9373544: e => {
                     window.__resolveGameExit({
                         reason: "teleport_failed",
                         statusCode: e
                     })
                 },
-                9373045: () => window.__wasmPreInitTime || 0,
-                9373087: (e, r) => {
+                9373621: () => window.__wasmPreInitTime || 0,
+                9373663: (e, r) => {
                     setTimeout(function() {
                         window.__resolveGameExit({
                             reason: C(e)
                         })
                     }, r)
                 },
-                9373179: () => {
+                9373755: () => {
                     if (window.__rbxTabPrompt) return;
                     const e = "padding:10px 16px;border:0;border-radius:8px;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;";
                     window.__rbxTabPrompt = {
@@ -5301,11 +5301,11 @@ var createWebClient = (() => {
                         }
                     }
                 },
-                9376158: () => {
+                9376734: () => {
                     const e = window.__rbxWebViewTabState;
                     e && typeof e.dispose == "function" && e.dispose()
                 },
-                9376272: (e, r, t, n, a, i, o) => {
+                9376848: (e, r, t, n, a, i, o) => {
                     const s = C(e),
                         c = C(r),
                         l = t,
@@ -5377,7 +5377,7 @@ var createWebClient = (() => {
                         I = document.getElementById("rbx-webview-close");
                     E && (E.textContent = c || ""), h ? s && s.length > 0 ? (console.log("[WebView JS] Setting iframe src to:", s), h.src = s) : console.log("[WebView JS] Not setting iframe src, url is empty or null") : console.error("[WebView JS] iframe element not found!"), I && (I.style.display = u ? "block" : "none"), console.log("[WebView JS] Setting container visibility:", l ? "flex" : "none"), S.style.display = l ? "flex" : "none"
                 },
-                9380756: (e, r, t, n) => {
+                9381332: (e, r, t, n) => {
                     const a = window.__rbxWebViewTabState;
                     if (!a || a.completed) return;
                     const i = (e ? C(e) : "") || null,
@@ -5391,7 +5391,7 @@ var createWebClient = (() => {
                         a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
                     }
                 },
-                9381347: (e, r, t, n, a, i) => {
+                9381923: (e, r, t, n, a, i) => {
                     const o = e ? C(e) : null,
                         s = r ? C(r) : null,
                         c = t,
@@ -5416,7 +5416,7 @@ var createWebClient = (() => {
                         E = document.getElementById("rbx-webview-close");
                     x && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), x.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && u && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", l ? "flex" : "none"), b.style.display = l ? "flex" : "none")
                 },
-                9382538: (e, r, t, n) => {
+                9383114: (e, r, t, n) => {
                     const a = C(e),
                         i = C(r),
                         o = !!t,
@@ -5475,7 +5475,7 @@ var createWebClient = (() => {
                         onOpen: () => l.openTab()
                     }), window.__rbxWebViewTabState = l, o || l.hidePrompt(), l.resetToOpenStep()
                 },
-                9384333: () => {
+                9384909: () => {
                     console.log("[WebView JS] js_close_webview called");
                     const e = document.getElementById("rbx-webview-container");
                     if (e) {
@@ -5484,24 +5484,24 @@ var createWebClient = (() => {
                         r && (r.src = "about:blank")
                     } else console.warn("[WebView JS] close called but container doesn't exist")
                 },
-                9384763: () => {
+                9385339: () => {
                     document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), document.documentElement.requestFullscreen())
                 },
-                9384959: () => {
+                9385535: () => {
                     const e = document.getElementById("canvas");
                     e ? document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), e.requestFullscreen()) : console.log("#canvas element not found. Aborting fullscreen request.")
                 },
-                9385285: () => f.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
-                9385359: () => f.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
-                9385431: () => {
+                9385861: () => f.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
+                9385935: () => f.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
+                9386007: () => {
                     const e = f.preinitializedWebGPUDevice;
                     e.rbxDeviceLost = !1, e.lost.then(function(r) {
                         e.rbxDeviceLost = !0, console.error("[WebGPU] Device LOST:", r.reason, r.message)
                     })
                 },
-                9385658: () => f.preinitializedWebGPUDevice ? 1 : 0,
-                9385715: () => f.getRandomValue(),
-                9385751: () => {
+                9386234: () => f.preinitializedWebGPUDevice ? 1 : 0,
+                9386291: () => f.getRandomValue(),
+                9386327: () => {
                     if (f.getRandomValue === void 0) try {
                         var e = typeof window == "object" ? window : self,
                             r = typeof e.crypto < "u" ? e.crypto : e.msCrypto;
@@ -5524,39 +5524,39 @@ var createWebClient = (() => {
                         }
                     }
                 },
-                9386527: () => typeof wasmOffsetConverter < "u",
-                9386584: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9386785: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = f.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
-                9386991: (e, r) => {
+                9387103: () => typeof wasmOffsetConverter < "u",
+                9387160: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9387361: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = f.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
+                9387567: (e, r) => {
                     _as_script_node = context.createScriptProcessor(r, 0, e)
                 },
-                9387055: () => {
+                9387631: () => {
                     _as_script_node.connect(context.destination), _as_script_node.onaudioprocess = function(e) {
                         _as_output_buffer = e.outputBuffer, FMOD_JS_MixFunction(_as_output_buffer.getChannelData(0).length)
                     }
                 },
-                9387293: () => {
+                9387869: () => {
                     _as_script_node.disconnect(context.destination)
                 },
-                9387346: (e, r, t, n) => {
+                9387922: (e, r, t, n) => {
                     for (var a = te.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
                         for (var o = _as_output_buffer.getChannelData(i), s = 0; s < t; s++) o[s + r] = a[s * n + i]
                 },
-                9387621: () => {
+                9388197: () => {
                     context.suspend()
                 },
-                9387644: () => {
+                9388220: () => {
                     context.resume()
                 },
-                9387666: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9387867: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
-                9388282: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = f.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = f.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
-                9388675: (e, r) => {
+                9388242: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9388443: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
+                9388858: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = f.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = f.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
+                9389251: (e, r) => {
                     mSpeakerChannelCount = e;
                     const t = r;
                     return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = f.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
                 },
-                9389058: () => {
+                9389634: () => {
                     window.waitForAudioWorklet = function(e, r) {
                         var t = null;
                         if (e()) t = setInterval(function() {
@@ -5566,10 +5566,10 @@ var createWebClient = (() => {
                         return t
                     }
                 },
-                9389330: (e, r, t, n) => {
+                9389906: (e, r, t, n) => {
                     mFastpathPayload = {}, mFastpathPayload.heapBuffer = te.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
                 },
-                9389541: () => {
+                9390117: () => {
                     mModuleLoading || (mModuleLoading = !0, mAddModuleRef++, mContext.resume().then(function() {
                         mContext.audioWorklet.addModule(mUrl).then(function() {
                             mAddModuleRef === 1 && (mWorkletNode = new AudioWorkletNode(mContext, "audio-processor", {
@@ -5584,20 +5584,20 @@ var createWebClient = (() => {
                         mModulePolling = !1, mAddModuleRef--, console.log("Error with mContext.resume()"), console.log(e)
                     }))
                 },
-                9390545: () => {
+                9391121: () => {
                     mStartInterval && clearInterval(mStartInterval), mStopInterval && clearInterval(mStopInterval), mSuspendInterval && clearInterval(mSuspendInterval), mResumeInterval && clearInterval(mResumeInterval), mWorkletNode && (mWorkletNodeConnected && mWorkletNode.disconnect(), mWorkletNode.port.onmessage = null, delete mWorkletNode), mContext && (mContext.close(), delete mContext)
                 },
-                9390963: () => {
+                9391539: () => {
                     mStartInterval = waitForAudioWorklet(function() {
                         return mWorkletNode === null && mModulePolling
                     }, function() {
                         mWorkletNode && (mWorkletNode.connect(mContext.destination), mWorkletNodeConnected = !0)
                     })
                 },
-                9391181: () => {
+                9391757: () => {
                     mStartInterval && (clearInterval(mStartInterval), mStartInterval = null), mStopInterval && (clearInterval(mStopInterval), mStopInterval = null), mModulePolling = !1, mWorkletNode && mWorkletNodeConnected && (mWorkletNode.disconnect(), mWorkletNodeConnected = !1)
                 },
-                9391467: (e, r, t) => {
+                9392043: (e, r, t) => {
                     const n = e,
                         a = r,
                         i = t;
@@ -5606,7 +5606,7 @@ var createWebClient = (() => {
                         for (var c = 0; c < a; c++) mOutputData[c + l] = o[c * i + s]
                     }
                 },
-                9391887: (e, r, t, n) => {
+                9392463: (e, r, t, n) => {
                     const a = e,
                         i = r,
                         o = t,
@@ -5618,18 +5618,18 @@ var createWebClient = (() => {
                         for (var _ = 0; _ < i; _++) mOutputData[_ + b] = c[_ * o + u]
                     }
                 },
-                9392411: () => {
+                9392987: () => {
                     mContext && mContext.suspend()
                 },
-                9392453: () => (mContext && mContext.resume(), mWorkletNode),
-                9392515: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
-                9392804: (e, r) => {
+                9393029: () => (mContext && mContext.resume(), mWorkletNode),
+                9393091: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
+                9393380: (e, r) => {
                     const t = e,
                         n = r,
                         a = navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent);
                     return console.log("[FMOD] DSP buffer size override " + (a && n ? "ON" : "OFF") + " (android=" + (a ? "yes" : "no") + ", bufferSize=" + t + (t !== 0 && !n ? " invalid" : "") + ")"), a ? 1 : 0
                 },
-                9393266: (e, r, t, n) => {
+                9393842: (e, r, t, n) => {
                     const i = C(e).split(/[\/]/).pop() || "MicroProfilerDump.html";
                     if (globalThis.__downloadMicroProfile) {
                         const o = R.slice(r, r + t),
@@ -5637,24 +5637,24 @@ var createWebClient = (() => {
                         globalThis.__downloadMicroProfile(o, i, s)
                     } else console.error("[MicroProfiler] browser download helper is unavailable")
                 },
-                9393676: (e, r) => {
+                9394252: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9393792: (e, r) => {
+                9394368: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9393908: e => {
+                9394484: e => {
                     console.warn("[wasm-cors] engine sent non-allowlisted request header: " + C(e))
                 },
-                9394005: (e, r) => {
+                9394581: (e, r) => {
                     f.saveIxpSettings && f.saveIxpSettings(C(e, r))
                 }
             };
@@ -8394,7 +8394,7 @@ if (isPthread && createWebClient(), typeof WorkerGlobalScope < "u" && globalThis
     try {
         var g = globalThis,
             s = new g.Error().stack;
-        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "b8c2f137-4a6e-5946-b3cf-d8aa6e18f676")
+        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "4ab5aa60-4116-567f-91f4-3db29479275b")
     } catch (e) {}
 }();
-//# debugId=b8c2f137-4a6e-5946-b3cf-d8aa6e18f676
+//# debugId=4ab5aa60-4116-567f-91f4-3db29479275b
