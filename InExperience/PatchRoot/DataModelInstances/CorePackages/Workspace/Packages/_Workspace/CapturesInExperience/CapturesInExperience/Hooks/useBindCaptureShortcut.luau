@@ -8,13 +8,16 @@ local SocialStopwatchModule = require(Parent1.SocialStopwatch)
 local ConstantsModule = require(Parent.Constants)
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetCaptureShortcutSetupKeysModule = require(Parent.Utils.getCaptureShortcutSetupKeys)
-local TakeCaptureModule = require(Parent.Thunks.TakeCapture)
+local GetScene3DViewerStoreModule = require(Parent.Stores.GetScene3DViewerStore)
+local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
+local TakeCaptureModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Thunks.TakeCapture)
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEffectFunction = ReactModule.useEffect
 local UseKeyboardEnabledModule = require(Parent.Hooks.useKeyboardEnabled)
 local UsePlayShutterSoundModule = require(Parent.Hooks.usePlayShutterSound)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 
 local function _(): boolean
 	-- upvalues: GetCaptureShortcutSetupKeysModule (copy), UserInputService (copy)
@@ -27,7 +30,7 @@ local function _(): boolean
 end
 
 return function()
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), UsePlayShutterSoundModule (copy), UseKeyboardEnabledModule (copy), UseEffectFunction (copy), SocialStopwatchModule (copy), EventNamesModule (copy), TakeCaptureModule (copy), ContextActionService (copy), GetCaptureShortcutSetupKeysModule (copy), UserInputService (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), UsePlayShutterSoundModule (copy), UseKeyboardEnabledModule (copy), UseEffectFunction (copy), SocialStopwatchModule (copy), EventNamesModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), Parent (copy), TakeCaptureModule (copy), ContextActionService (copy), FFlagCapturesGalleryScene3DViewerModule (copy), GetScene3DViewerStoreModule (copy), GetCaptureShortcutSetupKeysModule (copy), UserInputService (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(function(p1)
@@ -41,11 +44,11 @@ return function()
 	local UsePlayShutterSoundModuleResult = UsePlayShutterSoundModule()
 	local UseKeyboardEnabledModuleResult = UseKeyboardEnabledModule()
 	UseEffectFunction(function()
-		-- upvalues: UseKeyboardEnabledModuleResult (copy), UseSelectorResult1 (copy), UsePlayShutterSoundModuleResult (copy), SocialStopwatchModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), TakeCaptureModule (upval), ContextActionService (upval), GetCaptureShortcutSetupKeysModule (upval), UserInputService (upval)
+		-- upvalues: UseKeyboardEnabledModuleResult (copy), UseSelectorResult1 (copy), UsePlayShutterSoundModuleResult (copy), SocialStopwatchModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), Parent (upval), TakeCaptureModule (upval), ContextActionService (upval), FFlagCapturesGalleryScene3DViewerModule (upval), GetScene3DViewerStoreModule (upval), GetCaptureShortcutSetupKeysModule (upval), UserInputService (upval)
 		if not UseKeyboardEnabledModuleResult then return end
 		if not UseSelectorResult1 then return end
-		local function v21()
-			-- upvalues: UsePlayShutterSoundModuleResult (upval), SocialStopwatchModule (upval), UseAnalyticsModuleResult (upval), EventNamesModule (upval), UseDispatchResult (upval), TakeCaptureModule (upval)
+		local function v24()
+			-- upvalues: UsePlayShutterSoundModuleResult (upval), SocialStopwatchModule (upval), UseAnalyticsModuleResult (upval), EventNamesModule (upval), UseDispatchResult (upval), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), Parent (upval), TakeCaptureModule (upval)
 			UsePlayShutterSoundModuleResult()
 			
 			if not SocialStopwatchModule.Stopwatch.get(SocialStopwatchModule.Events.CaptureTaken) then
@@ -53,27 +56,44 @@ return function()
 			end
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesEntrypointActivated)
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDesktopHotkeyCaptureTriggered)
-			UseDispatchResult(TakeCaptureModule())
+			UseDispatchResult((if FFlagCapturesInExpLoadUIOnFirstUseModule then require(Parent.Thunks.TakeCapture) else TakeCaptureModule)())
 		end
 		
 		ContextActionService:BindCoreAction("CaptureShortcutAction", function(_, UserInputState)
-			-- upvalues: GetCaptureShortcutSetupKeysModule (upval), UserInputService (upval), v21 (copy)
-			if UserInputState == Enum.UserInputState.Begin then
-				local Flag = false
-				
-				for _, value in GetCaptureShortcutSetupKeysModule() do
-					if UserInputService:IsKeyDown(value) then
-						Flag = true
-						break
+			-- upvalues: FFlagCapturesGalleryScene3DViewerModule (upval), GetScene3DViewerStoreModule (upval), GetCaptureShortcutSetupKeysModule (upval), UserInputService (upval), v24 (copy)
+			if FFlagCapturesGalleryScene3DViewerModule and GetScene3DViewerStoreModule(false).getShownCapture(false) ~= nil then
+				if UserInputState == Enum.UserInputState.Begin then
+					local Flag = false
+					
+					for _, value in GetCaptureShortcutSetupKeysModule() do
+						if UserInputService:IsKeyDown(value) then
+							Flag = true
+							break
+						end
+					end
+					if Flag then
+						return Enum.ContextActionResult.Sink
 					end
 				end
-				if Flag then
-					v21()
+				return Enum.ContextActionResult.Pass
+			else
+				if UserInputState == Enum.UserInputState.Begin then
+					local Flag = false
 					
-					return Enum.ContextActionResult.Sink
+					for _, value1 in GetCaptureShortcutSetupKeysModule() do
+						if UserInputService:IsKeyDown(value1) then
+							Flag = true
+							break
+						end
+					end
+					if Flag then
+						v24()
+						
+						return Enum.ContextActionResult.Sink
+					end
 				end
+				return Enum.ContextActionResult.Pass
 			end
-			return Enum.ContextActionResult.Pass
 		end, false, Enum.KeyCode.One)
 		
 		return function()

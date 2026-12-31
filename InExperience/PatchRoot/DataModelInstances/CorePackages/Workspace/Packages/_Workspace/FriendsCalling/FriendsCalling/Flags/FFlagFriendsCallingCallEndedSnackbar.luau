@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("FriendsCallingCallEndedSnackbar2", false)
+﻿return game:DefineFastFlag("FriendsCallingCallEndedSnackbar3", false)

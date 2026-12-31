@@ -12,6 +12,8 @@ local ImpressionsTagUtility = ImpressionsModule.ImpressionsTagUtility
 local ScreenSizeImpressionsTracker = ImpressionsModule.ScreenSizeImpressionsTracker
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local GetImpressionsTagModule = require(ServerDrivenUi.Analytics.getImpressionsTag)
+local UseHomeImpressionsSeenRecordModule = require(ServerDrivenUi.Analytics.useHomeImpressionsSeenRecord)
+local FFlagLuaAppHomeImpressionsKeepSeenInPage = require(Parent.SharedFlags).FFlagLuaAppHomeImpressionsKeepSeenInPage
 local ReportUnifiedLoggingImpressionsFunction = SduiCoreSystemModule.reportUnifiedLoggingImpressions
 local SduiCollectionAnalyticsBuilder = SduiCoreSystemModule.SduiCollectionAnalyticsBuilder
 local FindAnalyticsFieldFunction = SduiCoreSystemModule.findAnalyticsField
@@ -21,7 +23,7 @@ local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWra
 local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), CryoModule (copy), t (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiCollectionAnalyticsBuilder (copy), GetImpressionsTagModule (copy), ImpressionsTagUtility (copy), ReportUnifiedLoggingImpressionsFunction (copy), SduiParsers (copy), SendGameImpressions (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), ScreenSizeImpressionsTracker (copy), WaitForPropWrapper (copy)
+	-- upvalues: ReactModule (copy), FFlagLuaAppHomeImpressionsKeepSeenInPage (copy), UseHomeImpressionsSeenRecordModule (copy), CryoModule (copy), t (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiCollectionAnalyticsBuilder (copy), GetImpressionsTagModule (copy), ImpressionsTagUtility (copy), ReportUnifiedLoggingImpressionsFunction (copy), SduiParsers (copy), SendGameImpressions (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), ScreenSizeImpressionsTracker (copy), WaitForPropWrapper (copy)
 	local LayoutOrder = p1.layoutOrder
 	local AnchorPoint = p1.anchorPoint
 	local AutomaticSize = p1.automaticSize
@@ -31,6 +33,15 @@ return ReactModule.memo(function(p1)
 	local Children = p1.children
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
+	local KeepsSeenInPageRecord = nil
+	local GetSeenItemId = nil
+	
+	if FFlagLuaAppHomeImpressionsKeepSeenInPage then
+		KeepsSeenInPageRecord, GetSeenItemId = UseHomeImpressionsSeenRecordModule(SduiContext, ReactModule.useMemo(function()
+			-- upvalues: p1 (copy)
+			return if p1.item then { p1.item } else nil
+		end, { p1.item }), UseRefResult1.current)
+	end
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy)
 		return UseRefResult.current
@@ -149,7 +160,9 @@ return ReactModule.memo(function(p1)
 					UseMemoResult, p1.impressionEventName, p1.skipItemImpressionsLog,
 					ImpressionsTagModule
 				}),
-				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp
+				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp,
+				keepsSeenInPageRecord = KeepsSeenInPageRecord,
+				getSeenItemId = GetSeenItemId
 			})
 		})
 	})

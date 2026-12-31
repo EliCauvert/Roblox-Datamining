@@ -4,17 +4,15 @@ local DataHydrationModule = require(Parent.DataHydration)
 local MomentsTypesModule = require(Parent.MomentsTypes)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local MomentsGetMomentsStoreModule = require(Parent.DataHydration.MomentsGetMomentsStore)
-local FFlagAppChatMomentShareCardEdgeCasesModule = require(AppChat.Flags.FFlagAppChatMomentShareCardEdgeCases)
 local NewResult = require(AppChat.Logger):new(script.Name)
-local MomentStatus = MomentsTypesModule.Enums.MomentStatus
 local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 
 return function(p1)
-	-- upvalues: DataHydrationModule (copy), NewResult (copy), MomentsGetMomentsStoreModule (copy), MomentStatus (copy), FFlagAppChatMomentShareCardEdgeCasesModule (copy), ShareLinkTargetIdType (copy)
+	-- upvalues: DataHydrationModule (copy), NewResult (copy), MomentsGetMomentsStoreModule (copy), ShareLinkTargetIdType (copy)
 	local P0 = p1 or {}
 	
 	local function createResolver(FeedItemId)
-		-- upvalues: DataHydrationModule (upval), P0 (copy), NewResult (upval), MomentsGetMomentsStoreModule (upval), MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), ShareLinkTargetIdType (upval)
+		-- upvalues: DataHydrationModule (upval), P0 (copy), NewResult (upval), MomentsGetMomentsStoreModule (upval), ShareLinkTargetIdType (upval)
 		return DataHydrationModule.createDataResolver({
 			supportsMultiGet = true,
 			queueProcessDelaySec = 0,
@@ -25,25 +23,21 @@ return function(p1)
 				NewResult:warning(`Error resolving Moment details: {tostring(p2)}`)
 			end,
 			fetchFn = function(List)
-				-- upvalues: MomentsGetMomentsStoreModule (upval), FeedItemId (copy), MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), ShareLinkTargetIdType (upval)
+				-- upvalues: MomentsGetMomentsStoreModule (upval), FeedItemId (copy), ShareLinkTargetIdType (upval)
 				local List1 = {}
 				
 				for i in List do
 					table.insert(List1, i)
 				end
 				return MomentsGetMomentsStoreModule(false).getMomentsByIds(List1, FeedItemId):andThen(function(Result)
-					-- upvalues: MomentStatus (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), FeedItemId (upval), ShareLinkTargetIdType (upval), List (copy)
+					-- upvalues: FeedItemId (upval), ShareLinkTargetIdType (upval), List (copy)
 					local t = {}
 					
 					for _, moment in Result.moments do
-						local IsNotStatusMatch: boolean = moment.isModerated ~= true and moment.status ~= MomentStatus.Deleted
+						local FeedItemId1 = if FeedItemId == ShareLinkTargetIdType.FeedItemId then moment.recommendationMetadata.feedItemId else moment.momentId
 						
-						if FFlagAppChatMomentShareCardEdgeCasesModule or IsNotStatusMatch then
-							local FeedItemId1 = if FeedItemId == ShareLinkTargetIdType.FeedItemId then moment.recommendationMetadata.feedItemId else moment.momentId
-							
-							if FeedItemId1 ~= nil and List[FeedItemId1] ~= nil then
-								t[FeedItemId1] = moment
-							end
+						if FeedItemId1 ~= nil and List[FeedItemId1] ~= nil then
+							t[FeedItemId1] = moment
 						end
 					end
 					return t

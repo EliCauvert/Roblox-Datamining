@@ -1,8 +1,10 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
+local SharedFlagsModule = require(Moments.Parent.SharedFlags)
 local ConstantsModule = require(Moments.Constants)
 local _ = require(script.Parent.RecommendationContentType)
-local _ = require(Moments.Enums.MomentsFeedType)
-local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local RecommendationFeedTypeModule = require(script.Parent.RecommendationFeedType)
+local FFlagMomentsRecommendationFeedType = SharedFlagsModule.FFlagMomentsRecommendationFeedType
+local FFlagMomentsSurfaceEngagementTelemetry = SharedFlagsModule.FFlagMomentsSurfaceEngagementTelemetry
 local config = {
 	eventName = "RecommendationImpressionEvent",
 	throttlingPercentage = 10000,
@@ -12,7 +14,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), ConstantsModule (copy)
+	-- upvalues: FFlagMomentsRecommendationFeedType (copy), FFlagMomentsSurfaceEngagementTelemetry (copy), RecommendationFeedTypeModule (copy), config (copy), ConstantsModule (copy)
 	game:GetService("TelemetryService"):LogEvent(config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
@@ -33,7 +35,7 @@ return function(p1)
 			moments_session_id = p1.momentsSessionId,
 			source_surface = ConstantsModule.SOURCE_SURFACE,
 			content_type = p1.contentType,
-			feed_type = if FFlagMomentsRecommendationFeedTypeModule then p1.feedType else nil
+			feed_type = if FFlagMomentsRecommendationFeedType then p1.feedType elseif FFlagMomentsSurfaceEngagementTelemetry then RecommendationFeedTypeModule.forSurface(p1.feedType) else nil
 		}
 	})
 end

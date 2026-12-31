@@ -17,10 +17,8 @@ local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local AbuseReportBeduiTypesModule = require(GenericAbuseReporting.Bedui.Provider.AbuseReportBeduiTypes)
 local AbuseReportBeduiContextStatus = AbuseReportBeduiTypesModule.AbuseReportBeduiContextStatus
-local AbuseCategoryModule = require(GenericAbuseReporting.Enums.AbuseCategory)
 local AbuseVectorModule = require(GenericAbuseReporting.Enums.AbuseVector)
 local BeduiAnalyticsModule = require(GenericAbuseReporting.Bedui.Utils.BeduiAnalytics)
-local CreateReportModule = require(GenericAbuseReporting.Bedui.Utils.createReport)
 local GetReportBodyModule = require(GenericAbuseReporting.Bedui.Utils.getReportBody)
 local GetReportTagsModule = require(GenericAbuseReporting.Bedui.Utils.getReportTags)
 local InnerContentConfigType = AbuseReportBeduiTypesModule.InnerContentConfigType
@@ -35,12 +33,9 @@ local UseAnalyticsContextModule = require(GenericAbuseReporting.Bedui.Provider.u
 local UseBeduiDataModule = require(GenericAbuseReporting.Bedui.Provider.useBeduiData)
 local UseFormDataModule = require(GenericAbuseReporting.Bedui.Provider.useFormData)
 local ValidateBeduiDataModule = require(GenericAbuseReporting.Bedui.Provider.validateBeduiData)
-local ValueToAbuseCategoryModule = require(GenericAbuseReporting.Enums.ValueToAbuseCategory)
-local FFlagAddThumbnailSelectorReport = require(Parent.SharedFlags).FFlagAddThumbnailSelectorReport
-local FFlagGenericAbuseReportingUnifyReportTagsModule = require(GenericAbuseReporting.Flags.FFlagGenericAbuseReportingUnifyReportTags)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseBeduiDataModule (copy), UseFormDataModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseAnalyticsContextModule (copy), UseLayerCollectorFunction (copy), AbuseReportBeduiContextStatus (copy), ValidateBeduiDataModule (copy), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), InnerContentConfigType (copy), CryoModule (copy), Players (copy), AbuseVectorModule (copy), GetReportBodyModule (copy), SubmitReportV1Module (copy), DashModule (copy), FFlagGenericAbuseReportingUnifyReportTagsModule (copy), FFlagAddThumbnailSelectorReport (copy), GetReportTagsModule (copy), SubmitReportModule (copy), CreateReportModule (copy), ValueToAbuseCategoryModule (copy), AbuseCategoryModule (copy), SingleStepContainerModule (copy), SingleStepInnerContentRendererModule (copy), ArgCheckModule (copy), ButtonVariant (copy), FillBehavior (copy), Skeleton (copy), Radius (copy), Empty (copy), StepperModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseBeduiDataModule (copy), UseFormDataModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseAnalyticsContextModule (copy), UseLayerCollectorFunction (copy), AbuseReportBeduiContextStatus (copy), ValidateBeduiDataModule (copy), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), InnerContentConfigType (copy), CryoModule (copy), Players (copy), AbuseVectorModule (copy), GetReportBodyModule (copy), SubmitReportV1Module (copy), DashModule (copy), GetReportTagsModule (copy), SubmitReportModule (copy), SingleStepContainerModule (copy), SingleStepInnerContentRendererModule (copy), ArgCheckModule (copy), ButtonVariant (copy), FillBehavior (copy), Skeleton (copy), Radius (copy), Empty (copy), StepperModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local UseBeduiDataModuleResult = UseBeduiDataModule()
@@ -100,7 +95,7 @@ return ReactModule.memo(function(p1)
 		return not Flag
 	end, { FormData, UseStateResult })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: Players (upval), SendAnalyticsEventFunction (upval), TelemetryEventType (upval), UseAnalyticsContextModuleResult (copy), p1 (copy), AbuseVectorModule (upval), GetReportBodyModule (upval), FormData (copy), AdditionalReportTags (copy), SubmitReportV1Module (upval), UseRoactServiceResult (copy), DashModule (upval), FFlagGenericAbuseReportingUnifyReportTagsModule (upval), FFlagAddThumbnailSelectorReport (upval), GetReportTagsModule (upval), SubmitReportModule (upval), CreateReportModule (upval), ValueToAbuseCategoryModule (upval), AbuseCategoryModule (upval)
+		-- upvalues: Players (upval), SendAnalyticsEventFunction (upval), TelemetryEventType (upval), UseAnalyticsContextModuleResult (copy), p1 (copy), AbuseVectorModule (upval), GetReportBodyModule (upval), FormData (copy), AdditionalReportTags (copy), SubmitReportV1Module (upval), UseRoactServiceResult (copy), DashModule (upval), GetReportTagsModule (upval), SubmitReportModule (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer == nil then
@@ -141,8 +136,7 @@ return ReactModule.memo(function(p1)
 			end)
 			
 			return
-		end
-		if FFlagGenericAbuseReportingUnifyReportTagsModule or FFlagAddThumbnailSelectorReport then
+		else
 			SubmitReportModule(UseRoactServiceResult, (GetReportTagsModule({
 				formData = FormData,
 				localPlayerUserId = tostring(LocalPlayer.UserId),
@@ -160,32 +154,6 @@ return ReactModule.memo(function(p1)
 				if p1.onSubmit then
 					p1.onSubmit()
 				end
-			end):catch(function(Err)
-				-- upvalues: DashModule (upval), SendAnalyticsEventFunction (upval), TelemetryEventType (upval), UseAnalyticsContextModuleResult (upval)
-				SendAnalyticsEventFunction({
-					eventType = TelemetryEventType.Error,
-					context = UseAnalyticsContextModuleResult,
-					meta = {
-						error = `ReportFlowHandler - Submitting report: {DashModule.pretty(Err, { depth = 10 })}`
-					}
-				})
-			end)
-			
-			return
-		else
-			SubmitReportModule(UseRoactServiceResult, (CreateReportModule({
-				abuseCategory = ValueToAbuseCategoryModule[FormData.legacy_abuse_category] or (FormData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID),
-				abuseVector = p1.abuseVector,
-				comment = FormData.free_comment,
-				submitterId = tostring(LocalPlayer.UserId),
-				targetId = p1.targetId,
-				custom = p1.custom
-			}))):andThen(function(_)
-				-- upvalues: SendAnalyticsEventFunction (upval), TelemetryEventType (upval), UseAnalyticsContextModuleResult (upval)
-				SendAnalyticsEventFunction({
-					eventType = TelemetryEventType.Submitted,
-					context = UseAnalyticsContextModuleResult
-				})
 			end):catch(function(Err)
 				-- upvalues: DashModule (upval), SendAnalyticsEventFunction (upval), TelemetryEventType (upval), UseAnalyticsContextModuleResult (upval)
 				SendAnalyticsEventFunction({

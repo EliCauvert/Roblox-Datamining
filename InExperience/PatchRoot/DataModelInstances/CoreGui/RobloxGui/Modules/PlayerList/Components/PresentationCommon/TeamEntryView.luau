@@ -13,56 +13,43 @@ local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useSty
 local EntryFrameView = PlayerListModule.Presentation.EntryFrameView
 local StatEntryContainerModule = require(Parent.Parent.Components.Container.StatEntryContainer)
 local FFlagFontFacePlayerList = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFontFacePlayerList
-local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
 local GetContrastingContentStyleFunction = PlayerListModule.Common.getContrastingContentStyle
 local CellExtenderModule = require(Parent.Presentation.CellExtender)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), FFlagFontFacePlayerList (copy), FFlagPlayerListContrastingTeamText (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), FFlagFontFacePlayerList (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
-	local UseTokensResult = if FFlagFontFacePlayerList or FFlagPlayerListContrastingTeamText then UseTokensFunction() else nil
+	local UseTokensResult = UseTokensFunction()
 	local IsSmallTouchDevice = p1.isSmallTouchDevice or false
 	local IsDirectionalPreferred = p1.isDirectionalPreferred or false
-	local TextEmphasis = UseStyleResult.Theme.TextEmphasis
+	local DefaultTextStyle = if IsDirectionalPreferred then UseLayoutValuesResult.DefaultTextStyle else UseStyleResult.Theme.TextEmphasis
 	local TeamNameTextSize = UseLayoutValuesResult.TeamNameTextSize
 	local NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
 	
 	if IsDirectionalPreferred then
-		TextEmphasis = UseLayoutValuesResult.DefaultTextStyle
 		TeamNameTextSize = UseLayoutValuesResult.PlayerNameTextSize
 		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesResult.TeamEntryFont) else UseLayoutValuesResult.TeamEntryFont
 	end
-	if FFlagPlayerListContrastingTeamText then
-		local ContrastingContentStyle = GetContrastingContentStyleFunction(p1.teamColor, if IsSmallTouchDevice then 0.5 elseif IsDirectionalPreferred then if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0 else UseLayoutValuesResult.TeamEntryBackgroundTransparency, {
-			Color3 = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color,
-			Transparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
-		}, UseTokensResult.DarkMode.Content.Emphasis, UseTokensResult.LightMode.Content.Emphasis)
-		TextEmphasis = {
-			Color = ContrastingContentStyle.Color3,
-			Transparency = ContrastingContentStyle.Transparency,
-			StrokeColor = TextEmphasis.StrokeColor,
-			StrokeTransparency = TextEmphasis.StrokeTransparency
-		}
-	end
+	local ContrastingContentStyle = GetContrastingContentStyleFunction(p1.teamColor, if IsSmallTouchDevice then 0.5 elseif IsDirectionalPreferred then if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0 else UseLayoutValuesResult.TeamEntryBackgroundTransparency, {
+		Color3 = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color,
+		Transparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
+	}, UseTokensResult.DarkMode.Content.Emphasis, UseTokensResult.LightMode.Content.Emphasis)
+	local TextStyle = {
+		Color = ContrastingContentStyle.Color3,
+		Transparency = ContrastingContentStyle.Transparency,
+		StrokeColor = DefaultTextStyle.StrokeColor,
+		StrokeTransparency = DefaultTextStyle.StrokeTransparency
+	}
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: IsSmallTouchDevice (copy), UseStyleResult (copy), p1 (copy), FFlagPlayerListContrastingTeamText (upval), IsDirectionalPreferred (copy), UseLayoutValuesResult (copy)
-		if IsSmallTouchDevice then
-			local Settings = UseStyleResult.Settings
-			
-			return {
-				Color = p1.teamColor,
-				Transparency = if FFlagPlayerListContrastingTeamText then 0.5 else Settings.PreferredTransparency * 0.5
-			}
-		else
-			return if IsDirectionalPreferred then {
-				Color = p1.teamColor,
-				Transparency = if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0
-			} else {
-				Color = p1.teamColor,
-				Transparency = if FFlagPlayerListContrastingTeamText then UseLayoutValuesResult.TeamEntryBackgroundTransparency else UseLayoutValuesResult.TeamEntryBackgroundTransparency * UseStyleResult.Settings.PreferredTransparency
-			}
-		end
+		-- upvalues: IsSmallTouchDevice (copy), p1 (copy), IsDirectionalPreferred (copy), UseLayoutValuesResult (copy)
+		return if IsSmallTouchDevice then { Transparency = 0.5, Color = p1.teamColor } elseif IsDirectionalPreferred then {
+			Color = p1.teamColor,
+			Transparency = if UseLayoutValuesResult.BackgroundStyle then UseLayoutValuesResult.BackgroundStyle.Default.Transparency else 0
+		} else {
+			Color = p1.teamColor,
+			Transparency = UseLayoutValuesResult.TeamEntryBackgroundTransparency
+		}
 	end, {
 		IsSmallTouchDevice,
 		IsDirectionalPreferred,
@@ -89,9 +76,9 @@ return ReactModule.memo(function(p1)
 				Font = if FFlagFontFacePlayerList then nil else NormalizeFontFaceResult,
 				FontFace = if FFlagFontFacePlayerList then NormalizeFontFaceResult else nil,
 				TextSize = TeamNameTextSize,
-				TextColor3 = TextEmphasis.Color,
-				TextStrokeTransparency = TextEmphasis.StrokeTransparency,
-				TextStrokeColor3 = TextEmphasis.StrokeColor,
+				TextColor3 = TextStyle.Color,
+				TextStrokeTransparency = TextStyle.StrokeTransparency,
+				TextStrokeColor3 = TextStyle.StrokeColor,
 				Text = p1.teamName,
 				TextTruncate = Enum.TextTruncate.AtEnd
 			}, {
@@ -108,7 +95,7 @@ return ReactModule.memo(function(p1)
 					showStatTitle = false,
 					statName = StatName,
 					stat = p1.teamStats.getData(StatName, false),
-					textStyle = TextEmphasis
+					textStyle = TextStyle
 				})
 			end
 		end
@@ -157,9 +144,9 @@ return ReactModule.memo(function(p1)
 						Font = if FFlagFontFacePlayerList then nil else NormalizeFontFaceResult,
 						FontFace = if FFlagFontFacePlayerList then NormalizeFontFaceResult else nil,
 						TextSize = TeamNameTextSize,
-						TextColor3 = TextEmphasis.Color,
-						TextStrokeTransparency = TextEmphasis.StrokeTransparency,
-						TextStrokeColor3 = TextEmphasis.StrokeColor,
+						TextColor3 = TextStyle.Color,
+						TextStrokeTransparency = TextStyle.StrokeTransparency,
+						TextStrokeColor3 = TextStyle.StrokeColor,
 						Text = p1.teamName,
 						TextTruncate = Enum.TextTruncate.AtEnd
 					}, {
@@ -181,7 +168,7 @@ return ReactModule.memo(function(p1)
 					stat = p1.teamStats.getData(StatName1, false),
 					backgroundStyle = UseMemoResult,
 					overlayStyle = OverlayStyle,
-					textStyle = TextEmphasis
+					textStyle = TextStyle
 				})
 			end
 		end

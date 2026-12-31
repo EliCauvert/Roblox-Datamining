@@ -5,6 +5,7 @@ return {
 	chatTabNavigationSignal = require(script.chatTabNavigationSignal),
 	["jest.config"] = script["jest.config"],
 	["jest.bench.config"] = script["jest.bench.config"],
+	["jest.profile.config"] = script["jest.profile.config"],
 	MessageLayoutContainer = require(script.Components.MessageLayoutContainer.MessageLayoutContainer),
 	useMessagePool = require(script.Components.MessageLayoutContainer.useMessagePool),
 	Utils = {
@@ -30,12 +31,11 @@ return {
 	},
 	Flags = {
 		FFlagExpChatExpressionPillSelectableOnCooldown = require(script.Flags.FFlagExpChatExpressionPillSelectableOnCooldown),
-		FFlagExpChatExpressionTrayReducedMotion = require(script.Flags.FFlagExpChatExpressionTrayReducedMotion),
 		FFlagExpChatHidePlaceholderUnderOverlay = require(script.Flags.FFlagExpChatHidePlaceholderUnderOverlay),
 		FFlagExpChatMessageListScrollParity = require(script.Flags.FFlagExpChatMessageListScrollParity),
 		FFlagExpChatMessageListFinishIntervals = require(script.Flags.FFlagExpChatMessageListFinishIntervals),
 		FFlagExpChatMessageListInlineMetrics = require(script.Flags.FFlagExpChatMessageListInlineMetrics),
-		FFlagExpChatPerfTrackerTabName = require(script.Flags.FFlagExpChatPerfTrackerTabName),
+		FFlagExpChatMessageListThreadsAndReactions = require(script.Flags.FFlagExpChatMessageListThreadsAndReactions),
 		FFlagTCWTranslationSupport = require(script.Flags.FFlagTCWTranslationSupport)
 	}
 }

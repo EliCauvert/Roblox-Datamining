@@ -31,11 +31,11 @@ local ShareMomentModule = require(Moments.Share.shareMoment)
 local UseMomentsTabIsVisibleModule = require(Moments.Hooks.useMomentsTabIsVisible)
 local UsePostStatusCardMotionModule = require(script.Parent.usePostStatusCardMotion)
 local UsePostFeedbackStringsModule = require(Moments.Components.PostFeedback.usePostFeedbackStrings)
-local FFlagMomentsFollowingFeedModule = require(Moments.Flags.FFlagMomentsFollowingFeed)
+local FFlagMomentsFollowingFeed = SharedFlagsModule.FFlagMomentsFollowingFeed
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local GetCommentsSheetStoreModule = if FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
-local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
-local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalyticsModule then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
+local FFlagMomentsCreatorAnalytics = SharedFlagsModule.FFlagMomentsCreatorAnalytics
+local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalytics then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
 game:DefineFastInt("MomentsPostStatusLiveDismissSeconds", 5)
 game:DefineFastInt("MomentsPostStatusFailedDismissSeconds", 5)
 local config = {
@@ -101,14 +101,14 @@ local function makeMedia(Current)
 end
 
 return function()
-	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), FFlagMomentsPostFeedbackListener (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeedModule (copy)
+	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalytics (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), FFlagMomentsPostFeedbackListener (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeed (copy)
 	local PostStatusCardStoreModule = GetPostStatusCardStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(PostStatusCardStoreModule.getCards)
 	local UseMomentsTabIsVisibleModuleResult = UseMomentsTabIsVisibleModule()
 	local UseSignalStateResult1 = UseSignalStateFunction(ReportModalCovering.getCovering)
 	local UseSignalStateResult2 = UseSignalStateFunction(FeedPlaybackSuspension.getSuspended)
 	local UseSignalStateResult3 = if FFlagMomentsComments and GetCommentsSheetStoreModule ~= nil then UseSignalStateFunction(GetCommentsSheetStoreModule(false).getIsExpanded) else false
-	local UseSignalStateResult4 = if FFlagMomentsCreatorAnalyticsModule and GetPostInsightsPageStoreModule ~= nil then UseSignalStateFunction(GetPostInsightsPageStoreModule(false).getIsOpen) else false
+	local UseSignalStateResult4 = if FFlagMomentsCreatorAnalytics and GetPostInsightsPageStoreModule ~= nil then UseSignalStateFunction(GetPostInsightsPageStoreModule(false).getIsOpen) else false
 	local UsePostFeedbackStringsModuleResult = UsePostFeedbackStringsModule()
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseTokensResult = UseTokensFunction()
@@ -286,7 +286,7 @@ return function()
 		media = UseMemoResult1,
 		actions = List,
 		shown = UsePostStatusCardMotionModuleResult.shown,
-		topInset = UseStatusBarHeightResult + UseTokensResult.Size.Size_1400 + (if FFlagMomentsFollowingFeedModule then UseTokensResult.Size.Size_800 else 0) + UseTokensResult.Padding.Small,
+		topInset = UseStatusBarHeightResult + UseTokensResult.Size.Size_1400 + (if FFlagMomentsFollowingFeed then UseTokensResult.Size.Size_800 else 0) + UseTokensResult.Padding.Small,
 		leftInset = UseDeviceInsetsResult.left,
 		rightInset = UseDeviceInsetsResult.right
 	}

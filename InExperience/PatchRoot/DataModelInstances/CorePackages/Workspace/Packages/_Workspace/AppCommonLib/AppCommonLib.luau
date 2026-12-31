@@ -29,5 +29,6 @@ return {
 	GenerateStringId = require(script.GenerateStringId),
 	isPlatformSingleSignOnSupported = function(ThirdPartyUserService): boolean
 		return not not (ThirdPartyUserService and (ThirdPartyUserService.IsSingleSignOnSupported and ThirdPartyUserService:IsSingleSignOnSupported()))
-	end
+	end,
+	WindowFullscreen = require(script.WindowFullscreen)
 }

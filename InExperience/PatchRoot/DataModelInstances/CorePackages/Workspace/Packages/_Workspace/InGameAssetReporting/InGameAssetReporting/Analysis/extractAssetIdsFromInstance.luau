@@ -1,6 +1,18 @@
-﻿local _ = require(script:FindFirstAncestor("InGameAssetReporting").Analysis.Types)
+﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+local _ = require(InGameAssetReporting.Analysis.Types)
+local IGARReportAnimatedImageEnabledModule = require(InGameAssetReporting.Flags.IGARReportAnimatedImageEnabled)
+
+local function getDrivingAnimatedImageUri(Object)
+	for _, AnimationPlayer in ipairs(Object:GetChildren()) do
+		if AnimationPlayer:IsA("AnimationPlayer") and AnimationPlayer.IsActive then
+			return AnimationPlayer.AnimationContent.Uri
+		end
+	end
+	return nil
+end
 
 function extractAssetIdsFromInstance(Object)
+	-- upvalues: IGARReportAnimatedImageEnabledModule (copy), getDrivingAnimatedImageUri (copy)
 	local config = {
 		Package = {},
 		Model = {},
@@ -9,6 +21,7 @@ function extractAssetIdsFromInstance(Object)
 		Text = {},
 		Video = {}
 	}
+	local DrivingAnimatedImageUri = if IGARReportAnimatedImageEnabledModule and Object:IsA("ImageLabel") then getDrivingAnimatedImageUri(Object) else nil
 	
 	if Object:IsA("PackageLink") and Object.PackageId ~= "" and Object.VersionNumber > 0 then
 		table.insert(config.Package, { id = Object.PackageId, version = Object.VersionNumber })
@@ -37,6 +50,11 @@ function extractAssetIdsFromInstance(Object)
 			return config
 		end
 	else
+		if IGARReportAnimatedImageEnabledModule and DrivingAnimatedImageUri then
+			config.AnimatedImage = { DrivingAnimatedImageUri }
+			
+			return config
+		end
 		if Object:IsA("ImageLabel") and Object.Image ~= "" then
 			table.insert(config.Image, Object.Image)
 			

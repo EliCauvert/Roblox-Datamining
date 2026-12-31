@@ -1,31 +1,28 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Regex = require(AppChat.Parent.UrlMatching).Regex
-local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local FFlagAppChatPlusReferralAssetCardModule = require(AppChat.Flags.FFlagAppChatPlusReferralAssetCard)
 local FFlagAppChatEarlyTestingLinksModule = require(AppChat.Flags.FFlagAppChatEarlyTestingLinks)
 local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
-local list = { "ExperienceDetails" }
-local AZAZ: string = if FFlagAppChatGenericShareLinkCardModule then "[a-zA-Z0-9-]+" else "[a-fA-F0-9-]+"
 
 local function _(Text: string): boolean
 	return string.match(Text, "^[a-fA-F0-9-]+$") ~= nil
 end
 
-local List = if FFlagAppChatResolveShareLinkV2Module then {
-	{ name = "code", pattern = AZAZ },
+local QueryParams = {
+	{
+		name = "code",
+		pattern = if FFlagAppChatGenericShareLinkCardModule then "[a-zA-Z0-9-]+" else "[a-fA-F0-9-]+"
+	},
 	{
 		name = "type",
 		optional = true,
-		pattern = Regex.oneOf(list)
+		pattern = Regex.oneOf({ "ExperienceDetails" })
 	},
 	{
 		name = "v",
 		optional = true,
 		pattern = Regex.oneOf({ "v2" })
 	}
-} else {
-	{ name = "code", pattern = "[a-fA-F0-9]+" },
-	{ name = "type", pattern = Regex.oneOf(list) }
 }
 
 return {
@@ -55,12 +52,10 @@ return {
 		end
 	},
 	["/share"] = {
-		queryParams = List,
+		queryParams = QueryParams,
 		paramCallback = function(p1)
-			-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), FFlagAppChatGenericShareLinkCardModule (copy)
-			if not FFlagAppChatResolveShareLinkV2Module then
-				return { shareLink = { linkId = p1.code, linkType = p1.type } }
-			elseif p1.v == "v2" then
+			-- upvalues: FFlagAppChatGenericShareLinkCardModule (copy)
+			if p1.v == "v2" then
 				return { shareLink = { version = 2, linkId = p1.code } }
 			elseif not p1.type then
 				return nil
@@ -74,7 +69,7 @@ return {
 		end
 	},
 	["/plus-referral"] = if FFlagAppChatPlusReferralAssetCardModule then {
-		queryParams = List,
+		queryParams = QueryParams,
 		paramCallback = function(p1)
 			-- upvalues: FFlagAppChatGenericShareLinkCardModule (copy)
 			if not p1.code or p1.code == "" then

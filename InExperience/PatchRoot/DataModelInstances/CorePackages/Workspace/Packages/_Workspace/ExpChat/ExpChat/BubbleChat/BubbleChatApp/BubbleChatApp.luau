@@ -18,7 +18,6 @@ local GetFFlagUseCharacterStoreFunction = ExpChatSharedModule.Flags.getFFlagUseC
 local ExpChatRemoveBubbleChatAppUserMessagesState = game:DefineFastFlag("ExpChatRemoveBubbleChatAppUserMessagesState", false)
 local MemoizeBubbleChatApp = game:DefineFastFlag("MemoizeBubbleChatApp", false)
 local GetFFlagExpChatUseVoiceParticipantsStoreFunction = SharedFlagsModule.GetFFlagExpChatUseVoiceParticipantsStore
-local ExpChatBubbleChatRerenderOnAncestryChange = game:DefineFastFlag("ExpChatBubbleChatRerenderOnAncestryChange", false)
 local BubbleChatApp = RoactModule.PureComponent:extend("BubbleChatApp")
 local GetFStringVoicePerformanceIXPLayerNameModule = require(ExpChat.Flags.GetFStringVoicePerformanceIXPLayerName)
 local BillboardUpdateFrequencyIXPLayerValue = game:DefineFastString("BillboardUpdateFrequencyIXPLayerValue", "BillboardUpdateFrequency")
@@ -33,7 +32,7 @@ if not ExpChatRemoveBubbleChatAppUserMessagesState then
 	end
 end
 function BubbleChatApp.init(p1)
-	-- upvalues: NewResult (copy), ExpChatRemoveBubbleChatAppUserMessagesState (copy), Dictionary (copy), None (copy), ExpChatBubbleChatRerenderOnAncestryChange (copy), IXPServiceWrapperModule (copy), GetFStringVoicePerformanceIXPLayerNameModule (copy), BillboardUpdateFrequencyIXPLayerValue (copy)
+	-- upvalues: NewResult (copy), ExpChatRemoveBubbleChatAppUserMessagesState (copy), Dictionary (copy), None (copy), IXPServiceWrapperModule (copy), GetFStringVoicePerformanceIXPLayerNameModule (copy), BillboardUpdateFrequencyIXPLayerValue (copy)
 	NewResult:debug("Initializing")
 	p1:setState({
 		localPlayerVoiceEnabled = false,
@@ -55,21 +54,20 @@ function BubbleChatApp.init(p1)
 		p1:setState({ hasCameraPermissions = HasCameraPermissions })
 	end
 	
-	if ExpChatBubbleChatRerenderOnAncestryChange then
-		p1.isMounted = false
-		p1.ancestryConnections = {}
-		
-		function p1.onTrackedAncestryChanged()
-			-- upvalues: p1 (copy)
-			if p1.isMounted then
-				p1:setState(function(p2)
-					return {
-						ancestryRerenderToken = (p2.ancestryRerenderToken or 0) + 1
-					}
-				end)
-			end
+	p1.isMounted = false
+	p1.ancestryConnections = {}
+	
+	function p1.onTrackedAncestryChanged()
+		-- upvalues: p1 (copy)
+		if p1.isMounted then
+			p1:setState(function(p2)
+				return {
+					ancestryRerenderToken = (p2.ancestryRerenderToken or 0) + 1
+				}
+			end)
 		end
 	end
+	
 	local Success, Result = pcall(function()
 		-- upvalues: IXPServiceWrapperModule (upval), GetFStringVoicePerformanceIXPLayerNameModule (upval)
 		return IXPServiceWrapperModule:GetLayerData(GetFStringVoicePerformanceIXPLayerNameModule())
@@ -83,7 +81,7 @@ function BubbleChatApp.init(p1)
 end
 
 function BubbleChatApp.getPermissions(p1)
-	local function v27(HasCameraPermissions, HasMicPermissions)
+	local function v26(HasCameraPermissions, HasMicPermissions)
 		-- upvalues: p1 (copy)
 		p1:setState({
 			hasCameraPermissions = HasCameraPermissions,
@@ -92,31 +90,31 @@ function BubbleChatApp.getPermissions(p1)
 	end
 	
 	if p1.props.getPermissions then
-		p1.props.getPermissions(v27)
+		p1.props.getPermissions(v26)
 	end
 end
 
 function BubbleChatApp.getMicPermission(p1)
 	-- upvalues: Permissions (copy)
-	local function v28(_, HasMicPermissions)
+	local function v27(_, HasMicPermissions)
 		-- upvalues: p1 (copy)
 		p1:setState({ hasMicPermissions = HasMicPermissions })
 	end
 	
 	if p1.props.getPermissions then
-		p1.props.getPermissions(v28, Permissions.MICROPHONE_ACCESS)
+		p1.props.getPermissions(v27, Permissions.MICROPHONE_ACCESS)
 	end
 end
 
 function BubbleChatApp.getCameraPermissionWithoutRequest(p1)
 	-- upvalues: Permissions (copy)
-	local function v29(HasCameraPermissions, _)
+	local function v28(HasCameraPermissions, _)
 		-- upvalues: p1 (copy)
 		p1:setState({ hasCameraPermissions = HasCameraPermissions })
 	end
 	
 	if p1.props.getPermissions then
-		p1.props.getPermissions(v29, Permissions.CAMERA_ACCESS, true)
+		p1.props.getPermissions(v28, Permissions.CAMERA_ACCESS, true)
 	end
 end
 
@@ -151,11 +149,10 @@ function BubbleChatApp.updateTrackedAncestryConnections(p1)
 end
 
 function BubbleChatApp.didMount(p2)
-	-- upvalues: ExpChatBubbleChatRerenderOnAncestryChange (copy), GlobalFlagsModule (copy), NewResult (copy), Players (copy), VoiceChatService (copy), IXPServiceWrapperModule (copy), GetFStringVoicePerformanceIXPLayerNameModule (copy)
-	if ExpChatBubbleChatRerenderOnAncestryChange then
-		p2.isMounted = true
-		p2:updateTrackedAncestryConnections()
-	end
+	-- upvalues: GlobalFlagsModule (copy), NewResult (copy), Players (copy), VoiceChatService (copy), IXPServiceWrapperModule (copy), GetFStringVoicePerformanceIXPLayerNameModule (copy)
+	p2.isMounted = true
+	p2:updateTrackedAncestryConnections()
+	
 	if GlobalFlagsModule.AvatarChatEnabled or GlobalFlagsModule.ChromeEnabled then
 		if p2.props.isVoiceServiceInitialized then
 			p2.props.isVoiceServiceInitialized():andThen(function()
@@ -190,21 +187,15 @@ function BubbleChatApp.didMount(p2)
 end
 
 function BubbleChatApp.didUpdate(p2)
-	-- upvalues: ExpChatBubbleChatRerenderOnAncestryChange (copy)
-	if ExpChatBubbleChatRerenderOnAncestryChange then
-		p2:updateTrackedAncestryConnections()
-	end
+	p2:updateTrackedAncestryConnections()
 end
 
 function BubbleChatApp.willUnmount(p2)
-	-- upvalues: ExpChatBubbleChatRerenderOnAncestryChange (copy)
-	if ExpChatBubbleChatRerenderOnAncestryChange then
-		p2.isMounted = false
-		
-		for i, ancestryConnection in pairs(p2.ancestryConnections) do
-			ancestryConnection:Disconnect()
-			p2.ancestryConnections[i] = nil
-		end
+	p2.isMounted = false
+	
+	for i, ancestryConnection in pairs(p2.ancestryConnections) do
+		ancestryConnection:Disconnect()
+		p2.ancestryConnections[i] = nil
 	end
 end
 

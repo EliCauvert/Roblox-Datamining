@@ -1,7 +1,7 @@
 ﻿local JestConfigsModule = require(game:GetService("CorePackages").Workspace.Packages.JestConfigs)
 
 return {
-	displayName = "ErrorReportingJest3",
+	displayName = "ErrorReporting",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

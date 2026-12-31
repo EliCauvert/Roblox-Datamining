@@ -21,7 +21,6 @@ local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagPr
 local FFlagSwitchProfileWidthHookToSocialCommon = require(Parent.SharedFlags).FFlagSwitchProfileWidthHookToSocialCommon
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local FFlagMutualConnectionsListPagination = require(Parent.SharedFlags).FFlagMutualConnectionsListPagination
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local SplitPaneModule = if FFlagEnableSplitPane then require(Parent.SplitPane) else nil
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -29,7 +28,7 @@ local DisplayModule = require(Parent.Display)
 local FFlagSocialTabsPageDockedPanelSafeArea = require(Parent.SharedFlags).FFlagSocialTabsPageDockedPanelSafeArea
 
 return function(_)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationPropsFunction (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), FFlagSocialTabsPageDockedPanelSafeArea (copy), DisplayModule (copy), FFlagMutualConnectionsListPagination (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserListViewAdaptor (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationPropsFunction (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), FFlagSocialTabsPageDockedPanelSafeArea (copy), DisplayModule (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserListViewAdaptor (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationPropsResult = UseNavigationPropsFunction(function(_, p1)
 		return { mutualFriendIds = p1.mutualFriendIds }
@@ -54,37 +53,31 @@ return function(_)
 		anchorPoint = Vector2.new(1, 0)
 	}
 	local MutualFriendIds = UseNavigationPropsResult.mutualFriendIds
-	local MutualFriendIds1 = if FFlagMutualConnectionsListPagination then MutualFriendIds else nil
-	local v1: boolean? = nil
-	local UseResult = nil
-	
-	if FFlagMutualConnectionsListPagination then
-		local UseStateResult, UseStateResult2 = ReactModule.useState(25)
-		ReactModule.useEffect(function()
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(25)
-		end, { MutualFriendIds })
-		UseResult = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), MutualFriendIds (copy)
-			UseStateResult2(function(p1: number): number
-				-- upvalues: MutualFriendIds (upval)
-				return (math.min(p1 + 25, #MutualFriendIds))
-			end)
-		end, { MutualFriendIds })
-		MutualFriendIds1 = ReactModule.useMemo(function()
-			-- upvalues: UseStateResult (copy), MutualFriendIds (copy)
-			if UseStateResult >= #MutualFriendIds then
-				return MutualFriendIds
-			end
-			local List = {}
-			
-			for i = 1, UseStateResult do
-				table.insert(List, MutualFriendIds[i])
-			end
-			return List
-		end, { MutualFriendIds, UseStateResult })
-		v1 = UseStateResult < #MutualFriendIds
-	end
+	local UseStateResult, UseStateResult2 = ReactModule.useState(25)
+	ReactModule.useEffect(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(25)
+	end, { MutualFriendIds })
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), MutualFriendIds (copy)
+		UseStateResult2(function(p1: number): number
+			-- upvalues: MutualFriendIds (upval)
+			return (math.min(p1 + 25, #MutualFriendIds))
+		end)
+	end, { MutualFriendIds })
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseStateResult (copy), MutualFriendIds (copy)
+		if UseStateResult >= #MutualFriendIds then
+			return MutualFriendIds
+		end
+		local List = {}
+		
+		for i = 1, UseStateResult do
+			table.insert(List, MutualFriendIds[i])
+		end
+		return List
+	end, { MutualFriendIds, UseStateResult })
+	local IsUseStateResultBelow = UseStateResult < #MutualFriendIds
 	local UseLocalizationResult = UseLocalizationFunction({
 		mutualConnections = {
 			TextKeysModule.MutualConnectionsTitle,
@@ -94,7 +87,7 @@ return function(_)
 	})
 	
 	return if #MutualFriendIds == 0 then nil else ReactModule.createElement(UserListViewAdaptor, {
-		users = if FFlagMutualConnectionsListPagination then MutualFriendIds1 else MutualFriendIds,
+		users = UseMemoResult,
 		title = if #MutualFriendIds == 1 then UseLocalizationResult.mutualConnection else UseLocalizationResult.mutualConnections,
 		wideModePeekViewLayout = WideModePeekViewLayout,
 		onUserSelected = function(Detail)
@@ -116,7 +109,7 @@ return function(_)
 				UseDispatchResult(NavigateDownFunction(config))
 			end
 		end,
-		hasMore = if FFlagMutualConnectionsListPagination then v1 else nil,
-		onLoadMore = if FFlagMutualConnectionsListPagination then UseResult else nil
+		hasMore = IsUseStateResultBelow,
+		onLoadMore = UseResult
 	})
 end

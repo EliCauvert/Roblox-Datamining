@@ -1,19 +1,18 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local Parent = MomentsCreation.Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FFlagMomentsTextOverlayColorPickerIconModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayColorPickerIcon)
+local FFlagMomentsTextOverlayColorPickerIcon = require(Parent.SharedFlags).FFlagMomentsTextOverlayColorPickerIcon
 local Image = FoundationModule.Image
 local IconButton = FoundationModule.IconButton
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagMomentsTextOverlayColorPickerIconModule (copy), ReactModule (copy), View (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy), Image (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagMomentsTextOverlayColorPickerIcon (copy), ReactModule (copy), View (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy), Image (copy)
 	local UseTokensResult = UseTokensFunction()
 	
-	return if FFlagMomentsTextOverlayColorPickerIconModule then ReactModule.createElement(View, {
+	return if FFlagMomentsTextOverlayColorPickerIcon then ReactModule.createElement(View, {
 		tag = "radius-circle",
 		LayoutOrder = Frame.LayoutOrder,
 		Size = UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000),

@@ -1,4 +1,7 @@
-﻿return function(AppLifecycleObserverService)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+
+return if require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) then require(Parent.BuildUI).ChatCore.createAppVisibilityTracker else function(AppLifecycleObserverService)
 	local Flag = false
 	AppLifecycleObserverService.OnHide:Connect(function()
 		-- upvalues: Flag (ref)

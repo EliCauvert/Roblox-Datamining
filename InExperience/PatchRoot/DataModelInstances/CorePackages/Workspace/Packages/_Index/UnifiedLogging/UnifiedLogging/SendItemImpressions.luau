@@ -13,10 +13,9 @@ local BuildGameMetadataFieldsModule = require(UnifiedLogging.buildGameMetadataFi
 local _ = require(UnifiedLogging.SduiAnalyticsTypes)
 local FFlagLuaAppDesktopFriendCarouselClicks = require(Parent.SharedFlags).FFlagLuaAppDesktopFriendCarouselClicks
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
-local FFlagItemImpressionsAddGameMetadata = require(Parent.SharedFlags).FFlagItemImpressionsAddGameMetadata
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
 
-local function v17(EntryIndexes, p1, ContentType, Count: number, CollectionPosition, CollectionId, TotalNumberOfItems, CollectionComponentType, CollectionIdStr, p2: number)
+local function v16(EntryIndexes, p1, ContentType, Count: number, CollectionPosition, CollectionId, TotalNumberOfItems, CollectionComponentType, CollectionIdStr, p2: number)
 	-- upvalues: ArgCheckModule (copy), DiscoveryEventErrorLogger (copy), FFlagProfilePlatformEnableImpressions (copy)
 	local List = {}
 	local List1 = {}
@@ -92,7 +91,7 @@ local function v17(EntryIndexes, p1, ContentType, Count: number, CollectionPosit
 	return config
 end
 
-local function v18(List, p3, SourceCarousel)
+local function v17(List, p3, SourceCarousel)
 	-- upvalues: FFlagLuaAppDesktopFriendCarouselClicks (copy), UserEntryUtilsModule (copy)
 	local List1 = {}
 	local List2 = {}
@@ -123,7 +122,7 @@ local function v18(List, p3, SourceCarousel)
 end
 
 local v3 = if FFlagProfilePlatformEnableImpressions then function(EventIngest, AppAnalytics, p4, p5, p6, p7, ContentType, CollectionPosition, CollectionIdStr)
-	-- upvalues: DiscoveryEventErrorLogger (copy), v17 (copy), FFlagItemImpressionsAddGameMetadata (copy), ContentTypeModule (copy), BuildGameMetadataFieldsModule (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
+	-- upvalues: DiscoveryEventErrorLogger (copy), v16 (copy), ContentTypeModule (copy), BuildGameMetadataFieldsModule (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
 	if not EventIngest or not AppAnalytics then
 		DiscoveryEventErrorLogger.reportError("SendItemImpressionsFromProfile", `Event Ingest or App Analytics was nil when trying to send itemImpressions for collection {CollectionIdStr} on Profile Platform`, {
 			eventIngest = EventIngest,
@@ -135,14 +134,7 @@ local v3 = if FFlagProfilePlatformEnableImpressions then function(EventIngest, A
 	end
 	if not p4 or #p4 == 0 then return end
 	if not p5 or #p5 == 0 then return end
-	local v4 = v17(p4, p5, ContentType, p6, CollectionPosition, nil, #p5, nil, CollectionIdStr)
-	
-	if not FFlagItemImpressionsAddGameMetadata then
-		ItemImpressionsEventModule(EventIngest, p7, ContentType, v4)
-		
-		return
-	end
-	local UnionResult = v4
+	local UnionResult = v16(p4, p5, ContentType, p6, CollectionPosition, nil, #p5, nil, CollectionIdStr)
 	
 	if ContentType == ContentTypeModule.Game then
 		UnionResult = CryoModule.Dictionary.union(UnionResult, (BuildGameMetadataFieldsModule(p4, p5, CollectionIdStr)))
@@ -150,8 +142,8 @@ local v3 = if FFlagProfilePlatformEnableImpressions then function(EventIngest, A
 	ItemImpressionsEventModule(EventIngest, p7, ContentType, UnionResult)
 end else nil
 
-local function v20(EventIngest, AppAnalytics, p8, p9, p10, p11, CollectionPosition, ContentType, p12, SortId, p13)
-	-- upvalues: DiscoveryEventErrorLogger (copy), v17 (copy), FFlagItemImpressionsAddGameMetadata (copy), ContentTypeModule (copy), BuildGameMetadataFieldsModule (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
+local function v19(EventIngest, AppAnalytics, p8, p9, p10, p11, CollectionPosition, ContentType, p12, SortId, p13)
+	-- upvalues: DiscoveryEventErrorLogger (copy), v16 (copy), ContentTypeModule (copy), BuildGameMetadataFieldsModule (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
 	if not EventIngest or not AppAnalytics then
 		DiscoveryEventErrorLogger.reportError("SendItemImpressionsService", `Event Ingest or App Analytics was nil when trying to send itemImpressions for collection {SortId}`, {
 			eventIngest = EventIngest,
@@ -163,13 +155,8 @@ local function v20(EventIngest, AppAnalytics, p8, p9, p10, p11, CollectionPositi
 	end
 	if not p8 or #p8 == 0 then return end
 	if not p9 or #p9 == 0 then return end
-	local UnionResult = v17(p8, p9, ContentType, p10, CollectionPosition, SortId, p12, nil, p13)
+	local UnionResult = v16(p8, p9, ContentType, p10, CollectionPosition, SortId, p12, nil, p13)
 	
-	if not FFlagItemImpressionsAddGameMetadata then
-		ItemImpressionsEventModule(EventIngest, p11, ContentType, UnionResult)
-		
-		return
-	end
 	if ContentType == ContentTypeModule.Game then
 		UnionResult = CryoModule.Dictionary.union(UnionResult, (BuildGameMetadataFieldsModule(p8, p9, p13)))
 	end
@@ -178,12 +165,12 @@ end
 
 return {
 	sendFromFriendsCarousel = function(EventIngest, AppAnalytics, p14, p15, p16, CollectionPosition, SortId, SourceCarousel)
-		-- upvalues: FFlagLuaAppDesktopFriendCarouselClicks (copy), DiscoveryEventErrorLogger (copy), ContentTypeModule (copy), v17 (copy), v18 (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
+		-- upvalues: FFlagLuaAppDesktopFriendCarouselClicks (copy), DiscoveryEventErrorLogger (copy), ContentTypeModule (copy), v16 (copy), v17 (copy), CryoModule (copy), ItemImpressionsEventModule (copy)
 		if EventIngest and AppAnalytics then
 			if not p14 or #p14 == 0 then return end
 			if p15 and #p15 ~= 0 then
 				local User = ContentTypeModule.User
-				ItemImpressionsEventModule(EventIngest, p16, User, (CryoModule.Dictionary.union(v17(p14, p15, User, #p15, CollectionPosition, SortId), (v18(p14, p15, SourceCarousel)))))
+				ItemImpressionsEventModule(EventIngest, p16, User, (CryoModule.Dictionary.union(v16(p14, p15, User, #p15, CollectionPosition, SortId), (v17(p14, p15, SourceCarousel)))))
 				
 				return
 			end
@@ -196,10 +183,10 @@ return {
 			})
 		end
 	end,
-	sendFromItemCollection = if FFlagEnableTopSongsSort then v20 else nil,
+	sendFromItemCollection = if FFlagEnableTopSongsSort then v19 else nil,
 	sendFromProfile = if FFlagProfilePlatformEnableImpressions then v3 else nil,
 	sendFromServerDrivenUi = function(p17, p18, p19, p20, p21, CollectionId, ContentType, p22, CollectionPosition, p23, p24)
-		-- upvalues: DiscoveryEventErrorLogger (copy), v17 (copy), BuildItemMetadataFieldsModule (copy), CryoModule (copy), AppStorageService (copy), SduiCustomImpressionsEventModule (copy), ItemImpressionsEventModule (copy)
+		-- upvalues: DiscoveryEventErrorLogger (copy), v16 (copy), BuildItemMetadataFieldsModule (copy), CryoModule (copy), AppStorageService (copy), SduiCustomImpressionsEventModule (copy), ItemImpressionsEventModule (copy)
 		if not p17 then
 			DiscoveryEventErrorLogger.reportError("SendItemImpressionsFromSduiNilService", `Event Ingest was nil when trying to send itemImpressions for collection {CollectionId}`, { collectionId = CollectionId })
 			
@@ -208,7 +195,7 @@ return {
 		if not p18 or #p18 == 0 then return end
 		if not p19 or #p19 == 0 then return end
 		if not p20 then return end
-		local JoinResult = CryoModule.Dictionary.join(p20, BuildItemMetadataFieldsModule(p18, p19, CollectionId), (v17(p18, p19, ContentType, p22, CollectionPosition, CollectionId, p20.totalNumberOfItems, p20.collectionComponentType, nil, p23)))
+		local JoinResult = CryoModule.Dictionary.join(p20, BuildItemMetadataFieldsModule(p18, p19, CollectionId), (v16(p18, p19, ContentType, p22, CollectionPosition, CollectionId, p20.totalNumberOfItems, p20.collectionComponentType, nil, p23)))
 		local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
 		
 		if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then

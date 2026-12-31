@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -26,9 +27,7 @@ local OverlayDisplay = MomentsCommonModule.Components.OverlayDisplay
 local TextOverlay = MomentsCommonModule.Components.TextOverlay
 local TextOverlayDisplay = MomentsCommonModule.Components.TextOverlayDisplay
 local GetScaleFunction = MomentsCommonModule.Utils.getScale
-local GetFFlagMomentsStickerButtonFunction = MomentsCommonModule.Flags.GetFFlagMomentsStickerButton
-local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
-local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
@@ -40,21 +39,21 @@ local TextOverlayTrashZoneModule = require(MomentsCreation.Components.TextOverla
 local UseOnScreenKeyboardHeightModule = require(MomentsCreation.Hooks.useOnScreenKeyboardHeight)
 local UseOnScreenKeyboardTopModule = require(MomentsCreation.Hooks.useOnScreenKeyboardTop)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
-local GetFFlagMomentsGenerateTextInTextOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsGenerateTextInTextOverlay)
+local GetFFlagMomentsGenerateTextInTextOverlayFunction = SharedFlagsModule.GetFFlagMomentsGenerateTextInTextOverlay
 local MakeDefaultTextOverlayEditModule = require(MomentsCreation.Utils.makeDefaultTextOverlayEdit)
 local MakeTextOverlayEditsForEditorModule = require(MomentsCreation.Utils.makeTextOverlayEditsForEditor)
 local FitTextOverlayFontSizeModule = require(MomentsCreation.Utils.fitTextOverlayFontSize)
 local ComputeEditorChipLayoutModule = require(MomentsCreation.Utils.computeEditorChipLayout)
 local IsPointOverTrashTargetModule = require(MomentsCreation.Utils.isPointOverTrashTarget)
 local PlayDragToDeleteHapticModule = require(MomentsCreation.Utils.playDragToDeleteHaptic)
-local FFlagMomentsTextOverlayChipGrowAboveKeyboard = MomentsCommonModule.Flags.FFlagMomentsTextOverlayChipGrowAboveKeyboard
-local FFlagMomentsTextOverlayToolbarWhileTypingModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayToolbarWhileTyping)
-local FFlagMomentsTextOverlayEdgeClipFix = MomentsCommonModule.Flags.FFlagMomentsTextOverlayEdgeClipFix
-local FFlagMomentsTextOverlayChipGrowWidthModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayChipGrowWidth)
-local FFlagMomentsTextOverlayNativeTextFitModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayNativeTextFit)
-local FFlagMomentsTextOverlayModalTextFixModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayModalTextFix)
-local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayDragToDeleteRefinement)
-local FFlagMomentsTextOverlayTopNavModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayTopNav)
+local FFlagMomentsTextOverlayChipGrowAboveKeyboard = SharedFlagsModule.FFlagMomentsTextOverlayChipGrowAboveKeyboard
+local FFlagMomentsTextOverlayToolbarWhileTyping = SharedFlagsModule.FFlagMomentsTextOverlayToolbarWhileTyping
+local FFlagMomentsTextOverlayEdgeClipFix = SharedFlagsModule.FFlagMomentsTextOverlayEdgeClipFix
+local FFlagMomentsTextOverlayChipGrowWidth = SharedFlagsModule.FFlagMomentsTextOverlayChipGrowWidth
+local FFlagMomentsTextOverlayNativeTextFit = SharedFlagsModule.FFlagMomentsTextOverlayNativeTextFit
+local FFlagMomentsTextOverlayModalTextFix = SharedFlagsModule.FFlagMomentsTextOverlayModalTextFix
+local FFlagMomentsTextOverlayDragToDeleteRefinement = SharedFlagsModule.FFlagMomentsTextOverlayDragToDeleteRefinement
+local FFlagMomentsTextOverlayTopNav = SharedFlagsModule.FFlagMomentsTextOverlayTopNav
 local VerticalFontSizeSliderModule = require(MomentsCreation.Components.TextOverlay.VerticalFontSizeSlider)
 local TextOverlayToolbarModule = require(MomentsCreation.Components.TextOverlay.TextOverlayToolbar)
 local EditorTopNavModule = require(MomentsCreation.Components.EditorTopNav)
@@ -68,15 +67,15 @@ local function _(p1, p2, p3)
 	return p1 or p2 - p3
 end
 
-local FFlagMomentsTextOverlayToolbarWhileTypingModule1 = FFlagMomentsTextOverlayV2Redesign and (FFlagMomentsTextOverlayChipGrowAboveKeyboard and FFlagMomentsTextOverlayToolbarWhileTypingModule)
+local FFlagMomentsTextOverlayToolbarWhileTyping1 = FFlagMomentsTextOverlayV2Redesign and (FFlagMomentsTextOverlayChipGrowAboveKeyboard and FFlagMomentsTextOverlayToolbarWhileTyping)
 
 local function useToolbarWhileTyping(p1, TextBoxRef)
-	-- upvalues: FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboard (copy), FFlagMomentsTextOverlayToolbarWhileTypingModule (copy), UseOnScreenKeyboardTopModule (copy), ReactModule (copy), UseCallbackFunction (copy), UseRefFunction (copy), UseEffectFunction (copy)
+	-- upvalues: FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboard (copy), FFlagMomentsTextOverlayToolbarWhileTyping (copy), UseOnScreenKeyboardTopModule (copy), ReactModule (copy), UseCallbackFunction (copy), UseRefFunction (copy), UseEffectFunction (copy)
 	local v1 = 0
 	local v2 = nil
 	local v3 = nil
 	
-	if FFlagMomentsTextOverlayV2Redesign and FFlagMomentsTextOverlayChipGrowAboveKeyboard and FFlagMomentsTextOverlayToolbarWhileTypingModule then
+	if FFlagMomentsTextOverlayV2Redesign and FFlagMomentsTextOverlayChipGrowAboveKeyboard and FFlagMomentsTextOverlayToolbarWhileTyping then
 		v3 = UseOnScreenKeyboardTopModule()
 		local UseStateResult2 = nil
 		v1, UseStateResult2 = ReactModule.useState(0)
@@ -132,7 +131,7 @@ local function GenerateTextButton(p1)
 end
 
 return function(p1)
-	-- upvalues: UseSignalStateFunction (copy), GetScaleFunction (copy), UseMemoFunction (copy), SignalsModule (copy), CreationFlowStateModule (copy), UseRefFunction (copy), UseBindingFunction (copy), UseOnScreenKeyboardHeightModule (copy), FFlagMomentsTextOverlayToolbarWhileTypingModule1 (copy), useToolbarWhileTyping (copy), FFlagMomentsTextOverlayModalTextFixModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), ConstantsModule (copy), FFlagMomentsTextOverlayEdgeClipFix (copy), TextService (copy), FitTextOverlayFontSizeModule (copy), UseCallbackFunction (copy), GetFFlagMomentsStickerButtonFunction (copy), DashModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), UseDeviceInsetsFunction (copy), FFlagMomentsTextOverlayTopNavModule (copy), UseTokensFunction (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), UseCreationFlowStringsModule (copy), UseAnimatedBindingFunction (copy), UseIsMultiTouchActiveFunction (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), GuiService (copy), IsPointOverTrashTargetModule (copy), ReactOtterModule (copy), PlayDragToDeleteHapticModule (copy), config (copy), UseEffectFunction (copy), MakeTextOverlayEditsForEditorModule (copy), MakeDefaultTextOverlayEditModule (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboard (copy), ComputeEditorChipLayoutModule (copy), FFlagMomentsTextOverlayChipGrowWidthModule (copy), FFlagMomentsTextOverlayNativeTextFitModule (copy), ReactModule (copy), View (copy), FoundationModule (copy), TextOverlay (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy), GenerateTextButton (copy), VerticalFontSizeSliderModule (copy), NumberSequence1 (copy), EditorTopNavModule (copy), TextOverlayToolbarModule (copy), OverlayDisplay (copy), TextOverlayDisplay (copy), TextOverlayTrashZoneModule (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetScaleFunction (copy), UseMemoFunction (copy), SignalsModule (copy), CreationFlowStateModule (copy), UseRefFunction (copy), UseBindingFunction (copy), UseOnScreenKeyboardHeightModule (copy), FFlagMomentsTextOverlayToolbarWhileTyping1 (copy), useToolbarWhileTyping (copy), FFlagMomentsTextOverlayModalTextFix (copy), FFlagMomentsTextOverlayV2Redesign (copy), ConstantsModule (copy), FFlagMomentsTextOverlayEdgeClipFix (copy), TextService (copy), FitTextOverlayFontSizeModule (copy), UseCallbackFunction (copy), SharedFlagsModule (copy), DashModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), UseDeviceInsetsFunction (copy), FFlagMomentsTextOverlayTopNav (copy), UseTokensFunction (copy), FFlagMomentsTextOverlayDragToDeleteRefinement (copy), UseCreationFlowStringsModule (copy), UseAnimatedBindingFunction (copy), UseIsMultiTouchActiveFunction (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), GuiService (copy), IsPointOverTrashTargetModule (copy), ReactOtterModule (copy), PlayDragToDeleteHapticModule (copy), config (copy), UseEffectFunction (copy), MakeTextOverlayEditsForEditorModule (copy), MakeDefaultTextOverlayEditModule (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboard (copy), ComputeEditorChipLayoutModule (copy), FFlagMomentsTextOverlayChipGrowWidth (copy), FFlagMomentsTextOverlayNativeTextFit (copy), ReactModule (copy), View (copy), FoundationModule (copy), TextOverlay (copy), GetFFlagMomentsGenerateTextInTextOverlayFunction (copy), GenerateTextButton (copy), VerticalFontSizeSliderModule (copy), NumberSequence1 (copy), EditorTopNavModule (copy), TextOverlayToolbarModule (copy), OverlayDisplay (copy), TextOverlayDisplay (copy), TextOverlayTrashZoneModule (copy)
 	local Controller = p1.controller
 	local UseSignalStateResult = UseSignalStateFunction(Controller.getStep)
 	local UseSignalStateResult1 = UseSignalStateFunction(p1.ctx.getItemSize)
@@ -155,9 +154,9 @@ return function(p1)
 	local UseBindingResult, UseBindingResult2 = UseBindingFunction(UDim2.fromOffset(0, 0))
 	local UseOnScreenKeyboardHeightModuleResult: number = UseOnScreenKeyboardHeightModule()
 	local UseToolbarWhileTypingResult, UseToolbarWhileTypingResult2, UseToolbarWhileTypingResult3 = useToolbarWhileTyping(UseSignalStateResultEntry, UseRefResult)
-	local UseSignalStateResult4 = if FFlagMomentsTextOverlayModalTextFixModule then UseSignalStateFunction(Controller.getActiveModal) else nil
-	local HasUseSignalStateResult: boolean = FFlagMomentsTextOverlayModalTextFixModule and UseSignalStateResult4 ~= nil
-	local Scale1 = if FFlagMomentsTextOverlayModalTextFixModule then if FFlagMomentsTextOverlayV2Redesign and Scale > 0 then 1 / Scale else 1 else nil
+	local UseSignalStateResult4 = if FFlagMomentsTextOverlayModalTextFix then UseSignalStateFunction(Controller.getActiveModal) else nil
+	local HasUseSignalStateResult: boolean = FFlagMomentsTextOverlayModalTextFix and UseSignalStateResult4 ~= nil
+	local Scale1 = if FFlagMomentsTextOverlayModalTextFix then if FFlagMomentsTextOverlayV2Redesign and Scale > 0 then 1 / Scale else 1 else nil
 	local UseMemoResult = nil
 	UseMemoResult = if FFlagMomentsTextOverlayV2Redesign then UseMemoFunction(function()
 		-- upvalues: UseSignalStateResultEntry (copy), ConstantsModule (upval), UseOnScreenKeyboardHeightModuleResult (copy), UseSignalStateResult1 (copy), FFlagMomentsTextOverlayEdgeClipFix (upval), TextService (upval), FitTextOverlayFontSizeModule (upval)
@@ -186,7 +185,7 @@ return function(p1)
 		end
 	end, {})
 	local UseCallbackResult2 = UseCallbackFunction(function(p2)
-		-- upvalues: Controller (copy), GetFFlagMomentsStickerButtonFunction (upval), DashModule (upval)
+		-- upvalues: Controller (copy), SharedFlagsModule (upval), DashModule (upval)
 		local ActiveSession = Controller.getActiveSession(false)
 		
 		if ActiveSession == nil then return end
@@ -199,7 +198,7 @@ return function(p1)
 		if Length ~= nil and Length >= 100 then
 			local OffsetResult = utf8.offset(p2.Text, 101)
 			
-			if GetFFlagMomentsStickerButtonFunction() then
+			if SharedFlagsModule.FFlagMomentsStickerButton then
 				if OffsetResult then
 					p2.Text = string.sub(p2.Text, 1, OffsetResult - 1)
 				end
@@ -210,8 +209,8 @@ return function(p1)
 		ActiveSession.update({ DashModule.joinDeep(DraftEntry, { text = p2.Text }) })
 	end, { Controller })
 	local UseCallbackResult3 = UseCallbackFunction(function()
-		-- upvalues: GetFFlagEnableMomentTextGenerationFunction (upval), Controller (copy)
-		if GetFFlagEnableMomentTextGenerationFunction() and Controller.getIsGenerating(false) then
+		-- upvalues: SharedFlagsModule (upval), Controller (copy)
+		if SharedFlagsModule.FFlagEnableMomentTextGeneration and Controller.getIsGenerating(false) then
 			Controller.onDisabledToolActivated("text")
 			
 			return
@@ -267,7 +266,7 @@ return function(p1)
 	local OnBack = nil
 	local OnSave = nil
 	
-	if FFlagMomentsTextOverlayTopNavModule then
+	if FFlagMomentsTextOverlayTopNav then
 		v4 = UseTokensFunction()
 		OnBack = UseCallbackFunction(function()
 			-- upvalues: Controller (copy)
@@ -283,7 +282,7 @@ return function(p1)
 	local v5 = nil
 	local TextOverlayDragHereToDelete = nil
 	
-	if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
+	if FFlagMomentsTextOverlayDragToDeleteRefinement then
 		CircleRef = UseRefFunction(nil)
 		v5 = UseRefFunction(nil)
 		TextOverlayDragHereToDelete = UseCreationFlowStringsModule().TextOverlayDragHereToDelete
@@ -294,7 +293,7 @@ return function(p1)
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction(1)
 	local UseIsMultiTouchActiveResult = if FFlagMomentsTextOverlayV2Redesign then UseIsMultiTouchActiveFunction(UseSignalStateResult == CreationFlowStateModule.Preview) else false
 	local UseCallbackResult5 = UseCallbackFunction(function(p2)
-		-- upvalues: UseRefResult4 (copy), FFlagMomentsTextOverlayV2Redesign (upval), UIDragDetectorFixEventPositionEnabledEngineFeature (upval), UseDeviceInsetsResult (ref), GuiService (upval), FFlagMomentsTextOverlayDragToDeleteRefinementModule (upval), CircleRef (ref), v5 (ref), UseRefResult5 (copy), UseAnimatedBindingResult (copy), IsPointOverTrashTargetModule (upval)
+		-- upvalues: UseRefResult4 (copy), FFlagMomentsTextOverlayV2Redesign (upval), UIDragDetectorFixEventPositionEnabledEngineFeature (upval), UseDeviceInsetsResult (ref), GuiService (upval), FFlagMomentsTextOverlayDragToDeleteRefinement (upval), CircleRef (ref), v5 (ref), UseRefResult5 (copy), UseAnimatedBindingResult (copy), IsPointOverTrashTargetModule (upval)
 		local Current = UseRefResult4.current
 		
 		if Current == nil then
@@ -309,7 +308,7 @@ return function(p1)
 		if FFlagMomentsTextOverlayV2Redesign then
 			v6 = 24
 		end
-		if not FFlagMomentsTextOverlayV2Redesign or not FFlagMomentsTextOverlayDragToDeleteRefinementModule then
+		if not FFlagMomentsTextOverlayV2Redesign or not FFlagMomentsTextOverlayDragToDeleteRefinement then
 			return IsPointOverTrashTargetModule(p2, ZeroVector, Current.AbsolutePosition, Current.AbsoluteSize, v6)
 		end
 		local Current1 = if CircleRef then CircleRef.current else nil
@@ -353,14 +352,14 @@ return function(p1)
 		UseBindingResult2_1
 	})
 	local UseCallbackResult7 = UseCallbackFunction(function(p2)
-		-- upvalues: FFlagMomentsTextOverlayV2Redesign (upval), UseCallbackResult5 (copy), UseRefResult5 (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (upval), PlayDragToDeleteHapticModule (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), UseAnimatedBindingResult2_1 (copy)
+		-- upvalues: FFlagMomentsTextOverlayV2Redesign (upval), UseCallbackResult5 (copy), UseRefResult5 (copy), FFlagMomentsTextOverlayDragToDeleteRefinement (upval), PlayDragToDeleteHapticModule (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), UseAnimatedBindingResult2_1 (copy)
 		if not FFlagMomentsTextOverlayV2Redesign then return end
 		local UseCallbackResultResult = UseCallbackResult5(p2)
 		
 		if UseCallbackResultResult == UseRefResult5.current then return end
 		UseRefResult5.current = UseCallbackResultResult
 		
-		if FFlagMomentsTextOverlayDragToDeleteRefinementModule and UseCallbackResultResult then
+		if FFlagMomentsTextOverlayDragToDeleteRefinement and UseCallbackResultResult then
 			PlayDragToDeleteHapticModule()
 		end
 		UseAnimatedBindingResult2((ReactOtterModule.spring(if UseCallbackResultResult then 1.15 else 1, config)))
@@ -465,7 +464,7 @@ return function(p1)
 		UseCallbackResult
 	})
 	
-	if FFlagMomentsTextOverlayModalTextFixModule then
+	if FFlagMomentsTextOverlayModalTextFix then
 		local UseRefResult7 = UseRefFunction(false)
 		UseEffectFunction(function()
 			-- upvalues: UseRefResult (copy), HasUseSignalStateResult (copy), UseRefResult7 (copy), IsUseSignalStateResultMatch (copy), UseCallbackResult (copy)
@@ -538,10 +537,10 @@ return function(p1)
 				keyboardHeight = UseOnScreenKeyboardHeightModuleResult,
 				keyboardTop = UseToolbarWhileTypingResult3,
 				layerTopY = Y1,
-				keyboardGap = if FFlagMomentsTextOverlayToolbarWhileTypingModule1 and UseToolbarWhileTypingResult > 0 then UseToolbarWhileTypingResult + 16 + 12 else 48,
-				topMargin = if FFlagMomentsTextOverlayTopNavModule then Y1 + UseDeviceInsetsResult.top + v4.Padding.Medium + v4.Size.Size_1000 else 48,
-				growWidthWithText = FFlagMomentsTextOverlayChipGrowWidthModule,
-				nativeTextFit = FFlagMomentsTextOverlayNativeTextFitModule
+				keyboardGap = if FFlagMomentsTextOverlayToolbarWhileTyping1 and UseToolbarWhileTypingResult > 0 then UseToolbarWhileTypingResult + 16 + 12 else 48,
+				topMargin = if FFlagMomentsTextOverlayTopNav then Y1 + UseDeviceInsetsResult.top + v4.Padding.Medium + v4.Size.Size_1000 else 48,
+				growWidthWithText = FFlagMomentsTextOverlayChipGrowWidth,
+				nativeTextFit = FFlagMomentsTextOverlayNativeTextFit
 			})
 			FontSize = EditorChipLayoutModule.fontSize
 			Size = EditorChipLayoutModule.size
@@ -572,7 +571,7 @@ return function(p1)
 				textBoxRef = UseRefResult,
 				textVisible = not HasUseSignalStateResult and nil
 			}),
-			GenerateText = if GetFFlagMomentsGenerateTextInTextOverlayModule() and Controller.getCanGenerateText(false) then ReactModule.createElement(GenerateTextButton, { controller = Controller }) else nil,
+			GenerateText = if GetFFlagMomentsGenerateTextInTextOverlayFunction() and Controller.getCanGenerateText(false) then ReactModule.createElement(GenerateTextButton, { controller = Controller }) else nil,
 			VerticalFontSizeSlider = if FFlagMomentsTextOverlayV2Redesign and NoFFlagMomentsTextOverlayV2Redesign then ReactModule.createElement(VerticalFontSizeSliderModule, {
 				controller = Controller,
 				mediaHeight = UseSignalStateResult1.Y
@@ -585,14 +584,14 @@ return function(p1)
 			}, {
 				UIGradient = ReactModule.createElement("UIGradient", { Rotation = 90, Transparency = NumberSequence1 })
 			}) else nil,
-			TopNav = if FFlagMomentsTextOverlayTopNavModule then ReactModule.createElement(EditorTopNavModule, {
+			TopNav = if FFlagMomentsTextOverlayTopNav then ReactModule.createElement(EditorTopNavModule, {
 				backTestId = "--moments-creation-view-textoverlay-back",
 				saveTestId = "--moments-creation-button-textoverlay-save",
 				zIndex = 5,
 				onBack = OnBack,
 				onSave = OnSave
 			}) else nil,
-			TextOverlayToolbar = if FFlagMomentsTextOverlayToolbarWhileTypingModule1 then ReactModule.createElement(View, {
+			TextOverlayToolbar = if FFlagMomentsTextOverlayToolbarWhileTyping1 then ReactModule.createElement(View, {
 				tag = "position-top-left anchor-top-left",
 				ZIndex = 10,
 				Size = if v6 == nil then UDim2.fromScale(1, 1) else UDim2.new(1, 0, 0, v6 - 16)
@@ -614,11 +613,11 @@ return function(p1)
 		local NoUseIsMultiTouchActiveResult: boolean = IsUseSignalStateResultMatch1 and not UseIsMultiTouchActiveResult
 		local IsUseSignalStateResultMatch1_1: boolean = FFlagMomentsTextOverlayV2Redesign and IsUseSignalStateResultMatch1
 		local IsUseSignalStateResultMatch1_2: boolean = FFlagMomentsTextOverlayV2Redesign and IsUseSignalStateResultMatch1
-		local FFlagMomentsTextOverlayDragToDeleteRefinementModule1 = FFlagMomentsTextOverlayV2Redesign and FFlagMomentsTextOverlayDragToDeleteRefinementModule
-		local Element = if GetFFlagMomentsStickerButtonFunction() then ReactModule.createElement(OverlayDisplay, {
+		local FFlagMomentsTextOverlayDragToDeleteRefinement1 = FFlagMomentsTextOverlayV2Redesign and FFlagMomentsTextOverlayDragToDeleteRefinement
+		local Element = if SharedFlagsModule.FFlagMomentsStickerButton then ReactModule.createElement(OverlayDisplay, {
 			editable = false,
-			clampToBoundsEnabled = not FFlagMomentsTextOverlayDragToDeleteRefinementModule1,
-			unboundedDragEnabled = if FFlagMomentsTextOverlayDragToDeleteRefinementModule1 then true else nil,
+			clampToBoundsEnabled = not FFlagMomentsTextOverlayDragToDeleteRefinement1,
+			unboundedDragEnabled = if FFlagMomentsTextOverlayDragToDeleteRefinement1 then true else nil,
 			draggable = NoUseIsMultiTouchActiveResult,
 			itemResolution = UseSignalStateResult2,
 			itemSize = UseSignalStateResult1,
@@ -636,8 +635,8 @@ return function(p1)
 			zIndex = p1.zIndex
 		}) else ReactModule.createElement(TextOverlayDisplay, {
 			editable = false,
-			clampToBoundsEnabled = not FFlagMomentsTextOverlayDragToDeleteRefinementModule1,
-			unboundedDragEnabled = if FFlagMomentsTextOverlayDragToDeleteRefinementModule1 then true else nil,
+			clampToBoundsEnabled = not FFlagMomentsTextOverlayDragToDeleteRefinement1,
+			unboundedDragEnabled = if FFlagMomentsTextOverlayDragToDeleteRefinement1 then true else nil,
 			draggable = NoUseIsMultiTouchActiveResult,
 			itemResolution = UseSignalStateResult2,
 			itemSize = UseSignalStateResult1,

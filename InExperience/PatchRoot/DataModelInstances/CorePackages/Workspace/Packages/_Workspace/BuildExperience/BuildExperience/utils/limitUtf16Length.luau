@@ -1,4 +1,8 @@
-﻿return function(Text: string, p1): string
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+
+local function limitUtf16Length(Text: string, p1): string
 	if #Text <= p1 then
 		return Text
 	end
@@ -13,3 +17,5 @@
 	end
 	return Text
 end
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.limitUtf16Length else limitUtf16Length

@@ -5,13 +5,14 @@ local PlainTextContentModelModule = require(Parent.ChatUIPrimitives.PlainTextCon
 local PresetContentModelModule = require(Parent.ChatUIPrimitives.PresetContentModel)
 local SystemContentModelModule = require(Parent.ChatUIPrimitives.SystemContentModel)
 local _ = require(Parent.ChatUIPrimitives)
+local FFlagExpChatTCWDisplayColorModule = require(script.Parent.Flags.FFlagExpChatTCWDisplayColor)
 local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local _ = require(script.Parent.Message)
 local StripRichTextModule = require(script.Parent.stripRichText)
 local UnescapeRichTextModule = require(script.Parent.unescapeRichText)
 
-local function _(p1)
-	-- upvalues: StripRichTextModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy)
+local function authorOf(p1)
+	-- upvalues: StripRichTextModule (copy), FFlagExpChatTCWDisplayColorModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy)
 	if p1.senderUserId == nil then
 		return nil
 	else
@@ -21,12 +22,13 @@ local function _(p1)
 		return if Replaced == "" then nil else {
 			userId = p1.senderUserId,
 			displayName = Replaced,
+			displayColor = if FFlagExpChatTCWDisplayColorModule then p1.displayColor else nil,
 			roles = if FFlagExpChatTextChannelWindowPlayerRoles then p1.roles else nil
 		}
 	end
 end
 
-local _ = function(p1): boolean
+local function _(p1): boolean
 	return p1.presetId ~= nil and p1.presetId ~= ""
 end
 
@@ -58,7 +60,7 @@ local _ = function(p1)
 end
 
 local function toEnvelope(p1, SentAtUnixMilliseconds)
-	-- upvalues: SystemContentModelModule (copy), MessageEnvelopeModelModule (copy), StripRichTextModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), MessageDraftModelModule (copy), UnescapeRichTextModule (copy), PresetContentModelModule (copy), plainTextContentOf (copy)
+	-- upvalues: SystemContentModelModule (copy), MessageEnvelopeModelModule (copy), authorOf (copy), MessageDraftModelModule (copy), UnescapeRichTextModule (copy), PresetContentModelModule (copy), plainTextContentOf (copy)
 	if p1.messageType ~= "user" then
 		return MessageEnvelopeModelModule.incoming({
 			author = nil,
@@ -69,18 +71,8 @@ local function toEnvelope(p1, SentAtUnixMilliseconds)
 			}
 		})
 	end
-	local Author = nil
-	if p1.senderUserId == nil then
-		Author = nil
-	else
-		local PrefixText = p1.prefixText
-		local Replaced: string = if PrefixText == nil then "" else string.gsub(string.gsub(StripRichTextModule(PrefixText), "^%s+", ""), "[%s:]+$", "")
-		Author = if Replaced == "" then nil else {
-			userId = p1.senderUserId,
-			displayName = Replaced,
-			roles = if FFlagExpChatTextChannelWindowPlayerRoles then p1.roles else nil
-		}
-	end
+	local AuthorOfResult = authorOf(p1)
+	
 	if p1.status == nil then
 		local Contents = {
 			if IsNotPresetIdMatch then PresetContentModelModule.fromPreset(p1.presetId, UnescapeRichTextModule(p1.content)) else plainTextContentOf(p1)
@@ -90,12 +82,12 @@ local function toEnvelope(p1, SentAtUnixMilliseconds)
 		return MessageEnvelopeModelModule.incoming({
 			id = p1.messageId,
 			sentAtUnixMilliseconds = SentAtUnixMilliseconds,
-			author = Author,
+			author = AuthorOfResult,
 			contents = Contents
 		})
 	else
 		local IsNotPresetIdMatch: boolean = p1.presetId ~= nil and p1.presetId ~= ""
-		local SendingResult = MessageEnvelopeModelModule.sending(p1.messageId, if IsNotPresetIdMatch then MessageDraftModelModule.fromPreset(p1.presetId, UnescapeRichTextModule(p1.content)) else MessageDraftModelModule.fromPlainText(UnescapeRichTextModule(p1.content)), Author, SentAtUnixMilliseconds)
+		local SendingResult = MessageEnvelopeModelModule.sending(p1.messageId, if IsNotPresetIdMatch then MessageDraftModelModule.fromPreset(p1.presetId, UnescapeRichTextModule(p1.content)) else MessageDraftModelModule.fromPlainText(UnescapeRichTextModule(p1.content)), AuthorOfResult, SentAtUnixMilliseconds)
 		
 		return if p1.status == "failed" then MessageEnvelopeModelModule.failed(SendingResult, SentAtUnixMilliseconds) else SendingResult
 	end

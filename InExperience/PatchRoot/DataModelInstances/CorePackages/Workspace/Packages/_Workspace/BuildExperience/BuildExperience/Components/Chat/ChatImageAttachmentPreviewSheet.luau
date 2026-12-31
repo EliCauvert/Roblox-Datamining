@@ -1,11 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local Image = FoundationModule.Image
 local Sheet = FoundationModule.Sheet
 local View = FoundationModule.View
 
-return function(p1)
+local function ChatImageAttachmentPreviewSheet(p1)
 	-- upvalues: ReactModule (copy), Sheet (copy), View (copy), Image (copy)
 	local TestId = p1.testId or "ChatImageAttachmentPreviewSheet"
 	local AspectRatio = p1.aspectRatio or 1
@@ -40,3 +42,5 @@ return function(p1)
 		})
 	})
 end
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatImageAttachmentPreviewSheet else ChatImageAttachmentPreviewSheet

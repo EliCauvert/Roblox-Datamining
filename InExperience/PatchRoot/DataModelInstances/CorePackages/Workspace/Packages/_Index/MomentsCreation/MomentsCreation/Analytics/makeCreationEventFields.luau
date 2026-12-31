@@ -1,10 +1,11 @@
 ﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
-local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
+local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local CreationFlowSteps = FunnelEventNames.CreationFlowSteps
 local config = {
 	[EventNames.MomentsEditingFlowContinueToEditButtonPressed] = CreationFlowSteps.GalleryItemSelectedContinuePressed,
@@ -44,19 +45,19 @@ return {
 		return if CreationSessionId == nil then {} else { creationSessionId = CreationSessionId }
 	end,
 	makeVoiceEventFields = function(List)
-		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy)
 		local config = { tool = "voice" }
-		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
+		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v1 = nil
 		local t = nil
 		local v2 = nil
 		
-		if SessionId == nil then
+		if CreationEditSessionId == nil then
 			t = {}
 			v1 = nil
 			v2 = nil
 		else
-			t = { creationSessionId = SessionId }
+			t = { creationSessionId = CreationEditSessionId }
 			v1 = nil
 			v2 = nil
 		end
@@ -71,19 +72,19 @@ return {
 		return config
 	end,
 	makeTextOverlayEventFields = function(List)
-		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy)
 		local config = { tool = "text" }
-		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
+		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v3 = nil
 		local t = nil
 		local v4 = nil
 		
-		if SessionId == nil then
+		if CreationEditSessionId == nil then
 			t = {}
 			v3 = nil
 			v4 = nil
 		else
-			t = { creationSessionId = SessionId }
+			t = { creationSessionId = CreationEditSessionId }
 			v3 = nil
 			v4 = nil
 		end
@@ -165,8 +166,8 @@ return {
 		}
 	end,
 	makeGeneratedTextOutcomeFields = function(p1, p2, p3, p4)
-		-- upvalues: GetFFlagEnableMomentTextGenerationFunction (copy)
-		return if GetFFlagEnableMomentTextGenerationFunction() then {
+		-- upvalues: SharedFlagsModule (copy)
+		return if SharedFlagsModule.FFlagEnableMomentTextGeneration then {
 			generatedDescriptionOutcome = if p1 == nil then "none" elseif p2 == p1 then "verbatim" elseif p2 == nil or p2 == "" then "discarded" else "edited",
 			generatedSummaryOutcome = if p3 == nil then "none" elseif p4 == p3 then "verbatim" elseif p4 == nil or p4 == "" then "discarded" else "edited"
 		} else {}

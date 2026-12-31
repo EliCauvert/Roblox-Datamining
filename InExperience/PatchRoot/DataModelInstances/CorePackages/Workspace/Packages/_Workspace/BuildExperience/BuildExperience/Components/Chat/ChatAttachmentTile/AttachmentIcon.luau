@@ -1,11 +1,13 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFileAttachment)
 local GetResourceAttachmentKindModule = require(BuildExperience.Chat.getResourceAttachmentKind)
-local IconName = require(BuildExperience.Parent.Foundation).Enums.IconName
+local IconName = require(Parent.Foundation).Enums.IconName
 local ClipboardPencil = IconName.ClipboardPencil
 local TextTSerif = IconName.TextTSerif
 local Patterns = {
@@ -24,7 +26,7 @@ local function isProductUri(Text: string): boolean
 	return false
 end
 
-return {
+local config = {
 	PastedText = ClipboardPencil,
 	TextFile = TextTSerif,
 	fromResourceAttachment = function(p1)
@@ -38,3 +40,5 @@ return {
 		end
 	end
 }
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatAttachmentTile.AttachmentIcon else config

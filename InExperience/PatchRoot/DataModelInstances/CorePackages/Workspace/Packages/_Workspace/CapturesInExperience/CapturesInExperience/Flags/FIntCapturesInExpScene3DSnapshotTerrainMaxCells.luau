@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("CapturesInExpScene3DSnapshotTerrainMaxCells", 15360000)

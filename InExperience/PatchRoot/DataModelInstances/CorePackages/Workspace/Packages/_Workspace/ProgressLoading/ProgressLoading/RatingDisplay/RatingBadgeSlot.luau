@@ -1,5 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local ReactModule = require(Parent.React)
+local _ = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local RatingBadgeViewModule = require(script.Parent.RatingBadgeView)
 local _ = require(script.Parent.RatingDisplayTypes)
@@ -13,11 +14,11 @@ return ReactModule.memo(function(Frame: Frame)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(RatingDisplay.getCompact)
 	local UseRatingBadgeViewModelModuleResult = UseRatingBadgeViewModelModule(Controller)
 	local RegisterSlotFunction = RatingDisplay.registerSlot
-	local Variant = Frame.variant
+	local BackdropOverlay = Frame.backdropOverlay
 	local RootRefFunction = Frame.rootRef
 	local UseResult = ReactModule.useCallback(function(Current)
-		-- upvalues: RegisterSlotFunction (copy), Variant (copy), RootRefFunction (copy)
-		RegisterSlotFunction(if Current then { instance = Current, variant = Variant } else nil)
+		-- upvalues: RegisterSlotFunction (copy), BackdropOverlay (copy), RootRefFunction (copy)
+		RegisterSlotFunction(if Current then { instance = Current, backdropOverlay = BackdropOverlay } else nil)
 		
 		if type(RootRefFunction) == "function" then
 			RootRefFunction(Current)
@@ -27,12 +28,12 @@ return ReactModule.memo(function(Frame: Frame)
 		if RootRefFunction then
 			RootRefFunction.current = Current
 		end
-	end, { RegisterSlotFunction, Variant, RootRefFunction })
+	end, { RegisterSlotFunction, BackdropOverlay, RootRefFunction })
 	local Content = UseRatingBadgeViewModelModuleResult.content
 	
 	return if Content and UseSignalStateResult ~= "Resolving" and UseSignalStateResult ~= "Suppressed" and UseSignalStateResult ~= "Aborted" then ReactModule.createElement(RatingBadgeViewModule, {
 		hidden = true,
-		variant = Variant,
+		backdropOverlay = BackdropOverlay,
 		compact = UseSignalStateResult1,
 		content = Content,
 		rootRef = UseResult,

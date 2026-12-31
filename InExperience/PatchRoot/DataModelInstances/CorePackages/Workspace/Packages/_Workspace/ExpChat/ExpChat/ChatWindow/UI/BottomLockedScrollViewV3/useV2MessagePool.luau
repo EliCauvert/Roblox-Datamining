@@ -41,7 +41,6 @@ local FFlagExpChatFixRateLimitedMessageRemovalModule = require(ExpChat.Flags.FFl
 local FFlagExpChatEvictFloodcheckedFromWindowOrderModule = require(ExpChat.Flags.FFlagExpChatEvictFloodcheckedFromWindowOrder)
 local FFlagExpChatPresetChatEnabled = ExpChatSharedModule.Flags.FFlagExpChatPresetChatEnabled
 local FFlagExpChatTopBannerForPresetChatAccessModule = require(Flags.FFlagExpChatTopBannerForPresetChatAccess)
-local FFlagExpChatAddWindowSettingDependencyModule = require(Flags.FFlagExpChatAddWindowSettingDependency)
 local FFlagEnableInExpChatRewriteModule = require(Flags.FFlagEnableInExpChatRewrite)
 local FFlagEnableInExpChatSummaryOnLuaForTranslatedMessageV2Module = require(Flags.FFlagEnableInExpChatSummaryOnLuaForTranslatedMessageV2)
 local FIntExpChatVisibleARButtonPaddingModule = require(Flags.FIntExpChatVisibleARButtonPadding)
@@ -78,13 +77,13 @@ local function createSlot(ChatWindowSettings)
 	local v3 = nil
 	
 	if FFlagExpChatPresetChatEnabled then
-		v2, v86 = ReactModule.createBinding(false)
+		v2, v85 = ReactModule.createBinding(false)
 	end
 	local v4 = nil
 	local v5 = nil
 	
 	if IsChatWindowEnlargeEnabledModule() then
-		v4, v88 = ReactModule.createBinding(nil)
+		v4, v87 = ReactModule.createBinding(nil)
 	end
 	Ref.current = {}
 	
@@ -147,7 +146,7 @@ local function resolvePrefixText(Text: string, Current, p1): string
 end
 
 return function(p1)
-	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), FFlagExpChatKeepV2PoolMountedModule (copy), EngineFeatureExpChatGlobalChatEngineTelemetryEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), UseStoreFunction (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), GetPresetChatStoreModule (copy), ReactModule (copy), GetIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), IsChatRegionLockedModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatDynamicV2PoolModule (copy), ExpChatSlotBatchSize (copy), createSlot (copy), SignalsModule (copy), FFlagEnableInExpChatRewriteModule (copy), GetRewriteDropdownStoreModule (copy), GetMessageSettingsModule (copy), GetMessageTextModule (copy), resolvePrefixText (copy), FFlagExpChatFixRateLimitedMessageRemovalModule (copy), IsChatWindowEnlargeEnabledModule (copy), GetMessageEffectsModule (copy), FFlagEnableInExpChatSummaryOnLuaForTranslatedMessageV2Module (copy), TextChatMessageChatActionTypeModule (copy), FFlagEnableVerifiedBadgeStore (copy), VerifiedBadgeDisplayStore (copy), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), v1 (copy), GetFFlagExpChatExcludeFOMORendersModule (copy), FFlagExpChatReportHistoricalRenders (copy), ShouldReportMessageRenderModule (copy), GetChannelTabsStoreModule (copy), EngineFeatureTextChatReportEmojiTelemetryEnabledModule (copy), GetChatWindowMessageEffectsModule (copy), TextChatService (copy), FFlagExpChatEnableFOMOUpsellModule (copy), FFlagExpChatEnableCrossAgeChatActivityModule (copy), Players (copy), GetResult (copy), FFlagExpChatAddWindowSettingDependencyModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), TranslatedTextMessageV2Module (copy), RewriteDropdownModule (copy)
+	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), FFlagExpChatKeepV2PoolMountedModule (copy), EngineFeatureExpChatGlobalChatEngineTelemetryEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), UseStoreFunction (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), GetPresetChatStoreModule (copy), ReactModule (copy), GetIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), IsChatRegionLockedModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatDynamicV2PoolModule (copy), ExpChatSlotBatchSize (copy), createSlot (copy), SignalsModule (copy), FFlagEnableInExpChatRewriteModule (copy), GetRewriteDropdownStoreModule (copy), GetMessageSettingsModule (copy), GetMessageTextModule (copy), resolvePrefixText (copy), FFlagExpChatFixRateLimitedMessageRemovalModule (copy), IsChatWindowEnlargeEnabledModule (copy), GetMessageEffectsModule (copy), FFlagEnableInExpChatSummaryOnLuaForTranslatedMessageV2Module (copy), TextChatMessageChatActionTypeModule (copy), FFlagEnableVerifiedBadgeStore (copy), VerifiedBadgeDisplayStore (copy), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), v1 (copy), GetFFlagExpChatExcludeFOMORendersModule (copy), FFlagExpChatReportHistoricalRenders (copy), ShouldReportMessageRenderModule (copy), GetChannelTabsStoreModule (copy), EngineFeatureTextChatReportEmojiTelemetryEnabledModule (copy), GetChatWindowMessageEffectsModule (copy), TextChatService (copy), FFlagExpChatEnableFOMOUpsellModule (copy), FFlagExpChatEnableCrossAgeChatActivityModule (copy), Players (copy), GetResult (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), TranslatedTextMessageV2Module (copy), RewriteDropdownModule (copy)
 	local HereLabel = if FFlagExpChatGlobalTabDefaultModule then LocalizationModule.useLocalization({ hereLabel = "CoreScripts.TextChat.ChannelTabs.Here" }).hereLabel else nil
 	local MessagesStore = p1.messagesStore
 	local Enabled = p1.enabled
@@ -350,11 +349,8 @@ return function(p1)
 		}
 	end
 	
-	local List = {}
+	local List = { ChatWindowSettings }
 	
-	if FFlagExpChatAddWindowSettingDependencyModule then
-		table.insert(List, ChatWindowSettings)
-	end
 	if FFlagExpChatKeepV2PoolMountedModule then
 		table.insert(List, IsVisible)
 	end

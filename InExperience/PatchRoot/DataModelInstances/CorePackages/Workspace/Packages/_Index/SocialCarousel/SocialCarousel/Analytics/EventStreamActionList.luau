@@ -9,7 +9,6 @@ local EventTypes = Enums.EventTypes
 local EventNamesModule = require(script.Parent.EventNames)
 local ConstantsModule = require(SocialCarousel.Common.Constants)
 local FIntSocialCarouselShowRecsLimit = require(SocialCarousel.Flags).FIntSocialCarouselShowRecsLimit
-local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselShareQREnabled
 local FFlagLuaAppUserSeenCollectionUnifiedFields = SharedFlagsModule.FFlagLuaAppUserSeenCollectionUnifiedFields
 local FFlagSocialCarouselLogNewFriendRequestsBadgeModule = require(SocialCarousel.Flags.FFlagSocialCarouselLogNewFriendRequestsBadge)
 local FFlagSocialCarouselInGamePlayIcon = SharedFlagsModule.FFlagSocialCarouselInGamePlayIcon
@@ -122,12 +121,12 @@ return {
 		additionalInfo = { btn = ConstantsModule.ANALYTICS.BTN_VALUES.START_SQUAD },
 		formatRulesForAdditionalInfo = { absolutePosition = Source, source = Source }
 	},
-	[EventNamesModule.ShareQRPressed] = if FFlagSocialCarouselShareQREnabled then {
+	[EventNamesModule.ShareQRPressed] = {
 		context = Contexts.HomePage,
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = { btn = ConstantsModule.ANALYTICS.BTN_VALUES.SHARE_QR },
 		formatRulesForAdditionalInfo = { absolutePosition = Source, source = Source }
-	} else nil,
+	},
 	[EventNamesModule.TilesSeenCollection] = {
 		context = Contexts.HomePage,
 		eventType = EventTypes.UserSeenCollection,

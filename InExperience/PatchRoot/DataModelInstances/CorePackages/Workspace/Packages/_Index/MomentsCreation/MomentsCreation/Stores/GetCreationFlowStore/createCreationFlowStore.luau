@@ -1,23 +1,21 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
 local CreateNavigationMachineModule = require(MomentsCreation.Stores.createNavigationMachine)
 local CreateSelectionStoreModule = require(MomentsCreation.Stores.createSelectionStore)
 local CreateDescriptionStoreModule = require(MomentsCreation.Stores.createDescriptionStore)
 local CreateEditsStoreModule = require(MomentsCreation.Stores.createEditsStore)
-local FFlagMomentsTTSDraftRestoreModule = require(MomentsCreation.Flags.FFlagMomentsTTSDraftRestore)
-local FFlagMomentsAvatarMomentAutoAddMusicModule = require(MomentsCreation.Flags.FFlagMomentsAvatarMomentAutoAddMusic)
-local FFlagMomentsCreationGalleryExitAnalytics = MomentsCommonModule.Flags.FFlagMomentsCreationGalleryExitAnalytics
+local FFlagMomentsAvatarMomentAutoAddMusic = SharedFlagsModule.FFlagMomentsAvatarMomentAutoAddMusic
+local FFlagMomentsCreationGalleryExitAnalytics = SharedFlagsModule.FFlagMomentsCreationGalleryExitAnalytics
 local CreateComputedFunction = SignalsModule.createComputed
 local CreateSignalFunction = SignalsModule.createSignal
-local FFlagMomentTextGenerationFilteredSignal = MomentsCommonModule.Flags.FFlagMomentTextGenerationFilteredSignal
-local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
+local FFlagMomentTextGenerationFilteredSignal = SharedFlagsModule.FFlagMomentTextGenerationFilteredSignal
 
 return function()
-	-- upvalues: CreateNavigationMachineModule (copy), CreationFlowStateModule (copy), CreateSelectionStoreModule (copy), CreateDescriptionStoreModule (copy), CreateEditsStoreModule (copy), CreateSignalFunction (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), CreateComputedFunction (copy), FFlagMomentTextGenerationFilteredSignal (copy), GetFFlagEnableMomentTextGenerationFunction (copy), FFlagMomentsTTSDraftRestoreModule (copy)
+	-- upvalues: CreateNavigationMachineModule (copy), CreationFlowStateModule (copy), CreateSelectionStoreModule (copy), CreateDescriptionStoreModule (copy), CreateEditsStoreModule (copy), CreateSignalFunction (copy), FFlagMomentsAvatarMomentAutoAddMusic (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), CreateComputedFunction (copy), FFlagMomentTextGenerationFilteredSignal (copy), SharedFlagsModule (copy)
 	local NavigationMachineModule = CreateNavigationMachineModule(CreationFlowStateModule.Gallery)
 	local SelectionStoreModule = CreateSelectionStoreModule()
 	local DescriptionStoreModule = CreateDescriptionStoreModule()
@@ -32,7 +30,7 @@ return function()
 	local GetMusicAutoAdd = nil
 	local Callback1 = nil
 	
-	if FFlagMomentsAvatarMomentAutoAddMusicModule then
+	if FFlagMomentsAvatarMomentAutoAddMusic then
 		GetMusicAutoAdd, Callback1 = CreateSignalFunction(nil)
 	end
 	local GetGalleryPickedCapture = nil
@@ -135,14 +133,14 @@ return function()
 			Signal2_1(p1)
 		end,
 		clearEdits = function(p1)
-			-- upvalues: Signal2 (copy), SelectionStoreModule (copy), NavigationMachineModule (copy), DescriptionStoreModule (copy), FFlagMomentTextGenerationFilteredSignal (upval), GetFFlagEnableMomentTextGenerationFunction (upval), Signal2_1 (copy), EditsStoreModule (copy), Signal2_2 (copy), FFlagMomentsTTSDraftRestoreModule (upval), Signal2_6 (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), Callback1 (ref)
+			-- upvalues: Signal2 (copy), SelectionStoreModule (copy), NavigationMachineModule (copy), DescriptionStoreModule (copy), FFlagMomentTextGenerationFilteredSignal (upval), SharedFlagsModule (upval), Signal2_1 (copy), EditsStoreModule (copy), Signal2_2 (copy), Signal2_6 (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback (ref), FFlagMomentsAvatarMomentAutoAddMusic (upval), Callback1 (ref)
 			Signal2(true)
 			SelectionStoreModule.setSelectedCapture(nil)
 			NavigationMachineModule.reset(p1)
 			DescriptionStoreModule.setDescription("")
 			DescriptionStoreModule.setCommentsEnabled(true)
 			
-			if FFlagMomentTextGenerationFilteredSignal or GetFFlagEnableMomentTextGenerationFunction() then
+			if FFlagMomentTextGenerationFilteredSignal or SharedFlagsModule.FFlagEnableMomentTextGeneration then
 				DescriptionStoreModule.setGeneratedDescription(nil)
 				DescriptionStoreModule.setGenerationToken(nil)
 				DescriptionStoreModule.setGeneratedTextFeedback(nil)
@@ -151,14 +149,12 @@ return function()
 			Signal2_1({})
 			EditsStoreModule.clear()
 			Signal2_2(nil)
+			Signal2_6(nil)
 			
-			if FFlagMomentsTTSDraftRestoreModule then
-				Signal2_6(nil)
-			end
 			if FFlagMomentsCreationGalleryExitAnalytics and Callback ~= nil then
 				Callback(nil)
 			end
-			if FFlagMomentsAvatarMomentAutoAddMusicModule and Callback1 ~= nil then
+			if FFlagMomentsAvatarMomentAutoAddMusic and Callback1 ~= nil then
 				Callback1(nil)
 			end
 		end

@@ -5,15 +5,17 @@ local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
 local _ = require(AppChat.Models.ConversationChannels)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local SeedConversationTopModalFromRequestModule = require(AppChat.Sdui.seedConversationTopModalFromRequest)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 
 return function(p1, IsInExperience)
-	-- upvalues: GetDeepValue2Module (copy), NewResult (copy), GetOtherParticipantsModule (copy), AppChatNetworkingModule (copy), SeedConversationTopModalFromRequestModule (copy)
+	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), GetDeepValue2Module (copy), NewResult (copy), GetOtherParticipantsModule (copy), AppChatNetworkingModule (copy), SeedConversationTopModalFromRequestModule (copy)
 	return function(p2)
-		-- upvalues: GetDeepValue2Module (upval), p1 (copy), NewResult (upval), GetOtherParticipantsModule (upval), AppChatNetworkingModule (upval), IsInExperience (copy), SeedConversationTopModalFromRequestModule (upval)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), p1 (copy), GetDeepValue2Module (upval), NewResult (upval), GetOtherParticipantsModule (upval), AppChatNetworkingModule (upval), IsInExperience (copy), SeedConversationTopModalFromRequestModule (upval)
 		local State = p2:getState()
-		local DeepValue2Module = GetDeepValue2Module(State, `ChatAppReducer.Conversations.{p1}`)
+		local Conversation = if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversation(p1, false) else GetDeepValue2Module(State, `ChatAppReducer.Conversations.{p1}`)
 		
-		if not DeepValue2Module then
+		if not Conversation then
 			NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Conversation {p1} not found`)
 			
 			return
@@ -21,8 +23,8 @@ return function(p1, IsInExperience)
 		local v1 = p1
 		local LocalUserId = State.LocalUserId
 		
-		if DeepValue2Module.source == "friends" then
-			local OtherParticipantsModule = GetOtherParticipantsModule(DeepValue2Module, LocalUserId)
+		if Conversation.source == "friends" then
+			local OtherParticipantsModule = GetOtherParticipantsModule(Conversation, LocalUserId)
 			
 			if #OtherParticipantsModule ~= 1 then
 				NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Friends Conversation {p1} has invalid number of participants {#OtherParticipantsModule}`)
@@ -31,12 +33,12 @@ return function(p1, IsInExperience)
 			end
 			v1 = OtherParticipantsModule[1]
 		end
-		if DeepValue2Module.source == "channels" or DeepValue2Module.source == "friends" then
+		if Conversation.source == "channels" or Conversation.source == "friends" then
 			SeedConversationTopModalFromRequestModule(p2:dispatch(AppChatNetworkingModule.rodux.GetModalSequence.API({
 				modalSequence = AppChatNetworkingModule.Constants.ModalSequence.ConversationTopModal,
 				isInExperience = IsInExperience,
-				conversationId = if DeepValue2Module.source == "channels" then v1 else nil,
-				friendId = if DeepValue2Module.source == "friends" then v1 else nil
+				conversationId = if Conversation.source == "channels" then v1 else nil,
+				friendId = if Conversation.source == "friends" then v1 else nil
 			})), p1):catch(function(Err)
 				-- upvalues: NewResult (upval)
 				NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Error in GetModalSequence -> conversationTopModal request. Error: {tostring(Err)}`)
@@ -44,8 +46,8 @@ return function(p1, IsInExperience)
 			p2:dispatch(AppChatNetworkingModule.rodux.GetModalSequence.API({
 				modalSequence = AppChatNetworkingModule.Constants.ModalSequence.ConversationOverlay,
 				isInExperience = IsInExperience,
-				conversationId = if DeepValue2Module.source == "channels" then v1 else nil,
-				friendId = if DeepValue2Module.source == "friends" then v1 else nil
+				conversationId = if Conversation.source == "channels" then v1 else nil,
+				friendId = if Conversation.source == "friends" then v1 else nil
 			})):catch(function(Err)
 				-- upvalues: NewResult (upval)
 				NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Error in GetModalSequence -> conversationOverlay request. Error: {tostring(Err)}`)
@@ -53,7 +55,7 @@ return function(p1, IsInExperience)
 			
 			return
 		else
-			NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Conversation {p1} has invalid source {DeepValue2Module.source}`)
+			NewResult:warning(`refreshConversationUnfilteredThreadsDetails: Conversation {p1} has invalid source {Conversation.source}`)
 		end
 	end
 end

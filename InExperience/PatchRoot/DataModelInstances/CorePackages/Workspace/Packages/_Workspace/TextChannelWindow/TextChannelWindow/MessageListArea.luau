@@ -7,16 +7,17 @@ local TextChannelWindowAnalyticsModule = require(script.Parent.TextChannelWindow
 local UseTranslationToggleAvailableModule = require(script.Parent.useTranslationToggleAvailable)
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
 local FFlagTCWTranslationSupport = ChatUIPrimitivesModule.Flags.FFlagTCWTranslationSupport
+local FFlagExpChatTCWMessageListTranslationModule = require(script.Parent.Flags.FFlagExpChatTCWMessageListTranslation)
 local FFlagExpChatMessageListFinishIntervals = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListFinishIntervals
 local FFlagExpChatMessageListInlineMetrics = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListInlineMetrics
 local MessageLayoutContainer = ChatUIPrimitivesModule.MessageLayoutContainer
 local MessageListContainerModule = if require(script.Parent.Flags.FFlagExpChatTCWMessageList) and FFlagExpChatMessageListFinishIntervals then require(script.Parent.MessageListContainer) else nil
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseInExperienceLocalizationFunction (copy), FFlagTCWTranslationSupport (copy), UseTranslationToggleAvailableModule (copy), ReactModule (copy), TextChannelWindowAnalyticsModule (copy), MessageListContainerModule (copy), FFlagExpChatMessageListInlineMetrics (copy), MessageLayoutContainer (copy)
+	-- upvalues: FoundationModule (copy), UseInExperienceLocalizationFunction (copy), FFlagTCWTranslationSupport (copy), FFlagExpChatTCWMessageListTranslationModule (copy), UseTranslationToggleAvailableModule (copy), ReactModule (copy), TextChannelWindowAnalyticsModule (copy), MessageListContainerModule (copy), FFlagExpChatMessageListInlineMetrics (copy), MessageLayoutContainer (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
-	local UseTranslationToggleAvailableModuleResult = if FFlagTCWTranslationSupport then UseTranslationToggleAvailableModule() else nil
+	local UseTranslationToggleAvailableModuleResult = if FFlagTCWTranslationSupport or FFlagExpChatTCWMessageListTranslationModule then UseTranslationToggleAvailableModule() else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: TextChannelWindowAnalyticsModule (upval), p1 (copy)
 		return TextChannelWindowAnalyticsModule.createOnScrollCallback(p1.windowName)
@@ -45,7 +46,8 @@ return ReactModule.memo(function(p1)
 		messagesSignal = p1.messagesSignal,
 		onScroll = UseMemoResult,
 		contentPadding = UseMemoResult1,
-		showAvatars = if FFlagExpChatMessageListInlineMetrics then p1.showAvatars else nil
+		showAvatars = if FFlagExpChatMessageListInlineMetrics then p1.showAvatars else nil,
+		isTranslationSettingEnabled = if FFlagExpChatTCWMessageListTranslationModule then UseTranslationToggleAvailableModuleResult else nil
 	}) else ReactModule.createElement(MessageLayoutContainer, {
 		layoutStyle = "textLine",
 		messagesSignal = p1.messagesSignal,

@@ -1,22 +1,22 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
-local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
-local FFlagMomentsReactionCountOpensPostInsightsModule = require(Moments.Flags.FFlagMomentsReactionCountOpensPostInsights)
-local FFlagMomentsReactionCountAnalyticsModule = require(Moments.Flags.FFlagMomentsReactionCountAnalytics)
-local GetFFlagMomentsCoachmarkPersistenceFunction = MomentsCommonModule.Flags.GetFFlagMomentsCoachmarkPersistence
+local FFlagMomentsFeedHeartReactions = SharedFlagsModule.FFlagMomentsFeedHeartReactions
+local FFlagMomentsCreatorAnalytics = SharedFlagsModule.FFlagMomentsCreatorAnalytics
+local FFlagMomentsReactionCountOpensPostInsights = SharedFlagsModule.FFlagMomentsReactionCountOpensPostInsights
+local FFlagMomentsReactionCountAnalytics = SharedFlagsModule.FFlagMomentsReactionCountAnalytics
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local ReactionModule = if require(Moments.Flags.FFlagMomentsUseSharedReactions) then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
+local ReactionModule = if SharedFlagsModule.FFlagMomentsUseSharedReactions then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
@@ -36,13 +36,13 @@ local function _(p1: number): string
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), ReactModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), UseFeedOptionalFunction (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetLocalUserIdModule (copy), RecommendationSource (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReactionModule (copy), ReactionSize (copy), View (copy), StateLayerAffordance (copy), Text (copy), ReactionsSheetModule (copy)
+	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), ReactModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactions (copy), ReactionTruthTableModule (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsReactionCountOpensPostInsights (copy), UseFeedOptionalFunction (copy), FFlagMomentsCreatorAnalytics (copy), GetLocalUserIdModule (copy), RecommendationSource (copy), SharedFlagsModule (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), FFlagMomentsReactionCountAnalytics (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReactionModule (copy), ReactionSize (copy), View (copy), StateLayerAffordance (copy), Text (copy), ReactionsSheetModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseSignalBindingResult = UseSignalBindingFunction(UseMomentResult.store.getReactionCount)
 	local UseSignalStateResult = UseSignalStateFunction(UseMomentResult.store.getIndividualReactionCounts)
-	local UseMemoResult = if FFlagMomentsFeedHeartReactionsModule then ReactModule.useMemo(function()
+	local UseMemoResult = if FFlagMomentsFeedHeartReactions then ReactModule.useMemo(function()
 		-- upvalues: ReactionTruthTableModule (upval), UseSignalStateResult (copy)
 		return ReactionTruthTableModule.foldDisplayReactionCounts(UseSignalStateResult)
 	end, { UseSignalStateResult }) else UseSignalStateResult
@@ -62,20 +62,20 @@ return ReactModule.memo(function(Frame)
 	local Moment = Frame.moment
 	local Callback = nil
 	
-	if FFlagMomentsReactionCountOpensPostInsightsModule then
+	if FFlagMomentsReactionCountOpensPostInsights then
 		local UseFeedOptionalResult = UseFeedOptionalFunction()
-		local IsRecommendationSourceMatch: boolean = FFlagMomentsCreatorAnalyticsModule and (Moment ~= nil and (Moment.creatorId == GetLocalUserIdModule() and (UseFeedOptionalResult ~= nil and UseFeedOptionalResult.recommendationSource == RecommendationSource.Profile)))
+		local IsRecommendationSourceMatch: boolean = FFlagMomentsCreatorAnalytics and (Moment ~= nil and (Moment.creatorId == GetLocalUserIdModule() and (UseFeedOptionalResult ~= nil and UseFeedOptionalResult.recommendationSource == RecommendationSource.Profile)))
 		local UseResult2 = ReactModule.useCallback(function()
-			-- upvalues: Moment (copy), GetFFlagMomentsCoachmarkPersistenceFunction (upval), DismissPostInsightsCoachmarkModule (upval), GetPostInsightsPageStoreModule (upval), UseMomentResult (copy)
+			-- upvalues: Moment (copy), SharedFlagsModule (upval), DismissPostInsightsCoachmarkModule (upval), GetPostInsightsPageStoreModule (upval), UseMomentResult (copy)
 			if Moment == nil then return end
-			if GetFFlagMomentsCoachmarkPersistenceFunction() then
+			if SharedFlagsModule.FFlagMomentsCoachmarkPersistence then
 				DismissPostInsightsCoachmarkModule()
 			end
 			GetPostInsightsPageStoreModule(false).open({ moment = Moment, momentStore = UseMomentResult.store })
 		end, { Moment or false, UseMomentResult.store })
 		Callback = if IsRecommendationSourceMatch then UseResult2 else nil
 	end
-	local UseResult3 = if FFlagMomentsReactionCountAnalyticsModule then ReactModule.useCallback(function()
+	local UseResult3 = if FFlagMomentsReactionCountAnalytics then ReactModule.useCallback(function()
 		-- upvalues: Moment (copy), MakeFeedActionFieldsModule (upval), GetLocalUserIdModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
 		if Moment == nil then return end
 		local RecommendationMetadata = Moment.recommendationMetadata
@@ -86,7 +86,7 @@ return ReactModule.memo(function(Frame)
 			FireAnalyticsEventFunction(EventNames.FeedReactionCountPressed, ReactionCount)
 		end
 	end, { Moment or false }) else nil
-	local UseResult4 = if FFlagMomentsReactionCountOpensPostInsightsModule or FFlagMomentsReactionCountAnalyticsModule then ReactModule.useCallback(function()
+	local UseResult4 = if FFlagMomentsReactionCountOpensPostInsights or FFlagMomentsReactionCountAnalytics then ReactModule.useCallback(function()
 		-- upvalues: UseResult3 (ref), Callback (ref), UseResult (copy)
 		if UseResult3 ~= nil then
 			UseResult3()
@@ -113,7 +113,7 @@ return ReactModule.memo(function(Frame)
 		ReactionsLine = ReactModule.createElement(View, {
 			tag = "row align-x-left align-y-center gap-small auto-xy",
 			LayoutOrder = Frame.LayoutOrder,
-			onActivated = if FFlagMomentsReactionCountOpensPostInsightsModule or FFlagMomentsReactionCountAnalyticsModule then UseResult4 else UseResult,
+			onActivated = if FFlagMomentsReactionCountOpensPostInsights or FFlagMomentsReactionCountAnalytics then UseResult4 else UseResult,
 			stateLayer = { affordance = StateLayerAffordance.None },
 			Visible = UseSignalBindingResult:map(function(p1): boolean
 				return p1 ~= nil

@@ -4,8 +4,8 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ShouldShowPriceLabelFunction = require(AvatarExperienceInspectAndBuy.Utils.itemDetailsUtils).shouldShowPriceLabel
-local _ = FoundationModule.Enums.ButtonVariant
 local _ = require(AvatarExperienceInspectAndBuy.Enums.PriceStatus)
+local _ = require(AvatarExperienceInspectAndBuy.Types)
 local FFlagAXIaBPlusExclusiveUpsell = require(Parent.AvatarExperienceFlags).FFlagAXIaBPlusExclusiveUpsell
 
 return function(p1)

@@ -10,6 +10,7 @@
 		return require(script.Navigation.navigateToDevStoreSeeAll)(...)
 	end,
 	registerExperienceStoreActions = require(script.Actions.registerExperienceStoreActions),
+	registerExperienceStoreImpressions = require(script.Impressions.registerExperienceStoreImpressions),
 	registerExperienceStoreComponents = require(script.System.registerExperienceStoreComponents),
 	["jest.config"] = script["jest.config"]
 }

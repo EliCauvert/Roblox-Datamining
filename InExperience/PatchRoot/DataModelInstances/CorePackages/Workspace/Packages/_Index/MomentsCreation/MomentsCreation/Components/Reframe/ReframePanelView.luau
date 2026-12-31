@@ -21,6 +21,7 @@ local OptionSelectorGroupSize = FoundationModule.Enums.OptionSelectorGroupSize
 local Orientation = FoundationModule.Enums.Orientation
 local Radius = FoundationModule.Enums.Radius
 local SegmentedControlVariant = FoundationModule.Enums.SegmentedControlVariant
+local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local Visibility = FoundationModule.Enums.Visibility
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local _NumberRange = NumberRange.new(0, 1)
@@ -35,7 +36,7 @@ local function SectionHeading(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), HeaderBar (copy), IconButton (copy), BuilderIconsModule (copy), InputSize (copy), ButtonVariant (copy), Text (copy), Button (copy), SectionHeading (copy), SegmentedControl (copy), SegmentedControlVariant (copy), FillBehavior (copy), OptionSelectorGroup (copy), Orientation (copy), OptionSelectorGroupSize (copy), Slider (copy), _NumberRange (copy), Visibility (copy), Toggle (copy), InputPlacement (copy), Skeleton (copy), Radius (copy), ScrollView (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), HeaderBar (copy), SpatialLayer (copy), IconButton (copy), BuilderIconsModule (copy), InputSize (copy), ButtonVariant (copy), Text (copy), Button (copy), SectionHeading (copy), SegmentedControl (copy), SegmentedControlVariant (copy), FillBehavior (copy), OptionSelectorGroup (copy), Orientation (copy), OptionSelectorGroupSize (copy), Slider (copy), _NumberRange (copy), Visibility (copy), Toggle (copy), InputPlacement (copy), Skeleton (copy), Radius (copy), ScrollView (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Strings = p1.strings
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
@@ -59,7 +60,7 @@ return function(p1)
 			right = UDim.new(0, UseTokensResult.Padding.XLarge - UseTokensResult.Padding.Medium)
 		}
 	}, {
-		Bar = ReactModule.createElement(HeaderBar.Root, { hasBackground = false }, {
+		Bar = ReactModule.createElement(HeaderBar.Root, { hasBackground = false, spatialLayer = SpatialLayer.Base }, {
 			Leading = ReactModule.createElement(HeaderBar.Leading, nil, {
 				Row = ReactModule.createElement(View, { tag = "row align-y-center gap-small auto-xy" }, {
 					Back = ReactModule.createElement(IconButton, {
@@ -140,7 +141,7 @@ return function(p1)
 			size = OptionSelectorGroupSize.XSmall
 		}, Elements)
 	})
-	local Element21 = if p1.showAdjustments then ReactModule.createElement(View, {
+	local Element3 = if p1.showAdjustments then ReactModule.createElement(View, {
 		LayoutOrder = 3,
 		tag = "col gap-small size-full-0 auto-y"
 	}, {
@@ -218,7 +219,7 @@ return function(p1)
 		t.Sections = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "col gap-xxlarge size-full-0 auto-y"
-		}, { Crop = Element1, Camera = Element2, Adjust = Element21 })
+		}, { Crop = Element1, Camera = Element2, Adjust = Element3 })
 	end
 	return ReactModule.createElement(View, {
 		tag = "col size-full bg-surface-100",

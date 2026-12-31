@@ -6,6 +6,8 @@ local FoundationModule = require(Parent.Foundation)
 local FriendsMenuModule = require(Parent.FriendsMenu)
 local UserListModule = require(Parent.UserList)
 local FFlagGameInviteInExpJoinCtaModule = require(GameInvite.Flags.FFlagGameInviteInExpJoinCta)
+local FFlagGameInviteInExpGamepadNavigationModule = require(GameInvite.Flags.FFlagGameInviteInExpGamepadNavigation)
+local UseSuspendGameInviteModalFocusModule = if FFlagGameInviteInExpGamepadNavigationModule then require(GameInvite.utils.useSuspendGameInviteModalFocus) else nil
 local IsGameInviteJoinForPioneerEnabled = require(Parent.NotificationsCommon).isGameInviteJoinForPioneerEnabled
 local FFlagUserListFixedRowHeightConfig = require(Parent.SharedFlags).FFlagUserListFixedRowHeightConfig
 local FFlagInviteFriendsListAddEmptyState = require(Parent.SharedFlags).FFlagInviteFriendsListAddEmptyState
@@ -22,11 +24,14 @@ local Configs = {
 }
 
 local function GameInviteJoinCardPortal(p1)
-	-- upvalues: FoundationModule (copy), ReactRobloxModule (copy), ReactModule (copy)
+	-- upvalues: FoundationModule (copy), FFlagGameInviteInExpGamepadNavigationModule (copy), UseSuspendGameInviteModalFocusModule (copy), ReactRobloxModule (copy), ReactModule (copy)
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local JoinCard = p1.joinCard
 	local CardComponent = JoinCard.cardComponent
 	
+	if FFlagGameInviteInExpGamepadNavigationModule then
+		UseSuspendGameInviteModalFocusModule(UseOverlayResult ~= nil and CardComponent ~= nil)
+	end
 	return if UseOverlayResult == nil or CardComponent == nil then nil else ReactRobloxModule.createPortal({
 		GameInviteJoinCard = ReactModule.createElement(CardComponent, {
 			userId = JoinCard.userId,

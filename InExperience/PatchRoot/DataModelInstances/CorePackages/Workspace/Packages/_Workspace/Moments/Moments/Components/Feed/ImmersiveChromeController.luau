@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local FoundationModule = require(Parent.Foundation)
@@ -7,7 +8,7 @@ local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(script.Parent.FeedTypes)
 local UseImmersiveChromeModule = require(script.Parent.useImmersiveChrome)
 local NavBarChromeAdapterModule = require(Moments.Utils.navBarChromeAdapter)
-local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
+local FFlagMomentsHideNavBarOnScroll = SharedFlagsModule.FFlagMomentsHideNavBarOnScroll
 local UsePreferredInputModule = require(Moments.Hooks.usePreferredInput)
 local _ = require(Moments.Components.VerticalPager)
 local MediaPreloadProvider = MomentsCommonModule.Media.MediaPreloadProvider
@@ -16,7 +17,7 @@ local FormFactor = MomentsCommonModule.Enums.FormFactor
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 
 return function(p1)
-	-- upvalues: MediaPreloadProvider (copy), UsePreferredInputModule (copy), UseFormFactorFunction (copy), UsePreferencesFunction (copy), FormFactor (copy), ReactModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), NavBarChromeAdapterModule (copy), UseImmersiveChromeModule (copy)
+	-- upvalues: MediaPreloadProvider (copy), UsePreferredInputModule (copy), UseFormFactorFunction (copy), UsePreferencesFunction (copy), FormFactor (copy), ReactModule (copy), FFlagMomentsHideNavBarOnScroll (copy), NavBarChromeAdapterModule (copy), UseImmersiveChromeModule (copy)
 	local Pager = p1.pager
 	local UseMediaControllerProviderResult = MediaPreloadProvider.useMediaControllerProvider()
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
@@ -54,7 +55,7 @@ return function(p1)
 	local UseMemoResult2 = nil
 	local UseMemoResult3 = nil
 	
-	if FFlagMomentsHideNavBarOnScrollModule then
+	if FFlagMomentsHideNavBarOnScroll then
 		UseMemoResult2 = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy)
 			return function(p2)

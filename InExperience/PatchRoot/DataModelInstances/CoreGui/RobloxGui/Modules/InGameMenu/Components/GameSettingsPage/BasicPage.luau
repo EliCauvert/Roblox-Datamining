@@ -44,6 +44,8 @@ local GetFFlagAlwaysShowVRToggleModule = require(RobloxGui.Modules.Flags.GetFFla
 local VRMoreComfortSettingsEngineFeature = game:GetEngineFeature("VRMoreComfortSettings")
 local VREnabledPropertyChangedSignal = UserGameSettings:GetPropertyChangedSignal("VREnabled")
 local IsVRAppBuild = require(CorePackages.Workspace.Packages.AppCommonLib).IsVRAppBuild
+local WindowFullscreen = require(CorePackages.Workspace.Packages.AppCommonLib).WindowFullscreen
+local FFlagLuaAppWindowProtocolFullscreen = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaAppWindowProtocolFullscreen
 local BasicPage = Roact.PureComponent:extend("BasicPage")
 BasicPage.validateProps = T.strictInterface({
 	switchToAdvancedPage = T.callback,
@@ -99,10 +101,10 @@ local function _()
 end
 
 function BasicPage.renderWithSelectionCursor(p1, Callback)
-	-- upvalues: GetFFlagAlwaysShowVRToggleModule (copy), Platform (copy), UserGameSettings (copy), Roact (copy), PageModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), FocusHandlerModule (copy), ConstantsModule (copy), GuiService (copy), CategoryHeaderModule (copy), VRMoreComfortSettingsEngineFeature (copy), AutoPropertyToggleEntryModule (copy), ComfortSettingsEntryModule (ref), WithLocalizationModule (copy), ThemedTextLabelModule (copy), ImageSetLabel (copy), AssetsModule (copy), VREnabled (copy), SafetyBubbleModeEntryModule (copy), DividerModule (copy), CameraModeEntryModule (copy), CameraSensitivityEntryModule (copy), MovementModeEntryModule (copy), VolumeEntryModule (copy), DeviceSelectionEntryModule (copy), GraphicsQualityEntryModule (copy), ToggleEntryModule (copy), SendAnalyticsModule (copy), CursorType (copy), ExternalEventConnectionModule (copy), DevEnableMouseLockPropertyChangedSignal (copy), LocalPlayer (copy), IsUsingCameraYInvertedPropertyChangedSignal (copy), VREnabledPropertyChangedSignal (copy)
+	-- upvalues: GetFFlagAlwaysShowVRToggleModule (copy), Platform (copy), UserGameSettings (copy), Roact (copy), PageModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), FocusHandlerModule (copy), ConstantsModule (copy), GuiService (copy), CategoryHeaderModule (copy), VRMoreComfortSettingsEngineFeature (copy), AutoPropertyToggleEntryModule (copy), ComfortSettingsEntryModule (ref), WithLocalizationModule (copy), ThemedTextLabelModule (copy), ImageSetLabel (copy), AssetsModule (copy), VREnabled (copy), SafetyBubbleModeEntryModule (copy), DividerModule (copy), CameraModeEntryModule (copy), CameraSensitivityEntryModule (copy), MovementModeEntryModule (copy), VolumeEntryModule (copy), DeviceSelectionEntryModule (copy), GraphicsQualityEntryModule (copy), ToggleEntryModule (copy), FFlagLuaAppWindowProtocolFullscreen (copy), WindowFullscreen (copy), SendAnalyticsModule (copy), CursorType (copy), ExternalEventConnectionModule (copy), DevEnableMouseLockPropertyChangedSignal (copy), LocalPlayer (copy), IsUsingCameraYInvertedPropertyChangedSignal (copy), VREnabledPropertyChangedSignal (copy)
 	local v1 = 0
 	
-	local function v51(): number
+	local function v53(): number
 		-- upvalues: v1 (ref)
 		v1 += 1
 		
@@ -154,23 +156,23 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 			}),
 			VRControlsHeader = if p1.state.vrActive then Roact.createElement(CategoryHeaderModule, {
 				localizationKey = "CoreScripts.InGameMenu.GameSettings.VrControlsTitle",
-				LayoutOrder = v51()
+				LayoutOrder = v53()
 			}) else nil,
 			VignetteEnabled = if VRMoreComfortSettingsEngineFeature or not p1.state.vrActive then nil else Roact.createElement(AutoPropertyToggleEntryModule, {
 				labelKey = "CoreScripts.InGameMenu.GameSettings.VignetteEnabled",
 				valueKey = "VignetteEnabled",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings
 			}),
 			VRSmoothRotationEnabled = if VRMoreComfortSettingsEngineFeature or not p1.state.vrActive then nil else Roact.createElement(AutoPropertyToggleEntryModule, {
 				labelKey = "CoreScripts.InGameMenu.GameSettings.VRSmoothRotationEnabled",
 				valueKey = "VRSmoothRotationEnabled",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings
 			}),
-			VRComfortSettings = if VRMoreComfortSettingsEngineFeature and p1.state.vrActive then Roact.createElement(ComfortSettingsEntryModule, { LayoutOrder = v51() }) else nil,
+			VRComfortSettings = if VRMoreComfortSettingsEngineFeature and p1.state.vrActive then Roact.createElement(ComfortSettingsEntryModule, { LayoutOrder = v53() }) else nil,
 			VRComfortSettingsPageButton = if VRMoreComfortSettingsEngineFeature and p1.state.vrActive then Roact.createElement("TextButton", {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 54),
 				Text = "",
@@ -202,18 +204,18 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 				labelKey = "CoreScripts.InGameMenu.GameSettings.VREnabled",
 				valueKey = "VREnabled",
 				subtextKey = "CoreScripts.InGameMenu.GameSettings.RestartPending",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings,
 				subtextEnabled = p1.state.vrEnabled ~= VREnabled
 			}) else nil,
-			VRSafetyBubbleMode = if p1.state.vrActive then Roact.createElement(SafetyBubbleModeEntryModule, { LayoutOrder = v51() }) else nil,
-			VRControlsDivider = if p1.state.vrActive then Roact.createElement(DividerModule, { LayoutOrder = v51(), Size = UDim2.new(1, -24, 0, 1) }) else nil,
+			VRSafetyBubbleMode = if p1.state.vrActive then Roact.createElement(SafetyBubbleModeEntryModule, { LayoutOrder = v53() }) else nil,
+			VRControlsDivider = if p1.state.vrActive then Roact.createElement(DividerModule, { LayoutOrder = v53(), Size = UDim2.new(1, -24, 0, 1) }) else nil,
 			CameraHeader = if p1.state.vrActive then nil else Roact.createElement(CategoryHeaderModule, {
 				localizationKey = "CoreScripts.InGameMenu.GameSettings.CameraTitle",
-				LayoutOrder = v51()
+				LayoutOrder = v53()
 			}),
 			CameraMode = not p1.state.vrActive and Roact.createElement(CameraModeEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				ButtonRef = p1.cameraModeButton,
 				canOpen = p1.props.canCaptureFocus,
 				canCaptureFocus = p1.props.canGamepadCaptureFocus
@@ -221,35 +223,35 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 			InvertedCamera = not p1.state.vrActive and (p1.state.invertedCameraEnabled and Roact.createElement(AutoPropertyToggleEntryModule, {
 				labelKey = "CoreScripts.InGameMenu.GameSettings.InvertedCamera",
 				valueKey = "CameraYInverted",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings
 			})),
 			CameraSensitivity = not p1.state.vrActive and Roact.createElement(CameraSensitivityEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				canCaptureFocus = p1.props.canCaptureFocus and p1.props.canGamepadCaptureFocus,
 				isMenuOpen = p1.props.isMenuOpen
 			}),
-			CameraDivider = if p1.state.vrActive then nil else Roact.createElement(DividerModule, { LayoutOrder = v51(), Size = UDim2.new(1, -24, 0, 1) }),
+			CameraDivider = if p1.state.vrActive then nil else Roact.createElement(DividerModule, { LayoutOrder = v53(), Size = UDim2.new(1, -24, 0, 1) }),
 			ControlsHeader = Roact.createElement(CategoryHeaderModule, {
 				localizationKey = "CoreScripts.InGameMenu.GameSettings.ControlsAudio",
-				LayoutOrder = v51()
+				LayoutOrder = v53()
 			}),
 			ShiftLock = not p1.state.vrActive and Roact.createElement(AutoPropertyToggleEntryModule, {
 				labelKey = "CoreScripts.InGameMenu.GameSettings.ShiftLock",
 				valueKey = "ControlMode",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings,
 				onValue = Enum.ControlMode.MouseLockSwitch,
 				offValue = Enum.ControlMode.Classic,
 				lockedToOff = not p1.state.shiftLockEnabled
 			}),
 			MovementMode = not p1.state.vrActive and Roact.createElement(MovementModeEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				canOpen = p1.props.canCaptureFocus,
 				canCaptureFocus = p1.props.canGamepadCaptureFocus
 			}),
 			VolumeEntry = Roact.createElement(VolumeEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				buttonRef = p1.volumeButton,
 				canCaptureFocus = p1.props.canCaptureFocus and p1.props.canGamepadCaptureFocus,
 				isMenuOpen = p1.props.isMenuOpen
@@ -259,46 +261,50 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 				valueKey = "HapticStrength",
 				onValue = 1,
 				offValue = 0,
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				instance = UserGameSettings
 			}),
 			InputDevice = Inverted and Roact.createElement(DeviceSelectionEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				deviceType = DeviceSelectionEntryModule.DeviceType.Input,
 				isMenuOpen = p1.props.isMenuOpen,
 				canOpen = p1.props.canCaptureFocus,
 				canCaptureFocus = p1.props.canGamepadCaptureFocus
 			}),
 			OutputDevice = Inverted and Roact.createElement(DeviceSelectionEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				deviceType = DeviceSelectionEntryModule.DeviceType.Output,
 				isMenuOpen = p1.props.isMenuOpen,
 				canOpen = p1.props.canCaptureFocus,
 				canCaptureFocus = p1.props.canGamepadCaptureFocus
 			}),
-			ControlsDivider = Roact.createElement(DividerModule, { LayoutOrder = v51(), Size = UDim2.new(1, -24, 0, 1) }),
+			ControlsDivider = Roact.createElement(DividerModule, { LayoutOrder = v53(), Size = UDim2.new(1, -24, 0, 1) }),
 			GraphicsHeader = Roact.createElement(CategoryHeaderModule, {
 				localizationKey = "CoreScripts.InGameMenu.GameSettings.GraphicsTitle",
-				LayoutOrder = v51()
+				LayoutOrder = v53()
 			}),
 			GraphicsQualityEntry = Roact.createElement(GraphicsQualityEntryModule, {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				canCaptureFocus = p1.props.canCaptureFocus and p1.props.canGamepadCaptureFocus,
 				isMenuOpen = p1.props.isMenuOpen
 			}),
 			FullScreen = not p1.state.vrActive and Roact.createElement(ToggleEntryModule, {
 				labelKey = "CoreScripts.InGameMenu.GameSettings.FullScreen",
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				checked = p1.state.fullScreenEnabled,
 				onToggled = function()
-					-- upvalues: GuiService (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
-					GuiService:ToggleFullscreen()
+					-- upvalues: FFlagLuaAppWindowProtocolFullscreen (upval), WindowFullscreen (upval), GuiService (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
+					if FFlagLuaAppWindowProtocolFullscreen then
+						WindowFullscreen.requestMainWindowFullscreen(not WindowFullscreen.isMainWindowFullscreen(), "InGameMenu")
+					else
+						GuiService:ToggleFullscreen()
+					end
 					SendAnalyticsModule(ConstantsModule.AnalyticsSettingsChangeName, nil, {}, true)
 				end
 			}),
-			GraphicsDivider = Roact.createElement(DividerModule, { LayoutOrder = v51(), Size = UDim2.new(1, -24, 0, 1) }),
+			GraphicsDivider = Roact.createElement(DividerModule, { LayoutOrder = v53(), Size = UDim2.new(1, -24, 0, 1) }),
 			AdvancedSettings = Roact.createElement("TextButton", {
-				LayoutOrder = v51(),
+				LayoutOrder = v53(),
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 54),
 				Text = "",
@@ -327,7 +333,7 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 					AnchorPoint = Vector2.new(1, 0.5)
 				})
 			}),
-			AdvancedDivider = Roact.createElement(DividerModule, { LayoutOrder = v51(), Size = UDim2.new(1, -24, 0, 1) }),
+			AdvancedDivider = Roact.createElement(DividerModule, { LayoutOrder = v53(), Size = UDim2.new(1, -24, 0, 1) }),
 			ShiftLockEnabledListener = Roact.createElement(ExternalEventConnectionModule, {
 				event = DevEnableMouseLockPropertyChangedSignal,
 				callback = function()

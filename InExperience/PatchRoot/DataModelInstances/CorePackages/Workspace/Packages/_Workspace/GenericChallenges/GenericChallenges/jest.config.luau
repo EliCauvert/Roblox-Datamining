@@ -2,7 +2,7 @@
 
 return {
 	displayName = "GenericChallenges",
-	testMatch = { "**/*.test", "**/*.spec" },
+	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.UIBloxInitializer,

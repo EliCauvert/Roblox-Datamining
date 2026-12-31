@@ -17,7 +17,6 @@ local ChatDetailsTelemetryStateModule = require(AppChat.Contexts.TelemetryState.
 local TopBarProviderModule = require(AppChat.TopBarProvider)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local FFlagAppChatIxpScreenExposureModule = require(AppChat.Flags.FFlagAppChatIxpScreenExposure)
-local FFlagAppChatIxpParallelScreenLayersModule = require(AppChat.Flags.FFlagAppChatIxpParallelScreenLayers)
 local FStringAppChatLandingConversationRowsIxpLayerModule = require(AppChat.Flags.FStringAppChatLandingConversationRowsIxpLayer)
 local FStringAppChatLandingConversationListIxpLayerModule = require(AppChat.Flags.FStringAppChatLandingConversationListIxpLayer)
 local FStringAppChatLandingPerformanceIxpLayerModule = require(AppChat.Flags.FStringAppChatLandingPerformanceIxpLayer)
@@ -29,7 +28,6 @@ local ResetForSquadLobbyForWideModeModule = require(AppChat.Utils.resetForSquadL
 local ChatSearchBoxModule = require(script.Parent.ChatSearchBox)
 local ChatLandingSearchRowModule = require(AppChat.Components.TopBar.ChatLandingSearchRow)
 local FFlagAppChatWideAlwaysVisibleSearchBoxModule = require(AppChat.Flags.FFlagAppChatWideAlwaysVisibleSearchBox)
-local FFlagAppChatFixInExpSearchRowLayoutOrderModule = require(AppChat.Flags.FFlagAppChatFixInExpSearchRowLayoutOrder)
 local ChatLandingContainerModule = require(script.Parent.ChatLandingContainer)
 local LoggerModule = require(script.Parent.Logger)
 local GetCurrentRouteModule = require(script.Parent.Utils.getCurrentRoute)
@@ -40,7 +38,6 @@ local UseGetAndSetRefModule = require(AppChat.Hooks.useGetAndSetRef)
 local UseIsChatSearchAllowedModule = require(AppChat.Hooks.useIsChatSearchAllowed)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFFlagEnableAppChatInExperienceFunction = SharedFlagsModule.GetFFlagEnableAppChatInExperience
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatFoundationHeaderBarModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBar)
 
 local function LeftContainerTelemetryProviders(p1)
@@ -139,11 +136,11 @@ ChatLandingScreenWithSwitchNavigator.router = ConversationSwitchNavigatorModule.
 ChatLandingScreenWithSwitchNavigator.defaultProps = { navigation = nil }
 
 function ChatLandingScreenWithSwitchNavigator.init(p1)
-	-- upvalues: FFlagAppChatIxpScreenExposureModule (copy), IXPNavigationUtilsModule (copy), FFlagAppChatIxpParallelScreenLayersModule (copy), FStringAppChatLandingConversationRowsIxpLayerModule (copy), FStringAppChatLandingConversationListIxpLayerModule (copy), FStringAppChatLandingPerformanceIxpLayerModule (copy), LoggerModule (copy), EnumScreensModule (copy), GetCurrentRouteModule (copy), FFlagEnablePartyQuickStartButton (copy), ResetForSquadLobbyForWideModeModule (copy), RoactNavigationModule (copy), GetTopBarStoreModule (copy), RoactModule (copy), ReactFocusNavigationModule (copy)
+	-- upvalues: FFlagAppChatIxpScreenExposureModule (copy), IXPNavigationUtilsModule (copy), FStringAppChatLandingConversationRowsIxpLayerModule (copy), FStringAppChatLandingConversationListIxpLayerModule (copy), FStringAppChatLandingPerformanceIxpLayerModule (copy), LoggerModule (copy), EnumScreensModule (copy), GetCurrentRouteModule (copy), FFlagEnablePartyQuickStartButton (copy), ResetForSquadLobbyForWideModeModule (copy), RoactNavigationModule (copy), GetTopBarStoreModule (copy), RoactModule (copy), ReactFocusNavigationModule (copy)
 	p1.ixpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, "Party.LandingPage") else nil
-	p1.conversationRowsIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingConversationRowsIxpLayerModule) else nil
-	p1.conversationListIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingConversationListIxpLayerModule) else nil
-	p1.performanceIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingPerformanceIxpLayerModule) else nil
+	p1.conversationRowsIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingConversationRowsIxpLayerModule) else nil
+	p1.conversationListIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingConversationListIxpLayerModule) else nil
+	p1.performanceIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatLandingPerformanceIxpLayerModule) else nil
 	
 	function p1.navigateToConversation(ConversationId)
 		-- upvalues: LoggerModule (upval), p1 (copy), EnumScreensModule (upval)
@@ -240,7 +237,7 @@ function ChatLandingScreenWithSwitchNavigator.init(p1)
 end
 
 function ChatLandingScreenWithSwitchNavigator.render(p1)
-	-- upvalues: LoggerModule (copy), ArgCheckModule (copy), WithStyleFunction (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), RoactModule (copy), TopBarProviderModule (copy), EnumScreensModule (copy), ChatLandingSearchRowModule (copy), ChatSearchBoxModule (copy), FFlagAppChatFixInExpSearchRowLayoutOrderModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ChatLandingTopBarModule (copy), ProviderModule (copy), ChatLandingContainerModule (copy), LeftContainerTelemetryProviders (copy), RightContainerTelemetryProviders (copy), ConversationSwitchNavigatorModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), ReactModule (copy), ContextModule (copy), ConversationStackNavigationFocusListenerModule (copy)
+	-- upvalues: LoggerModule (copy), ArgCheckModule (copy), WithStyleFunction (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), RoactModule (copy), TopBarProviderModule (copy), EnumScreensModule (copy), ChatLandingSearchRowModule (copy), ChatSearchBoxModule (copy), ChatLandingTopBarModule (copy), ProviderModule (copy), ChatLandingContainerModule (copy), LeftContainerTelemetryProviders (copy), RightContainerTelemetryProviders (copy), ConversationSwitchNavigatorModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), ReactModule (copy), ContextModule (copy), ConversationStackNavigationFocusListenerModule (copy)
 	LoggerModule:info("{screen} render")
 	local NavigationInChatLandingScreenWithSwitchNavigator = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in ChatLandingScreenWithSwitchNavigator")
 	local KeyParam = NavigationInChatLandingScreenWithSwitchNavigator and NavigationInChatLandingScreenWithSwitchNavigator.getParam("key", "") or ""
@@ -249,7 +246,7 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 	local IsInExperienceScreenProps = NavigationInChatLandingScreenWithSwitchNavigator.getScreenProps("isInExperience", false)
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: FFlagAppChatWideAlwaysVisibleSearchBoxModule (upval), IsInExperienceScreenProps (copy), ShowSearchRowScreenProps (copy), RoactModule (upval), TopBarProviderModule (upval), EnumScreensModule (upval), ArgCheckModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (copy), NavigationInChatLandingScreenWithSwitchNavigator (copy), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (copy), ChatLandingTopBarModule (upval), ProviderModule (upval), ChatLandingContainerModule (upval), KeyParam (copy), LeftContainerTelemetryProviders (upval), RightContainerTelemetryProviders (upval), ConversationSwitchNavigatorModule (upval), FFlagAppChatFoundationHeaderBarModule (upval), ReactModule (upval), ContextModule (upval), ConversationStackNavigationFocusListenerModule (upval)
+		-- upvalues: FFlagAppChatWideAlwaysVisibleSearchBoxModule (upval), IsInExperienceScreenProps (copy), ShowSearchRowScreenProps (copy), RoactModule (upval), TopBarProviderModule (upval), EnumScreensModule (upval), ArgCheckModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (copy), NavigationInChatLandingScreenWithSwitchNavigator (copy), ChatSearchBoxModule (upval), p1 (copy), ChatLandingTopBarModule (upval), ProviderModule (upval), ChatLandingContainerModule (upval), KeyParam (copy), LeftContainerTelemetryProviders (upval), RightContainerTelemetryProviders (upval), ConversationSwitchNavigatorModule (upval), FFlagAppChatFoundationHeaderBarModule (upval), ReactModule (upval), ContextModule (upval), ConversationStackNavigationFocusListenerModule (upval)
 		return ReactModule.createElement(ContextModule.Provider, { value = p1.wideModeFocusValue }, {
 			FocusListener = RoactModule.createElement(ConversationStackNavigationFocusListenerModule, {
 				navigation = NavigationInChatLandingScreenWithSwitchNavigator,
@@ -260,7 +257,7 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 			}, {
 				LeftContainerProviders = RoactModule.createElement(LeftContainerTelemetryProviders, {
 					renderChildren = function(p3)
-						-- upvalues: FFlagAppChatWideAlwaysVisibleSearchBoxModule (upval), IsInExperienceScreenProps (upval), ShowSearchRowScreenProps (upval), RoactModule (upval), TopBarProviderModule (upval), EnumScreensModule (upval), ArgCheckModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (copy), ChatLandingContainerModule (upval), KeyParam (upval)
+						-- upvalues: FFlagAppChatWideAlwaysVisibleSearchBoxModule (upval), IsInExperienceScreenProps (upval), ShowSearchRowScreenProps (upval), RoactModule (upval), TopBarProviderModule (upval), EnumScreensModule (upval), ArgCheckModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (copy), ChatLandingContainerModule (upval), KeyParam (upval)
 						local P9 = FFlagAppChatWideAlwaysVisibleSearchBoxModule and (not IsInExperienceScreenProps and p3)
 						local ShowSearchRowScreenProps1 = ShowSearchRowScreenProps or P9
 						
@@ -268,7 +265,7 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 							LeftContainer = RoactModule.createElement(TopBarProviderModule, {
 								screenName = EnumScreensModule.ChatLanding,
 								render = function(p4)
-									-- upvalues: EnumScreensModule (upval), ArgCheckModule (upval), ShowSearchRowScreenProps1 (copy), P9 (copy), RoactModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), FFlagAppChatFixInExpSearchRowLayoutOrderModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (upval), ChatLandingContainerModule (upval), KeyParam (upval)
+									-- upvalues: EnumScreensModule (upval), ArgCheckModule (upval), ShowSearchRowScreenProps1 (copy), P9 (copy), RoactModule (upval), ChatLandingSearchRowModule (upval), TopBarHeightScreenProps (upval), NavigationInChatLandingScreenWithSwitchNavigator (upval), ChatSearchBoxModule (upval), p1 (upval), ChatLandingTopBarModule (upval), ProviderModule (upval), p2 (upval), ChatLandingContainerModule (upval), KeyParam (upval)
 									local ScreenTopBar = p4.getScreenTopBar(EnumScreensModule.ChatLanding)
 									ArgCheckModule.isType(ScreenTopBar, "table", "screenTopBar")
 									
@@ -277,9 +274,9 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 										Position = UDim2.new(0, 0, 0, 0),
 										BackgroundTransparency = 1,
 										BorderSizePixel = 0,
-										SelectionGroup = if FFlagAppChatConsoleFocusFixesModule then true else nil,
-										SelectionBehaviorDown = if FFlagAppChatConsoleFocusFixesModule then Enum.SelectionBehavior.Stop else nil,
-										SelectionBehaviorUp = if FFlagAppChatConsoleFocusFixesModule then Enum.SelectionBehavior.Stop else nil,
+										SelectionGroup = true,
+										SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+										SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 										[RoactModule.Ref] = p1.leftContainerRef
 									}, {
 										layout = RoactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
@@ -295,13 +292,13 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 											height = TopBarHeightScreenProps,
 											paddingHorizontal = NavigationInChatLandingScreenWithSwitchNavigator.getScreenProps("appChatOuterPadding", 12)
 										}) else RoactModule.createElement(ChatSearchBoxModule, {
+											layoutOrder = 0,
 											height = TopBarHeightScreenProps,
 											initialText = ScreenTopBar.filterText,
 											onFilter = function(FilterText)
 												-- upvalues: p4 (copy), EnumScreensModule (upval)
 												p4.setScreenTopBar(EnumScreensModule.ChatLanding, { filterText = FilterText })
-											end,
-											layoutOrder = if FFlagAppChatFixInExpSearchRowLayoutOrderModule then 0 else nil
+											end
 										}) else nil,
 										content = RoactModule.createElement(ProviderModule, {
 											value = {
@@ -349,9 +346,9 @@ function ChatLandingScreenWithSwitchNavigator.render(p1)
 						BackgroundTransparency = 1,
 						BorderSizePixel = 0,
 						[RoactModule.Ref] = p1.rightContainerRef,
-						SelectionGroup = if FFlagAppChatConsoleFocusFixesModule then true else nil,
-						SelectionBehaviorDown = if FFlagAppChatConsoleFocusFixesModule then Enum.SelectionBehavior.Stop else nil,
-						SelectionBehaviorUp = if FFlagAppChatConsoleFocusFixesModule then Enum.SelectionBehavior.Stop else nil
+						SelectionGroup = true,
+						SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+						SelectionBehaviorUp = Enum.SelectionBehavior.Stop
 					}, {
 						Content = RoactModule.createElement(ProviderModule, {
 							value = {

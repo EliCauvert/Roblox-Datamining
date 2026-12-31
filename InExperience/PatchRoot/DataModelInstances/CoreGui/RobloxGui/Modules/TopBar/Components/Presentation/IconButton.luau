@@ -7,6 +7,8 @@ local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagAddUILessMode = SharedFlagsModule.FFlagAddUILessMode
 local FIntAddUILessModeVariant = SharedFlagsModule.FIntAddUILessModeVariant
+local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
+local GetTestIdFunction = require(CorePackages.Workspace.Packages.RoactUtils).getTestId
 local RoactModule = require(CorePackages.Packages.Roact)
 local ReactModule = require(CorePackages.Packages.React)
 local TModule = require(CorePackages.Packages.t)
@@ -48,7 +50,8 @@ IconButton.validateProps = TModule.strictInterface({
 	nextSelectionRightRef = if EnabledResult and FFlagEnableConsoleExpControls then TModule.optional(TModule.any) else nil,
 	modal = if FFlagAddUILessMode and FIntAddUILessModeVariant == 2 then TModule.optional(TModule.boolean) else nil,
 	[RoactModule.Change.AbsoluteSize] = TModule.optional(TModule.callback),
-	[RoactModule.Change.AbsolutePosition] = TModule.optional(TModule.callback)
+	[RoactModule.Change.AbsolutePosition] = TModule.optional(TModule.callback),
+	testId = TModule.optional(TModule.string)
 })
 
 function AnimatedScaleIcon(p1)
@@ -109,12 +112,12 @@ function IconButton.render(p1)
 end
 
 function IconButton.renderWithCursor(p1, p2)
-	-- upvalues: IsNewTiltIconEnabledModule (copy), ConstantsModule (copy), WithStyleFunction (copy), ControlState (copy), RoactModule (copy), Interactable (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), SkinToneCircle (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ImageSetLabel (copy), GetFFlagFlashingDotUseAsyncInitModule (copy), FlashingDotV2Module (copy), FlashingDotModule (copy), ComponentAssetsCircle17 (copy)
+	-- upvalues: IsNewTiltIconEnabledModule (copy), ConstantsModule (copy), WithStyleFunction (copy), ControlState (copy), RoactModule (copy), Interactable (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), SkinToneCircle (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ReactModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), ImageSetLabel (copy), GetFFlagFlashingDotUseAsyncInitModule (copy), FlashingDotV2Module (copy), FlashingDotModule (copy), ComponentAssetsCircle17 (copy)
 	local BackgroundColor3 = not IsNewTiltIconEnabledModule() and p1.props.backgroundColor3
 	local ScaledTopBarButtonHeight = ConstantsModule.TopBarButtonHeight * p1.state.UiScale
 	
 	return WithStyleFunction(function(Style)
-		-- upvalues: p1 (copy), ControlState (upval), RoactModule (upval), Interactable (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), IsNewTiltIconEnabledModule (upval), ScaledTopBarButtonHeight (copy), p2 (copy), SkinToneCircle (upval), EnabledResult (upval), FFlagEnableConsoleExpControls (upval), BackgroundColor3 (copy), ImageSetLabel (upval), GetFFlagFlashingDotUseAsyncInitModule (upval), FlashingDotV2Module (upval), FlashingDotModule (upval), ComponentAssetsCircle17 (upval)
+		-- upvalues: p1 (copy), ControlState (upval), RoactModule (upval), Interactable (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), IsNewTiltIconEnabledModule (upval), ScaledTopBarButtonHeight (copy), p2 (copy), SkinToneCircle (upval), EnabledResult (upval), FFlagEnableConsoleExpControls (upval), ReactModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), GetTestIdFunction (upval), BackgroundColor3 (copy), ImageSetLabel (upval), GetFFlagFlashingDotUseAsyncInitModule (upval), FlashingDotV2Module (upval), FlashingDotModule (upval), ComponentAssetsCircle17 (upval)
 		local BackgroundOnPress = if p1.state.controlState == ControlState.Pressed then Style.Theme.BackgroundOnPress elseif p1.state.controlState == ControlState.Hover then Style.Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
 		
 		return RoactModule.createElement(Interactable, {
@@ -131,7 +134,8 @@ function IconButton.renderWithCursor(p1, p2)
 			NextSelectionRight = if EnabledResult and FFlagEnableConsoleExpControls then p1.props.nextSelectionRightRef else nil,
 			[RoactModule.Event.Activated] = p1.props.onActivated,
 			[RoactModule.Event.SelectionChanged] = if EnabledResult and FFlagEnableConsoleExpControls then p1.props.onSelectionChanged else nil,
-			[RoactModule.Ref] = p1.props.forwardRef
+			[RoactModule.Ref] = p1.props.forwardRef,
+			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow and p1.props.testId then GetTestIdFunction(p1.props.testId) else nil
 		}, {
 			UICorner = IsNewTiltIconEnabledModule() and RoactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }) or nil,
 			BackgroundFrame = if BackgroundColor3 then RoactModule.createElement("Frame", {

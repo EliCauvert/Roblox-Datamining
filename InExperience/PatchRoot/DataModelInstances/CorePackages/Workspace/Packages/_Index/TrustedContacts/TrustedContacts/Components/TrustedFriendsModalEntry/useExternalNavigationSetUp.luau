@@ -19,6 +19,7 @@ local SocialUpsellType = SocialUpsellModule.Enums.SocialUpsellType
 local UpsellEntrySurfaceType = SocialUpsellModule.Analytics.Enum.UpsellEntrySurfaceType
 local UpsellComponent = SocialUpsellModule.Analytics.Enum.UpsellComponent
 local TCOpenAmpInGame = game:DefineFastFlag("TCOpenAmpInGame", false)
+local FFlagProfilePlatformCTASnackbar = require(Parent.SharedFlags).FFlagProfilePlatformCTASnackbar
 local FFlagEnableTrustedFriendsWizardVPCPrologueModule = require(TrustedContacts.Flags.FFlagEnableTrustedFriendsWizardVPCPrologue)
 local FFlagLuaAppTrustedContactsVpcUseUfoModule = require(TrustedContacts.Flags.FFlagLuaAppTrustedContactsVpcUseUfo)
 local _ = require(TrustedContacts.Common.Types)
@@ -74,19 +75,27 @@ local function useOpenVpc(Callback)
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseSocialUpsellOverlayControllerFunction (copy), ReactModule (copy), NotificationModalsManagerModule (copy), UseOpenWebViewFunction (copy), TCOpenAmpInGame (copy), GetFFlagEnableAmpWizardVPCNavigationFixFunction (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (copy), InExpAmpWizardController (copy), OpenAmpWizardContainerFunction (copy), Default (copy), UpsellEntrySurfaceType (copy), SocialUpsellType (copy), UpsellComponent (copy), FFlagLuaAppTrustedContactsVpcUseUfoModule (copy), useOpenVpc (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSocialUpsellOverlayControllerFunction (copy), ReactModule (copy), FFlagProfilePlatformCTASnackbar (copy), NotificationModalsManagerModule (copy), UseOpenWebViewFunction (copy), TCOpenAmpInGame (copy), GetFFlagEnableAmpWizardVPCNavigationFixFunction (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (copy), InExpAmpWizardController (copy), OpenAmpWizardContainerFunction (copy), Default (copy), UpsellEntrySurfaceType (copy), SocialUpsellType (copy), UpsellComponent (copy), FFlagLuaAppTrustedContactsVpcUseUfoModule (copy), useOpenVpc (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local IsNotGameIdMatch = nil
 	local UseSocialUpsellOverlayControllerResult = nil
 	IsNotGameIdMatch = game.GameId ~= 0
 	UseSocialUpsellOverlayControllerResult = UseSocialUpsellOverlayControllerFunction(IsNotGameIdMatch)
 	local UseResult = ReactModule.useCallback(function(ToastTitle)
-		-- upvalues: NotificationModalsManagerModule (upval)
-		NotificationModalsManagerModule.SetUIBloxToast({
-			sequenceNumber = DateTime.now().UnixTimestamp,
-			toastTitle = ToastTitle
-		})
-	end, {})
+		-- upvalues: FFlagProfilePlatformCTASnackbar (upval), p1 (copy), NotificationModalsManagerModule (upval)
+		if FFlagProfilePlatformCTASnackbar and p1.showToast then
+			p1.showToast(ToastTitle)
+			
+			return
+		else
+			NotificationModalsManagerModule.SetUIBloxToast({
+				sequenceNumber = DateTime.now().UnixTimestamp,
+				toastTitle = ToastTitle
+			})
+		end
+	end, {
+		if FFlagProfilePlatformCTASnackbar then p1.showToast else nil
+	})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
 		if p1.onClosed then
@@ -103,7 +112,7 @@ return function(p1)
 		closeModal = UseResult1,
 		openAmpWizard = ReactModule.useCallback(function(p2)
 			-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), FFlagEnableTrustedFriendsWizardVPCPrologueModule (upval), InExpAmpWizardController (upval), OpenAmpWizardContainerFunction (upval)
-			local function v30(p3, p4)
+			local function v31(p3, p4)
 				-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateBackFunction (upval), p2 (copy)
 				if not TCOpenAmpInGame and not GetFFlagEnableAmpWizardVPCNavigationFixFunction() then
 					if FFlagSignalsNavP3Dispatch then
@@ -117,20 +126,20 @@ return function(p1)
 			
 			if FFlagEnableTrustedFriendsWizardVPCPrologueModule then
 				if TCOpenAmpInGame then
-					InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions)
+					InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v31, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions)
 					
 					return
 				else
-					UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions))
+					UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v31, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions))
 					
 					return
 				end
 			elseif TCOpenAmpInGame then
-				InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace)
+				InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v31, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace)
 				
 				return
 			else
-				UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace))
+				UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v31, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace))
 			end
 		end, { UseDispatchResult }),
 		openVpc = if FFlagLuaAppTrustedContactsVpcUseUfoModule then useOpenVpc(UseResult) else nil,

@@ -36,14 +36,14 @@ end
 
 return function(p1)
 	-- upvalues: SignalsModule (copy), t (copy), LocalUserIdStore (copy), ApplyPendingReactionModule (copy), areReactionListsEqual (copy), GetEmojiSetsStoreModule (copy), DashModule (copy)
-	local t2 = {}
-	local t3 = {}
-	local t4 = {}
+	local Tbl = {}
+	local Tbl1 = {}
+	local Tbl2 = {}
 	
 	return {
 		getDisplayReactions = function(Key)
-			-- upvalues: t2 (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval)
-			local Entry = t2[Key]
+			-- upvalues: Tbl (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval)
+			local Entry = Tbl[Key]
 			
 			if Entry == nil then
 				local Computed = SignalsModule.createComputed(function(p2)
@@ -52,7 +52,7 @@ return function(p1)
 					
 					return if MessageReactions == nil then t else ApplyPendingReactionModule(MessageReactions, (tonumber(LocalUserIdStore.getCurrentUserId(p2))))
 				end, areReactionListsEqual)
-				t2[Key] = Computed
+				Tbl[Key] = Computed
 				
 				return Computed
 			else
@@ -60,13 +60,13 @@ return function(p1)
 			end
 		end,
 		getReactionCounts = function(Key)
-			-- upvalues: t3 (copy), t2 (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval), GetEmojiSetsStoreModule (upval), DashModule (upval)
-			local Entry = t3[Key]
+			-- upvalues: Tbl1 (copy), Tbl (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval), GetEmojiSetsStoreModule (upval), DashModule (upval)
+			local Entry = Tbl1[Key]
 			
 			if Entry ~= nil then
 				return Entry
 			end
-			local Entry1 = t2[Key]
+			local Entry1 = Tbl[Key]
 			local Entry11 = nil
 			
 			if Entry1 == nil then
@@ -76,7 +76,7 @@ return function(p1)
 					
 					return if MessageReactions == nil then t else ApplyPendingReactionModule(MessageReactions, (tonumber(LocalUserIdStore.getCurrentUserId(p2))))
 				end, areReactionListsEqual)
-				t2[Key] = Computed
+				Tbl[Key] = Computed
 				Entry11 = Computed
 			else
 				Entry11 = Entry1
@@ -97,22 +97,22 @@ return function(p1)
 				end
 				return if Flag then NewCounts else nil
 			end, DashModule.shallowEqual)
-			t3[Key] = Computed
+			Tbl1[Key] = Computed
 			
 			return Computed
 		end,
 		getHasReactions = function(Key)
-			-- upvalues: t4 (copy), t3 (copy), t2 (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval), GetEmojiSetsStoreModule (upval), DashModule (upval)
-			local Entry = t4[Key]
+			-- upvalues: Tbl2 (copy), Tbl1 (copy), Tbl (copy), SignalsModule (upval), p1 (copy), t (upval), LocalUserIdStore (upval), ApplyPendingReactionModule (upval), areReactionListsEqual (upval), GetEmojiSetsStoreModule (upval), DashModule (upval)
+			local Entry = Tbl2[Key]
 			
 			if Entry ~= nil then
 				return Entry
 			end
-			local Entry1 = t3[Key]
+			local Entry1 = Tbl1[Key]
 			local Callback1 = nil
 			
 			if Entry1 == nil then
-				local Entry2 = t2[Key]
+				local Entry2 = Tbl[Key]
 				local Callback = nil
 				
 				if Entry2 == nil then
@@ -122,7 +122,7 @@ return function(p1)
 						
 						return if MessageReactions == nil then t else ApplyPendingReactionModule(MessageReactions, (tonumber(LocalUserIdStore.getCurrentUserId(p2))))
 					end, areReactionListsEqual)
-					t2[Key] = Computed
+					Tbl[Key] = Computed
 					Callback = Computed
 				else
 					Callback = Entry2
@@ -143,7 +143,7 @@ return function(p1)
 					end
 					return if Flag then NewCounts else nil
 				end, DashModule.shallowEqual)
-				t3[Key] = Computed
+				Tbl1[Key] = Computed
 				Callback1 = Computed
 			else
 				Callback1 = Entry1
@@ -152,17 +152,23 @@ return function(p1)
 				-- upvalues: Callback1 (copy)
 				return Callback1(p2) ~= nil
 			end)
-			t4[Key] = Computed
+			Tbl2[Key] = Computed
 			
 			return Computed
 		end,
 		evictMessages = function(List)
-			-- upvalues: t2 (copy), t3 (copy), t4 (copy)
+			-- upvalues: Tbl (copy), Tbl1 (copy), Tbl2 (copy)
 			for _, value in List do
-				t2[value] = nil
-				t3[value] = nil
-				t4[value] = nil
+				Tbl[value] = nil
+				Tbl1[value] = nil
+				Tbl2[value] = nil
 			end
+		end,
+		evictAll = function()
+			-- upvalues: Tbl (copy), Tbl1 (copy), Tbl2 (copy)
+			table.clear(Tbl)
+			table.clear(Tbl1)
+			table.clear(Tbl2)
 		end
 	}
 end

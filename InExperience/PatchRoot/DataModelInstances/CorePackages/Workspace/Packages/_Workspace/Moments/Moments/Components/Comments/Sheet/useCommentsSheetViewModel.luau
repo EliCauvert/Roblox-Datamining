@@ -2,6 +2,7 @@
 local UserInputService = game:GetService("UserInputService")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -13,8 +14,8 @@ local GetCommentCollectionStoreModule = require(Moments.Components.Comments.GetC
 local GetCommentsPanelStateModule = require(Moments.Components.Comments.Panel.getCommentsPanelState)
 local _ = require(Moments.Components.SheetShim)
 local UseCommentCapabilitiesModule = require(Moments.Components.Comments.useCommentCapabilities)
-local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
-local FFlagMomentsCommentsTitleLoadedCountFloorModule = require(Moments.Flags.FFlagMomentsCommentsTitleLoadedCountFloor)
+local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
+local FFlagMomentsCommentsTitleLoadedCountFloor = SharedFlagsModule.FFlagMomentsCommentsTitleLoadedCountFloor
 local _ = require(script.Parent.CommentsSheetView)
 local GetCommentsSheetStoreModule = require(script.Parent.getCommentsSheetStore)
 local GetCommentsVideoLiftModule = require(script.Parent.getCommentsVideoLift)
@@ -22,7 +23,7 @@ local UseSheetContentScrollingFrameModule = require(script.Parent.useSheetConten
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function()
-	-- upvalues: GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), ReactModule (copy), UseCommentCapabilitiesModule (copy), GetCommentCollectionStoreModule (copy), FFlagMomentsCommentsTitleLoadedCountFloorModule (copy), LocalizationModule (copy), LocalizationService (copy), GetCommentsPanelStateModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseSheetContentScrollingFrameModule (copy), UseLocalizationFunction (copy), FoundationModule (copy), GetCommentsVideoLiftModule (copy), UserInputService (copy)
+	-- upvalues: GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), ReactModule (copy), UseCommentCapabilitiesModule (copy), GetCommentCollectionStoreModule (copy), FFlagMomentsCommentsTitleLoadedCountFloor (copy), LocalizationModule (copy), LocalizationService (copy), GetCommentsPanelStateModule (copy), FFlagMomentsCommentsAttachSheetScroller (copy), UseSheetContentScrollingFrameModule (copy), UseLocalizationFunction (copy), FoundationModule (copy), GetCommentsVideoLiftModule (copy), UserInputService (copy)
 	local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(CommentsSheetStoreModule.getIsOpen)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(CommentsSheetStoreModule.getFeedItemId)
@@ -60,7 +61,7 @@ return function()
 	local Largest1 = if UseSignalStateResult3 == nil or UseSignalStateResult3.count == nil then Largest else UseSignalStateResult3.count
 	local IsCountIsCapped = false
 	
-	if FFlagMomentsCommentsTitleLoadedCountFloorModule then
+	if FFlagMomentsCommentsTitleLoadedCountFloor then
 		IsCountIsCapped = UseSignalStateResult3 ~= nil and UseSignalStateResult3.countIsCapped == true
 		
 		if Largest1 ~= nil and Largest ~= nil and Largest1 < Largest then
@@ -74,10 +75,10 @@ return function()
 	local ScrollingFrame = nil
 	local OnScrollingFrameChanged = nil
 	
-	if FFlagMomentsCommentsAttachSheetScrollerModule then
+	if FFlagMomentsCommentsAttachSheetScroller then
 		ScrollingFrame, OnScrollingFrameChanged = UseSheetContentScrollingFrameModule(HasUseSignalStateResult)
 	end
-	local IsCountIsCapped1 = if FFlagMomentsCommentsTitleLoadedCountFloorModule then IsCountIsCapped else UseSignalStateResult3 ~= nil and UseSignalStateResult3.countIsCapped
+	local IsCountIsCapped1 = if FFlagMomentsCommentsTitleLoadedCountFloor then IsCountIsCapped else UseSignalStateResult3 ~= nil and UseSignalStateResult3.countIsCapped
 	local Title = UseLocalizationFunction({
 		title = if Largest1 == nil or Largest1 <= 0 or AbbreviateCountResult == nil then "Feature.Moments.Title.Comments" else {
 			if IsCountIsCapped1 then "Feature.Moments.Title.CommentsWithCappedCount" else "Feature.Moments.Title.CommentsWithCount",

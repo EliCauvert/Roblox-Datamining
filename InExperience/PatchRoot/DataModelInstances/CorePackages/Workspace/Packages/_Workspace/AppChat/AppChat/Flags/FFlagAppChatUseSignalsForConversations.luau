@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("AppChatUseSignalsForConversations5", false)

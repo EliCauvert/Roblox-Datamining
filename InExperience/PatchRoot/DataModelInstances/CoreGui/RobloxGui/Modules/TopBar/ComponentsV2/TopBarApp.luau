@@ -57,7 +57,14 @@ local MenuIconContextModule = require(Components.MenuIconContext)
 local MenuNavigationToggleDialogModule = require(Presentation.GamepadMenu.MenuNavigationToggleDialog)
 local TraversalBackButtonModule = require(Components.TraversalBackButton)
 local PlaytestModeTooltipModule = require(Presentation.PlaytestModeTooltip)
-local VRBottomUnibarModule = if IsInExperienceUIVREnabled then require(Components.VRBottomUnibar) else require(Parent1.VR.VRBottomBar.VRBottomBar)
+local FFlagTopBarLoadVRBottomBarWhenVREnabledModule = require(Parent1.Flags.FFlagTopBarLoadVRBottomBarWhenVREnabled)
+local VRBottomUnibarModule = if FFlagTopBarLoadVRBottomBarWhenVREnabledModule then nil elseif IsInExperienceUIVREnabled then require(Components.VRBottomUnibar) else require(Parent1.VR.VRBottomBar.VRBottomBar)
+
+local function _()
+	-- upvalues: IsInExperienceUIVREnabled (copy), Components (copy), Parent1 (copy)
+	return if IsInExperienceUIVREnabled then require(Components.VRBottomUnibar) else require(Parent1.VR.VRBottomBar.VRBottomBar)
+end
+
 local BuildExperienceModule = require(CorePackages.Workspace.Packages.BuildExperience)
 local BuildModeLaunchModule = require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
 local BuildPillMenuPortalHost = BuildExperienceModule.BuildPillMenuPortalHost
@@ -72,7 +79,7 @@ local ServiceModule = if FFlagEnableInExperienceShop1 then require(Chrome.Servic
 local ConstantsModule1 = if FFlagEnableInExperienceShop1 then require(Chrome.ChromeShared.Unibar.Constants) else nil
 local CommonIconModule = if FFlagEnableInExperienceShop1 then require(Chrome.Integrations.CommonIcon) else nil
 local UseMappedSignal = if FFlagEnableInExperienceShop1 then require(CorePackages.Workspace.Packages.Chrome).Hooks.useMappedSignal else nil
-local NewResult = if FFlagEnableInExperienceShop1 and (ServiceModule and ConstantsModule1) then require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal.new(ServiceModule:onIntegrationStatusChanged(), function()
+local NewResult = if FFlagEnableInExperienceShop1 and ServiceModule and ConstantsModule1 then require(Chrome.ChromeShared.Service.ChromeUtils).MappedSignal.new(ServiceModule:onIntegrationStatusChanged(), function()
 	-- upvalues: ServiceModule (copy), ConstantsModule1 (copy)
 	return ServiceModule:isWindowOpen(ConstantsModule1.IN_EXPERIENCE_SHOP_ID)
 end) else nil
@@ -116,7 +123,7 @@ local function handleShopGlobalIconActivated()
 	end
 end
 
-local function _(): boolean
+local _ = function(): boolean
 	-- upvalues: BuildModeLaunchModule (copy), VRService (copy)
 	return BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled
 end
@@ -132,7 +139,7 @@ local function getIsConfirmationOpen(p1)
 end
 
 return function(_)
-	-- upvalues: UniversalAppPolicyModule (copy), SignalsReactModule (copy), CoreGuiCommonModule (copy), DisplayModule (copy), FFlagEnableInExperienceShop1 (copy), FFlagTopBarShopIconV2Module (copy), getShopGlobalIconEnabled (copy), getShopGlobalStatusIndicatorEnabled (copy), handleShopGlobalIconActivated (copy), ReactModule (copy), InExperienceShopModule (copy), UseMappedSignal (copy), NewResult (copy), IsSpatialFunction (copy), FFlagExperienceAgeRatingBadge (copy), ExperienceAgeRatingPolicyModule (copy), GamepadConnectorModule (copy), VRService (copy), ConstantsModule (copy), FFlagShowSwitchServerButton1 (copy), getShouldEnableSwitchServer (copy), getIsConfirmationOpen (copy), GetSwitchServerStoreFunction (copy), View (copy), FFlagExperienceAgeRatingBadge (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), MenuIconContextModule (copy), UnibarModule (copy), ShopIconModule (ref), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), CommonIconModule (copy), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagAddMenuNavigationToggleDialog (copy), MenuNavigationToggleDialogModule (copy), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), SwitchServerConfirmation (copy), JoinVoiceBinderModule (copy), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), ExperienceAgeRatingBadgeModule (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), BuildPillMenuPortalHost (copy), HealthBar (copy), FFlagEnableFreeTrialTopBarChip (copy), FreeTrialChipHostModule (copy), VoiceStateContextModule (copy), VRBottomUnibarModule (copy), Default (copy), IsInExperienceUIVREnabled (copy)
+	-- upvalues: UniversalAppPolicyModule (copy), SignalsReactModule (copy), CoreGuiCommonModule (copy), DisplayModule (copy), FFlagEnableInExperienceShop1 (copy), FFlagTopBarShopIconV2Module (copy), getShopGlobalIconEnabled (copy), getShopGlobalStatusIndicatorEnabled (copy), handleShopGlobalIconActivated (copy), ReactModule (copy), InExperienceShopModule (copy), UseMappedSignal (copy), NewResult (copy), IsSpatialFunction (copy), FFlagExperienceAgeRatingBadge (copy), ExperienceAgeRatingPolicyModule (copy), GamepadConnectorModule (copy), VRService (copy), ConstantsModule (copy), FFlagShowSwitchServerButton1 (copy), getShouldEnableSwitchServer (copy), getIsConfirmationOpen (copy), GetSwitchServerStoreFunction (copy), View (copy), FFlagExperienceAgeRatingBadge (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), MenuIconContextModule (copy), UnibarModule (copy), ShopIconModule (ref), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), CommonIconModule (copy), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagAddMenuNavigationToggleDialog (copy), MenuNavigationToggleDialogModule (copy), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), SwitchServerConfirmation (copy), JoinVoiceBinderModule (copy), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), ExperienceAgeRatingBadgeModule (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), BuildPillMenuPortalHost (copy), HealthBar (copy), FFlagEnableFreeTrialTopBarChip (copy), FreeTrialChipHostModule (copy), VoiceStateContextModule (copy), FFlagTopBarLoadVRBottomBarWhenVREnabledModule (copy), IsInExperienceUIVREnabled (copy), Components (copy), Parent1 (copy), VRBottomUnibarModule (copy), Default (copy)
 	local UseAppPolicyResult = UniversalAppPolicyModule.useAppPolicy(function(p1)
 		return p1.getShowGameAgeRating()
 	end)
@@ -316,8 +323,8 @@ return function(_)
 		}),
 		VRBottomBar = if VRService.VREnabled then ReactModule.createElement(VoiceStateContextModule.Provider, {}, {
 			VRBottomBar = VoiceStateContextModule.withVoiceState(function(p1)
-				-- upvalues: ReactModule (upval), VRBottomUnibarModule (upval), Default (upval), IsInExperienceUIVREnabled (upval), UseAppPolicyResult (copy)
-				return ReactModule.createElement(VRBottomUnibarModule, {
+				-- upvalues: ReactModule (upval), FFlagTopBarLoadVRBottomBarWhenVREnabledModule (upval), IsInExperienceUIVREnabled (upval), Components (upval), Parent1 (upval), VRBottomUnibarModule (upval), Default (upval), UseAppPolicyResult (copy)
+				return ReactModule.createElement(if FFlagTopBarLoadVRBottomBarWhenVREnabledModule then if IsInExperienceUIVREnabled then require(Components.VRBottomUnibar) else require(Parent1.VR.VRBottomBar.VRBottomBar) else VRBottomUnibarModule, {
 					voiceChatServiceManager = Default,
 					voiceEnabled = p1.voiceEnabled,
 					voiceState = p1.voiceState,

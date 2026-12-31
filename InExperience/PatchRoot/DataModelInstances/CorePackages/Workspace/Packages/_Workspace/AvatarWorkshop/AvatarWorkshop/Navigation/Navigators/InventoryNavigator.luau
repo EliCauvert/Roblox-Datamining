@@ -1,18 +1,33 @@
 ﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local FFlagAvatarWorkshopBuildPageModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopBuildPage)
+local TabsNavigatorViewModule = require(AvatarWorkshop.Navigation.NavigatorViews.TabsNavigatorView)
 local SlotsNavigatorViewModule = require(AvatarWorkshop.Navigation.NavigatorViews.SlotsNavigatorView)
 local InventoryGridContainerModule = require(AvatarWorkshop.Components.Inventory.InventoryGrid.InventoryGridContainer)
+local EmotesPageContainerModule = require(AvatarWorkshop.Components.Emotes.EmotesPageContainer)
 local CreateInventoryPageRouteModule = require(script.Parent.createInventoryPageRoute)
 local CreatePageGroupRouteModule = require(script.Parent.createPageGroupRoute)
+local SkinColorChipsNavigatorModule = require(script.Parent.SkinColorChipsNavigator)
+local BodyShapePageModule = require(AvatarWorkshop.Components.BodyShape.BodyShapePage)
 local Inventory = require(AvatarWorkshop.Navigation.Screens).Inventory
 
-return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Navigation.NavigatorViews.TabsNavigatorView), {
+return require(script.Parent.createPagesNavigator)(TabsNavigatorViewModule, {
 	CreateInventoryPageRouteModule(Inventory.Avatars, InventoryGridContainerModule),
-	CreatePageGroupRouteModule(Inventory.Body.Root, SlotsNavigatorViewModule, {
+	CreatePageGroupRouteModule(Inventory.Body.Root, SlotsNavigatorViewModule, if FFlagAvatarWorkshopBuildPageModule then {
 		CreateInventoryPageRouteModule(Inventory.Body.FullBody, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Body.Head, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Body.Hair, InventoryGridContainerModule),
 		{
-			[Inventory.Body.Skin] = { screen = require(script.Parent.SkinColorChipsNavigator) }
+			[Inventory.Body.Build] = { screen = BodyShapePageModule }
+		},
+		{
+			[Inventory.Body.Skin] = { screen = SkinColorChipsNavigatorModule }
+		}
+	} else {
+		CreateInventoryPageRouteModule(Inventory.Body.FullBody, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Body.Head, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Body.Hair, InventoryGridContainerModule),
+		{
+			[Inventory.Body.Skin] = { screen = SkinColorChipsNavigatorModule }
 		}
 	}),
 	CreatePageGroupRouteModule(Inventory.Clothing.Root, SlotsNavigatorViewModule, {
@@ -44,7 +59,7 @@ return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Naviga
 		CreateInventoryPageRouteModule(Inventory.Animations.Climb, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Animations.Swim, InventoryGridContainerModule)
 	}),
-	CreateInventoryPageRouteModule(Inventory.Emotes, (require(AvatarWorkshop.Components.Emotes.EmotesPageContainer))),
+	CreateInventoryPageRouteModule(Inventory.Emotes, EmotesPageContainerModule),
 	CreatePageGroupRouteModule(Inventory.Makeup.Root, SlotsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Makeup.Looks, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Makeup.Eyes, InventoryGridContainerModule),

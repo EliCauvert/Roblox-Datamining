@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
@@ -8,10 +9,10 @@ local MusicThumbnailIcon = MomentsCommonModule.Components.MusicThumbnailIcon
 local MusicThumbnailIconSize = MomentsCommonModule.Enums.MusicThumbnailIconSize
 local UseMusicInfoModule = require(Moments.Hooks.useMusicInfo)
 local MusicModalModule = require(Moments.Components.MusicModal)
-local FFlagMomentsActionRailSpacingModule = require(Moments.Flags.FFlagMomentsActionRailSpacing)
+local FFlagMomentsActionRailSpacing = SharedFlagsModule.FFlagMomentsActionRailSpacing
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), UseMusicInfoModule (copy), View (copy), FFlagMomentsActionRailSpacingModule (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), MusicModalModule (copy)
+	-- upvalues: ReactModule (copy), UseMusicInfoModule (copy), View (copy), FFlagMomentsActionRailSpacing (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), MusicModalModule (copy)
 	local Moment = Frame.moment
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseMusicInfoModuleResult = UseMusicInfoModule((ReactModule.useMemo(function()
@@ -49,7 +50,7 @@ return ReactModule.memo(function(Frame)
 			Inner = ReactModule.createElement(View, {
 				isDisabled = Frame.isDisabled,
 				onActivated = UseResult,
-				tag = if FFlagMomentsActionRailSpacingModule then "align-x-center align-y-center size-1000-1000 radius-medium" else "align-x-center align-y-center size-1200-1200 radius-medium"
+				tag = if FFlagMomentsActionRailSpacing then "align-x-center align-y-center size-1000-1000 radius-medium" else "align-x-center align-y-center size-1200-1200 radius-medium"
 			}, {
 				MusicThumbnail = ReactModule.createElement(MusicThumbnailIcon, {
 					assetId = UseMusicInfoModuleResult.AssetId,

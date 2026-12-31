@@ -15,6 +15,7 @@ local SelectableTextElement = InlineLayoutModule.Components.InlineLayoutElements
 local LinkElement = InlineLayoutModule.Components.InlineLayoutElements.LinkElement
 local ImageElement = InlineLayoutModule.Components.InlineLayoutElements.ImageElement
 local HardBreakElement = InlineLayoutModule.Components.InlineLayoutElements.HardBreakElement
+local InteractionsModule = require(Utils.interactions)
 local MergeContextsModule = require(Utils.mergeContexts)
 local ProcessSoftBreaksModule = require(Utils.processSoftBreaks)
 local ShouldUseTopPaddingModule = require(Utils.shouldUseTopPadding)
@@ -37,11 +38,11 @@ local _UDim2 = UDim2.fromOffset(16, 16)
 local Code = Enum.Font.Code
 local _Font = Font.new("rbxasset://fonts/families/BuilderMono.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
 
-local function v34(p1)
+local function v35(p1)
 	print(`[Default link callback]: URL [{p1}] is clicked`)
 end
 
-local MarkdownRendererModule = { renderers = {} }
+local config = { renderers = {} }
 
 local function _(p1, p2)
 	local FontFace = p1.fontFace or p1.font
@@ -50,11 +51,11 @@ local function _(p1, p2)
 end
 
 local function render(JoinResult, JoinDeepResult)
-	-- upvalues: FFlagMarkdownTables (copy), MarkdownRendererModule (copy), GetNodeTypeConfigModule (copy), IsInlineElementFunction (copy)
+	-- upvalues: FFlagMarkdownTables (copy), config (copy), GetNodeTypeConfigModule (copy), IsInlineElementFunction (copy)
 	if not JoinResult then
 		return nil
 	end
-	local Renderer = (if FFlagMarkdownTables and JoinDeepResult.renderers then JoinDeepResult.renderers else MarkdownRendererModule.renderers)[JoinResult.name]
+	local Renderer = (if FFlagMarkdownTables and JoinDeepResult.renderers then JoinDeepResult.renderers else config.renderers)[JoinResult.name]
 	
 	if not Renderer then
 		warn(`No renderer found for node: {JoinResult.name}`)
@@ -177,7 +178,7 @@ local function renderHardBreak(_, p3)
 	return if p3.recycledInlineLayout then p3.recycledInlineLayout.HardBreak else HardBreakElement
 end
 
-MarkdownRendererModule.defaultRenderers = {
+config.defaultRenderers = {
 	ROOT = function(p3, p4)
 		-- upvalues: ReactModule (copy), View (copy)
 		return ReactModule.createElement(View, {
@@ -351,19 +352,27 @@ MarkdownRendererModule.defaultRenderers = {
 	end,
 	TEXT = renderText,
 	LINK = function(p3, p4)
-		-- upvalues: MergeContextsModule (copy), RecycledElementsModule (copy), DashModule (copy), IsInlineElementFunction (copy), HardBreakElement (copy), LinkElement (copy)
+		-- upvalues: MergeContextsModule (copy), InteractionsModule (copy), RecycledElementsModule (copy), DashModule (copy), IsInlineElementFunction (copy), HardBreakElement (copy), LinkElement (copy)
 		local Url = p3.attributes and p3.attributes.url or (p3.url or "")
 		local ProcessChildrenResult = p4.processChildren(p3, MergeContextsModule(p4, { textStyles = { color = p4.linkStyles.linkColor } }))
+		local OnActivated = InteractionsModule.spanProps(p4, p3, { url = Url }).onActivated
 		
-		local function onActivated()
-			-- upvalues: p4 (copy), Url (copy)
-			p4.linkCallback(Url)
-		end
-		
-		return if p4.recycledInlineLayout then RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, onActivated) else LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
+		return if p4.recycledInlineLayout then RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, OnActivated) else LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
 			-- upvalues: IsInlineElementFunction (upval), HardBreakElement (upval)
 			return IsInlineElementFunction(HardBreakElement1) and HardBreakElement1 ~= HardBreakElement
-		end), { onActivated = onActivated })
+		end), { onActivated = OnActivated })
+	end,
+	MENTION = function(p3, p4)
+		-- upvalues: MergeContextsModule (copy), InteractionsModule (copy), RecycledElementsModule (copy), DashModule (copy), IsInlineElementFunction (copy), HardBreakElement (copy), LinkElement (copy)
+		local ProcessChildrenResult = p4.processChildren(p3, MergeContextsModule(p4, { textStyles = { color = p4.linkStyles.linkColor } }))
+		local Attributes = p3.attributes or {}
+		local UserId = Attributes.userId
+		local OnActivated = if UserId == nil then nil else InteractionsModule.spanProps(p4, p3, { userId = tostring(UserId), name = Attributes.name }).onActivated
+		
+		return if OnActivated == nil then ProcessChildrenResult elseif p4.recycledInlineLayout then RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, OnActivated) else LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
+			-- upvalues: IsInlineElementFunction (upval), HardBreakElement (upval)
+			return IsInlineElementFunction(HardBreakElement1) and HardBreakElement1 ~= HardBreakElement
+		end), { onActivated = OnActivated })
 	end,
 	LIST = function(p3, p4)
 		-- upvalues: ReactModule (copy), View (copy), render (copy), DashModule (copy), BulletList (copy), Flags (copy), BuilderSans (copy), ShouldUseTopPaddingModule (copy)
@@ -493,19 +502,19 @@ MarkdownRendererModule.defaultRenderers = {
 }
 
 if Flags.FFlagMarkdownTables then
-	MarkdownRendererModule.defaultRenderers.TABLE = MarkdownTableModule.renderTable
-	MarkdownRendererModule.defaultRenderers.TABLE_ROW = MarkdownTableModule.renderTableRow
-	MarkdownRendererModule.defaultRenderers.TABLE_HEADER = MarkdownTableModule.renderTableRow
-	MarkdownRendererModule.defaultRenderers.TABLE_CELL = MarkdownTableModule.renderTableCell
+	config.defaultRenderers.TABLE = MarkdownTableModule.renderTable
+	config.defaultRenderers.TABLE_ROW = MarkdownTableModule.renderTableRow
+	config.defaultRenderers.TABLE_HEADER = MarkdownTableModule.renderTableRow
+	config.defaultRenderers.TABLE_CELL = MarkdownTableModule.renderTableCell
 end
 if Flags.FFlagMarkdownTagFallbacks then
-	MarkdownRendererModule.defaultRenderers.ACTION = renderText
+	config.defaultRenderers.ACTION = renderText
 end
-function MarkdownRendererModule.render(p5, p6)
-	-- upvalues: MarkdownRendererModule (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), _UDim2 (copy), v34 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
-	MarkdownRendererModule.renderers = p6.userRenderers
+function config.render(p5, p6)
+	-- upvalues: config (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), InteractionsModule (copy), v35 (copy), _UDim2 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
+	config.renderers = p6.userRenderers
 	local Copy = table.clone(p6.markdownRendererProps or {})
-	local config = nil
+	local config1 = nil
 	
 	if Flags.FFlagMarkdownAssistantParity then
 		Copy.textStyles = NormalizeStyleFontFunction(Copy.textStyles)
@@ -517,7 +526,7 @@ function MarkdownRendererModule.render(p5, p6)
 		local BodyMedium = p6.tokens.Typography.BodyMedium
 		local FontFace = NormalizeStyleFontFunction({ font = BodyMedium.Font }).fontFace
 		local FontSize: number = BodyMedium.FontSize
-		config = {
+		config1 = {
 			textStyles = { textSize = FontSize, fontFace = FontFace },
 			codeStyles = {
 				lineHeight = 1.111,
@@ -534,7 +543,7 @@ function MarkdownRendererModule.render(p5, p6)
 			}
 		}
 	else
-		config = {
+		config1 = {
 			textStyles = { textSize = 18, font = BuilderSans },
 			codeStyles = { textSize = 18, lineHeight = 1.111, font = Code },
 			headerStyles = {
@@ -545,16 +554,18 @@ function MarkdownRendererModule.render(p5, p6)
 			}
 		}
 	end
+	local ResolveResult, ResolveResult2 = InteractionsModule.resolve(p6.interactions, p6.linkCallback, v35)
 	local JoinDeepResult = DashModule.joinDeep({
 		isInline = false,
-		textStyles = config.textStyles,
-		codeStyles = config.codeStyles,
-		headerStyles = config.headerStyles,
+		textStyles = config1.textStyles,
+		codeStyles = config1.codeStyles,
+		headerStyles = config1.headerStyles,
 		imageStyles = { size = _UDim2 },
 		linkStyles = {
 			linkColor = `#{p6.tokens.Color.Content.Link.Color3:ToHex()}`
 		},
-		linkCallback = p6.linkCallback or v34,
+		linkCallback = ResolveResult2,
+		interactions = ResolveResult,
 		colorScheme = p6.colorScheme,
 		processChildren = processChildren,
 		recycledInlineLayout = p6.recycledInlineLayout
@@ -568,4 +579,4 @@ function MarkdownRendererModule.render(p5, p6)
 	return (render(p5, JoinDeepResult))
 end
 
-return MarkdownRendererModule
+return config

@@ -4,6 +4,8 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local Visibility = FoundationModule.Enums.Visibility
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
+local UseIsSelectionWithinModule = require(AvatarWorkshop.Hooks.useIsSelectionWithin)
 local ItemSlotCardModule = require(AvatarWorkshop.Components.ItemSlots.ItemSlotCard)
 local GetSlotsHiddenOnScrollModule = require(AvatarWorkshop.Utils.getSlotsHiddenOnScroll)
 local ItemSlotsLayoutContextModule = require(script.Parent.ItemSlotsLayoutContext)
@@ -11,7 +13,7 @@ local UseSlidingOffsetModule = require(script.Parent.useSlidingOffset)
 local v1 = 0
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), v1 (ref), GetSlotsHiddenOnScrollModule (copy), UseSlidingOffsetModule (copy), ItemSlotCardModule (copy), FoundationModule (copy), ItemSlotsLayoutContextModule (copy), Visibility (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), v1 (ref), GetSlotsHiddenOnScrollModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), UseIsSelectionWithinModule (copy), UseSlidingOffsetModule (copy), ItemSlotCardModule (copy), FoundationModule (copy), ItemSlotsLayoutContextModule (copy), Visibility (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(v1)
@@ -28,11 +30,26 @@ return function(p1)
 			return
 		end
 	end, {})
+	local UseRefResult2 = if FFlagAvatarWorkshopGamepadSupportModule then ReactModule.useRef(nil) else nil
+	local Current = false
+	local UseRefResult3 = if FFlagAvatarWorkshopGamepadSupportModule then ReactModule.useRef(false) else nil
+	
+	if FFlagAvatarWorkshopGamepadSupportModule then
+		Current = UseIsSelectionWithinModule(UseRefResult2)
+		UseRefResult3.current = Current
+	end
 	local UseResult1 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: GetSlotsHiddenOnScrollModule (upval), UseRefResult1 (copy), UseStateResult (copy), UseStateResult2_1 (copy)
-		local NextState = GetSlotsHiddenOnScrollModule.getNextState(UseRefResult1.current, ScrollFrame.CanvasPosition.Y, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y, UseStateResult)
-		UseRefResult1.current = NextState
-		UseStateResult2_1(NextState.isHidden)
+		-- upvalues: FFlagAvatarWorkshopGamepadSupportModule (upval), UseRefResult3 (copy), UseRefResult1 (copy), GetSlotsHiddenOnScrollModule (upval), UseStateResult2_1 (copy), UseStateResult (copy)
+		if FFlagAvatarWorkshopGamepadSupportModule and UseRefResult3.current then
+			UseRefResult1.current = GetSlotsHiddenOnScrollModule.getInitialState()
+			UseStateResult2_1(false)
+			
+			return
+		else
+			local NextState = GetSlotsHiddenOnScrollModule.getNextState(UseRefResult1.current, ScrollFrame.CanvasPosition.Y, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y, UseStateResult)
+			UseRefResult1.current = NextState
+			UseStateResult2_1(NextState.isHidden)
+		end
 	end, { UseStateResult })
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult1 (copy), GetSlotsHiddenOnScrollModule (upval), UseStateResult2_1 (copy)
@@ -43,16 +60,17 @@ return function(p1)
 		-- upvalues: UseResult2 (copy)
 		UseResult2()
 	end, { p1.contentKey, UseResult2 })
-	UseSlidingOffsetModule(UseRefResult, if UseStateResult1 then -UseStateResult else 0, UseStateResult1)
+	local NoCurrent = if FFlagAvatarWorkshopGamepadSupportModule then UseStateResult1 and not Current else UseStateResult1
+	UseSlidingOffsetModule(UseRefResult, if NoCurrent then -UseStateResult else 0, NoCurrent)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseResult1 (copy), UseResult2 (copy)
+		-- upvalues: UseStateResult (copy), NoCurrent (ref), UseResult1 (copy), UseResult2 (copy)
 		return {
 			contentInsetTop = UseStateResult,
-			isRowHidden = UseStateResult1,
+			isRowHidden = NoCurrent,
 			onContentScrolled = UseResult1,
 			showRow = UseResult2
 		}
-	end, { UseStateResult, UseStateResult1, UseResult1, UseResult2 })
+	end, { UseStateResult, NoCurrent, UseResult1, UseResult2 })
 	local config = {
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, UseTokensResult.Padding.Medium),
@@ -73,7 +91,10 @@ return function(p1)
 			LayoutOrder = LayoutOrder
 		})
 	end
-	return ReactModule.createElement(FoundationModule.View, { tag = "size-full clip" }, {
+	return ReactModule.createElement(FoundationModule.View, {
+		tag = "size-full clip",
+		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseRefResult2 else nil
+	}, {
 		ContentContainer = ReactModule.createElement(FoundationModule.View, { tag = "size-full", ZIndex = 1 }, {
 			Provider = ReactModule.createElement(ItemSlotsLayoutContextModule.Provider, { value = UseMemoResult }, p1.children)
 		}),

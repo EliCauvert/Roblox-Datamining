@@ -22,7 +22,6 @@ local GetFFlagEnableReferredPlayerJoinRemoteEventFunction = require(Parent.Share
 local GetFFlagEnableReferredPlayerJoinRemoteEventForAllFunction = require(Parent.SharedFlags).GetFFlagEnableReferredPlayerJoinRemoteEventForAll
 local GetFIntMaxReferredPlayerJoinToastsFunction = require(Parent.SharedFlags).GetFIntMaxReferredPlayerJoinToasts
 local FFlagEnablePartyNudgeAfterJoin = require(Parent.SharedFlags).FFlagEnablePartyNudgeAfterJoin
-local FFlagShowFriendJoinedYouToastForNonReferredJoins = require(Parent.SharedFlags).FFlagShowFriendJoinedYouToastForNonReferredJoins
 local SocialContextToastDelay = game:DefineFastInt("SocialContextToastDelay", 10)
 local Callback = if GetFFlagEnableReferredPlayerJoinRemoteEventFunction() then function(): boolean
 	-- upvalues: GetFFlagEnableReferredPlayerJoinRemoteEventForAllFunction (copy)
@@ -232,7 +231,7 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 end
 
 function SocialContextToastDispatcher(p1)
-	-- upvalues: ReactModule (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (copy), UseDispatchFunction (copy), DEPRECATEDFriendsGetFriendStatusesFunction (copy), handleFollowedPlayerDisconnected (copy), showYouJoinedFriendsToast (copy), SocialContextToastDiagKeysModule (copy), SocialContextToastEventsModule (copy), ToastTypesModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), getNames (copy), SetToastContentModule (copy), FFlagEnablePartyNudgeAfterJoin (copy), UseOneToOnePartyNudgeStartPartyRejectedFunction (copy), GetFIntMaxReferredPlayerJoinToastsFunction (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), SocialContextToastDelay (copy), Callback (ref)
+	-- upvalues: ReactModule (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (copy), UseDispatchFunction (copy), DEPRECATEDFriendsGetFriendStatusesFunction (copy), handleFollowedPlayerDisconnected (copy), showYouJoinedFriendsToast (copy), SocialContextToastDiagKeysModule (copy), SocialContextToastEventsModule (copy), ToastTypesModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), getNames (copy), SetToastContentModule (copy), FFlagEnablePartyNudgeAfterJoin (copy), UseOneToOnePartyNudgeStartPartyRejectedFunction (copy), GetFIntMaxReferredPlayerJoinToastsFunction (copy), SocialContextToastDelay (copy), Callback (ref)
 	local Services = p1.services
 	local Analytics = Services.analytics
 	local PlayersService = Services.playersService
@@ -331,11 +330,9 @@ function SocialContextToastDispatcher(p1)
 			
 			return
 		end
-	end, {
-		if FFlagShowFriendJoinedYouToastForNonReferredJoins then UseDispatchResult else nil
-	}) else nil
+	end, { UseDispatchResult }) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnablePartyNudgeAfterJoin (upval), Services (copy), UseRefResult1 (copy), SocialContextToastDelay (upval), Ref (copy), PlayersService (copy), showToastOnJoin (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (upval), UseRefResult (copy), onPlayerAdded (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (upval), Callback (upval), UseRefResult2 (copy), UseResult (ref)
+		-- upvalues: FFlagEnablePartyNudgeAfterJoin (upval), Services (copy), UseRefResult1 (copy), SocialContextToastDelay (upval), Ref (copy), PlayersService (copy), showToastOnJoin (copy), UseRefResult (copy), onPlayerAdded (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (upval), Callback (upval), UseRefResult2 (copy), UseResult (ref)
 		local Flag = true
 		
 		if FFlagEnablePartyNudgeAfterJoin and Services.showPlayerJoinedFriendsToastRemoteEvent then
@@ -346,17 +343,13 @@ function SocialContextToastDispatcher(p1)
 			end)
 		end
 		task.delay(SocialContextToastDelay, function()
-			-- upvalues: Ref (upval), PlayersService (upval), Flag (ref), showToastOnJoin (upval), FFlagEnablePartyNudgeAfterJoin (upval), FFlagShowFriendJoinedYouToastForNonReferredJoins (upval), Services (upval), UseRefResult (upval), onPlayerAdded (upval), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (upval), Callback (upval), UseRefResult2 (upval), UseResult (upval)
+			-- upvalues: Ref (upval), PlayersService (upval), Flag (ref), showToastOnJoin (upval), Services (upval), UseRefResult (upval), onPlayerAdded (upval), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (upval), Callback (upval), UseRefResult2 (upval), UseResult (upval)
 			if not Ref.current then
 				if #PlayersService:GetPlayers() > 0 and Flag then
 					showToastOnJoin()
 				end
-				if FFlagEnablePartyNudgeAfterJoin or FFlagShowFriendJoinedYouToastForNonReferredJoins then
-					if Services.showFriendJoinedPlayerToastRemoteEvent then
-						UseRefResult.current = Services.showFriendJoinedPlayerToastRemoteEvent.OnClientEvent:Connect(onPlayerAdded)
-					end
-				else
-					UseRefResult.current = PlayersService.PlayerAdded:Connect(onPlayerAdded)
+				if Services.showFriendJoinedPlayerToastRemoteEvent then
+					UseRefResult.current = Services.showFriendJoinedPlayerToastRemoteEvent.OnClientEvent:Connect(onPlayerAdded)
 				end
 				if GetFFlagEnableReferredPlayerJoinRemoteEventFunction() and Services.referredPlayerJoinRemoteEvent and Callback() then
 					UseRefResult2.current = Services.referredPlayerJoinRemoteEvent.OnClientEvent:Connect(UseResult)

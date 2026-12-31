@@ -7,10 +7,12 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local FullscreenPageWithSafeArea = require(Parent.AppBlox).FullscreenPageWithSafeArea
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local SwitchActions = require(Parent.RoactNavigation).SwitchActions
 local DisplayModule = require(Parent.Display)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local FFlagSocialTabsPageDockedPanelSafeArea = require(Parent.SharedFlags).FFlagSocialTabsPageDockedPanelSafeArea
 local FFlagSocialTabsPageSplitPaneLayout = require(Parent.SharedFlags).FFlagSocialTabsPageSplitPaneLayout
+local FFlagSocialTabsPageScopedTabSwitchModule = require(SocialTabsPage.Flags.FFlagSocialTabsPageScopedTabSwitch)
 local SocialTabsHeaderModule = require(SocialTabsPage.Components.SocialTabsHeader)
 local SocialTabBarModule = require(SocialTabsPage.Components.SocialTabBar)
 local SocialTabsContextModule = require(SocialTabsPage.Contexts.SocialTabsContext)
@@ -18,7 +20,7 @@ local UseLocalizedTabsModule = require(SocialTabsPage.Hooks.useLocalizedTabs)
 local _ = require(SocialTabsPage.Common.Types)
 
 return function(p1)
-	-- upvalues: FFlagSocialTabsPageSplitPaneLayout (copy), ReactModule (copy), UseLocalizedTabsModule (copy), UseTokensFunction (copy), UseNavigationFunction (copy), FFlagSocialTabsPageDockedPanelSafeArea (copy), UseSignalStateFunction (copy), DisplayModule (copy), View (copy), SocialTabsHeaderModule (copy), SocialTabBarModule (copy), StateLayerAffordance (copy), SocialTabsContextModule (copy), FullscreenPageWithSafeArea (copy)
+	-- upvalues: FFlagSocialTabsPageSplitPaneLayout (copy), ReactModule (copy), UseLocalizedTabsModule (copy), UseTokensFunction (copy), UseNavigationFunction (copy), FFlagSocialTabsPageDockedPanelSafeArea (copy), UseSignalStateFunction (copy), DisplayModule (copy), FFlagSocialTabsPageScopedTabSwitchModule (copy), SwitchActions (copy), View (copy), SocialTabsHeaderModule (copy), SocialTabBarModule (copy), StateLayerAffordance (copy), SocialTabsContextModule (copy), FullscreenPageWithSafeArea (copy)
 	local RenderNavigatorFunction = p1.renderNavigator
 	local RenderHeaderFunction = p1.renderHeader
 	local TabConfig = p1.tabConfig
@@ -43,7 +45,7 @@ return function(p1)
 		UseNavigationResult.goBack()
 	end, { UseNavigationResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), InitialTabId (copy), TabConfig (copy), UseNavigationResult (copy)
+		-- upvalues: UseRefResult (copy), InitialTabId (copy), TabConfig (copy), UseNavigationResult (copy), FFlagSocialTabsPageScopedTabSwitchModule (upval), SwitchActions (upval)
 		if UseRefResult.current then return end
 		if not InitialTabId or #TabConfig == 0 then return end
 		local Flag = false
@@ -57,7 +59,14 @@ return function(p1)
 		local InitialTabId1 = if Flag then InitialTabId else TabConfig[1].id
 		
 		if UseNavigationResult.state.routes[UseNavigationResult.state.index].routeName ~= InitialTabId1 then
-			UseNavigationResult.navigate(InitialTabId1)
+			if FFlagSocialTabsPageScopedTabSwitchModule then
+				UseNavigationResult.dispatch(SwitchActions.jumpTo({
+					routeName = InitialTabId1,
+					key = UseNavigationResult.state.key
+				}))
+			else
+				UseNavigationResult.navigate(InitialTabId1)
+			end
 		end
 		UseRefResult.current = true
 	end, { InitialTabId, TabConfig, UseNavigationResult })

@@ -1,15 +1,16 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MomentContextModule = require(script.Parent.Parent.MomentContext)
 local ReactionTruthTableModule = require(script.Parent.reactionTruthTable)
 local SignalActionTypeModule = require(Moments.Enums.SignalActionType)
 local UseFeedOptionalFunction = require(Moments.Components.Feed.FeedContext).useFeedOptional
-local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
-local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
-local ApplyReactionTriggerModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.applyReactionTrigger) else nil
-local ReactionTriggerModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.ReactionTrigger) else nil
+local FFlagMomentsFeedHeartReactions = SharedFlagsModule.FFlagMomentsFeedHeartReactions
+local FFlagMomentsUseSharedReactions = SharedFlagsModule.FFlagMomentsUseSharedReactions
+local ApplyReactionTriggerModule = if FFlagMomentsUseSharedReactions then require(Parent.Reactions.applyReactionTrigger) else nil
+local ReactionTriggerModule = if FFlagMomentsUseSharedReactions then require(Parent.Reactions.ReactionTrigger) else nil
 local GetMomentsCapabilitiesFunction = require(Parent.MomentsCommon).Stores.GetMomentsCapabilities
 local UseReactionEffectsFunction = require(script.Parent.ReactionEffectsContext).useReactionEffects
 local config = {
@@ -17,7 +18,7 @@ local config = {
 }
 
 local function decideWithSharedRules(NormalizeDisplayReactionResult, p1, p2)
-	-- upvalues: ApplyReactionTriggerModule (copy), ReactionTriggerModule (copy), FFlagMomentsFeedHeartReactionsModule (copy), config (copy)
+	-- upvalues: ApplyReactionTriggerModule (copy), ReactionTriggerModule (copy), FFlagMomentsFeedHeartReactions (copy), config (copy)
 	assert(ApplyReactionTriggerModule ~= nil and ReactionTriggerModule ~= nil, "expected the shared Reactions rules")
 	local SelectedReactions = {}
 	
@@ -27,7 +28,7 @@ local function decideWithSharedRules(NormalizeDisplayReactionResult, p1, p2)
 	local ApplyReactionTriggerModuleResult = ApplyReactionTriggerModule({
 		selectedReactions = SelectedReactions,
 		reactionCounts = {}
-	}, if p1 == "tapButton" then ReactionTriggerModule.ButtonTap elseif p1 == "doubleTap" then ReactionTriggerModule.DoubleTap else ReactionTriggerModule.PickerSelect, p2, if FFlagMomentsFeedHeartReactionsModule then config else nil)
+	}, if p1 == "tapButton" then ReactionTriggerModule.ButtonTap elseif p1 == "doubleTap" then ReactionTriggerModule.DoubleTap else ReactionTriggerModule.PickerSelect, p2, if FFlagMomentsFeedHeartReactions then config else nil)
 	
 	return {
 		action = if ApplyReactionTriggerModuleResult.added == nil then if ApplyReactionTriggerModuleResult.removed == nil then "none" else "clear" else "commit",
@@ -37,18 +38,18 @@ local function decideWithSharedRules(NormalizeDisplayReactionResult, p1, p2)
 end
 
 return function()
-	-- upvalues: MomentContextModule (copy), UseReactionEffectsFunction (copy), UseFeedOptionalFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), ReactModule (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), FFlagMomentsUseSharedReactionsModule (copy), decideWithSharedRules (copy), SignalActionTypeModule (copy)
+	-- upvalues: MomentContextModule (copy), UseReactionEffectsFunction (copy), UseFeedOptionalFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), ReactModule (copy), FFlagMomentsFeedHeartReactions (copy), ReactionTruthTableModule (copy), FFlagMomentsUseSharedReactions (copy), decideWithSharedRules (copy), SignalActionTypeModule (copy)
 	local Store = MomentContextModule.useMoment().store
 	local UseReactionEffectsResult = UseReactionEffectsFunction()
 	local UseFeedOptionalResult = UseFeedOptionalFunction()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetMomentsCapabilitiesFunction(false).getCanReactToMoments)
 	
 	return ReactModule.useCallback(function(p1, p2, p3)
-		-- upvalues: UseSignalStateResult (copy), Store (copy), FFlagMomentsFeedHeartReactionsModule (upval), ReactionTruthTableModule (upval), FFlagMomentsUseSharedReactionsModule (upval), decideWithSharedRules (upval), UseFeedOptionalResult (copy), SignalActionTypeModule (upval), UseReactionEffectsResult (copy)
+		-- upvalues: UseSignalStateResult (copy), Store (copy), FFlagMomentsFeedHeartReactions (upval), ReactionTruthTableModule (upval), FFlagMomentsUseSharedReactions (upval), decideWithSharedRules (upval), UseFeedOptionalResult (copy), SignalActionTypeModule (upval), UseReactionEffectsResult (copy)
 		if not UseSignalStateResult then return end
 		local SelectedReaction = Store.getSelectedReaction(false)
-		local NormalizeDisplayReactionResult = if FFlagMomentsFeedHeartReactionsModule then ReactionTruthTableModule.normalizeDisplayReaction(SelectedReaction) else SelectedReaction
-		local DecideWithSharedRulesResult = if FFlagMomentsUseSharedReactionsModule then decideWithSharedRules(NormalizeDisplayReactionResult, p1, p3) else ReactionTruthTableModule.decide(NormalizeDisplayReactionResult, p1, p3)
+		local NormalizeDisplayReactionResult = if FFlagMomentsFeedHeartReactions then ReactionTruthTableModule.normalizeDisplayReaction(SelectedReaction) else SelectedReaction
+		local DecideWithSharedRulesResult = if FFlagMomentsUseSharedReactions then decideWithSharedRules(NormalizeDisplayReactionResult, p1, p3) else ReactionTruthTableModule.decide(NormalizeDisplayReactionResult, p1, p3)
 		
 		if DecideWithSharedRulesResult.action == "commit" and DecideWithSharedRulesResult.reaction ~= nil then
 			Store.commitReaction(DecideWithSharedRulesResult.reaction)

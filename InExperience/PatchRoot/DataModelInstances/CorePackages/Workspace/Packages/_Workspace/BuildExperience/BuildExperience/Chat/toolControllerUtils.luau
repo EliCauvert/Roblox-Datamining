@@ -1,5 +1,7 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local ToolControllerUtils = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.toolControllerUtils else nil
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local PromiseModule = require(Parent.Promise)
 local ChatConstantsModule = require(script.Parent.chatConstants)
@@ -8,6 +10,10 @@ local MonetizationFailureCausesModule = require(BuildExperience.utils.monetizati
 
 return {
 	awaitRequestState = function(Callback, p1)
+		-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), ToolControllerUtils (copy)
+		if FFlagBuildExperienceUseBuildUIModule then
+			return ToolControllerUtils.awaitRequestState(Callback, p1)
+		end
 		while Callback(false).status == "pending" do
 			if p1 <= os.clock() then
 				return Callback(false)
@@ -16,11 +22,15 @@ return {
 		end
 		return Callback(false)
 	end,
-	isConversationGone = function(Gone): boolean
-		-- upvalues: CreatorAgentChatModule (copy)
-		return Gone == CreatorAgentChatModule.ErrorCodes.NotFound or Gone == CreatorAgentChatModule.ErrorCodes.Gone
+	isConversationGone = function(Gone)
+		-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), ToolControllerUtils (copy), CreatorAgentChatModule (copy)
+		return if FFlagBuildExperienceUseBuildUIModule then ToolControllerUtils.isConversationGone(Gone) else Gone == CreatorAgentChatModule.ErrorCodes.NotFound or Gone == CreatorAgentChatModule.ErrorCodes.Gone
 	end,
 	getToolCallOrder = function(p2, ToolCallId)
+		-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), ToolControllerUtils (copy)
+		if FFlagBuildExperienceUseBuildUIModule then
+			return ToolControllerUtils.getToolCallOrder(p2, ToolCallId)
+		end
 		for i, activityItem in p2.activityItems do
 			if activityItem.kind == "tool_call" and activityItem.toolCallId == ToolCallId then
 				return i

@@ -11,12 +11,14 @@ local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local ReactModule = require(CorePackages.Packages.React)
 local Parent = script.Parent.Parent
 local CloseOpenPromptModule = require(Parent.Actions.CloseOpenPrompt)
+local FFlagIECClosePromptOnTimeoutModule = require(Parent.Flags.FFlagIECClosePromptOnTimeout)
 local FFlagUseSignalsForPublishAssetPromptModule = require(Parent.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local GetIECPublishPromptStoreModule = if FFlagUseSignalsForPublishAssetPromptModule then require(Parent.Stores.GetIECPublishPromptStore) else nil
 
 return function(p1)
-	-- upvalues: UseIsGamepadFunction (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), UseDispatchFunction (copy), GetIECPublishPromptStoreModule (copy), CloseOpenPromptModule (copy), ReactModule (copy), Overlay (copy), InteractiveAlert (copy), ButtonType (copy), RobloxTranslatorModule (copy), IconsControlsKeysXboxA (copy)
+	-- upvalues: UseIsGamepadFunction (copy), FFlagIECClosePromptOnTimeoutModule (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), UseDispatchFunction (copy), GetIECPublishPromptStoreModule (copy), CloseOpenPromptModule (copy), ReactModule (copy), Overlay (copy), InteractiveAlert (copy), RobloxTranslatorModule (copy), ButtonType (copy), IconsControlsKeysXboxA (copy)
 	local UseIsGamepadResult = UseIsGamepadFunction()
+	local IsIsTimeout: boolean = FFlagIECClosePromptOnTimeoutModule and p1.isTimeout == true
 	local UseDispatchResult = if FFlagUseSignalsForPublishAssetPromptModule then nil else UseDispatchFunction()
 	
 	return ReactModule.createElement("Frame", {
@@ -31,8 +33,8 @@ return function(p1)
 			Size = UDim2.fromScale(1, 1)
 		}, {
 			InteractiveAlert = ReactModule.createElement(InteractiveAlert, {
-				title = "Something Went Wrong",
-				bodyText = "Your creation could not be created due to an error. A report has been sent to the developer of this experience.",
+				title = if FFlagIECClosePromptOnTimeoutModule then RobloxTranslatorModule:FormatByKey(if IsIsTimeout then "CoreScripts.PublishAssetPrompt.Heading.CreationTimeout" else "CoreScripts.PublishAssetPrompt.Heading.CreationError") else "Something Went Wrong",
+				bodyText = if FFlagIECClosePromptOnTimeoutModule then RobloxTranslatorModule:FormatByKey(if IsIsTimeout then "CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired" else "CoreScripts.PublishAssetPrompt.Description.CreationError") else "Your creation could not be created due to an error. A report has been sent to the developer of this experience.",
 				screenSize = p1.screenSize,
 				buttonStackInfo = {
 					buttons = {

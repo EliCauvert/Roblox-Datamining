@@ -9,45 +9,30 @@ local IconSize = FoundationModule.Enums.IconSize
 local IconName = FoundationModule.Enums.IconName
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local FFlagSupportNewBadgeRobloxPlusModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagSupportNewBadgeRobloxPlus)
 local UseRobloxPlusUpsellBannerNewBadgeInteractionModule = require(RobloxSubscriptionPurchaseApp.Hooks.useRobloxPlusUpsellBannerNewBadgeInteraction)
 local RobloxPlusUpsellBannerCTAModule = require(script.Parent.RobloxPlusUpsellBannerCTA)
-local FFlagRobloxPlusUpsellBannerUseTryItForFreeModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusUpsellBannerUseTryItForFree)
-local BoldBlackbirdUpsellBannerStroke = game:DefineFastFlag("BoldBlackbirdUpsellBannerStroke", false)
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagTTOnboardingSheet)
 local FFlagAXPlusBannerItemDetailsPolish = require(Parent.AvatarExperienceFlags).FFlagAXPlusBannerItemDetailsPolish
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagRobloxPlusUpsellBannerUseTryItForFreeModule (copy), ReactModule (copy), FFlagSupportNewBadgeRobloxPlusModule (copy), UseRobloxPlusUpsellBannerNewBadgeInteractionModule (copy), FFlagAXPlusBannerItemDetailsPolish (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusUpsellBannerCTAModule (copy), BoldBlackbirdUpsellBannerStroke (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseRobloxPlusUpsellBannerNewBadgeInteractionModule (copy), FFlagAXPlusBannerItemDetailsPolish (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusUpsellBannerCTAModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
-		subscribe = "Feature.RobloxSubscription.Action.Subscribe",
 		bannerText = {
 			"Feature.RobloxSubscription.Label.BlackbirdUpsellBanner",
 			discountPercentage = Frame.productInfo.initialDiscountPercentage or 10
-		},
-		getFreeTrialText = if FFlagRobloxPlusUpsellBannerUseTryItForFreeModule then "Feature.RobloxSubscription.Action.TryItForFree" else "Feature.RobloxSubscription.Label.FreeTrialText"
+		}
 	})
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: Frame (copy), UseLocalizationResult (copy)
-		return if Frame.productInfo.isFreeTrial then UseLocalizationResult.getFreeTrialText else UseLocalizationResult.subscribe
-	end, {
-		Frame.productInfo.isFreeTrial,
-		UseLocalizationResult.getFreeTrialText,
-		UseLocalizationResult.subscribe
-	})
-	local Config = if FFlagSupportNewBadgeRobloxPlusModule then if FFlagSupportNewBadgeRobloxPlusModule and FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then {
+	local UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult = UseRobloxPlusUpsellBannerNewBadgeInteractionModule(Frame.onActivated)
+	local Config = if FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then {
 		shouldShowNewBadge = false,
 		onActivated = Frame.onActivated
-	} else UseRobloxPlusUpsellBannerNewBadgeInteractionModule(Frame.onActivated) elseif FFlagSupportNewBadgeRobloxPlusModule and FFlagAXPlusBannerItemDetailsPolish and Frame.hideNewBadge then {
-		shouldShowNewBadge = false,
-		onActivated = Frame.onActivated
-	} else nil
+	} else UseRobloxPlusUpsellBannerNewBadgeInteractionModuleResult
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-medium",
-		onActivated = if FFlagSupportNewBadgeRobloxPlusModule then Config.onActivated else Frame.onActivated,
+		onActivated = Config.onActivated,
 		LayoutOrder = Frame.LayoutOrder
 	}, {
 		ContentContainer = ReactModule.createElement(View, { tag = "row align-y-center gap-small size-full-0 auto-y" }, {
@@ -66,22 +51,15 @@ return function(Frame)
 				Text = if (FFlagLuaAppsEnablePromptVIPServerPurchase or FFlagTTOnboardingSheetModule) and Frame.bannerText then Frame.bannerText else UseLocalizationResult.bannerText
 			})
 		}),
-		SubscribeText = if FFlagSupportNewBadgeRobloxPlusModule then nil else ReactModule.createElement(Text, {
-			tag = "auto-xy text-body-small content-default",
-			RichText = true,
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, 0, 0.5, 0),
-			Text = "<u>" .. UseResult() .. "</u>"
-		}),
-		SubscribeCTA = if FFlagSupportNewBadgeRobloxPlusModule then ReactModule.createElement(RobloxPlusUpsellBannerCTAModule, {
+		SubscribeCTA = ReactModule.createElement(RobloxPlusUpsellBannerCTAModule, {
 			productInfo = Frame.productInfo,
 			shouldShowNewBadge = Config.shouldShowNewBadge,
 			ctaText = if FFlagTTOnboardingSheetModule then Frame.ctaText else nil
-		}) else nil,
+		}),
 		UIStroke = ReactModule.createElement("UIStroke", {
 			Color = UseTokensResult.Color.Stroke.Default.Color3,
 			Transparency = UseTokensResult.Color.Stroke.Default.Transparency,
-			Thickness = if BoldBlackbirdUpsellBannerStroke then UseTokensResult.Stroke.Thick else UseTokensResult.Stroke.Standard
+			Thickness = UseTokensResult.Stroke.Thick
 		}),
 		UICorner = ReactModule.createElement("UICorner", {
 			CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)

@@ -18,6 +18,21 @@ local ResponseIndicator = require(AppChat.SocialLibraries).Components.ResponseIn
 local LeaveGroupDialogModule = require(script.Parent.LeaveGroupDialog)
 local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local UseConversationSelectorModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useConversationSelector) else nil
+
+local function selectLeaveGroupDetails(p1)
+	-- upvalues: GetFFlagIsSquadEnabledFunction (copy)
+	return {
+		conversationTitle = if p1 then p1.title else nil,
+		hasGroupUp = if GetFFlagIsSquadEnabledFunction() and p1 then p1.hasGroupUp else nil
+	}
+end
+
+local function conversationSelectionEquals(p1, p2): boolean
+	return p1.conversationTitle == p2.conversationTitle and p1.hasGroupUp == p2.hasGroupUp
+end
+
 local config = {
 	isRooted = false,
 	titleKey = "Feature.Chat.Heading.LeaveGroup",
@@ -32,7 +47,7 @@ local config = {
 }
 
 function LeaveGroupDialogContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), GetFFlagIsSquadEnabledFunction (copy), RemovedConversationModule (copy), UseLocalizationFunction (copy), ReactModule (copy), LeaveGroupDialogModule (copy), ResponseIndicator (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseConversationSelectorModule (copy), selectLeaveGroupDetails (copy), conversationSelectionEquals (copy), UseSelectorFunction (copy), GetFFlagIsSquadEnabledFunction (copy), RemovedConversationModule (copy), UseLocalizationFunction (copy), ReactModule (copy), LeaveGroupDialogModule (copy), ResponseIndicator (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(true)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(false)
@@ -47,24 +62,37 @@ function LeaveGroupDialogContainer(p1)
 		-- upvalues: UseDispatchResult (copy), AppChatNetworkingModule (upval)
 		return UseDispatchResult(AppChatNetworkingModule.rodux.RemoveUserFromConversation.API(p3, p2))
 	end, { UseDispatchResult })
-	local UseSelectorResult = UseSelectorFunction(function(p2)
-		-- upvalues: JoinResult (copy), GetFFlagIsSquadEnabledFunction (upval)
-		local Conversation = p2.ChatAppReducer.Conversations[JoinResult.conversationId] or { title = nil, hasGroupUp = nil }
-		
-		return {
-			localUserId = p2.LocalUserId,
-			conversationTitle = Conversation.title,
-			hasGroupUp = if GetFFlagIsSquadEnabledFunction() then Conversation.hasGroupUp else nil
+	local config1 = nil
+	
+	if FFlagAppChatUseSignalsForConversationsModule then
+		local UseConversationSelectorModuleResult = UseConversationSelectorModule(JoinResult.conversationId, selectLeaveGroupDetails, conversationSelectionEquals)
+		config1 = {
+			localUserId = UseSelectorFunction(function(p2)
+				return p2.LocalUserId
+			end),
+			conversationTitle = UseConversationSelectorModuleResult.conversationTitle,
+			hasGroupUp = UseConversationSelectorModuleResult.hasGroupUp
 		}
-	end)
+	else
+		config1 = UseSelectorFunction(function(p2)
+			-- upvalues: JoinResult (copy), GetFFlagIsSquadEnabledFunction (upval)
+			local Conversation = p2.ChatAppReducer.Conversations[JoinResult.conversationId] or { title = nil, hasGroupUp = nil }
+			
+			return {
+				localUserId = p2.LocalUserId,
+				conversationTitle = Conversation.title,
+				hasGroupUp = if GetFFlagIsSquadEnabledFunction() then Conversation.hasGroupUp else nil
+			}
+		end)
+	end
 	local UseCallbackResult1 = UseCallbackFunction(function(): boolean
-		-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy), UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval), JoinResult (copy), UseCallbackResult (copy), UseSelectorResult (copy), UseDispatchResult (copy), RemovedConversationModule (upval), UseStateResult2_2 (copy)
+		-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy), UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval), JoinResult (copy), UseCallbackResult (copy), config1 (ref), UseDispatchResult (copy), RemovedConversationModule (upval), UseStateResult2_2 (copy)
 		UseStateResult2_1(true)
 		UseStateResult2(false)
 		UseTelemetryModuleResult.emit(ChatDetailsTelemetryEventsModule.LeaveGroupDialogLeaveClicked, {})
 		
 		if JoinResult.conversationId then
-			UseCallbackResult(UseSelectorResult.localUserId, JoinResult.conversationId):andThen(function()
+			UseCallbackResult(config1.localUserId, JoinResult.conversationId):andThen(function()
 				-- upvalues: JoinResult (upval), UseDispatchResult (upval), RemovedConversationModule (upval)
 				if JoinResult.isRooted then
 					UseDispatchResult(RemovedConversationModule(JoinResult.conversationId))
@@ -80,10 +108,9 @@ function LeaveGroupDialogContainer(p1)
 		end
 		return true
 	end, {
-		UseSelectorResult.localUserId, UseSelectorResult.hasGroupUp,
-		JoinResult.conversationId, JoinResult.isRooted, JoinResult.onModalClose,
-		JoinResult.onLeaveSuccess, UseDispatchResult, UseCallbackResult,
-		UseTelemetryModuleResult
+		config1.localUserId, config1.hasGroupUp, JoinResult.conversationId,
+		JoinResult.isRooted, JoinResult.onModalClose, JoinResult.onLeaveSuccess,
+		UseDispatchResult, UseCallbackResult, UseTelemetryModuleResult
 	})
 	local UseCallbackResult2 = UseCallbackFunction(function(...)
 		-- upvalues: UseTelemetryModuleResult (copy), ChatDetailsTelemetryEventsModule (upval), JoinResult (copy)
@@ -102,13 +129,13 @@ function LeaveGroupDialogContainer(p1)
 		failureTitleText = JoinResult.failureTitleKey,
 		failureBodyText = {
 			JoinResult.failureBodyKey,
-			CONVERSATION_TITLE = UseSelectorResult.conversationTitle
+			CONVERSATION_TITLE = config1.conversationTitle
 		},
 		failureButtonText = JoinResult.failureButtonKey
 	})
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
-		LeaveGroupDialog = UseStateResult and ReactModule.createElement(LeaveGroupDialogModule, CryoModule.Dictionary.join(JoinResult, UseLocalizationResult, UseSelectorResult, {
+		LeaveGroupDialog = UseStateResult and ReactModule.createElement(LeaveGroupDialogModule, CryoModule.Dictionary.join(JoinResult, UseLocalizationResult, config1, {
 			onActivated = UseCallbackResult1,
 			displayFailed = UseStateResult3,
 			onModalClose = UseCallbackResult2

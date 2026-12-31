@@ -1,4 +1,4 @@
-﻿return {
+﻿local config = {
 	Landscape = 1.3333333333333333,
 	Portrait = 0.75,
 	Square = 1,
@@ -13,3 +13,5 @@
 		return 1
 	end
 }
+
+return if require(script.Parent.Parent.Parent.Parent.Flags.FFlagBuildExperienceUseBuildUI) then require(script.Parent.Parent.Parent.Parent.Parent.BuildUI).ChatUI.ChatAttachmentTile.TileAspectRatio else config

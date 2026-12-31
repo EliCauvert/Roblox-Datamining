@@ -1,8 +1,8 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local IsPlacementInExperienceFunction = require(AppChat.Contexts.ChatPlacementContext).isPlacementInExperience
-local FFlagAppChatOnConsoles = require(AppChat.Parent.SharedFlags).FFlagAppChatOnConsoles
-local FFlagAppChatHidePrivacySettingsWithoutWebViewModule = require(AppChat.Flags.FFlagAppChatHidePrivacySettingsWithoutWebView)
+local FFlagAppChatOnConsoles = require(Parent.SharedFlags).FFlagAppChatOnConsoles
 local config = {
 	[EnumScreensModule.AddFriends] = true,
 	[EnumScreensModule.PrivacySettings] = true,
@@ -12,7 +12,7 @@ local config = {
 }
 local config1 = {
 	[EnumScreensModule.Groups] = true,
-	[EnumScreensModule.PrivacySettings] = FFlagAppChatHidePrivacySettingsWithoutWebViewModule
+	[EnumScreensModule.PrivacySettings] = true
 }
 
 return function(p1, p2, Enabled): boolean

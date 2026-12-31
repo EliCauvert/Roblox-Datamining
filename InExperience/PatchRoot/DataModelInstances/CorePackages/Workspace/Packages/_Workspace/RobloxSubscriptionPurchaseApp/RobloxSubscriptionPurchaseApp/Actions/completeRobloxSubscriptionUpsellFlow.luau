@@ -4,11 +4,10 @@ local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Stor
 local PromptStateModule = require(RobloxSubscriptionPurchaseApp.Enums.PromptState)
 local _ = require(RobloxSubscriptionPurchaseApp.Models.GetRobloxSubscriptionProductsModel)
 local FinalizeRobloxSubscriptionUpsellFlowModule = require(RobloxSubscriptionPurchaseApp.Actions.finalizeRobloxSubscriptionUpsellFlow)
-local FFlagFixSignalFinishedOnErrorModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagFixSignalFinishedOnError)
 local EnablePromptSignalRobloxSubscriptionPurchaseFinishedEngineFeature = game:GetEngineFeature("EnablePromptSignalRobloxSubscriptionPurchaseFinished")
 
 return function()
-	-- upvalues: RobloxSubscriptionStoreModule (copy), PromptStateModule (copy), FFlagFixSignalFinishedOnErrorModule (copy), EnablePromptSignalRobloxSubscriptionPurchaseFinishedEngineFeature (copy), MarketplaceService (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), PromptStateModule (copy), EnablePromptSignalRobloxSubscriptionPurchaseFinishedEngineFeature (copy), MarketplaceService (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local DidTryPurchasing = GetResult.getDidTryPurchasing()
 	local RobloxSubscriptionProductId = GetResult.getRobloxSubscriptionProductId()
@@ -16,7 +15,7 @@ return function()
 	local PromptState = GetResult.getPromptState()
 	
 	if PromptState == PromptStateModule.Error or PromptState == PromptStateModule.SubscriptionStatusPolling then
-		if PromptState == PromptStateModule.Error and FFlagFixSignalFinishedOnErrorModule and EnablePromptSignalRobloxSubscriptionPurchaseFinishedEngineFeature then
+		if PromptState == PromptStateModule.Error and EnablePromptSignalRobloxSubscriptionPurchaseFinishedEngineFeature then
 			MarketplaceService:signalPromptRobloxSubscriptionPurchaseFinished(RobloxSubscriptionProductId, DidTryPurchasing)
 		end
 		FinalizeRobloxSubscriptionUpsellFlowModule(false)

@@ -2,6 +2,7 @@
 	["catalog/sponsored-items"] = "avatar_experience_sponsored_items",
 	["marketplace-widgets/v1/widgets?requestId"] = "avatar_experience_marketplace_widgets",
 	["v3/outfits"] = "avatar_experience_outfits",
+	["v4/outfits"] = "avatar_experience_outfits",
 	["catalog/items/details"] = "avatar_experience_item_details",
 	["recommendations/user-inventory"] = "avatar_experience_recommended_user_inventory",
 	["v1/purchases/products"] = "avatar_experience_purchase_product",

@@ -5,9 +5,10 @@ local Button = UIBloxModule.App.Button.Button
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), Button (copy), ButtonType (copy), FFlagLuaAppAddTestIdsForArrow (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Surface100 = UseTokensResult.Color.Surface.Surface_100
 	
@@ -32,7 +33,8 @@ return function(Frame)
 			size = UDim2.fromScale(1, 1),
 			text = UseLocalizationFunction({ apply = "CommonUI.Messages.Action.Apply" }).apply,
 			isDisabled = not Frame.applyEnabled,
-			onActivated = Frame.onApply
+			onActivated = Frame.onApply,
+			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--game-filters-apply" else nil
 		})
 	})
 end

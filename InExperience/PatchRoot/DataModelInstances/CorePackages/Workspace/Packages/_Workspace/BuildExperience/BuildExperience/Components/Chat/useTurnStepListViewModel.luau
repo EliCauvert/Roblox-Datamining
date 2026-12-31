@@ -1,10 +1,16 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildExperienceOptimisticAnsweredQuestionStepModule = require(BuildExperience.Flags.FFlagBuildExperienceOptimisticAnsweredQuestionStep)
 local UseStepRowsFunction = require(script.Parent.useStepRows).useStepRows
 
+local function _(p1): boolean
+	-- upvalues: FFlagBuildExperienceOptimisticAnsweredQuestionStepModule (copy)
+	return p1.body ~= nil or (if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule and p1.isRunning ~= true then p1.answers ~= nil and #p1.answers > 0 else false)
+end
+
 return function(p1)
-	-- upvalues: UseStepRowsFunction (copy), ReactModule (copy)
+	-- upvalues: UseStepRowsFunction (copy), ReactModule (copy), FFlagBuildExperienceOptimisticAnsweredQuestionStepModule (copy)
 	local UseStepRowsResult = UseStepRowsFunction(p1.segment)
 	local CountUseStepRowsResult = #UseStepRowsResult
 	local OnRowCountFunction = p1.onRowCount
@@ -24,7 +30,9 @@ return function(p1)
 	local Key1 = nil
 	
 	for i = CountUseStepRowsResult, 1, -1 do
-		if UseStepRowsResult[i].body == nil then
+		local UseStepRowsResultEntry = UseStepRowsResult[i]
+		
+		if UseStepRowsResultEntry.body == nil and not (if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule and UseStepRowsResultEntry.isRunning ~= true and UseStepRowsResultEntry.answers ~= nil then #UseStepRowsResultEntry.answers > 0 else false) then
 			continue
 		end
 		Key1 = UseStepRowsResult[i].key

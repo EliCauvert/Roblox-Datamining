@@ -1,11 +1,9 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
-local ReactModule = require(Parent.React)
-local SignalsReactModule = require(Parent.SignalsReact)
 local UseLocalization = require(Parent.Localization).Hooks.useLocalization
-local UseStateFunction = ReactModule.useState
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseStateFunction = require(Parent.React).useState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local GetCreationFlowStoreModule = require(MomentsCreation.Stores.GetCreationFlowStore)
 local UseCreationControllerModule = require(MomentsCreation.CreationController.useCreationController)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
@@ -14,17 +12,18 @@ local _ = require(script.Parent.GeneratedTextFeedbackView)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
+local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local config = {
 	disclosure = "Feature.Moments.Description.GenerateTextFeedbackDisclosure"
 }
 
 local function _(p1)
-	-- upvalues: SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
-	FireAnalyticsEventModule(p1, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+	-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
+	FireAnalyticsEventModule(p1, MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
 end
 
 return function(p1)
-	-- upvalues: GetCreationFlowStoreModule (copy), UseCreationControllerModule (copy), UseLocalization (copy), config (copy), UseSignalStateFunction (copy), UseStateFunction (copy), EventNames (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
+	-- upvalues: GetCreationFlowStoreModule (copy), UseCreationControllerModule (copy), UseLocalization (copy), config (copy), UseSignalStateFunction (copy), UseStateFunction (copy), EventNames (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
 	local CreationFlowStoreModule = GetCreationFlowStoreModule(false)
 	local UseCreationControllerModuleResult = UseCreationControllerModule()
 	local Success, Result = pcall(UseLocalization, config)
@@ -40,10 +39,10 @@ return function(p1)
 		selectedAction = UseStateResult,
 		showReasonDialog = UseStateResult1,
 		onThumbsUp = function()
-			-- upvalues: UseStateResult (copy), UseStateResult2 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
+			-- upvalues: UseStateResult (copy), UseStateResult2 (copy), EventNames (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			if UseStateResult ~= "thumbs_up" then
 				UseStateResult2("thumbs_up")
-				FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsUp, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+				FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsUp, MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
 				UseCreationControllerModuleResult.submitGeneratedTextFeedback("thumbs_up")
 				
 				return
@@ -54,17 +53,17 @@ return function(p1)
 			UseStateResult2_1(true)
 		end,
 		onNotHelpful = function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
+			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			UseStateResult2("thumbs_down")
 			UseStateResult2_1(false)
-			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownNotHelpful, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownNotHelpful, MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
 			UseCreationControllerModuleResult.submitGeneratedTextFeedback("not_helpful")
 		end,
 		onPolicyViolation = function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
+			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			UseStateResult2("thumbs_down")
 			UseStateResult2_1(false)
-			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownPolicy, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownPolicy, MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
 			UseCreationControllerModuleResult.submitGeneratedTextFeedback("policy_violation")
 		end,
 		onDismissDialog = function()

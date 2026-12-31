@@ -8,5 +8,6 @@ return {
 	Body = require(script.Body).Body,
 	fetch = FetchModule(game:GetService("HttpService")),
 	buildFetch = FetchModule,
-	AbortSignal = require(script.AbortSignal).AbortSignal
+	AbortSignal = require(script.AbortSignal).AbortSignal,
+	["jest.config"] = script["jest.config"]
 }

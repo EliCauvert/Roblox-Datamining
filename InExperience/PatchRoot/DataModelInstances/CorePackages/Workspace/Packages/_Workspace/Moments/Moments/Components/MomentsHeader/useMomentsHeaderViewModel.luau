@@ -1,7 +1,8 @@
 ﻿local Players = game:GetService("Players")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagMomentsSearchInterface = SharedFlagsModule.FFlagMomentsSearchInterface
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local UseCompositionLayoutFunction = require(Parent.AppComposition).useCompositionLayout
@@ -12,9 +13,8 @@ local UseIsTvRemoteDeviceFunction = require(Parent.RoactUtils).Hooks.useIsTvRemo
 local UseSetDrawerVisibleFunction = require(Parent.Drawer).Hooks.useSetDrawerVisible
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
-local GetFFlagMomentsAndroidTvEnabledModule = require(Moments.Flags.GetFFlagMomentsAndroidTvEnabled)
-local FFlagMomentsFixFeedForDeviceSafeInsetsModule = require(Moments.Flags.FFlagMomentsFixFeedForDeviceSafeInsets)
-local FFlagMomentsFollowingFeedModule = require(Moments.Flags.FFlagMomentsFollowingFeed)
+local FFlagMomentsFixFeedForDeviceSafeInsets = SharedFlagsModule.FFlagMomentsFixFeedForDeviceSafeInsets
+local FFlagMomentsFollowingFeed = SharedFlagsModule.FFlagMomentsFollowingFeed
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
 local MomentsFeedTypeModule = require(Moments.Enums.MomentsFeedType)
 local _ = require(script.Parent.MomentsHeaderView)
@@ -40,7 +40,7 @@ local function _()
 end
 
 return function(p1, p2, ShowHamburger)
-	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseSetDrawerVisibleFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseCompositionLayoutFunction (copy), UseStatusBarHeightFunction (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsFollowingFeedModule (copy), config1 (copy), UseTrendingFeedLabelModule (copy), MomentsFeedTypeModule (copy), noop (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Players (copy), FFlagMomentsFixFeedForDeviceSafeInsetsModule (copy), ShouldUseDeviceSafeInsets (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsSearchInterfaceModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseSetDrawerVisibleFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseCompositionLayoutFunction (copy), UseStatusBarHeightFunction (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsFollowingFeed (copy), config1 (copy), UseTrendingFeedLabelModule (copy), MomentsFeedTypeModule (copy), noop (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Players (copy), FFlagMomentsFixFeedForDeviceSafeInsets (copy), ShouldUseDeviceSafeInsets (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsSearchInterface (copy), SharedFlagsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseSetDrawerVisibleResult = UseSetDrawerVisibleFunction()
@@ -56,7 +56,7 @@ return function(p1, p2, ShowHamburger)
 	local ShowMyMomentsButton = false
 	local Size200 = 0
 	
-	if FFlagMomentsFollowingFeedModule then
+	if FFlagMomentsFollowingFeed then
 		local UseLocalizationResult1 = UseLocalizationFunction(config1)
 		local UseTrendingFeedLabelModuleResult = UseTrendingFeedLabelModule()
 		local OnFeedTypeSelectedFunction = p1.onFeedTypeSelected
@@ -146,11 +146,11 @@ return function(p1, p2, ShowHamburger)
 		onBack = p1.onBack or noop,
 		onClose = p1.onClose or noop,
 		onNavigateToTrending = p1.onNavigateToTrending or noop,
-		onSearch = if FFlagMomentsSearchInterfaceModule then p1.onSearch else nil,
+		onSearch = if FFlagMomentsSearchInterface then p1.onSearch else nil,
 		onNavigateToMyMoments = p1.onNavigateToMyMoments or noop,
 		title = p1.title or "",
 		showTopScrim = p1.showTopScrim == true,
-		showInteractiveButtons = not (GetFFlagMomentsAndroidTvEnabledModule() and UseIsTvRemoteDeviceResult),
+		showInteractiveButtons = not (SharedFlagsModule.FFlagMomentsAndroidTvEnabled and UseIsTvRemoteDeviceResult),
 		showHamburger = ShowHamburger,
 		showCreateButton = p1.onCreatePressed ~= nil,
 		showNavigationMenu = p1.onNavigateToTrending ~= nil and p1.onNavigateToMyMoments ~= nil,
@@ -159,7 +159,7 @@ return function(p1, p2, ShowHamburger)
 		headerPadding = HeaderPadding,
 		titleTextStyle = UseTokensResult.Color.Content.Emphasis,
 		scrimHeight = NewTop,
-		scrimTopOffset = if FFlagMomentsFixFeedForDeviceSafeInsetsModule and ShouldUseDeviceSafeInsets then -UseDeviceInsetsResult.top else nil,
+		scrimTopOffset = if FFlagMomentsFixFeedForDeviceSafeInsets and ShouldUseDeviceSafeInsets then -UseDeviceInsetsResult.top else nil,
 		feedTypeChips = FeedTypeChips
 	}
 end

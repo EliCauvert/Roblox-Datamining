@@ -4,7 +4,6 @@ local ReactModule = require(Parent.React)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FoundationModule = require(Parent.Foundation)
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local EscapeRichFormattingFunction = require(Parent.InlineRichText).escapeRichFormatting
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UserTile = require(Parent.UserTile).UserTile
@@ -14,6 +13,8 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local NewResult = require(Parent.Loggers).Logger:new(script.Name)
 local UseFoundationPresenceModule = require(AppChat.Hooks.useFoundationPresence)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local UseGetConversationFromIdModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useGetConversationFromId) else nil
 local UserPresence = FoundationModule.Enums.UserPresence
 local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
 local GetResult = DataHydrationModule.Presence.PresenceStore.get()
@@ -37,16 +38,16 @@ local _ = function(p1)
 end
 
 local function ConversationFacePileInner(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseGetConversationFromIdModule (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
 	local ConversationId = p1.conversationId
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local LocalUserId = p1.localUserId
 	local Text = (if LocalUserId == nil or LocalUserId == "" then nil else tostring(LocalUserId)) or ((if UseLocalUserIdResult == nil or UseLocalUserIdResult == "" then nil else tostring(UseLocalUserIdResult)) or "")
-	local UseSelectorResult = UseSelectorFunction((ReactModule.useCallback(function(p2)
+	local UseGetConversationFromIdModuleResult = if FFlagAppChatUseSignalsForConversationsModule then UseGetConversationFromIdModule(if p1.participants == nil then ConversationId else nil) else UseSelectorFunction((ReactModule.useCallback(function(p2)
 		-- upvalues: ConversationId (copy)
 		return if p2 and p2.ChatAppReducer and p2.ChatAppReducer.Conversations then p2.ChatAppReducer.Conversations[ConversationId] else nil
 	end, { ConversationId })))
-	local Participants = p1.participants or (if UseSelectorResult and UseSelectorResult.participants then UseSelectorResult.participants else {})
+	local Participants = p1.participants or (if UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.participants then UseGetConversationFromIdModuleResult.participants else {})
 	local List = {}
 	
 	if #Participants == 1 then
@@ -108,7 +109,7 @@ local function ConversationFacePileInner(p1)
 	end
 	local v1: string? = nil
 	
-	if FFlagEnableBlackbirdCheck and #Participants == 2 then
+	if #Participants == 2 then
 		local Text2 = nil
 		for _, participant1 in Participants do
 			if type(participant1) == "table" then
@@ -123,8 +124,6 @@ local function ConversationFacePileInner(p1)
 			end
 		end
 	end
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(v1)
-	
 	return ReactModule.createElement(UserTile, {
 		userId = Entry,
 		facePileSecondUserId = List[2] or nil,
@@ -138,7 +137,7 @@ local function ConversationFacePileInner(p1)
 		selectable = p1.selectable,
 		customTextTruncation = Enum.TextTruncate.SplitWord,
 		trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
-		isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
+		isRobloxSubscriber = UseIsRobloxSubscriberFunction(v1),
 		shouldShowUnfilteredChatIndicator = p1.shouldShowUnfilteredChatIndicator
 	})
 end

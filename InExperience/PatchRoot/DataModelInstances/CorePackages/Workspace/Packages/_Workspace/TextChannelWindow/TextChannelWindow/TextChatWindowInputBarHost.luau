@@ -14,7 +14,6 @@ local RunVirtualChatCommandsModule = require(script.Parent.runVirtualChatCommand
 local UseCanSendToChannelFunction = require(script.Parent.useCanSendToChannel).useCanSendToChannel
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 local SendTextToChannelModule = require(script.Parent.sendTextToChannel)
-local GetFFlagExpChatUseChatMuteStoreModule = require(script.Parent.getFFlagExpChatUseChatMuteStore)
 local FFlagExpChatComposerFigmaParity = require(Parent.SharedFlags).FFlagExpChatComposerFigmaParity
 local FFlagExpChatTextChannelWindowExpressionTrayModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowExpressionTray)
 local FFlagExpChatTextChannelWindowExpressionTrayEmojiModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowExpressionTrayEmoji)
@@ -31,7 +30,7 @@ local MessageComposerModule = require(Parent.ChatUIPrimitives.MessageComposer)
 local UseFocusInputBarFunction = ChatUIPrimitivesModule.Hooks.useFocusInputBar
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), RunVirtualChatCommandsModule (copy), MessageModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), IsDirectChatChannelModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatComposerFigmaParity (copy)
+	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), RunVirtualChatCommandsModule (copy), MessageModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), IsDirectChatChannelModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatComposerFigmaParity (copy)
 	local TargetChannel = p1.targetChannel
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local GuiService1 = p1.guiService or GuiService
@@ -53,7 +52,7 @@ return ReactModule.memo(function(p1)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local Name = if TargetChannel then TargetChannel.Name else nil
 	local UseResult = ReactModule.useCallback(function(Message)
-		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), GetFFlagExpChatUseChatMuteStoreModule (upval), p1 (copy), RunVirtualChatCommandsModule (upval), UseMessageWriterResult (copy), MessageModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
+		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), p1 (copy), RunVirtualChatCommandsModule (upval), UseMessageWriterResult (copy), MessageModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
 		if not UseCanSendToChannelResult then return end
 		if TargetChannel and Message ~= "" then
 			if FocusNavEnabled and (not FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule or UseLastInputModeResult == "Focus") then
@@ -63,7 +62,7 @@ return ReactModule.memo(function(p1)
 					GuiService1.SelectedCoreObject = Current
 				end
 			end
-			if GetFFlagExpChatUseChatMuteStoreModule() and p1.localUserId then
+			if p1.localUserId then
 				local RunVirtualChatCommandsModuleResult = RunVirtualChatCommandsModule(Message, p1.localUserId)
 				
 				if RunVirtualChatCommandsModuleResult then

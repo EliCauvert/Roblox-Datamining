@@ -8,17 +8,16 @@ local ControlState = FoundationModule.Enums.ControlState
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local FFlagPrefillPreciseSelectionChoices = require(Parent.SharedFlags).FFlagPrefillPreciseSelectionChoices
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), ControlState (copy), View (copy), FFlagPrefillPreciseSelectionChoices (copy), Text (copy), Icon (copy), IconSize (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), ControlState (copy), View (copy), Text (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseLocalizationResult = UseLocalizationFunction({ ChooseOne = "Feature.ReportAbuse.Label.ChooseOne" })
 	
 	return ReactModule.createElement(View, {
 		tag = "auto-x radius-medium align-x-left align-y-center padding-xxsmall bg-shift-100",
-		Size = if FFlagPrefillPreciseSelectionChoices then UDim2.new(1, 0, 0, 48) else UDim2.new(0, 0, 0, 48),
+		Size = UDim2.new(1, 0, 0, 48),
 		onStateChanged = ReactModule.useCallback(function(Hover)
 			-- upvalues: ControlState (upval), UseStateResult2 (copy)
 			if Hover == ControlState.Hover then
@@ -30,7 +29,7 @@ return function(p1)
 			end
 		end, { UseStateResult2 }),
 		onActivated = p1.onActivated,
-		LayoutOrder = if FFlagPrefillPreciseSelectionChoices then p1.layoutOrder else nil
+		LayoutOrder = p1.layoutOrder
 	}, {
 		UIStroke = ReactModule.createElement("UIStroke", {
 			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,

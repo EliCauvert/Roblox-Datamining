@@ -1,12 +1,13 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
-local SignalsModule = require(MomentsCommon.Parent.Signals)
+local Parent = MomentsCommon.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
+local SignalsModule = require(Parent.Signals)
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.Preload.selectPreloadPolicy)
 local _ = require(MomentsCommon.Media.Telemetry.mediaTelemetry)
 local CreateMomentMediaControllerModule = require(MomentsCommon.Media.createMomentMediaController)
 local DefaultMediaNodeRegistryModule = require(MomentsCommon.Media.defaultMediaNodeRegistry)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
-local GetFFlagMomentsRenderPostAssetsModule = require(MomentsCommon.Flags.GetFFlagMomentsRenderPostAssets)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateEffectFunction = SignalsModule.createEffect
 
@@ -15,9 +16,9 @@ local function _(p1, p2, p3): boolean
 end
 
 return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
-	-- upvalues: GetFFlagMomentsRenderPostAssetsModule (copy), DefaultMediaNodeRegistryModule (copy), CreateMomentMediaControllerModule (copy), CreateSignalFunction (copy), CreateEffectFunction (copy)
+	-- upvalues: SharedFlagsModule (copy), DefaultMediaNodeRegistryModule (copy), CreateMomentMediaControllerModule (copy), CreateSignalFunction (copy), CreateEffectFunction (copy)
 	local P8 = p4 or {}
-	local FFlagMomentsRenderPostAssetsModule = GetFFlagMomentsRenderPostAssetsModule()
+	local FFlagMomentsRenderPostAssets = SharedFlagsModule.FFlagMomentsRenderPostAssets
 	local Now = Services.now or os.clock
 	local Registry = P8.registry or DefaultMediaNodeRegistryModule()
 	local CreateController = P8.createController or function(p5)
@@ -88,7 +89,7 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 	end
 	
 	local function reconcile(p5)
-		-- upvalues: p1 (copy), v1 (ref), p2 (copy), FFlagMomentsRenderPostAssetsModule (copy), Tbl (copy), MomentId (ref), CreateController (copy), Flag (ref), scheduleDecodeRetry (copy), Signal2 (copy), Now (copy), GetUserMutedFunction (copy), p3 (copy)
+		-- upvalues: p1 (copy), v1 (ref), p2 (copy), FFlagMomentsRenderPostAssets (copy), Tbl (copy), MomentId (ref), CreateController (copy), Flag (ref), scheduleDecodeRetry (copy), Signal2 (copy), Now (copy), GetUserMutedFunction (copy), p3 (copy)
 		local Items = p1.getItems(p5)
 		local ActiveIndex = p1.getActiveIndex(p5)
 		local PlaybackActive = p1.getPlaybackActive(p5)
@@ -104,7 +105,7 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 			local DownloadWindow = p2.downloadWindow
 			
 			if ActiveIndex - DownloadWindow.back <= i and i <= ActiveIndex + DownloadWindow.forward then
-				local ResolveResult = FFlagMomentsRenderPostAssetsModule and item.resolve ~= nil and item.resolve(p5) or item
+				local ResolveResult = FFlagMomentsRenderPostAssets and item.resolve ~= nil and item.resolve(p5) or item
 				t[ResolveResult.momentId] = true
 				ResolveResults[ResolveResult.momentId] = ResolveResult
 				local DecodeWindow = p2.decodeWindow
@@ -119,7 +120,7 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 		for i1, value in Tbl do
 			local ResolveResult = ResolveResults[i1]
 			
-			if not t[i1] or FFlagMomentsRenderPostAssetsModule and ResolveResult ~= nil and value.sourceKey ~= ResolveResult.sourceKey then
+			if not t[i1] or FFlagMomentsRenderPostAssets and ResolveResult ~= nil and value.sourceKey ~= ResolveResult.sourceKey then
 				if MomentId == i1 then
 					MomentId = nil
 				end
@@ -140,7 +141,7 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 					decodeRetries = 0,
 					retryScheduled = false,
 					controller = Controller,
-					sourceKey = if FFlagMomentsRenderPostAssetsModule then ResolveResults[i2].sourceKey else nil
+					sourceKey = if FFlagMomentsRenderPostAssets then ResolveResults[i2].sourceKey else nil
 				}
 				Tbl[i2] = config
 				Flag1 = true

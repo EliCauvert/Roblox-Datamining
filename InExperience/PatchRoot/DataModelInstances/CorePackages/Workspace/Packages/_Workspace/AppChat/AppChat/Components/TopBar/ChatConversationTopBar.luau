@@ -84,7 +84,7 @@ return function(p1)
 			BugBashReport = if FFlagFriendsCallingBugBashReportInChatModule and BugBashReportButtonModule then ReactModule.createElement(BugBashReportButtonModule, { LayoutOrder = 2 }) else nil
 		})
 	end elseif HasConversationId then function()
-		-- upvalues: ReactModule (upval), FoundationModule (upval), SquadComponentAccessWrapperModule (upval), ConversationId (copy), SquadJoinButtonModule (upval), Navigation (copy), EnumScreensModule (upval), SquadButtonSourceEnum (upval), UseChatPlacementContextResult (copy)
+		-- upvalues: ReactModule (upval), FoundationModule (upval), SquadComponentAccessWrapperModule (upval), ConversationId (copy), SquadJoinButtonModule (upval), Navigation (copy), EnumScreensModule (upval), SquadButtonSourceEnum (upval), UseChatPlacementContextResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval)
 		return ReactModule.createElement(FoundationModule.View, { tag = "row align-x-right auto-xy" }, {
 			GroupUpButton = ReactModule.createElement(SquadComponentAccessWrapperModule, { parentChannelId = ConversationId }, ReactModule.createElement(SquadJoinButtonModule, {
 				isFullWidth = false,
@@ -98,7 +98,8 @@ return function(p1)
 					Navigation.navigate(EnumScreensModule.SquadLobby, { conversationId = ConversationId })
 				end,
 				squadButtonSource = SquadButtonSourceEnum.ChatConversationScreen,
-				squadLocation = UseChatPlacementContextResult.chatPlacement
+				squadLocation = UseChatPlacementContextResult.chatPlacement,
+				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatConversationTopBarButton("squad") else nil
 			}))
 		})
 	end else nil

@@ -13,7 +13,6 @@ local GameCardContainerModule = require(script.Parent.GameCardContainer)
 local GameCardErrorModule = require(script.Parent.GameCardError)
 local GameAssetCardModule = require(script.Parent.GameAssetCard)
 local _ = require(AppChat.Components.ChatConversation.Grouping.MessageGroupShape)
-local FFlagAppChatInvalidGameLinkCardModule = require(AppChat.Flags.FFlagAppChatInvalidGameLinkCard)
 local HttpRequestModule = require(Parent.HttpRequest)
 local config = {
 	networkImpl = HttpRequestModule.config({
@@ -42,13 +41,13 @@ local function usePlaceUniverseId(PlaceId)
 end
 
 function PlaceIdContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), usePlaceUniverseId (copy), ReactModule (copy), GameAssetCardModule (copy), FFlagAppChatInvalidGameLinkCardModule (copy), GameCardErrorModule (copy), GameCardGroupableModule (copy), GameCardContainerModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), usePlaceUniverseId (copy), ReactModule (copy), GameAssetCardModule (copy), GameCardErrorModule (copy), GameCardGroupableModule (copy), GameCardContainerModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UsePlaceUniverseIdResult, UsePlaceUniverseIdResult2 = usePlaceUniverseId(JoinResult.placeId)
 	
-	return if UsePlaceUniverseIdResult or not JoinResult.groupShape then if UsePlaceUniverseIdResult then ReactModule.createElement(GameCardContainerModule, CryoModule.Dictionary.join(JoinResult, { universeId = UsePlaceUniverseIdResult })) elseif FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2 then ReactModule.createElement(GameCardErrorModule, {}) else ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" }) else ReactModule.createElement(GameAssetCardModule, {
+	return if UsePlaceUniverseIdResult or not JoinResult.groupShape then if UsePlaceUniverseIdResult then ReactModule.createElement(GameCardContainerModule, CryoModule.Dictionary.join(JoinResult, { universeId = UsePlaceUniverseIdResult })) elseif UsePlaceUniverseIdResult2 then ReactModule.createElement(GameCardErrorModule, {}) else ReactModule.createElement(GameCardGroupableModule, { isLoading = true, gameName = "", gameThumbnail = "" }) else ReactModule.createElement(GameAssetCardModule, {
 		isLoading = true,
-		isError = FFlagAppChatInvalidGameLinkCardModule and UsePlaceUniverseIdResult2,
+		isError = UsePlaceUniverseIdResult2,
 		groupShape = JoinResult.groupShape,
 		mediaRef = JoinResult.mediaRef
 	})

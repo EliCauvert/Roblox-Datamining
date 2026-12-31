@@ -1,19 +1,19 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Components.Feed.FeedTypes)
-local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
+local FFlagMomentsCommentLevelEvents = require(Moments.Parent.SharedFlags).FFlagMomentsCommentLevelEvents
 
 local function defaultGenerateEventId()
 	return game:GetService("HttpService"):GenerateGUID(false)
 end
 
 return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
-	-- upvalues: defaultGenerateEventId (copy), FFlagMomentsCommentLevelEventsModule (copy)
+	-- upvalues: defaultGenerateEventId (copy), FFlagMomentsCommentLevelEvents (copy)
 	local Callback = p1 or os.clock
 	local Callback1 = p2 or defaultGenerateEventId
 	local Copy = table.clone(Tbl)
 	local v1 = nil
 	local Flag = false
-	local Config = if FFlagMomentsCommentLevelEventsModule and Sink ~= nil then { sink = Sink, visibleComments = {}, openImpressions = {} } else nil
+	local Config = if FFlagMomentsCommentLevelEvents and Sink ~= nil then { sink = Sink, visibleComments = {}, openImpressions = {} } else nil
 	
 	local function syncImpressions()
 		-- upvalues: Config (copy), v1 (ref), Flag (ref), Callback (copy), Copy (copy), Callback1 (copy)
@@ -52,21 +52,21 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 	
 	return {
 		startView = function()
-			-- upvalues: Flag (ref), v1 (ref), Callback (copy), FFlagMomentsCommentLevelEventsModule (upval), syncImpressions (copy)
+			-- upvalues: Flag (ref), v1 (ref), Callback (copy), FFlagMomentsCommentLevelEvents (upval), syncImpressions (copy)
 			if not Flag and v1 == nil then
 				v1 = Callback()
 				
-				if FFlagMomentsCommentLevelEventsModule then
+				if FFlagMomentsCommentLevelEvents then
 					syncImpressions()
 				end
 			end
 		end,
 		finishView = function()
-			-- upvalues: v1 (ref), FFlagMomentsCommentLevelEventsModule (upval), syncImpressions (copy), Flag (ref), Callback2 (copy), Copy (copy), MomentsSessionId (copy), Callback (copy)
+			-- upvalues: v1 (ref), FFlagMomentsCommentLevelEvents (upval), syncImpressions (copy), Flag (ref), Callback2 (copy), Copy (copy), MomentsSessionId (copy), Callback (copy)
 			local v2 = v1
 			v1 = nil
 			
-			if FFlagMomentsCommentLevelEventsModule then
+			if FFlagMomentsCommentLevelEvents then
 				syncImpressions()
 			end
 			if v2 ~= nil and not Flag then
@@ -79,11 +79,11 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 			end
 		end,
 		cancel = function()
-			-- upvalues: Flag (ref), v1 (ref), FFlagMomentsCommentLevelEventsModule (upval), Config (copy)
+			-- upvalues: Flag (ref), v1 (ref), FFlagMomentsCommentLevelEvents (upval), Config (copy)
 			Flag = true
 			v1 = nil
 			
-			if FFlagMomentsCommentLevelEventsModule and Config ~= nil then
+			if FFlagMomentsCommentLevelEvents and Config ~= nil then
 				table.clear(Config.openImpressions)
 				table.clear(Config.visibleComments)
 			end

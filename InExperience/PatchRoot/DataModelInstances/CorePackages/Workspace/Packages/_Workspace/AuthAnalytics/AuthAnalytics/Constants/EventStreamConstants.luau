@@ -255,8 +255,10 @@
 		LoginV2Fullscreen = "loginV2Fullscreen",
 		LoginV2Modalized = "loginV2Modalized",
 		DesktopSignupDialog = "desktopSignupDialog",
+		CrossDeviceMagicSignInCard = "crossDeviceMagicSignInCard",
 		AccountUpgradeOAuthDialog = "accountUpgradeOAuthDialog",
-		AccountUpgradeOAuthFullPage = "accountUpgradeOAuthFullPage"
+		AccountUpgradeOAuthFullPage = "accountUpgradeOAuthFullPage",
+		DeferredSignup = "deferredSignup"
 	},
 	AuthEventName = {
 		AuthButtonShown = "authButtonShown",

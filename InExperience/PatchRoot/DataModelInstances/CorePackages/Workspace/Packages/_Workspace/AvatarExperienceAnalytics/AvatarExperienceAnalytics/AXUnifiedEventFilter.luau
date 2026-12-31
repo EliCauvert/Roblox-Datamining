@@ -14,7 +14,6 @@ local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
 local FFlagAXUnifiedEventCounters = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventCounters
 local AXSendPurchaseAttempt = game:DefineFastFlag("AXSendPurchaseAttempt", false)
 local AXUnifiedFilterWidgetLoadedAndUIImpression = game:DefineFastFlag("AXUnifiedFilterWidgetLoadedAndUIImpression", false)
-local AXAlignUnifiedFilterSearchKeyword = game:DefineFastFlag("AXAlignUnifiedFilterSearchKeyword", false)
 local AXUnifiedEventFilterModule = {}
 local config = {
 	AssetTypeIdStringToName = {},
@@ -105,7 +104,7 @@ function AXUnifiedEventFilterModule.hasValidSizeAndPosition(p1): boolean
 end
 
 function AXUnifiedEventFilterModule.hasValidFilter(p1): boolean
-	-- upvalues: AXAlignUnifiedFilterSearchKeyword (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), UnifiedEventLogEnumsModule (copy)
+	-- upvalues: MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), UnifiedEventLogEnumsModule (copy)
 	local Surface = p1.surface
 	local Keyword = p1.keyword
 	local Category = p1.category
@@ -116,7 +115,7 @@ function AXUnifiedEventFilterModule.hasValidFilter(p1): boolean
 	local FilterCreatorsName = p1.filterCreatorsName
 	local FilterCreators = p1.filterCreators
 	
-	if AXAlignUnifiedFilterSearchKeyword and Keyword ~= nil then
+	if Keyword ~= nil then
 		return Keyword ~= "" and (p1.action == MarketplaceUnifiedAction.PURCHASE_ATTEMPT or p1.action == MarketplaceUnifiedAction.PURCHASE_SUCCESS or (Surface == UnifiedLoggingSurface.SEARCH_RESULTS or Surface == UnifiedLoggingSurface.ITEM_DETAILS))
 	end
 	local IsActionMatch = true
@@ -131,7 +130,7 @@ function AXUnifiedEventFilterModule.hasValidFilter(p1): boolean
 	local IsFilterPriceMatch: boolean = if FilterPriceMin and FilterPriceMin ~= "" then FilterPrice == UnifiedEventLogEnumsModule.FiltersPrice.PRICE_RANGE else not FilterPriceMax or FilterPriceMax == "" or FilterPrice == UnifiedEventLogEnumsModule.FiltersPrice.PRICE_RANGE
 	local NoFilterCreatorsName: boolean = not FilterCreatorsName or FilterCreatorsName == "" or FilterCreators == UnifiedEventLogEnumsModule.FiltersCreators.CREATORS_BY_USERNAME
 	
-	return (if AXAlignUnifiedFilterSearchKeyword or not Keyword and Surface ~= UnifiedLoggingSurface.SEARCH_RESULTS then true else Surface == UnifiedLoggingSurface.SEARCH_RESULTS and (Keyword ~= nil and Keyword ~= "")) and (IsActionMatch and (IsFilterPriceMatch and NoFilterCreatorsName))
+	return IsActionMatch and (IsFilterPriceMatch and NoFilterCreatorsName)
 end
 
 local function _(p1): boolean

@@ -10,7 +10,6 @@ return {
 		DuplicateOrMissingIdentifier = "DuplicateOrMissingIdentifier",
 		EagerReprocessing = "EagerReprocessing",
 		ErrorStoringOmniData = "ErrorStoringOmniData",
-		ErrorStoringTopSearchData = "ErrorStoringTopSearchData",
 		FailedToAddTemplates = "FailedToAddTemplates",
 		FailedToBuildBindingSources = "FailedToBuildBindingSources",
 		FailedToBuildChildren = "FailedToBuildChildren",

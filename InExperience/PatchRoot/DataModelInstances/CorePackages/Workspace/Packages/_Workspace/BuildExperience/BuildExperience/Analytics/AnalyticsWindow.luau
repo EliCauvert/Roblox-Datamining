@@ -38,6 +38,16 @@ for _, window in Windows do
 	WindowById[window.id] = window
 end
 return {
+	getEndTime = function(p1, p2: number)
+		if p2 ~= nil then
+			local _DateTime = DateTime.fromIsoDate(p1)
+			
+			if _DateTime ~= nil then
+				return (os.date("!%Y-%m-%dT%H:%M:%SZ", _DateTime.UnixTimestamp - p2 * 86400))
+			end
+		end
+		return p1
+	end,
 	Windows = Windows,
 	WindowById = WindowById,
 	WindowId = WindowId,

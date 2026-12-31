@@ -36,22 +36,6 @@ local config1 = {
 		name = "AppChat_Pagination_MessageList",
 		parentTTI = AppChatPerfEventModule.ChatConversationTTI
 	},
-	MessageSendToPendingRender = {
-		name = "AppChat_Message_SendToPendingRender",
-		parentTTI = AppChatPerfEventModule.ChatConversationTTI
-	},
-	MessageSendResponseToFinalRender = {
-		name = "AppChat_Message_SendResponseToFinalRender",
-		parentTTI = AppChatPerfEventModule.ChatConversationTTI
-	},
-	MessageSendToFinalRender = {
-		name = "AppChat_Message_SendToFinalRender",
-		parentTTI = AppChatPerfEventModule.ChatConversationTTI
-	},
-	MessageReceiveToRender = {
-		name = "AppChat_Message_ReceiveToRender",
-		parentTTI = AppChatPerfEventModule.ChatConversationTTI
-	},
 	TopBarRenderInterval = {
 		name = "AppChat_TopBar_RenderInterval",
 		parentTTI = AppChatPerfEventModule.ChatLandingTTI

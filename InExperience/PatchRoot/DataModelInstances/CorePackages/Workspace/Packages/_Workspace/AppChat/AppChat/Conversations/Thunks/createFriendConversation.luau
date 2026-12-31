@@ -4,13 +4,15 @@ local CreateConversationModule = require(script.Parent.createConversation)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local _ = require(AppChat.Models.ConversationChannels)
 local FriendConversationCreatedModule = require(AppChat.Conversations.Actions.FriendConversationCreated)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 
 return function(OldFriendConversationId, p1)
-	-- upvalues: NewResult (copy), GetOtherParticipantsModule (copy), CreateConversationModule (copy), FriendConversationCreatedModule (copy)
+	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), NewResult (copy), GetOtherParticipantsModule (copy), CreateConversationModule (copy), FriendConversationCreatedModule (copy)
 	return function(p2)
-		-- upvalues: OldFriendConversationId (copy), NewResult (upval), GetOtherParticipantsModule (upval), CreateConversationModule (upval), p1 (copy), FriendConversationCreatedModule (upval)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), OldFriendConversationId (copy), NewResult (upval), GetOtherParticipantsModule (upval), CreateConversationModule (upval), p1 (copy), FriendConversationCreatedModule (upval)
 		local State = p2:getState()
-		local Conversation = State.ChatAppReducer.Conversations[OldFriendConversationId]
+		local Conversation = if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversation(OldFriendConversationId, false) else State.ChatAppReducer.Conversations[OldFriendConversationId]
 		
 		if not Conversation then
 			NewResult:error("Could not find friendConversationId {} in store state. Unable to create converstation.", OldFriendConversationId)

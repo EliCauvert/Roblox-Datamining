@@ -1,8 +1,14 @@
-﻿local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local GetActiveAnswerForm = if FFlagBuildExperienceUseBuildUIModule then require(BuildExperience.Parent.BuildUI).ChatCore.getActiveAnswerForm else nil
+local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.chatTypes)
 
 return function(p1, p2, p3)
-	-- upvalues: CreatorAgentChatModule (copy)
+	-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), GetActiveAnswerForm (copy), CreatorAgentChatModule (copy)
+	if FFlagBuildExperienceUseBuildUIModule then
+		return GetActiveAnswerForm(p1, p2, p3)
+	end
 	if p1 == nil or p1.isDone then
 		return nil
 	end

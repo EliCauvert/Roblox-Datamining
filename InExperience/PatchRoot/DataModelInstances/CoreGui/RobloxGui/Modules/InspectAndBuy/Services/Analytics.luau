@@ -62,11 +62,6 @@ function AnalyticsModule.new(InspecteeUid, Ctx, Version)
 		})
 	end
 	
-	function t.reportPurchaseAttempt(ItemType, ItemID)
-		-- upvalues: t (copy)
-		t:report("purchaseAttemptItem", { itemType = ItemType, itemID = ItemID })
-	end
-	
 	function t.reportPurchaseAttemptUnifiedEvent(ItemType, ItemID, p1)
 		-- upvalues: t (copy), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetMarketplaceUnifiedItemTypeFunction (upval), TIMEDOPTIONBYDAYS (upval), ItemTypeEnum (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval)
 		t:reportUnifiedEvent({
@@ -92,11 +87,6 @@ function AnalyticsModule.new(InspecteeUid, Ctx, Version)
 			bundleType = if ItemType == ItemTypeEnum.Bundle then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeFunction(p1.itemSubType) else p1.itemSubType else nil,
 			organicItemPrice = p1.price or 0
 		})
-		t:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
-	end
-	
-	function t.reportPurchaseSuccess(ItemType, ItemID)
-		-- upvalues: t (copy)
 		t:report("purchaseSuccessItem", { itemType = ItemType, itemID = ItemID })
 	end
 	

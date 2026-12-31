@@ -1,7 +1,6 @@
 ﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
-local FFlagSocialFollowAttribution = require(Parent.SharedFlags).FFlagSocialFollowAttribution
-local FollowAttributionModule = if FFlagSocialFollowAttribution then require(Parent.SocialCommon.FollowAttribution) else nil
+local FollowAttributionModule = require(Parent.SocialCommon.FollowAttribution)
 local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local GroupsNetworkingModule = require(ProfilePlatform.Networking.GroupsNetworking)
@@ -21,10 +20,10 @@ local FollowingUpdateErrorTypeEnum = FollowingModule.FollowingUpdateErrorTypeEnu
 local CreateChallengeNetworkFunction = require(Parent.GenericChallenges).Middleware.createChallengeNetwork
 
 local function handleUpdateUserFollowStatus(p1, Callback, ToastMessage, Callback1)
-	-- upvalues: CreateChallengeNetworkFunction (copy), FFlagSocialFollowAttribution (copy), SetCurrentToastMessageFunction (copy), RefreshProfilePlatformActionInfoModule (copy), FollowingUpdateErrorTypeEnum (copy)
+	-- upvalues: CreateChallengeNetworkFunction (copy), SetCurrentToastMessageFunction (copy), RefreshProfilePlatformActionInfoModule (copy), FollowingUpdateErrorTypeEnum (copy)
 	return Callback(p1.profileId, CreateChallengeNetworkFunction()):andThen(function()
-		-- upvalues: FFlagSocialFollowAttribution (upval), Callback1 (copy), p1 (copy), SetCurrentToastMessageFunction (upval), ToastMessage (copy), RefreshProfilePlatformActionInfoModule (upval)
-		if FFlagSocialFollowAttribution and Callback1 then
+		-- upvalues: Callback1 (copy), p1 (copy), SetCurrentToastMessageFunction (upval), ToastMessage (copy), RefreshProfilePlatformActionInfoModule (upval)
+		if Callback1 then
 			Callback1()
 		end
 		p1.dispatch(SetCurrentToastMessageFunction({ isLocalized = true, toastMessage = ToastMessage }))
@@ -41,22 +40,22 @@ end
 
 return {
 	[EnumsModule.ProfileActions.Follow] = function(p1)
-		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), FFlagProfilePlatformEnableUserFollowModule (copy), EventNamesModule (copy), handleUpdateUserFollowStatus (copy), FollowingStore (copy), FFlagSocialFollowAttribution (copy), FollowAttributionModule (copy), GroupsNetworkingModule (copy), GetProfilePlatformModule (copy), GetAvailableCommunityComponentsModule (copy), FFlagEnableGroupSidebarSdui (copy), NotifyCommunityMembershipChangedModule (copy)
+		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), FFlagProfilePlatformEnableUserFollowModule (copy), EventNamesModule (copy), handleUpdateUserFollowStatus (copy), FollowingStore (copy), FollowAttributionModule (copy), GroupsNetworkingModule (copy), GetProfilePlatformModule (copy), GetAvailableCommunityComponentsModule (copy), FFlagEnableGroupSidebarSdui (copy), NotifyCommunityMembershipChangedModule (copy)
 		return {
 			variant = ButtonVariant.Standard,
 			text = p1.localized[EnumsModule.ProfileActions.Follow],
 			onActivated = {
 				[ProfileTypes.User] = if FFlagProfilePlatformEnableUserFollowModule then function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), handleUpdateUserFollowStatus (upval), FollowingStore (upval), FFlagSocialFollowAttribution (upval), FollowAttributionModule (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), handleUpdateUserFollowStatus (upval), FollowingStore (upval), FollowAttributionModule (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonFollow, { buttonSurface = p1.buttonSurface })
 					
-					return handleUpdateUserFollowStatus(p1, FollowingStore.get().Follow, p1.localized.followedToast, if FFlagSocialFollowAttribution then function()
+					return handleUpdateUserFollowStatus(p1, FollowingStore.get().Follow, p1.localized.followedToast, function()
 						-- upvalues: FollowAttributionModule (upval), p1 (upval)
 						FollowAttributionModule.reportFollowSuccess({
 							surface = FollowAttributionModule.Surface.Profile,
 							source = p1.profileWrapperContext.sourceInfo.source
 						})
-					end else nil)
+					end)
 				end else nil,
 				[ProfileTypes.Community] = function()
 					-- upvalues: p1 (copy), EventNamesModule (upval), GroupsNetworkingModule (upval), GetProfilePlatformModule (upval), GetAvailableCommunityComponentsModule (upval), FFlagEnableGroupSidebarSdui (upval), NotifyCommunityMembershipChangedModule (upval)

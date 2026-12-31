@@ -10,5 +10,6 @@ return {
 	PlaceInfoController = if Flags.FFlagUsePlaceInfoController then require(script.PlaceInfoController) else nil,
 	UniverseVotesController = if Flags.FFlagUseUniverseVotesController then require(script.UniverseVotesController) else nil,
 	Reducers = require(script.Reducers),
-	Thunks = require(script.Thunks)
+	Thunks = require(script.Thunks),
+	["jest.config"] = script["jest.config"]
 }

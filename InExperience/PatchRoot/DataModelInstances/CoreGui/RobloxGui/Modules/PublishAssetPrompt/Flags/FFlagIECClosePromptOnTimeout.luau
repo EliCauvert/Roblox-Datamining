@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("IECClosePromptOnTimeout", false) and game:GetEngineFeature("IECSignalPromptTimeout")

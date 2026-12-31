@@ -34,7 +34,6 @@ local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagEnableHeaderBarButtonsUpdate = SharedFlagsModule.FFlagEnableHeaderBarButtonsUpdate
 local FFlagStreamNotificationBellEntryPoint = SharedFlagsModule.FFlagStreamNotificationBellEntryPoint
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
-local FFlagAppChatLandingNotifBtnTelemetryModule = require(AppChat.Flags.FFlagAppChatLandingNotifBtnTelemetry)
 local ThemeBackgroundModule = require(Parent.ThemeBackground)
 local FlyoutLeftHeader = require(Parent.FlyoutSidePanel).Components.FlyoutLeftHeader
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
@@ -79,7 +78,7 @@ local function SearchTopBarWrapper()
 	})
 end
 
-local function v38()
+local function v37()
 	-- upvalues: ReactModule (copy), SearchTopBarWrapper (copy)
 	return ReactModule.createElement(SearchTopBarWrapper)
 end
@@ -94,7 +93,7 @@ local function withLocator(p1, p2, LayoutOrder, Element)
 end
 
 return function(p1)
-	-- upvalues: ConstantsModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), UseChatLandingVisibilityModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FFlagAppChatSearchFadeMotionModule (copy), UseChatLandingSearchFadeModule (copy), ThemeBackgroundModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ChatLandingSearchRowModule (copy), FFlagAppChatFoundationSearchInputModule (copy), v38 (copy), EnumScreensModule (copy), ChatLandingTelemetryEventsModule (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), FFlagAppChatLandingNotifBtnTelemetryModule (copy), SnoozeToastNotificationsButtonModule (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), withLocator (copy), FFlagAppIaScrollAway (copy), GetScrollAwayHeaderPositionModule (copy), ChatTopBarBaseModule (copy)
+	-- upvalues: ConstantsModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), UseChatLandingVisibilityModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FFlagAppChatSearchFadeMotionModule (copy), UseChatLandingSearchFadeModule (copy), ThemeBackgroundModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ChatLandingSearchRowModule (copy), FFlagAppChatFoundationSearchInputModule (copy), v37 (copy), EnumScreensModule (copy), ChatLandingTelemetryEventsModule (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), SnoozeToastNotificationsButtonModule (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), withLocator (copy), FFlagAppIaScrollAway (copy), GetScrollAwayHeaderPositionModule (copy), ChatTopBarBaseModule (copy)
 	local ScreenName = p1.screenName
 	local Navigation = p1.navigation
 	local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
@@ -121,7 +120,7 @@ return function(p1)
 			exitVariant = if WideModeScreenProps then "Cancel" else "Chevron"
 		})
 	end, { WideModeScreenProps })
-	local UseResult1 = if ShouldRenderCenter then if FFlagAppChatFoundationSearchInputModule then UseResult else v38 else nil
+	local UseResult1 = if ShouldRenderCenter then if FFlagAppChatFoundationSearchInputModule then UseResult else v37 else nil
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: SetScreenTopBarFunction (copy), EnumScreensModule (upval), UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval)
 		SetScreenTopBarFunction(EnumScreensModule.ChatLanding, {
@@ -154,7 +153,7 @@ return function(p1)
 	local TopBarShowSnoozeNotifications = UseChatLandingVisibilityModuleResult.topBarShowSnoozeNotifications
 	local NotificationCount = UseChatLandingVisibilityModuleResult.notificationCount
 	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: RightHidden (copy), FFlagEnableHeaderBarButtonsUpdate (upval), ReactModule (upval), FoundationModule (upval), TopBarShowSearch (ref), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), UseResult2 (copy), TopBarShowCreateChatGroup (copy), UseResult3 (copy), TopBarShowNotifications (copy), StreamNotificationsBellIcon (upval), NotificationCount (copy), FFlagStreamNotificationBellEntryPoint (upval), AppPage (upval), FFlagAppChatLandingNotifBtnTelemetryModule (upval), UseResult4 (copy), UseDisplayOrderAboveFriendsChatModuleResult (copy), TopBarShowSnoozeNotifications (copy), SnoozeToastNotificationsButtonModule (upval), IconButtonWidth (copy), IconButton (upval), Images (upval), GetFFlagIsSquadEnabledFunction (upval), WideModeScreenProps (copy), withLocator (upval)
+		-- upvalues: RightHidden (copy), FFlagEnableHeaderBarButtonsUpdate (upval), ReactModule (upval), FoundationModule (upval), TopBarShowSearch (ref), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), UseResult2 (copy), TopBarShowCreateChatGroup (copy), UseResult3 (copy), TopBarShowNotifications (copy), StreamNotificationsBellIcon (upval), NotificationCount (copy), FFlagStreamNotificationBellEntryPoint (upval), AppPage (upval), UseResult4 (copy), UseDisplayOrderAboveFriendsChatModuleResult (copy), TopBarShowSnoozeNotifications (copy), SnoozeToastNotificationsButtonModule (upval), IconButtonWidth (copy), IconButton (upval), Images (upval), GetFFlagIsSquadEnabledFunction (upval), WideModeScreenProps (copy), withLocator (upval)
 		if RightHidden then
 			return nil
 		elseif FFlagEnableHeaderBarButtonsUpdate then
@@ -181,7 +180,7 @@ return function(p1)
 					layoutOrder = 3,
 					notificationCount = NotificationCount,
 					entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
-					onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
+					onActivated = UseResult4,
 					testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("notifications") else nil,
 					displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
 				}) else nil,
@@ -208,7 +207,7 @@ return function(p1)
 				notificationCount = NotificationCount,
 				compactWidth = not WideModeScreenProps,
 				entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
-				onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
+				onActivated = UseResult4,
 				displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
 			}) else nil
 			
@@ -226,15 +225,14 @@ return function(p1)
 			})
 		end
 	end, {
-		IconButtonWidth, NotificationCount, UseResult3, UseResult2,
-		if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else false,
+		IconButtonWidth, NotificationCount, UseResult3, UseResult2, UseResult4,
 		RightHidden, TopBarShowCreateChatGroup, TopBarShowNotifications,
 		TopBarShowSearch, TopBarShowSnoozeNotifications, WideModeScreenProps,
 		UseDisplayOrderAboveFriendsChatModuleResult
 	})
 	local NoIsInExperienceScreenProps: boolean = FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() and not IsInExperienceScreenProps
 	
-	if FFlagAppChatSearchFadeMotionModule and (UseChatLandingSearchFadeModuleResult and FFlagAppChatFoundationSearchInputModule and not WideModeScreenProps) then
+	if FFlagAppChatSearchFadeMotionModule and UseChatLandingSearchFadeModuleResult and FFlagAppChatFoundationSearchInputModule and not WideModeScreenProps then
 		local FadeProgress = UseChatLandingSearchFadeModuleResult.fadeProgress
 		local TopBarHeightScreenProps = Navigation.getScreenProps("topBarHeight", 0)
 		local NoIsInExperienceScreenProps1: boolean = UseThemeBackgroundResult == nil and (FFlagAppIaScrollAway and not IsInExperienceScreenProps)

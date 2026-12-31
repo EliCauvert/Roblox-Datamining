@@ -14,15 +14,15 @@ local _ = require(Moments.Analytics.RecommendationContentType)
 local _ = require(Moments.Stores.GetReactionsStore.createReactionsStore)
 local _ = require(Moments.Stores.GetShareCountsStore.createShareCountsStore)
 local ReactionActionModule = require(Moments.Enums.ReactionAction)
-local FFlagMomentsReactToFeedItemV2Module = require(Moments.Flags.FFlagMomentsReactToFeedItemV2)
-local FFlagMomentsHideZeroCommentCountModule = require(Moments.Flags.FFlagMomentsHideZeroCommentCount)
+local MomentsFFlagMomentsReactToFeedItemV2Module = require(Parent.DataHydration.MomentsFFlagMomentsReactToFeedItemV2)
+local FFlagMomentsHideZeroCommentCount = SharedFlagsModule.FFlagMomentsHideZeroCommentCount
 local MomentsGetMomentsCommentsStoreModule = if SharedFlagsModule.FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
 local CreateSignalFunction = SignalsModule.createSignal
 local Signal = if FFlagMomentsCommentsListCountRefresh then CreateSignalFunction(nil) else nil
 local CreateComputedFunction = SignalsModule.createComputed
 
 return function(p1, p2)
-	-- upvalues: CreateSignalFunction (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), MomentsGetMomentsCommentsStoreModule (copy), CreateComputedFunction (copy), FFlagMomentsCommentsListCountRefresh (copy), Signal (copy), FFlagMomentsHideZeroCommentCountModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsReactToFeedItemV2Module (copy), ReactionActionModule (copy)
+	-- upvalues: CreateSignalFunction (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), MomentsGetMomentsCommentsStoreModule (copy), CreateComputedFunction (copy), FFlagMomentsCommentsListCountRefresh (copy), Signal (copy), FFlagMomentsHideZeroCommentCount (copy), FFlagMomentsOptimisticProfilePending (copy), MomentsFFlagMomentsReactToFeedItemV2Module (copy), ReactionActionModule (copy)
 	local Signal1 = CreateSignalFunction(p1)
 	local MomentId = p1.momentId
 	local P1 = p2 or {}
@@ -55,7 +55,7 @@ return function(p1, p2)
 	if FFlagMomentsCommentsListCountRefresh and GetCommentCountIsCapped == nil then
 		GetCommentCountIsCapped = Signal
 	end
-	if FFlagMomentsHideZeroCommentCountModule then
+	if FFlagMomentsHideZeroCommentCount then
 		Signal2 = CreateComputedFunction(function(p3)
 			-- upvalues: Signal2 (copy)
 			local SignalResult: number = Signal2(p3)
@@ -107,9 +107,9 @@ return function(p1, p2)
 	end
 	
 	local function clearReaction()
-		-- upvalues: FFlagMomentsOptimisticProfilePending (upval), p1 (copy), FFlagMomentsReactToFeedItemV2Module (upval), UserReactionForMoment (copy), ReactionsStoreModule (copy), MomentId (copy), ReactionActionModule (upval)
+		-- upvalues: FFlagMomentsOptimisticProfilePending (upval), p1 (copy), MomentsFFlagMomentsReactToFeedItemV2Module (upval), UserReactionForMoment (copy), ReactionsStoreModule (copy), MomentId (copy), ReactionActionModule (upval)
 		if FFlagMomentsOptimisticProfilePending and p1.isPending then return end
-		if FFlagMomentsReactToFeedItemV2Module then
+		if MomentsFFlagMomentsReactToFeedItemV2Module then
 			local UserReactionForMomentResult = UserReactionForMoment(false)
 			
 			if UserReactionForMomentResult ~= nil then

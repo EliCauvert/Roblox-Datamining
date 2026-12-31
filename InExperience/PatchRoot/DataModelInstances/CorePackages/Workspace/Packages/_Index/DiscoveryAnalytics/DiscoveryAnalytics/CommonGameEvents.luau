@@ -16,14 +16,13 @@ local RobloxAppSessionizationModule = require(Parent.RobloxAppSessionization)
 local SessionType = RobloxAppSessionizationModule.SessionType
 local SetGamePlaySessionFunction = RobloxAppSessionizationModule.SetGamePlaySession
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagProfilePlatformFavoritesEnableGameDetailAnalytics = SharedFlagsModule.FFlagProfilePlatformFavoritesEnableGameDetailAnalytics
 local FFlagProfilePlatformImproveGameDetailsAnalytics = SharedFlagsModule.FFlagProfilePlatformImproveGameDetailsAnalytics
 local FFlagEnableTopSongsSort = SharedFlagsModule.FFlagEnableTopSongsSort
 local FFlagLuaAppSduiHomePageSupport = SharedFlagsModule.FFlagLuaAppSduiHomePageSupport
 
 return {
 	get = function(p1, p2, p3)
-		-- upvalues: AppPage (copy), FFlagEnableTopSongsSort (copy), FFlagLuaAppSduiHomePageSupport (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LocalizationService (copy), GameDetailReferralModule (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), PeopleListInteractionV2Module (copy), PeopleListViewGameDetailModule (copy), Players (copy), Context (copy), GamePlayIntentModule (copy), JoinGameInPlacesListModule (copy), OpenModalFromGameTileModule (copy), ButtonClickModule (copy), TouchSwipeModule (copy)
+		-- upvalues: AppPage (copy), FFlagEnableTopSongsSort (copy), FFlagLuaAppSduiHomePageSupport (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LocalizationService (copy), GameDetailReferralModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), PeopleListInteractionV2Module (copy), PeopleListViewGameDetailModule (copy), Players (copy), Context (copy), GamePlayIntentModule (copy), JoinGameInPlacesListModule (copy), OpenModalFromGameTileModule (copy), ButtonClickModule (copy), TouchSwipeModule (copy)
 		local config = {
 			[AppPage.Home] = "home",
 			[AppPage.Games] = "games",
@@ -126,11 +125,8 @@ return {
 					nativeAdData = p5 or "",
 					universeId = UniverseId
 				})
-			end
-		}
-		
-		if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then
-			function config1.reportOpenGameDetailFromProfile(Pid, Pos, Tis, UniverseId, p4, SortPos, RowOnPage, p5)
+			end,
+			reportOpenGameDetailFromProfile = function(Pid, Pos, Tis, UniverseId, p4, SortPos, RowOnPage, p5)
 				-- upvalues: config (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), GameDetailReferralModule (upval), p3 (copy)
 				local Entry = config[p4]
 				local Entry1 = if Entry then Entry else p4
@@ -147,7 +143,8 @@ return {
 					universeId = UniverseId
 				})
 			end
-		end
+		}
+		
 		if FFlagProfilePlatformImproveGameDetailsAnalytics then
 			function config1.reportOpenGameDetailFromProfileContext(Pid, UniverseId, p4, FriendId, p5)
 				-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), config (copy), GameDetailReferralModule (upval), p3 (copy)

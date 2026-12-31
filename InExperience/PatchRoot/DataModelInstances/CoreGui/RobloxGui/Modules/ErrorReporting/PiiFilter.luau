@@ -49,6 +49,17 @@ function PiiFilterModule:_removePlayerFromEraseMap(Player: Player)
 	self._trackedPii[tostring(Player.DisplayName)] = nil
 end
 
+function PiiFilterModule:addUserId(p1)
+	local DisambiguationIdentifier = self._disambiguationIdentifiers[p1]
+	
+	if DisambiguationIdentifier == nil then
+		DisambiguationIdentifier = self._playerCounter
+		self._disambiguationIdentifiers[p1] = self._playerCounter
+		self._playerCounter += 1
+	end
+	self._trackedPii[tostring(p1)] = string.format("UserId(%d)", DisambiguationIdentifier)
+end
+
 function PiiFilterModule:startTracking()
 	for _, player in ipairs(self._players:GetPlayers()) do
 		self:_addPlayerToEraseMap(player)

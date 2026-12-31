@@ -47,6 +47,7 @@ local FFlagCapturesControlsGalleryButtonModule = require(Parent.Flags.FFlagCaptu
 local FFlagCapturesDragAreaExpandHorizontalModule = require(Parent.Flags.FFlagCapturesDragAreaExpandHorizontal)
 local FFlagCapturesDragAreaExpandVerticalModule = require(Parent.Flags.FFlagCapturesDragAreaExpandVertical)
 local FFlagCapturesEntrypointDraggedEventModule = require(Parent.Flags.FFlagCapturesEntrypointDraggedEvent)
+local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local Size: string = if FFlagCapturesControlsGalleryButtonModule then "size-1000-1000" else "size-1200-1200"
 local FrameCameraCenter = if FFlagCapturesControlsUseBuilderIconsModule then IconName.FrameCameraCenter else "icons/controls/screenCapture"
 local Large = if FFlagCapturesControlsUseBuilderIconsModule then IconSize.Large else nil
@@ -63,7 +64,7 @@ return (CapturesPolicyModule.connect(function(p1)
 		hasVideoCaptureCapability = p1.hasVideoCaptureCapability() and CaptureService:CanCaptureVideo() or DebugOverrideCaptureControlsVideoGuacPolicy
 	}
 end)(function(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), FFlagCapturesControlsGalleryButtonModule (copy), UseTokensFunction (copy), ReactModule (copy), CapturesContextModule (copy), UseSystemMenuDetectionModule (copy), UseLatestCaptureModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseTopbarInsetModule (copy), UseEffectFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureIXPLayer (copy), UsePlayShutterSoundModule (copy), FFlagCapturesDragAreaExpandHorizontalModule (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), UseScreenSizeFunction (copy), FFlagCapturesEntrypointDraggedEventModule (copy), EventNamesModule (copy), UseCaptureControlsControllerModule (copy), UseCallbackFunction (copy), SocialStopwatchModule (copy), TakeCaptureModule (copy), GetLatestCaptureStoreModule (copy), FindCaptureIndexModule (copy), CarouselOpenedModule (copy), GalleryButtonContentModule (copy), View (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FoundationModule (copy), VideoCaptureControlModule (copy), config (copy), Size (copy), Tooltip (copy), PopoverAlign (copy), Icon (copy), FrameCameraCenter (copy), Large (copy), VoiceChatIndicatorModule (copy), FFlagCapturesControlsUseBuilderIconsModule (copy), IconName (copy), Image (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), FFlagCapturesControlsGalleryButtonModule (copy), UseTokensFunction (copy), ReactModule (copy), CapturesContextModule (copy), UseSystemMenuDetectionModule (copy), UseLatestCaptureModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseTopbarInsetModule (copy), UseEffectFunction (copy), IXPServiceWrapper (copy), FStringSocialCaptureIXPLayer (copy), UsePlayShutterSoundModule (copy), FFlagCapturesDragAreaExpandHorizontalModule (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), UseScreenSizeFunction (copy), FFlagCapturesEntrypointDraggedEventModule (copy), EventNamesModule (copy), UseCaptureControlsControllerModule (copy), UseCallbackFunction (copy), SocialStopwatchModule (copy), TakeCaptureModule (copy), GetLatestCaptureStoreModule (copy), FindCaptureIndexModule (copy), CarouselOpenedModule (copy), GalleryButtonContentModule (copy), View (copy), FFlagCapturesGalleryScene3DViewerModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FoundationModule (copy), VideoCaptureControlModule (copy), config (copy), Size (copy), Tooltip (copy), PopoverAlign (copy), Icon (copy), FrameCameraCenter (copy), Large (copy), VoiceChatIndicatorModule (copy), FFlagCapturesControlsUseBuilderIconsModule (copy), IconName (copy), Image (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -158,7 +159,7 @@ end)(function(p1)
 	return ReactModule.createElement(View, {
 		Position = UDim2.fromOffset(0, -UseTopbarInsetModuleResult.Height),
 		Size = UDim2.new(1, 0, 1, UseTopbarInsetModuleResult.Height),
-		Visible = (not FFlagKeepSideSheetOpenBesideMenu or not p1.isHidden or UseSelectorResult2) and nil,
+		Visible = (not FFlagCapturesGalleryScene3DViewerModule or not p1.isHiddenForScene3D or UseSelectorResult2) and ((not FFlagKeepSideSheetOpenBesideMenu or not p1.isHidden or UseSelectorResult2) and nil),
 		tag = if FFlagCapturesDragAreaExpandHorizontalModule then { ["padding-y-medium"] = true } else "padding-x-large padding-y-medium",
 		ZIndex = ConstantsModule.ZIndex.Entrypoint
 	}, {

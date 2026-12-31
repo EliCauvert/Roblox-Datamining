@@ -1,13 +1,9 @@
-﻿local Parent = script.Parent.Parent
-local FFlagAXIaBSinglePurchaseUnifiedEventsModule = require(Parent.Flags.FFlagAXIaBSinglePurchaseUnifiedEvents)
-
-return require(game:GetService("CorePackages").Packages.Rodux).createReducer({ itemType = nil, itemId = nil, resalePrice = nil }, {
-	[require(Parent.Actions.SetItemBeingPurchased).name] = function(_, p1)
-		-- upvalues: FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy)
+﻿return require(game:GetService("CorePackages").Packages.Rodux).createReducer({ itemType = nil, itemId = nil, resalePrice = nil }, {
+	[require(script.Parent.Parent.Actions.SetItemBeingPurchased).name] = function(_, p1)
 		return {
 			itemType = p1.itemType,
 			itemId = p1.itemId,
-			resalePrice = if FFlagAXIaBSinglePurchaseUnifiedEventsModule then p1.resalePrice else nil
+			resalePrice = p1.resalePrice
 		}
 	end
 })

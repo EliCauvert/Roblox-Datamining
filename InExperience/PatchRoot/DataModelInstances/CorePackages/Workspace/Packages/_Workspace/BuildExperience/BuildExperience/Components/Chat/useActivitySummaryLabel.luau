@@ -6,6 +6,7 @@ local LocalizationRoactContext = require(Parent.Localization).LocalizationRoactC
 local _ = require(BuildExperience.Chat.chatTypes)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperiencePromptStallMessageModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptStallMessage)
+local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
 local UseStepRowsModule = require(script.Parent.useStepRows)
 local UseReactiveValueFunction = require(script.Parent.activityLabelHelpers).useReactiveValue
 local LocalizeStepLabelFunction = UseStepRowsModule.localizeStepLabel
@@ -41,7 +42,7 @@ return {
 	LABEL_STRINGS = config,
 	getActivitySummaryLabel = getActivitySummaryLabel,
 	useActivitySummaryLabel = function(p1, p2)
-		-- upvalues: UseLocalizationFunction (copy), config (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), UseStepRowsFunction (copy), getActivitySummaryLabel (copy)
+		-- upvalues: UseLocalizationFunction (copy), config (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), UseStepRowsFunction (copy), getActivitySummaryLabel (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy)
 		local UseLocalizationResult = UseLocalizationFunction({
 			assigningTasks = config.assigningTasks,
 			assistantLoading = config.assistantLoading,
@@ -61,6 +62,7 @@ return {
 			label = ActivitySummaryLabel,
 			stepId = if ActivitySummaryLabel2 == nil then nil else `{ActivitySummaryLabel2.segmentKey}:{ActivitySummaryLabel2.key}`,
 			isStepRunning = ActivitySummaryLabel2 ~= nil and ActivitySummaryLabel2.isRunning,
+			stepStartEmittedTime = if FFlagBuildExperienceStepTimerServerTimeModule and ActivitySummaryLabel2 ~= nil then ActivitySummaryLabel2.startEmittedTime else nil,
 			labelSource = UseReactiveValueResult,
 			activityItems = UseReactiveValueResult1,
 			takingLongerText = UseLocalizationResult.assistantTakingLonger,

@@ -1,3 +1,0 @@
-﻿local FFlagEnablePlusReferralLandingSheet = require(script:FindFirstAncestor("RobloxSubscriptionPurchaseApp").Parent.SharedFlags).FFlagEnablePlusReferralLandingSheet
-
-return game:DefineFastFlag("EnablePlusReferralTelemetry", false) and FFlagEnablePlusReferralLandingSheet

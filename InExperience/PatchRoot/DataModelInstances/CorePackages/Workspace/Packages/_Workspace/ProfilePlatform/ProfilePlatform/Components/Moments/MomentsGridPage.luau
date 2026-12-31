@@ -50,7 +50,6 @@ local FFlagProfileMomentsFeedRootRoute = SharedFlagsModule.FFlagProfileMomentsFe
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
 local FFlagProfileMomentSceneOutfitPoster = SharedFlagsModule.FFlagProfileMomentSceneOutfitPoster
-local FFlagProfileMomentsLoadFailureAnalyticsModule = require(ProfilePlatform.Flags.FFlagProfileMomentsLoadFailureAnalytics)
 local FFlagProfileRenderAvatarMoments1 = FFlagProfileMomentsFeedRootRoute and (FFlagEnableArgus and FFlagProfileRenderAvatarMoments)
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local FFlagProfileMomentsFeedRootRoute1 = FFlagProfileMomentsFeedRootRoute or FFlagProfileRenderAvatarMoments
@@ -62,7 +61,7 @@ local ChevronLargeLeft = FoundationModule.Enums.IconName.ChevronLargeLeft
 local Frozen = table.freeze({})
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), UseStatusBarHeightFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseUserMomentsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseAppPolicyFunction (copy), FFlagMomentsOptimisticProfilePending (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagProfileMomentsLoadFailureAnalyticsModule (copy), MakeProfileTileFieldsModule (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentGridItemModule (copy), View (copy), IconButton (copy), ChevronLargeLeft (copy), ButtonSize (copy), UserTile (copy), LayoutMode (copy), FFlagProfileMomentSceneOutfitPoster (copy), IsPlayableVideoMomentModule (copy), UseNavigationFocusFunction (copy), FoundationModule (copy), ScrollingGridView (copy), MomentsCarouselMediaProviderModule (copy), Frozen (copy), ProfileModalViewModule (copy), FullscreenPageWithSafeArea (copy)
+	-- upvalues: UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), UseStatusBarHeightFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseUserMomentsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseAppPolicyFunction (copy), FFlagMomentsOptimisticProfilePending (copy), FireAnalyticsEventFunction (copy), EventNames (copy), MakeProfileTileFieldsModule (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentGridItemModule (copy), View (copy), IconButton (copy), ChevronLargeLeft (copy), ButtonSize (copy), UserTile (copy), LayoutMode (copy), FFlagProfileMomentSceneOutfitPoster (copy), IsPlayableVideoMomentModule (copy), UseNavigationFocusFunction (copy), FoundationModule (copy), ScrollingGridView (copy), MomentsCarouselMediaProviderModule (copy), Frozen (copy), ProfileModalViewModule (copy), FullscreenPageWithSafeArea (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = if FFlagProfileMomentsFeedRootRoute1 then UseDispatchFunction() else nil
 	local ExtraPropsParam = UseNavigationResult.getParam("extraProps")
@@ -104,12 +103,7 @@ return function()
 			FireAnalyticsEventFunction(EventNames.ProfileScreenImpression, { userId = ProfileId, momentsCount = tostring(#Moments) })
 		end
 	end, { Moments, ProfileId })
-	ReactModule.useEffect(function()
-		-- upvalues: FFlagProfileMomentsLoadFailureAnalyticsModule (upval), UseUserMomentsModuleResult (copy), ProfileId (copy), FireAnalyticsEventFunction (upval), EventNames (upval)
-		if not FFlagProfileMomentsLoadFailureAnalyticsModule and UseUserMomentsModuleResult.hasFailed and ProfileId ~= nil then
-			FireAnalyticsEventFunction(EventNames.ProfileLoadFailed, { userId = ProfileId })
-		end
-	end, { UseUserMomentsModuleResult.hasFailed, ProfileId })
+	ReactModule.useEffect(function() end, { UseUserMomentsModuleResult.hasFailed, ProfileId })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseNavigationResult (copy)
 		UseNavigationResult.goBack()

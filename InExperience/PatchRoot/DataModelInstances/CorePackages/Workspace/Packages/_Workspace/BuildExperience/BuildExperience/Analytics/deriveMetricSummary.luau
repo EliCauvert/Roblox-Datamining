@@ -1,5 +1,7 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local MetricGranularity = require(BuildExperience.Parent.DataHydration.CreatorAnalytics).MetricGranularity
+local CreatorAnalyticsModule = require(BuildExperience.Parent.DataHydration.CreatorAnalytics)
+local MetricGranularity = CreatorAnalyticsModule.MetricGranularity
+local FFlagBuildAnalyticsPeriodSummary = CreatorAnalyticsModule.FFlagBuildAnalyticsPeriodSummary
 local FillMetricSeriesGapsModule = require(BuildExperience.Analytics.fillMetricSeriesGaps)
 local config = {
 	hasData = false,
@@ -38,8 +40,18 @@ local function _(p1, p2, p3): number
 	return NewValue / v1
 end
 
-return function(p4, p5)
-	-- upvalues: config (copy), MetricGranularity (copy), deriveSimpleSummary (copy), FillMetricSeriesGapsModule (copy)
+return function(p4, p5, p6, p7)
+	-- upvalues: FFlagBuildAnalyticsPeriodSummary (copy), config (copy), MetricGranularity (copy), deriveSimpleSummary (copy), FillMetricSeriesGapsModule (copy)
+	if FFlagBuildAnalyticsPeriodSummary and p6 ~= nil then
+		local Value = if p7 == nil then nil else p7.value
+		
+		return {
+			hasData = true,
+			latest = p6.value,
+			priorValue = Value,
+			trendPct = if Value == nil or Value == 0 then 0 else (p6.value - Value) / Value
+		}
+	end
 	local DataPoints = if p4 == nil then nil else p4.dataPoints
 	
 	if DataPoints == nil or #DataPoints == 0 then

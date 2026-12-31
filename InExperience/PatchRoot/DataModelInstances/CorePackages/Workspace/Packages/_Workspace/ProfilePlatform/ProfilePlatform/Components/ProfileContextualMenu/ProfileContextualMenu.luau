@@ -3,7 +3,6 @@ local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
-local FFlagProfileFixMenuNavigation = require(Parent.SharedFlags).FFlagProfileFixMenuNavigation
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local InputSize = FoundationModule.Enums.InputSize
@@ -11,26 +10,18 @@ local Menu = FoundationModule.Menu
 local OverlayProvider = FoundationModule.OverlayProvider
 
 local function _()
-	-- upvalues: FFlagProfileFixMenuNavigation (copy), CoreGui (copy)
-	if FFlagProfileFixMenuNavigation then
-		local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
-		
-		return if LuaAppScreenGui then LuaAppScreenGui:FindFirstChild("MainAppScreen_SurfaceGui") else nil
-	else
-		return nil
-	end
+	-- upvalues: CoreGui (copy)
+	local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
+	
+	return if LuaAppScreenGui then LuaAppScreenGui:FindFirstChild("MainAppScreen_SurfaceGui") else nil
 end
 
 return function(p1)
-	-- upvalues: FFlagProfileFixMenuNavigation (copy), UseIsSpatialFunction (copy), CoreGui (copy), PopoverSide (copy), ReactModule (copy), OverlayProvider (copy), Menu (copy), PopoverAlign (copy), InputSize (copy)
+	-- upvalues: UseIsSpatialFunction (copy), CoreGui (copy), PopoverSide (copy), ReactModule (copy), OverlayProvider (copy), Menu (copy), PopoverAlign (copy), InputSize (copy)
 	local MainAppScreenSurfaceGui = nil
-	if FFlagProfileFixMenuNavigation and UseIsSpatialFunction() then
-		if FFlagProfileFixMenuNavigation then
-			local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
-			MainAppScreenSurfaceGui = if LuaAppScreenGui then LuaAppScreenGui:FindFirstChild("MainAppScreen_SurfaceGui") else nil
-		else
-			MainAppScreenSurfaceGui = nil
-		end
+	if UseIsSpatialFunction() then
+		local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
+		MainAppScreenSurfaceGui = if LuaAppScreenGui then LuaAppScreenGui:FindFirstChild("MainAppScreen_SurfaceGui") else nil
 	else
 		MainAppScreenSurfaceGui = nil
 	end
@@ -46,7 +37,7 @@ return function(p1)
 	else
 		local _ = p1.rootElementPosition.Y + 60
 	end
-	return if FFlagProfileFixMenuNavigation then ReactModule.createElement(OverlayProvider, { gui = MainAppScreenSurfaceGui }, {
+	return (ReactModule.createElement(OverlayProvider, { gui = MainAppScreenSurfaceGui }, {
 		Menu = ReactModule.createElement(Menu, {
 			align = PopoverAlign.End,
 			anchorRef = p1.rootElementRef,
@@ -55,16 +46,7 @@ return function(p1)
 			onPressedOutside = p1.onDismiss,
 			side = Top,
 			size = InputSize.Medium,
-			ref = if FFlagProfileFixMenuNavigation then p1.menuRef else nil
+			ref = p1.menuRef
 		})
-	}) else ReactModule.createElement(Menu, {
-		align = PopoverAlign.End,
-		anchorRef = p1.rootElementRef,
-		isOpen = p1.isOpen == nil or p1.isOpen,
-		items = p1.buttonProps,
-		onPressedOutside = p1.onDismiss,
-		side = Top,
-		size = InputSize.Medium,
-		ref = if FFlagProfileFixMenuNavigation then p1.menuRef else nil
-	})
+	}))
 end

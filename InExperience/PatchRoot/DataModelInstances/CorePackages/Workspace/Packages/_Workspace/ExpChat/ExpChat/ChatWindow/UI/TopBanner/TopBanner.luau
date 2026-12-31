@@ -16,11 +16,10 @@ local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local View = FoundationModule.View
 local GetFFlagChatWindowUseCallbackOptimizationsModule = require(ExpChat.Flags.getFFlagChatWindowUseCallbackOptimizations)
-local ExpChatTopBannerZIndexFix = game:DefineFastFlag("ExpChatTopBannerZIndexFix", false)
 local v1 = require(ExpChat.Stores.GetFocusNavigationStore)(false)
 
-local function v19(p1)
-	-- upvalues: ReactModule (copy), Localization (copy), LocalizationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), v1 (copy), GuiService (copy), Constants (copy), ExpChatTopBannerZIndexFix (copy), View (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), Icon (copy), IconName (copy), IconSize (copy), LocalizationProvider (copy), ChatBoxContextMenu (copy), GetFFlagMemoizeChatReportingMenuFunction (copy)
+local function v18(p1)
+	-- upvalues: ReactModule (copy), Localization (copy), LocalizationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), v1 (copy), GuiService (copy), Constants (copy), View (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), Icon (copy), IconName (copy), IconSize (copy), LocalizationProvider (copy), ChatBoxContextMenu (copy), GetFFlagMemoizeChatReportingMenuFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local NewLocalization = Localization.new(LocalizationService.RobloxLocaleId)
@@ -63,8 +62,8 @@ local function v19(p1)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, Constants.TopBannerSize),
-		ZIndex = if ExpChatTopBannerZIndexFix then 2 else nil
+		ZIndex = 2,
+		Size = UDim2.new(1, 0, 0, Constants.TopBannerSize)
 	}, {
 		DotMenu = ReactModule.createElement(View, {
 			tag = "auto-xy padding-small radius-medium align-x-center align-y-center",
@@ -97,4 +96,4 @@ local function v19(p1)
 	})
 end
 
-return if GetFFlagMemoizeChatReportingMenuFunction() then ReactModule.memo(v19) else v19
+return if GetFFlagMemoizeChatReportingMenuFunction() then ReactModule.memo(v18) else v18

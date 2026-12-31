@@ -11,6 +11,7 @@ return {
 	[Inventory.Body.FullBody] = "Feature.Catalog.Label.FullBody",
 	[Inventory.Body.Head] = "Feature.Avatar.Label.Head",
 	[Inventory.Body.Hair] = "Feature.Avatar.Label.Hair",
+	[Inventory.Body.Build] = "Feature.Avatar.Label.Build",
 	[Inventory.Body.Skin] = "Feature.Avatar.Label.Skin",
 	[Inventory.Clothing.Root] = "Feature.Avatar.Heading.Clothing",
 	[Inventory.Clothing.Top] = "Feature.Avatar.Label.Top",

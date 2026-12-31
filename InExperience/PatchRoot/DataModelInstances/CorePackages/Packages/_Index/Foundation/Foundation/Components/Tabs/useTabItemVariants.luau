@@ -2,6 +2,7 @@
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
+local FlagsModule = require(Foundation.Utility.Flags)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 
@@ -49,13 +50,14 @@ local function variantsFactory(_)
 			[InputSizeModule.Small] = { content = { tag = "padding-x-small" } },
 			[InputSizeModule.Medium] = { content = { tag = "padding-x-medium" } },
 			[InputSizeModule.Large] = { content = { tag = "padding-x-large" } }
-		}
+		},
+		fitPadding = { content = { tag = "padding-x-xsmall" } }
 	}
 end
 
 return function(p1, p2, p3)
-	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), ComposeStyleVariantModule (copy)
+	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), FlagsModule (copy), ComposeStyleVariantModule (copy)
 	local Tab = VariantsContextModule.useVariants("Tab", variantsFactory, p1)
 	
-	return ComposeStyleVariantModule(Tab.common, Tab.sizes[p2], Tab.isFill[p3], Tab.paddings[p2])
+	return ComposeStyleVariantModule(Tab.common, Tab.sizes[p2], Tab.isFill[p3], if FlagsModule.FoundationTabsSpecRefresh then if p3 then Tab.paddings[p2] else Tab.fitPadding else Tab.paddings[p2])
 end

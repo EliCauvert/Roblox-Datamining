@@ -1,12 +1,18 @@
 ﻿local HttpService = game:GetService("HttpService")
-local _ = require(script:FindFirstAncestor("MomentsCommon").Analytics.FunnelEventNames)
+local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+local FunnelEventNamesModule = require(MomentsCommon.Analytics.FunnelEventNames)
+local FFlagMomentsAvatarTelemetryParity = require(MomentsCommon.Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local Guids = {}
+local v1 = nil
 
 return {
-	startSession = function(Key)
-		-- upvalues: HttpService (copy), Guids (copy)
+	startSession = function(CreationFlow)
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), FunnelEventNamesModule (copy), v1 (ref), HttpService (copy), Guids (copy)
+		if FFlagMomentsAvatarTelemetryParity and CreationFlow == FunnelEventNamesModule.FunnelTypes.CreationFlow then
+			v1 = nil
+		end
 		local Guid = HttpService:GenerateGUID()
-		Guids[Key] = Guid
+		Guids[CreationFlow] = Guid
 		
 		return Guid
 	end,
@@ -14,10 +20,17 @@ return {
 		-- upvalues: Guids (copy)
 		return Guids[p1]
 	end,
-	endSession = function(Key): boolean
-		-- upvalues: Guids (copy)
-		if Guids[Key] then
-			Guids[Key] = nil
+	getCreationEditSessionId = function()
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), v1 (ref), FunnelEventNamesModule (copy), Guids (copy)
+		return if FFlagMomentsAvatarTelemetryParity and v1 ~= nil then v1 else Guids[FunnelEventNamesModule.FunnelTypes.CreationFlow]
+	end,
+	endSession = function(CreationFlow, p1): boolean
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), FunnelEventNamesModule (copy), v1 (ref), Guids (copy)
+		if FFlagMomentsAvatarTelemetryParity and CreationFlow == FunnelEventNamesModule.FunnelTypes.CreationFlow then
+			v1 = if p1 then Guids[CreationFlow] else nil
+		end
+		if Guids[CreationFlow] then
+			Guids[CreationFlow] = nil
 			
 			return true
 		else

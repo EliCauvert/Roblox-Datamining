@@ -3,7 +3,7 @@ local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local FFlagMomentsCommentRowRedesignModule = require(Moments.Flags.FFlagMomentsCommentRowRedesign)
+local FFlagMomentsCommentRowRedesign = require(Parent.SharedFlags).FFlagMomentsCommentRowRedesign
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local ControlState = FoundationModule.Enums.ControlState
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -16,7 +16,7 @@ local function _(Hover): boolean
 end
 
 return function(p1, Current)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), ControlState (copy), config (copy), config1 (copy), FFlagMomentsCommentRowRedesignModule (copy), GetColorStyleWithTransparencyModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), ControlState (copy), config (copy), config1 (copy), FFlagMomentsCommentRowRedesign (copy), GetColorStyleWithTransparencyModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	local UseRefResult = ReactModule.useRef(ControlState.Default)
@@ -32,7 +32,7 @@ return function(p1, Current)
 		end
 		UseAnimatedBindingResult2((ReactOtterModule.instant(if IsHoverMatch then 1 else 0)))
 	end, { p1, Current })
-	local Default = if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis
+	local Default = if FFlagMomentsCommentRowRedesign then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis
 	
 	return {
 		onStateChanged = ReactModule.useCallback(function(Current)

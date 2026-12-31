@@ -42,11 +42,13 @@ local FFlagJoinabilityCTAContextCopy = SharedFlagsModule.FFlagJoinabilityCTACont
 local ProfileActionsModule = require(ProfilePlatform.Components.CTARow.ProfileActions)
 local _ = require(Parent.GenericAbuseReporting.AbuseVector)
 local FFlagProfilePlatformEnableUserFollowModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableUserFollow)
+local FFlagProfilePlatformCTASnackbar = require(Parent.SharedFlags).FFlagProfilePlatformCTASnackbar
+local UseProfileSnackbarModule = require(ProfilePlatform.Contexts.ProfileSnackbarContext.useProfileSnackbar)
 local Text = tostring(DateTime.now().UnixTimestampMillis)
 local config = { skipFetch = true }
 
 return function(ButtonSurface)
-	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileActionsModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), FFlagProfilePlatformCTASnackbar (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), UseProfileSnackbarModule (copy), ProfileActionsModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
@@ -113,6 +115,7 @@ return function(ButtonSurface)
 		followedToast = if FFlagProfilePlatformEnableUserFollowModule then TextKeysModule.Followed else nil,
 		unfollowedToast = if FFlagProfilePlatformEnableUserFollowModule then TextKeysModule.Unfollowed else nil,
 		userBlockedToast = TextKeysModule.UserBlocked,
+		linkCopiedToast = if FFlagProfilePlatformCTASnackbar then TextKeysModule.LinkCopied else nil,
 		blockLimitReachedToast = TextKeysModule.BlockLimitReached,
 		blocktargetAlreadyBlockedToast = TextKeysModule.BlockTargetAlreadyBlocked,
 		blockedOnPlatformToast = TextKeysModule.UnblockTargetBlockedOnPlatform,
@@ -183,7 +186,8 @@ return function(ButtonSurface)
 		aboutProfileName = if FFlagProfileAboutDetailsUseSheet then ProfileName else nil,
 		actionsComponentRequest = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModuleResult else nil,
 		viewerOwnsOpenCommunity = ViewerOwnsOpenCommunityModuleResult,
-		isCallButtonDisabled = if FFlagFriendsCallingClientGateDEV then UseIsCallButtonDisabledModuleResult else nil
+		isCallButtonDisabled = if FFlagFriendsCallingClientGateDEV then UseIsCallButtonDisabledModuleResult else nil,
+		showSnackbar = if FFlagProfilePlatformCTASnackbar then UseProfileSnackbarModule() else nil
 	}
 	
 	return (ReactModule.useMemo(function()

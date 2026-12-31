@@ -4,14 +4,14 @@ local Parent = script.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
 local AvatarExperienceFlagsModule = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local AvatarViewportModule = require(Parent.Components.AvatarViewport)
-local AvatarExperienceInspectAndBuyModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
+local _ = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
 local PopoverFocusRestorationContext = require(CorePackages.Workspace.Packages.AvatarExperienceTimedOptions).PopoverFocusRestorationContext
-local UseViewBreakpointsFunction = AvatarExperienceInspectAndBuyModule.Hooks.useViewBreakpoints
-local ResponsivePanelLayout = AvatarExperienceInspectAndBuyModule.Components.ResponsivePanelLayout
-local UseResponsivePanelLayoutPropsFunction = AvatarExperienceInspectAndBuyModule.Hooks.useResponsivePanelLayoutProps
-local ApplyTryOnItemToHumanoidDescriptionFunction = AvatarExperienceInspectAndBuyModule.Utils.applyTryOnItemToHumanoidDescription
-local UseInspectAndBuyFocusNavigationFunction = AvatarExperienceInspectAndBuyModule.Hooks.useInspectAndBuyFocusNavigation
-local BuildBulkPurchaseAnalyticsPayloadFunction = AvatarExperienceInspectAndBuyModule.Utils.buildBulkPurchaseAnalyticsPayload
+local UseViewBreakpointsModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.useViewBreakpoints)
+local ResponsivePanelLayoutModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.ResponsivePanelLayout)
+local UseResponsivePanelLayoutPropsModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.useResponsivePanelLayoutProps)
+local ApplyTryOnItemToHumanoidDescriptionModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.applyTryOnItemToHumanoidDescription)
+local UseInspectAndBuyFocusNavigationModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.useInspectAndBuyFocusNavigation)
+local BuildBulkPurchaseAnalyticsPayloadModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.buildBulkPurchaseAnalyticsPayload)
 local UpdateBulkPuchaseResultsModule = require(Parent.Actions.UpdateBulkPuchaseResults)
 local GetProductInfoModule = require(Parent.Thunks.GetProductInfo)
 local GetFavoriteForAssetModule = require(Parent.Thunks.GetFavoriteForAsset)
@@ -47,19 +47,19 @@ local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlagsModule.FF
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlagsModule.FFlagAXInspectAndBuyAvatarBackground
 local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlagsModule.FFlagAXIaBPlusExclusiveUpsell
 local RobloxSubscriptionPurchaseAppModule = require(CorePackages.Workspace.Packages.RobloxSubscriptionPurchaseApp)
-local ItemSelectionStoreContext = AvatarExperienceInspectAndBuyModule.Contexts.ItemSelectionStoreContext
-local Provider = ItemSelectionStoreContext.Provider
-local UseItemSelectionStoreFunction = ItemSelectionStoreContext.useItemSelectionStore
+local ItemSelectionStoreContextModule = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy.ItemSelectionStoreContext)
+local Provider = ItemSelectionStoreContextModule.Provider
+local UseItemSelectionStoreFunction = ItemSelectionStoreContextModule.useItemSelectionStore
 
-local function v41(p1)
+local function v46(p1)
 	return p1.assets
 end
 
-local function v42(p1)
+local function v47(p1)
 	return p1.collectibleResellableInstances
 end
 
-local function v43(p1)
+local function v48(p1)
 	return p1.bundles
 end
 
@@ -102,26 +102,26 @@ local function useRefetchPlusExclusiveItemsOnSubscriptionChange(AssetsMap, Callb
 end
 
 local function InspectAndBuyBaseContainer(p1)
-	-- upvalues: UseViewBreakpointsFunction (copy), ConstantsModule (copy), UseTokensFunction (copy), UseDispatchFunction (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), v41 (copy), TutilsModule (copy), v42 (copy), v43 (copy), FFlagAXInspectAndBuyAvatarBackground (copy), useAvatarBackgroundImageUrl (copy), FFlagAXIaBPlusExclusiveUpsell (copy), useRefetchPlusExclusiveItemsOnSubscriptionChange (copy), ReactModule (copy), GuiService (copy), UpdateBulkPuchaseResultsModule (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadFunction (copy), GetItemDetailsModule (copy), GetFavoriteForAssetModule (copy), GetProductInfoModule (copy), FFlagAXEnableBatchItemDetailsFetchV2 (copy), GetFavoriteForBundleModule (copy), DeleteFavoriteForAssetModule (copy), CreateFavoriteForAssetModule (copy), DeleteFavoriteForBundleModule (copy), CreateFavoriteForBundleModule (copy), OpenOverlayModule (copy), OverlayModule (copy), PromptPurchaseModule (copy), ApplyTryOnItemToHumanoidDescriptionFunction (copy), AvatarViewportModule (copy), EnableAvatarViewportAutoRotation (copy), AXViewportCameraFieldOfView (copy), UseResponsivePanelLayoutPropsFunction (copy), UseUnifiedEventListenerInExperienceFunction (copy), FFlagAXEnableInspectAndBuyFocusNavigation (copy), UseInspectAndBuyFocusNavigationFunction (copy), FoundationModule (copy), ThemeModule (copy), ResponsivePanelLayout (copy), OverlayModule1 (copy), PopoverFocusRestorationContext (copy)
-	local UseViewBreakpointsResult = UseViewBreakpointsFunction(ConstantsModule.TopBarHeight)
+	-- upvalues: UseViewBreakpointsModule (copy), ConstantsModule (copy), UseTokensFunction (copy), UseDispatchFunction (copy), UseItemSelectionStoreFunction (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), v46 (copy), TutilsModule (copy), v47 (copy), v48 (copy), FFlagAXInspectAndBuyAvatarBackground (copy), useAvatarBackgroundImageUrl (copy), FFlagAXIaBPlusExclusiveUpsell (copy), useRefetchPlusExclusiveItemsOnSubscriptionChange (copy), ReactModule (copy), GuiService (copy), UpdateBulkPuchaseResultsModule (copy), ItemTypeEnum (copy), BuildBulkPurchaseAnalyticsPayloadModule (copy), GetItemDetailsModule (copy), GetFavoriteForAssetModule (copy), GetProductInfoModule (copy), FFlagAXEnableBatchItemDetailsFetchV2 (copy), GetFavoriteForBundleModule (copy), DeleteFavoriteForAssetModule (copy), CreateFavoriteForAssetModule (copy), DeleteFavoriteForBundleModule (copy), CreateFavoriteForBundleModule (copy), OpenOverlayModule (copy), OverlayModule (copy), PromptPurchaseModule (copy), ApplyTryOnItemToHumanoidDescriptionModule (copy), AvatarViewportModule (copy), EnableAvatarViewportAutoRotation (copy), AXViewportCameraFieldOfView (copy), UseResponsivePanelLayoutPropsModule (copy), UseUnifiedEventListenerInExperienceFunction (copy), FFlagAXEnableInspectAndBuyFocusNavigation (copy), UseInspectAndBuyFocusNavigationModule (copy), FoundationModule (copy), ThemeModule (copy), ResponsivePanelLayoutModule (copy), OverlayModule1 (copy), PopoverFocusRestorationContext (copy)
+	local UseViewBreakpointsModuleResult = UseViewBreakpointsModule(ConstantsModule.TopBarHeight)
 	local UseTokensResult = UseTokensFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = UseSignalStateFunction(UseItemSelectionStoreFunction().getItemDataMap)
-	local UseSelectorResult = UseSelectorFunction(v41, TutilsModule.deepEqual)
-	local UseSelectorResult1 = UseSelectorFunction(v42, TutilsModule.deepEqual)
-	local UseSelectorResult2 = UseSelectorFunction(v43, TutilsModule.deepEqual)
+	local UseSelectorResult = UseSelectorFunction(v46, TutilsModule.deepEqual)
+	local UseSelectorResult1 = UseSelectorFunction(v47, TutilsModule.deepEqual)
+	local UseSelectorResult2 = UseSelectorFunction(v48, TutilsModule.deepEqual)
 	local UseAvatarBackgroundImageUrlResult = if FFlagAXInspectAndBuyAvatarBackground then useAvatarBackgroundImageUrl(p1.playerId) else nil
 	
 	if FFlagAXIaBPlusExclusiveUpsell then
 		useRefetchPlusExclusiveItemsOnSubscriptionChange(UseSelectorResult, UseDispatchResult)
 	end
-	local UseResponsivePanelLayoutPropsResult = UseResponsivePanelLayoutPropsFunction({
+	local UseResponsivePanelLayoutPropsModuleResult = UseResponsivePanelLayoutPropsModule({
 		onInspectMenuClosed = ReactModule.useCallback(function()
 			-- upvalues: GuiService (upval)
 			GuiService:CloseInspectMenu()
 		end, {}),
 		onBulkPurchaseFinished = ReactModule.useCallback(function(_, _, p2)
-			-- upvalues: UseDispatchResult (copy), UpdateBulkPuchaseResultsModule (upval), ItemTypeEnum (upval), UseSignalStateResult (copy), BuildBulkPurchaseAnalyticsPayloadFunction (upval), UseSelectorResult (copy), UseSelectorResult2 (copy), UseSelectorResult1 (copy), p1 (copy), GetItemDetailsModule (upval)
+			-- upvalues: UseDispatchResult (copy), UpdateBulkPuchaseResultsModule (upval), ItemTypeEnum (upval), UseSignalStateResult (copy), BuildBulkPurchaseAnalyticsPayloadModule (upval), UseSelectorResult (copy), UseSelectorResult2 (copy), UseSelectorResult1 (copy), p1 (copy), GetItemDetailsModule (upval)
 			UseDispatchResult(UpdateBulkPuchaseResultsModule(p2))
 			
 			for _, item in p2.Items do
@@ -130,7 +130,7 @@ local function InspectAndBuyBaseContainer(p1)
 					local Id = item.id
 					local Asset = if IsTypeMatch then Enum.AvatarItemType.Asset else Enum.AvatarItemType.Bundle
 					local Asset1 = if IsTypeMatch then ItemTypeEnum.Asset else ItemTypeEnum.Bundle
-					local BulkPurchaseAnalyticsPayload = BuildBulkPurchaseAnalyticsPayloadFunction({
+					local BulkPurchaseAnalyticsPayloadModule = BuildBulkPurchaseAnalyticsPayloadModule({
 						itemId = tostring(Id),
 						itemType = Asset1,
 						assetsMap = UseSelectorResult,
@@ -139,8 +139,8 @@ local function InspectAndBuyBaseContainer(p1)
 						storedData = UseSignalStateResult[tostring(Id)]
 					})
 					
-					if BulkPurchaseAnalyticsPayload then
-						p1.analytics.reportPurchaseSuccessUnifiedEvent(Asset1, Id, BulkPurchaseAnalyticsPayload)
+					if BulkPurchaseAnalyticsPayloadModule then
+						p1.analytics.reportPurchaseSuccessUnifiedEvent(Asset1, Id, BulkPurchaseAnalyticsPayloadModule)
 					end
 					UseDispatchResult(GetItemDetailsModule(Id, Asset))
 				end
@@ -194,10 +194,10 @@ local function InspectAndBuyBaseContainer(p1)
 			UseDispatchResult(PromptPurchaseModule(p3, p4, p5, p6, p7, p8, p9))
 		end,
 		renderTryOnViewport = ReactModule.useCallback(function(p3)
-			-- upvalues: p1 (copy), ApplyTryOnItemToHumanoidDescriptionFunction (upval), ReactModule (upval), AvatarViewportModule (upval), EnableAvatarViewportAutoRotation (upval), AXViewportCameraFieldOfView (upval)
+			-- upvalues: p1 (copy), ApplyTryOnItemToHumanoidDescriptionModule (upval), ReactModule (upval), AvatarViewportModule (upval), EnableAvatarViewportAutoRotation (upval), AXViewportCameraFieldOfView (upval)
 			if p1.localPlayerModel and p1.localPlayerModel.Humanoid then
 				local HumanoidDescription = p1.localPlayerModel.Humanoid.HumanoidDescription:Clone()
-				ApplyTryOnItemToHumanoidDescriptionFunction(p3, HumanoidDescription)
+				ApplyTryOnItemToHumanoidDescriptionModule(p3, HumanoidDescription)
 				
 				return ReactModule.createElement(AvatarViewportModule, {
 					visible = true,
@@ -225,23 +225,23 @@ local function InspectAndBuyBaseContainer(p1)
 	UseUnifiedEventListenerInExperienceFunction()
 	
 	if FFlagAXEnableInspectAndBuyFocusNavigation then
-		local UseInspectAndBuyFocusNavigationResult = UseInspectAndBuyFocusNavigationFunction()
+		local UseInspectAndBuyFocusNavigationModuleResult = UseInspectAndBuyFocusNavigationModule()
 		
 		return (ReactModule.createElement(PopoverFocusRestorationContext.Provider, { value = true }, {
 			InspectAndBuyContent = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				ref = UseInspectAndBuyFocusNavigationResult.setFocusRef,
+				ref = UseInspectAndBuyFocusNavigationModuleResult.setFocusRef,
 				Size = UDim2.fromScale(1, 1),
-				SelectionGroup = UseInspectAndBuyFocusNavigationResult.focusNavigationProps.SelectionGroup,
-				SelectionBehaviorDown = UseInspectAndBuyFocusNavigationResult.focusNavigationProps.SelectionBehaviorDown,
-				SelectionBehaviorLeft = UseInspectAndBuyFocusNavigationResult.focusNavigationProps.SelectionBehaviorLeft,
-				SelectionBehaviorRight = UseInspectAndBuyFocusNavigationResult.focusNavigationProps.SelectionBehaviorRight,
-				SelectionBehaviorUp = UseInspectAndBuyFocusNavigationResult.focusNavigationProps.SelectionBehaviorUp
+				SelectionGroup = UseInspectAndBuyFocusNavigationModuleResult.focusNavigationProps.SelectionGroup,
+				SelectionBehaviorDown = UseInspectAndBuyFocusNavigationModuleResult.focusNavigationProps.SelectionBehaviorDown,
+				SelectionBehaviorLeft = UseInspectAndBuyFocusNavigationModuleResult.focusNavigationProps.SelectionBehaviorLeft,
+				SelectionBehaviorRight = UseInspectAndBuyFocusNavigationModuleResult.focusNavigationProps.SelectionBehaviorRight,
+				SelectionBehaviorUp = UseInspectAndBuyFocusNavigationModuleResult.focusNavigationProps.SelectionBehaviorUp
 			}, {
 				Content = ReactModule.createElement(FoundationModule.View, {
-					Size = UseViewBreakpointsResult.OverlaySize,
-					Position = UseViewBreakpointsResult.OverlayPosition,
+					Size = UseViewBreakpointsModuleResult.OverlaySize,
+					Position = UseViewBreakpointsModuleResult.OverlayPosition,
 					backgroundStyle = UseTokensResult.Color.Common.Shadow,
 					stateLayer = {
 						affordance = FoundationModule.Enums.StateLayerAffordance.None
@@ -253,9 +253,9 @@ local function InspectAndBuyBaseContainer(p1)
 				}, {
 					ContainerView = ReactModule.createElement(FoundationModule.View, {
 						ClipsDescendants = true,
-						AnchorPoint = UseViewBreakpointsResult.ContainerAnchorPoint,
-						Size = UseViewBreakpointsResult.ContainerSize,
-						Position = UseViewBreakpointsResult.ContainerPosition,
+						AnchorPoint = UseViewBreakpointsModuleResult.ContainerAnchorPoint,
+						Size = UseViewBreakpointsModuleResult.ContainerSize,
+						Position = UseViewBreakpointsModuleResult.ContainerPosition,
 						backgroundStyle = {
 							Color3 = ThemeModule.color("MenuContainer"),
 							Transparency = ThemeModule.transparency("MenuContainer", 1) * GuiService.PreferredTransparency
@@ -266,7 +266,7 @@ local function InspectAndBuyBaseContainer(p1)
 						onActivated = function() end
 					}, {
 						UICorner = ReactModule.createElement("UICorner", { CornerRadius = ThemeModule.DefaultCornerRadius }),
-						ResponsivePanelLayout = ReactModule.createElement(ResponsivePanelLayout, UseResponsivePanelLayoutPropsResult)
+						ResponsivePanelLayout = ReactModule.createElement(ResponsivePanelLayoutModule, UseResponsivePanelLayoutPropsModuleResult)
 					}),
 					Overlay = ReactModule.createElement(OverlayModule1)
 				})
@@ -274,8 +274,8 @@ local function InspectAndBuyBaseContainer(p1)
 		}))
 	else
 		return (ReactModule.createElement(FoundationModule.View, {
-			Size = UseViewBreakpointsResult.OverlaySize,
-			Position = UseViewBreakpointsResult.OverlayPosition,
+			Size = UseViewBreakpointsModuleResult.OverlaySize,
+			Position = UseViewBreakpointsModuleResult.OverlayPosition,
 			backgroundStyle = UseTokensResult.Color.Common.Shadow,
 			stateLayer = {
 				affordance = FoundationModule.Enums.StateLayerAffordance.None
@@ -287,9 +287,9 @@ local function InspectAndBuyBaseContainer(p1)
 		}, {
 			ContainerView = ReactModule.createElement(FoundationModule.View, {
 				ClipsDescendants = true,
-				AnchorPoint = UseViewBreakpointsResult.ContainerAnchorPoint,
-				Size = UseViewBreakpointsResult.ContainerSize,
-				Position = UseViewBreakpointsResult.ContainerPosition,
+				AnchorPoint = UseViewBreakpointsModuleResult.ContainerAnchorPoint,
+				Size = UseViewBreakpointsModuleResult.ContainerSize,
+				Position = UseViewBreakpointsModuleResult.ContainerPosition,
 				backgroundStyle = {
 					Color3 = ThemeModule.color("MenuContainer"),
 					Transparency = ThemeModule.transparency("MenuContainer", 1) * GuiService.PreferredTransparency
@@ -300,7 +300,7 @@ local function InspectAndBuyBaseContainer(p1)
 				onActivated = function() end
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = ThemeModule.DefaultCornerRadius }),
-				ResponsivePanelLayout = ReactModule.createElement(ResponsivePanelLayout, UseResponsivePanelLayoutPropsResult)
+				ResponsivePanelLayout = ReactModule.createElement(ResponsivePanelLayoutModule, UseResponsivePanelLayoutPropsModuleResult)
 			}),
 			Overlay = ReactModule.createElement(OverlayModule1)
 		}))

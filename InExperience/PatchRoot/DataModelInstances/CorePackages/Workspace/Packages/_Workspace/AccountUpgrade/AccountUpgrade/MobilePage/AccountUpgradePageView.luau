@@ -29,6 +29,7 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local IconName = FoundationModule.Enums.IconName
 local ScrollBarVisibility = FoundationModule.Enums.ScrollBarVisibility
+local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
@@ -60,7 +61,7 @@ local function OverlayPageLayer(p1)
 end
 
 return function(Form)
-	-- upvalues: FoundationModule (copy), UseLastInputModeFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), FFlagAccountUpgradeFullPageInOverlayModule (copy), FullscreenPageWithSafeArea (copy), OverlayPageLayer (copy), View (copy), HeaderBar (copy), Text (copy), IconName (copy), ScrollView (copy), ScrollBarVisibility (copy), AccountUpgradeFieldsModule (copy), InputSize (copy), MarketingConsentCheckboxModule (copy), noop (copy), Button (copy), ButtonVariant (copy), AccountUpgradeFieldErrorModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), LegalTextWithLinks (copy), AccountUpgradeFieldModule (copy), BirthdaySheetModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), CloseConfirmationDialogModule (copy)
+	-- upvalues: FoundationModule (copy), UseLastInputModeFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), FFlagAccountUpgradeFullPageInOverlayModule (copy), FullscreenPageWithSafeArea (copy), OverlayPageLayer (copy), View (copy), HeaderBar (copy), SpatialLayer (copy), Text (copy), IconName (copy), ScrollView (copy), ScrollBarVisibility (copy), AccountUpgradeFieldsModule (copy), InputSize (copy), MarketingConsentCheckboxModule (copy), noop (copy), Button (copy), ButtonVariant (copy), AccountUpgradeFieldErrorModule (copy), FFlagAccountUpgradeOAuthDialogFitsContentModule (copy), LegalTextWithLinks (copy), AccountUpgradeFieldModule (copy), BirthdaySheetModule (copy), FFlagAccountUpgradeOAuthTelemetryModule (copy), CloseConfirmationDialogModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local NoIsSubmitting: boolean = not Form.isSaveEnabled and not Form.isSubmitting
 	local OnCloseFunction = Form.onClose
@@ -110,7 +111,11 @@ return function(Form)
 				SelectionBehaviorRight = Enum.SelectionBehavior.Stop
 			}
 		}, {
-			Header = ReactModule.createElement(HeaderBar.Root, { LayoutOrder = 1, testId = "AccountUpgradePageHeader" }, {
+			Header = ReactModule.createElement(HeaderBar.Root, {
+				LayoutOrder = 1,
+				testId = "AccountUpgradePageHeader",
+				spatialLayer = SpatialLayer.Base
+			}, {
 				Leading = ReactModule.createElement(HeaderBar.Leading),
 				Content = ReactModule.createElement(HeaderBar.Content, nil, {
 					Title = ReactModule.createElement(Text, {

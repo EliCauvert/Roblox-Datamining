@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -17,13 +18,13 @@ local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAdd
 local FormFactor = MomentsCommonModule.Enums.FormFactor
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), UsePreferredInputModule (copy), UseTokensFunction (copy), Moments (copy), Parent (copy), FormFactor (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), ReactModule (copy), View (copy), IconButton (copy), ChevronLargeUp (copy), FoundationModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), ChevronLargeDown (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), UsePreferredInputModule (copy), UseTokensFunction (copy), SharedFlagsModule (copy), Parent (copy), FormFactor (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), ReactModule (copy), View (copy), IconButton (copy), ChevronLargeUp (copy), FoundationModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), ChevronLargeDown (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseFormFactorResult = UseFormFactorFunction()
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
 	local UseTokensResult = UseTokensFunction()
-	local FFlagMomentsAlignFeedNavArrowsWithHeaderModule = require(Moments.Flags.FFlagMomentsAlignFeedNavArrowsWithHeader)
-	local UseCompositionLayoutResult = if FFlagMomentsAlignFeedNavArrowsWithHeaderModule then require(Parent.AppComposition).useCompositionLayout() else nil
+	local FFlagMomentsAlignFeedNavArrowsWithHeader = SharedFlagsModule.FFlagMomentsAlignFeedNavArrowsWithHeader
+	local UseCompositionLayoutResult = if FFlagMomentsAlignFeedNavArrowsWithHeader then require(Parent.AppComposition).useCompositionLayout() else nil
 	
 	if UseFormFactorResult == FormFactor.MobileLandscape then
 		return nil
@@ -33,7 +34,7 @@ return function(p1)
 		return if (UsePreferredInputModuleResult == Enum.PreferredInput.KeyboardAndMouse or IsUsePreferredInputModuleResultMatch) and p1.active then ReactModule.createElement(View, {
 			tag = "size-full",
 			padding = {
-				right = UDim.new(0, if FFlagMomentsAlignFeedNavArrowsWithHeaderModule then require(script.Parent.resolveFeedRightChromeInset)(UseDeviceInsetsResult, if UseCompositionLayoutResult == nil then nil else UseCompositionLayoutResult.margin, UseTokensResult.Padding.XLarge) else math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge))
+				right = UDim.new(0, if FFlagMomentsAlignFeedNavArrowsWithHeader then require(script.Parent.resolveFeedRightChromeInset)(UseDeviceInsetsResult, if UseCompositionLayoutResult == nil then nil else UseCompositionLayoutResult.margin, UseTokensResult.Padding.XLarge) else math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge))
 			},
 			ZIndex = p1.zIndex
 		}, {

@@ -10,17 +10,16 @@ local EventConfig = ExpChatPerfEventConfigModule.EventConfig
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local ScrollIntervalTrackerModule = require(Parent.ScrollIntervalTracker)
 local FFlagExpChatMigrateScrollIntervalTrackerModule = require(ChatUIPrimitives.Flags.FFlagExpChatMigrateScrollIntervalTracker)
-local FFlagExpChatPerfTrackerTabNameModule = require(ChatUIPrimitives.Flags.FFlagExpChatPerfTrackerTabName)
 local ExpChatPerfTrackerModule = {
 	start = function(DebugName, p1, p2): boolean
-		-- upvalues: EventConfig (copy), EventTypes (copy), TimeToInteractiveTracker (copy), FFlagExpChatPerfTrackerTabNameModule (copy), IntervalPerformanceTracker (copy), ExpChatPerfTracker (copy)
+		-- upvalues: EventConfig (copy), EventTypes (copy), TimeToInteractiveTracker (copy), IntervalPerformanceTracker (copy), ExpChatPerfTracker (copy)
 		local EventConfigEntry = EventConfig[DebugName] or {}
 		
 		if EventConfigEntry.type == EventTypes.TTI then
 			EventConfigEntry.onStart(p1)
 			TimeToInteractiveTracker.trackStart(EventConfigEntry.baseName)
 			
-			if FFlagExpChatPerfTrackerTabNameModule and p2 and p2.tabName then
+			if p2 and p2.tabName then
 				TimeToInteractiveTracker.updateMetadata(EventConfigEntry.baseName, { page = p2.tabName })
 			end
 			return true
@@ -36,7 +35,7 @@ local ExpChatPerfTrackerModule = {
 			IntervalPerformanceTracker:cancelTracking(EventConfigEntry.name)
 			EventConfigEntry.onStart(p1)
 			
-			if FFlagExpChatPerfTrackerTabNameModule and p2 then
+			if p2 then
 				IntervalPerformanceTracker:startTracking(EventConfigEntry.name, nil, EventConfigEntry.intervalMetrics, true, true, p2)
 			else
 				IntervalPerformanceTracker:startTracking(EventConfigEntry.name, nil, EventConfigEntry.intervalMetrics, true, true)
@@ -45,12 +44,12 @@ local ExpChatPerfTrackerModule = {
 		end
 	end,
 	finish = function(DebugName, p3, p4)
-		-- upvalues: EventConfig (copy), EventTypes (copy), FFlagExpChatPerfTrackerTabNameModule (copy), TimeToInteractiveTracker (copy), ExpChatPerfTracker (copy), IntervalPerformanceTracker (copy)
+		-- upvalues: EventConfig (copy), EventTypes (copy), TimeToInteractiveTracker (copy), ExpChatPerfTracker (copy), IntervalPerformanceTracker (copy)
 		local EventConfigEntry = EventConfig[DebugName] or {}
 		
 		if EventConfigEntry.type == EventTypes.TTI then
 			if not EventConfigEntry.canFinish(p3) then return end
-			if FFlagExpChatPerfTrackerTabNameModule and p4 and p4.tabName then
+			if p4 and p4.tabName then
 				TimeToInteractiveTracker.updateMetadata(EventConfigEntry.baseName, { page = p4.tabName })
 			end
 			TimeToInteractiveTracker.trackEnd(EventConfigEntry.baseName)
@@ -63,7 +62,7 @@ local ExpChatPerfTrackerModule = {
 				return
 			end
 			if not EventConfigEntry.canFinish(p3) then return end
-			if FFlagExpChatPerfTrackerTabNameModule and p4 then
+			if p4 then
 				ExpChatPerfTracker:warning("Unable to update finished interval extra fields")
 			end
 			EventConfigEntry.onFinish(p3)
@@ -103,17 +102,17 @@ function ExpChatPerfTrackerModule.startChatWindowScrollInterval(DebugName, p7, p
 	-- upvalues: ExpChatPerfTrackerModule (copy), FFlagExpChatMigrateScrollIntervalTrackerModule (copy), ScrollIntervalTrackerModule (copy), SocialLuaAnalyticsModule (copy)
 	local config = { debugName = DebugName }
 	
-	local function v17(p10)
+	local function v16(p10)
 		-- upvalues: ExpChatPerfTrackerModule (upval), DebugName (copy), p9 (copy)
 		return ExpChatPerfTrackerModule.start(DebugName, p10, p9)
 	end
 	
-	local function v18(p10)
+	local function v17(p10)
 		-- upvalues: ExpChatPerfTrackerModule (upval), DebugName (copy)
 		ExpChatPerfTrackerModule.finish(DebugName, p10)
 	end
 	
-	return if FFlagExpChatMigrateScrollIntervalTrackerModule then ScrollIntervalTrackerModule.createScrollIntervalTracker(v17, v18, p7, p8, config) else SocialLuaAnalyticsModule.Performance.createScrollIntervalTracker(v17, v18, p7, p8, config)
+	return if FFlagExpChatMigrateScrollIntervalTrackerModule then ScrollIntervalTrackerModule.createScrollIntervalTracker(v16, v17, p7, p8, config) else SocialLuaAnalyticsModule.Performance.createScrollIntervalTracker(v16, v17, p7, p8, config)
 end
 
 return ExpChatPerfTrackerModule

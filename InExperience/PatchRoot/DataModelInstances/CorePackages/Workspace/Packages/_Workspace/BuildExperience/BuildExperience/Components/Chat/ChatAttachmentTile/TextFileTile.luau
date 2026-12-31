@@ -1,4 +1,7 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local ReactModule = require(Parent.React)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local AttachmentIconModule = require(script.Parent.AttachmentIcon)
 local ChatAttachmentTileModule = require(script.Parent.ChatAttachmentTile)
 local IconTextTileContentModule = require(script.Parent.IconTextTileContent)
@@ -17,7 +20,7 @@ local function _(Text: string)
 	end
 end
 
-return function(Tile)
+local function TextFileTile(Tile)
 	-- upvalues: TruncateWithEllipsisModule (copy), ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), AttachmentIconModule (copy)
 	local TestId = Tile.testId or "TextFileTile"
 	local FileName: string = Tile.fileName
@@ -47,3 +50,5 @@ return function(Tile)
 		})
 	})
 end
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatAttachmentTile.TextFileTile else TextFileTile

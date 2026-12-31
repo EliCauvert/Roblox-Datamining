@@ -5,6 +5,7 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local LocalizationModule = require(Parent.Localization)
 local _ = require(Parent.DataHydration.CreatorAgentChat)
+local FFlagBuildExperienceGameListTurnEndRefetchModule = require(BuildExperience.Flags.FFlagBuildExperienceGameListTurnEndRefetch)
 local _ = require(BuildExperience.Chat.chatTypes)
 local TurnProjectionModule = require(BuildExperience.Chat.turnProjection)
 local IsWaitingOnUserInputModule = require(BuildExperience.Chat.isWaitingOnUserInput)
@@ -181,28 +182,29 @@ local _ = function(p4, p5, p6): boolean
 	end
 end
 
-return function(p4, p5, p6)
-	-- upvalues: UseLocalizationFunction (copy), UseActivitySummaryLabelModule (copy), UseStepRowsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), getStringsKey (copy), SignalsModule (copy), ActivityLabelHelpersModule (copy), ParseSessionStreamModule (copy), getHeaderLabel (copy), getLastUpdateAt (copy), UseSignalStateFunction (copy)
+return function(p4, p5, p6, Callback)
+	-- upvalues: UseLocalizationFunction (copy), UseActivitySummaryLabelModule (copy), UseStepRowsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), getStringsKey (copy), FFlagBuildExperienceGameListTurnEndRefetchModule (copy), SignalsModule (copy), ActivityLabelHelpersModule (copy), ParseSessionStreamModule (copy), getHeaderLabel (copy), getLastUpdateAt (copy), UseSignalStateFunction (copy)
 	local UseLocalizationResult = UseLocalizationFunction(UseActivitySummaryLabelModule.LABEL_STRINGS)
 	local UseLocalizationResult1 = UseLocalizationFunction(UseStepRowsModule.STEP_ROW_STRINGS)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local StringsKey = getStringsKey(UseLocalizationResult)
 	local StringsKey1 = getStringsKey(UseLocalizationResult1)
 	local UseRefResult = ReactModule.useRef({})
+	local UseRefResult1 = if FFlagBuildExperienceGameListTurnEndRefetchModule then ReactModule.useRef({}) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval)
 		local Signal, Signal2 = SignalsModule.createSignal(0)
 		
 		return { get = Signal, set = Signal2 }
 	end, {})
-	local UseRefResult1 = ReactModule.useRef(nil)
+	local UseRefResult2 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult1 (copy)
+		-- upvalues: UseRefResult2 (copy)
 		return function()
-			-- upvalues: UseRefResult1 (upval)
-			if UseRefResult1.current ~= nil then
-				task.cancel(UseRefResult1.current)
-				UseRefResult1.current = nil
+			-- upvalues: UseRefResult2 (upval)
+			if UseRefResult2.current ~= nil then
+				task.cancel(UseRefResult2.current)
+				UseRefResult2.current = nil
 			end
 		end
 	end, {})
@@ -210,12 +212,12 @@ return function(p4, p5, p6)
 		return { current = {} }
 	end, { StringsKey, StringsKey1, UseContextResult })
 	
-	return UseSignalStateFunction((ReactModule.useCallback(function(Callback: (any) -> ())
-		-- upvalues: ActivityLabelHelpersModule (upval), UseMemoResult (copy), p6 (copy), UseRefResult (copy), p5 (copy), p4 (copy), UseMemoResult1 (copy), ParseSessionStreamModule (upval), getHeaderLabel (upval), UseLocalizationResult (copy), UseLocalizationResult1 (copy), UseContextResult (copy), getLastUpdateAt (upval), UseRefResult1 (copy)
-		if typeof(Callback) == "function" then
-			Callback(ActivityLabelHelpersModule.constantSource)
+	return UseSignalStateFunction((ReactModule.useCallback(function(Callback1: (any) -> ())
+		-- upvalues: ActivityLabelHelpersModule (upval), UseMemoResult (copy), p6 (copy), UseRefResult (copy), FFlagBuildExperienceGameListTurnEndRefetchModule (upval), UseRefResult1 (copy), p5 (copy), p4 (copy), UseMemoResult1 (copy), ParseSessionStreamModule (upval), getHeaderLabel (upval), UseLocalizationResult (copy), UseLocalizationResult1 (copy), UseContextResult (copy), getLastUpdateAt (upval), Callback (copy), UseRefResult2 (copy)
+		if typeof(Callback1) == "function" then
+			Callback1(ActivityLabelHelpersModule.constantSource)
 		end
-		UseMemoResult.get(Callback or false)
+		UseMemoResult.get(Callback1 or false)
 		
 		if not p6 then
 			return UseRefResult.current
@@ -223,12 +225,14 @@ return function(p4, p5, p6)
 		local Current = {}
 		local Current1 = {}
 		local Flag = false
+		local Copy = if FFlagBuildExperienceGameListTurnEndRefetchModule then table.clone(UseRefResult1.current) else {}
+		local List = {}
 		
 		for _, value in p5 do
-			local ChatSession = p4.findChatSession(value.sessionId, Callback)
+			local ChatSession = p4.findChatSession(value.sessionId, Callback1)
 			
 			if ChatSession ~= nil then
-				local MergedHistory = ChatSession.getMergedHistory(Callback)
+				local MergedHistory = ChatSession.getMergedHistory(Callback1)
 				local CurrentEntry = UseMemoResult1.current[value.sessionId]
 				local Inverted: boolean = not ChatSession.hasLoadedHistory() or ChatSession.getNextHistoryPageToken() ~= nil
 				local NoCurrentEntry: boolean = CurrentEntry == nil or (CurrentEntry.history ~= MergedHistory or CurrentEntry.startedMidTurn ~= Inverted)
@@ -243,7 +247,8 @@ return function(p4, p5, p6)
 						startedMidTurn = Inverted,
 						parsedAt = os.clock(),
 						label = if ActiveTurnState == nil then nil else getHeaderLabel(ActiveTurnState, value.sessionId, UseLocalizationResult, UseLocalizationResult1, UseContextResult),
-						lastUpdateAt = if ActiveTurnState == nil then nil else getLastUpdateAt(ActiveTurnState, ParseSessionStreamModuleResult.activeTurnSequenceIds)
+						lastUpdateAt = if ActiveTurnState == nil then nil else getLastUpdateAt(ActiveTurnState, ParseSessionStreamModuleResult.activeTurnSequenceIds),
+						isRunning = if FFlagBuildExperienceGameListTurnEndRefetchModule then ActiveTurnState ~= nil or ParseSessionStreamModuleResult.openTurnState ~= nil else nil
 					}
 				end
 				local CurrentEntry1 = CurrentEntry
@@ -266,6 +271,15 @@ return function(p4, p5, p6)
 							NoSessionStatus = _DateTime ~= nil and _DateTime1 ~= nil and _DateTime.UnixTimestampMillis > _DateTime1.UnixTimestampMillis
 						end
 						if not NoSessionStatus then
+							if FFlagBuildExperienceGameListTurnEndRefetchModule then
+								if CurrentEntry1.isRunning then
+									Copy[value.sessionId] = true
+								elseif Copy[value.sessionId] then
+									Copy[value.sessionId] = nil
+									table.insert(List, value.sessionId)
+								end
+								continue
+							end
 							continue
 						end
 					end
@@ -275,18 +289,25 @@ return function(p4, p5, p6)
 		end
 		UseMemoResult1.current = Current1
 		
-		if Flag and UseRefResult1.current == nil then
-			UseRefResult1.current = task.delay(1, function()
-				-- upvalues: UseRefResult1 (upval), UseMemoResult (upval)
-				UseRefResult1.current = nil
+		if FFlagBuildExperienceGameListTurnEndRefetchModule then
+			UseRefResult1.current = Copy
+			
+			if Callback ~= nil and #List > 0 then
+				Callback(List)
+			end
+		end
+		if Flag and UseRefResult2.current == nil then
+			UseRefResult2.current = task.delay(1, function()
+				-- upvalues: UseRefResult2 (upval), UseMemoResult (upval)
+				UseRefResult2.current = nil
 				UseMemoResult.set(UseMemoResult.get(false) + 1)
 			end)
 		end
 		local Current2 = UseRefResult.current
 		local Flag1 = nil
 		
-		for i1, value1 in Current do
-			if Current2[i1] ~= value1 then
+		for i, value1 in Current do
+			if Current2[i] ~= value1 then
 				Flag1 = false
 				if Flag1 then
 					return UseRefResult.current
@@ -299,14 +320,14 @@ return function(p4, p5, p6)
 		end
 		Flag1 = true
 		
-		for i in Current2 do
-			if Current[i] == nil then
+		for i1 in Current2 do
+			if Current[i1] == nil then
 				Flag1 = false
 				break
 			end
 		end
 	end, {
-		p4, p5, p6, UseMemoResult, UseMemoResult1, StringsKey, StringsKey1,
-		UseContextResult
+		p4, p5, p6, Callback or false, UseMemoResult, UseMemoResult1, StringsKey,
+		StringsKey1, UseContextResult
 	})))
 end

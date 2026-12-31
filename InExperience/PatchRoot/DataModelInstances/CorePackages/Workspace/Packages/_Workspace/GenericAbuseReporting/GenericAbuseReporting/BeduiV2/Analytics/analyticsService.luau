@@ -1,10 +1,8 @@
-﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local RunService = game:GetService("RunService")
 local TelemetryService = game:GetService("TelemetryService")
-local DashModule = require(GenericAbuseReporting.Parent.Dash)
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
+local DashModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.Dash)
 local TelemetryEventType = {
 	ReportStarted = "OpenDialog",
 	ReportAbandoned = "EarlyClose",
@@ -327,13 +325,13 @@ else
 end
 return {
 	sendAnalyticsEvent = function(p5, p6)
-		-- upvalues: LocalPlayer (copy), Client_version (copy), flattenForTelemetry (copy), DashModule (copy), FFlagAbuseReportImproveErrorEventsModule (copy), HttpService (copy), TelemetryService (copy), config (copy)
+		-- upvalues: LocalPlayer (copy), Client_version (copy), flattenForTelemetry (copy), DashModule (copy), HttpService (copy), TelemetryService (copy), config (copy)
 		local FlattenForTelemetryResult = flattenForTelemetry(DashModule.join(p5, p6, {
 			user_id = LocalPlayer and LocalPlayer.UserId or nil,
 			client_version = Client_version
 		}))
 		
-		if FFlagAbuseReportImproveErrorEventsModule and p6.sub_event_type == "Error" and p6.error_detail.error_metadata ~= nil then
+		if p6.sub_event_type == "Error" and p6.error_detail.error_metadata ~= nil then
 			local Success, Result = pcall(HttpService.JSONEncode, HttpService, p6.error_detail.error_metadata)
 			
 			if Success and type(Result) == "string" then

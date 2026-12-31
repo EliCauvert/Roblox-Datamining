@@ -16,10 +16,11 @@ local FlagsService = PeopleServiceModule.getService("Flags")
 local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
 local FFlagVoiceVolumeControlsPerUserPlayerListButton = FlagsService.FFlagVoiceVolumeControlsPerUserPlayerListButton
 local FFlagSideSheetOpenPeoplePage = require(Parent.SharedFlags).FFlagSideSheetOpenPeoplePage
+local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local FFlagPeopleListButtonOverflowModule = require(PeopleReactView.Flags.FFlagPeopleListButtonOverflow)
 
 local function MemoizedButton(p1)
-	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), ReactModule (copy), PeopleServiceModule (copy), PersonButtonModule (copy)
+	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), ReactModule (copy), PeopleServiceModule (copy), PersonButtonModule (copy), FFlagLuaAppAddTestIdsForArrow (copy)
 	local Config = p1.config
 	local UseMemoResult = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.useMemo(function()
 		-- upvalues: PeopleServiceModule (upval)
@@ -46,7 +47,7 @@ local function MemoizedButton(p1)
 	end, { Config.id, Config.onActivated }) else nil
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), PersonButtonModule (upval), Config (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), UseResult1 (copy), UseResult (copy)
+		-- upvalues: ReactModule (upval), PersonButtonModule (upval), Config (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), UseResult1 (copy), UseResult (copy), FFlagLuaAppAddTestIdsForArrow (upval), p1 (copy)
 		return ReactModule.createElement(PersonButtonModule, {
 			text = Config.text,
 			icon = { on = Config.onIcon, off = Config.offIcon },
@@ -58,17 +59,20 @@ local function MemoizedButton(p1)
 			isDisabled = Config.isDisabled,
 			isBuilderIcon = Config.isBuilderIcon,
 			buttonVariant = Config.buttonVariant,
-			onMount = UseResult
+			onMount = UseResult,
+			testId = if FFlagLuaAppAddTestIdsForArrow then `--core-ui-people-tab-person-{p0.buttonId}-{tostring(p0.userId)}` else nil
 		})
 	end, {
 		Config.text, Config.onIcon, Config.offIcon, Config.animatedIcon,
 		Config.buttonState, Config.layoutOrder, Config.onActivated, Config.isGrayedOut,
-		Config.isDisabled, Config.isBuilderIcon, Config.buttonVariant, UseResult
+		Config.isDisabled, Config.isBuilderIcon, Config.buttonVariant, UseResult,
+		if FFlagLuaAppAddTestIdsForArrow then p1.buttonId else nil,
+		if FFlagLuaAppAddTestIdsForArrow then p1.userId else nil
 	})
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), PeoplePageLayoutContextModule (copy), PersonButtonConfigsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), PeopleServiceModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), UseSignalStateFunction (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), FFlagSideSheetOpenPeoplePage (copy), SideSheetFocusContextModule (copy), GetPersonButtonRowSelectionBehaviorLeftModule (copy), MuteVolumeButtonModule (copy), MemoizedButton (copy), View (copy)
+	-- upvalues: ReactModule (copy), PeoplePageLayoutContextModule (copy), PersonButtonConfigsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), PeopleServiceModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), UseSignalStateFunction (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), FFlagSideSheetOpenPeoplePage (copy), SideSheetFocusContextModule (copy), GetPersonButtonRowSelectionBehaviorLeftModule (copy), MuteVolumeButtonModule (copy), MemoizedButton (copy), FFlagLuaAppAddTestIdsForArrow (copy), View (copy)
 	local UseContextResult = ReactModule.useContext(PeoplePageLayoutContextModule)
 	local PersonButtonConfigsModuleResult = PersonButtonConfigsModule(p1.userId, if FFlagPeopleListButtonOverflowModule then UseContextResult.isCompact else false)
 	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
@@ -265,6 +269,7 @@ return function(p1)
 						key = Config1.id,
 						config = Config1,
 						buttonId = Config1.id,
+						userId = if FFlagLuaAppAddTestIdsForArrow then p1.userId else nil,
 						onButtonMount = UseResult
 					}))
 				end
@@ -273,7 +278,7 @@ return function(p1)
 	else
 		for _, Config in ipairs(PersonButtonConfigsModuleResult) do
 			if Config.shouldShow() then
-				if FFlagVoiceVolumeControlsPerUserPlayerListButton and UseSignalStateResult and Config.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER then
+				if FFlagVoiceVolumeControlsPerUserPlayerListButton and (UseSignalStateResult and Config.id == UseMemoResult1.PERSON_BUTTONS.MUTE_PLAYER) then
 					table.insert(Elements, ReactModule.createElement(MuteVolumeButtonModule, {
 						key = Config.id,
 						config = Config,
@@ -288,6 +293,7 @@ return function(p1)
 						key = Config.id,
 						config = Config,
 						buttonId = Config.id,
+						userId = if FFlagLuaAppAddTestIdsForArrow then p1.userId else nil,
 						onButtonMount = UseResult
 					}))
 				end

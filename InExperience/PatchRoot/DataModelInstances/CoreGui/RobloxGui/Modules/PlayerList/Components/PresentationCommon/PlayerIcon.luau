@@ -11,7 +11,6 @@ local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLay
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = SharedFlagsModule.FFlagHidePremiumIconography
 local FFlagCoreUiMigrateUIBloxToFoundation = SharedFlagsModule.FFlagCoreUiMigrateUIBloxToFoundation
 local FFlagPlayerListReduceRerendersModule = require(Parent.Parent.Flags.FFlagPlayerListReduceRerenders)
@@ -48,7 +47,7 @@ local _ = function(p1, p2)
 end
 
 local function getIconImage(LayoutValues, Player: Player, PlayerIconInfo, PlayerRelationship)
-	-- upvalues: FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy)
+	-- upvalues: FFlagHidePremiumIconography (copy)
 	local FriendIcon = LayoutValues.FriendIcons[PlayerRelationship.friendStatus]
 	local BlockedIcon = if PlayerRelationship.isBlocked then LayoutValues.BlockedIcon elseif FriendIcon then FriendIcon else nil
 	
@@ -69,18 +68,10 @@ local function getIconImage(LayoutValues, Player: Player, PlayerIconInfo, Player
 	end
 	local IsMembershipTypeMatch = Player.MembershipType == Enum.MembershipType.Premium
 	
-	if FFlagEnableBlackbirdCheck then
-		if game:GetEngineFeature("ReadHasRobloxSubscriptionLua") and Player.HasRobloxSubscription then
-			return LayoutValues.SubscriptionIcon
-		end
-		if not FFlagHidePremiumIconography and IsMembershipTypeMatch then
-			local MembershipIcon = LayoutValues.MembershipIcons[Player.MembershipType]
-			
-			if MembershipIcon then
-				return MembershipIcon
-			end
-		end
-	elseif IsMembershipTypeMatch then
+	if game:GetEngineFeature("ReadHasRobloxSubscriptionLua") and Player.HasRobloxSubscription then
+		return LayoutValues.SubscriptionIcon
+	end
+	if not FFlagHidePremiumIconography and IsMembershipTypeMatch then
 		local MembershipIcon = LayoutValues.MembershipIcons[Player.MembershipType]
 		
 		if MembershipIcon then
@@ -200,9 +191,9 @@ local function mapStateToProps(p1)
 	}
 end
 
-local function v22(p1)
+local function v21(p1)
 	-- upvalues: UseLayoutValuesFunction (copy), ReactModule (copy), PlayerIcon (copy), CryoModule (copy)
 	return ReactModule.createElement(PlayerIcon, CryoModule.Dictionary.join(p1, { layoutValues = UseLayoutValuesFunction() }))
 end
 
-return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, nil)(v22)) else RoactRoduxModule.connect(mapStateToProps, nil)(v22)
+return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, nil)(v21)) else RoactRoduxModule.connect(mapStateToProps, nil)(v21)

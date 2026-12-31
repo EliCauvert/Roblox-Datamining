@@ -25,7 +25,8 @@ local SystemInfoProtocolModule = {
 		AVAIL_RAM = "availRAM",
 		NETWORK_TYPE = "networkType",
 		BATTERY_LEVEL = "batteryLevel",
-		THERMAL_STATUS = "thermalStatus"
+		THERMAL_STATUS = "thermalStatus",
+		MAX_FRAMERATE = "maxFramerate"
 	}
 }
 SystemInfoProtocolModule.ALL_INFO_NAMES = {

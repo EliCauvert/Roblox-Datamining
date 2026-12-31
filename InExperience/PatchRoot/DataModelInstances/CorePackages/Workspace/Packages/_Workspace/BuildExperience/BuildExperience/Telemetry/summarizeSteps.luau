@@ -1,4 +1,7 @@
-﻿local _ = require(script:FindFirstAncestor("BuildExperience").Chat.chatTypes)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local _ = require(BuildExperience.Chat.chatTypes)
 
 local function createEmptyStats()
 	return { count = 0, titleSources = {}, fallbackTools = {} }
@@ -10,7 +13,7 @@ local function _(List, Value)
 	end
 end
 
-return {
+local config = {
 	summarizeSteps = function(List)
 		-- upvalues: createEmptyStats (copy)
 		local EmptyStats = createEmptyStats()
@@ -65,3 +68,5 @@ return {
 		return v1
 	end
 }
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.summarizeSteps else config

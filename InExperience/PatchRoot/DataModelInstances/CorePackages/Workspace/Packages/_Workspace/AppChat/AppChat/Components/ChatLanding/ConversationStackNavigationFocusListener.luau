@@ -9,7 +9,6 @@ local MutedErrorFunction = require(Parent.Loggers).mutedError
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local GetFirstFocusableDescendantFunction = FocusNavigationUtilsModule.getFirstFocusableDescendant
 local FlushPendingActivationOnFocusFunction = FocusNavigationUtilsModule.flushPendingActivationOnFocus
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatDebounceConversationFocusActivationModule = require(AppChat.Flags.FFlagAppChatDebounceConversationFocusActivation)
 local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
@@ -23,20 +22,20 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), SquadExternalContractContext (copy), UseCurrentSquadParentChannelIdFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), GetFirstFocusableDescendantFunction (copy), EnumScreensModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), FFlagAppChatDebounceConversationFocusActivationModule (copy), FlushPendingActivationOnFocusFunction (copy), MutedErrorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), config (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), SquadExternalContractContext (copy), UseCurrentSquadParentChannelIdFunction (copy), GetFirstFocusableDescendantFunction (copy), EnumScreensModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy), FFlagAppChatDebounceConversationFocusActivationModule (copy), FlushPendingActivationOnFocusFunction (copy), MutedErrorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), config (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = ReactModule.useContext(ReactFocusNavigationModule.FocusNavigationContext)
 	local UseContextResult1 = ReactModule.useContext(SquadExternalContractContext)
 	local UseCurrentSquadParentChannelIdResult = UseCurrentSquadParentChannelIdFunction()
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy), UseContextResult (copy), FFlagAppChatConsoleFocusFixesModule (upval), GetFirstFocusableDescendantFunction (upval)
+		-- upvalues: p1 (copy), UseContextResult (copy), GetFirstFocusableDescendantFunction (upval)
 		local ConversationStackNavigatorChildNavigation = p1.navigation.getChildNavigation("ConversationStackNavigator")
 		
 		if UseContextResult and ConversationStackNavigatorChildNavigation and ConversationStackNavigatorChildNavigation.state.index == 1 then
 			local Value = UseContextResult.focusedGuiObject:getValue()
 			
 			if Value ~= nil and Value:IsDescendantOf(p1.rightContainerRef.current) then
-				if FFlagAppChatConsoleFocusFixesModule and p1.conversationPanelRef.current and Value:IsDescendantOf(p1.conversationPanelRef.current) and p1.conversationTopBarRef.current then
+				if p1.conversationPanelRef.current and Value:IsDescendantOf(p1.conversationPanelRef.current) and p1.conversationTopBarRef.current then
 					local FirstFocusableDescendant = GetFirstFocusableDescendantFunction(p1.conversationTopBarRef.current)
 					
 					if FirstFocusableDescendant then

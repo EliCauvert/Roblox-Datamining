@@ -13,10 +13,9 @@ local LayoutValuesContextModule = require(Parent.Common.LayoutValuesContext)
 local GetDeviceBottomInsetModule = require(Parent.Common.getDeviceBottomInset)
 local UseViewportSizeModule = require(Parent.Hooks.useViewportSize)
 local FFlagPlayerListReskinModule = require(Parent.Flags.FFlagPlayerListReskin)
-local FFlagPlayerListFixPlatformLeaderboardSizingModule = require(Parent.Flags.FFlagPlayerListFixPlatformLeaderboardSizing)
 
 return function(p1, p2: number, p3)
-	-- upvalues: UseViewportSizeModule (copy), UseTokensFunction (copy), ReactModule (copy), LayoutValuesContextModule (copy), SignalsReactModule (copy), PanelContentHeightStoreModule (copy), ConstantsModule (copy), UseScaledValueFunction (copy), GetDeviceBottomInsetModule (copy), ComputeMobilePanelSizeModule (copy), FFlagPlayerListReskinModule (copy), FFlagPlayerListFixPlatformLeaderboardSizingModule (copy), ComputeDesktopPanelHeightModule (copy)
+	-- upvalues: UseViewportSizeModule (copy), UseTokensFunction (copy), ReactModule (copy), LayoutValuesContextModule (copy), SignalsReactModule (copy), PanelContentHeightStoreModule (copy), ConstantsModule (copy), UseScaledValueFunction (copy), GetDeviceBottomInsetModule (copy), ComputeMobilePanelSizeModule (copy), FFlagPlayerListReskinModule (copy), ComputeDesktopPanelHeightModule (copy)
 	local UseViewportSizeModuleResult = UseViewportSizeModule()
 	local UseTokensResult = UseTokensFunction()
 	local Scale = UseTokensResult.Config.UI.Scale
@@ -51,7 +50,7 @@ return function(p1, p2: number, p3)
 		local NewNewScaledHEADERHEIGHT = NewScaledHEADERHEIGHT + UseSignalStateResult
 		local NewScaledCOLUMNHEADERHEIGHT = ScaledCOLUMNHEADERHEIGHT + ConstantsModule.DESKTOP_MIN_VISIBLE_ROWS * ScaledROWPITCH
 		
-		if FFlagPlayerListFixPlatformLeaderboardSizingModule and p3 then
+		if p3 then
 			NewScaledCOLUMNHEADERHEIGHT = math.max(NewScaledCOLUMNHEADERHEIGHT, ConstantsModule.PLATFORM_BODY_MIN_HEIGHT * Scale)
 		end
 		Y = ComputeDesktopPanelHeightModule(UseViewportSizeModuleResult.Y, NewNewScaledHEADERHEIGHT, NewScaledHEADERHEIGHT + NewScaledCOLUMNHEADERHEIGHT)

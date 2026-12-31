@@ -31,10 +31,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local DsaIllegalContentReportingModule = require(CorePackages.Workspace.Packages.DsaIllegalContentReporting)
-local IsShowEUDSAIllegalContentReportingLinkFunction = DsaIllegalContentReportingModule.isShowEUDSAIllegalContentReportingLink
-local DSAReportLink = DsaIllegalContentReportingModule.DSAReportLink
 local IsShowUKOSAIllegalContentReportingLinkFunction = DsaIllegalContentReportingModule.isShowUKOSAIllegalContentReportingLink
-local OSAReportLink = DsaIllegalContentReportingModule.OSAReportLink
 local IsShowGenericIllegalContentReportingLinkFunction = DsaIllegalContentReportingModule.isShowGenericIllegalContentReportingLink
 local GenericReportLink = DsaIllegalContentReportingModule.GenericReportLink
 local GetTakeItDownReportLinkVisibilityFunction = DsaIllegalContentReportingModule.getTakeItDownReportLinkVisibility
@@ -50,7 +47,6 @@ local FStringSelectInSceneIXPField = SharedFlagsModule.FStringSelectInSceneIXPFi
 local FFlagHighlightModePreciseSelectionEnabled = SharedFlagsModule.FFlagHighlightModePreciseSelectionEnabled
 local FFlagHideShortcutsOnReportDropdownModule = require(AbuseReportMenu.Flags.FFlagHideShortcutsOnReportDropdown)
 local AbuseReportTabClearCapturedScreenshotOnCloseFix = game:DefineFastFlag("AbuseReportTabClearCapturedScreenshotOnCloseFix", false)
-local FFlagMigrateAllOsaMessagingToCentralService = require(CorePackages.Workspace.Packages.SharedFlags).FFlagMigrateAllOsaMessagingToCentralService
 local IEMReportScrollingFix = game:DefineFastFlag("IEMReportScrollingFix", false)
 local FFlagReportFocusNavIEMButtonsModule = require(AbuseReportMenu.Flags.FFlagReportFocusNavIEMButtons)
 local FFlagIEMTabFocusNav = SharedFlagsModule.FFlagIEMTabFocusNav
@@ -77,8 +73,8 @@ local function _()
 	end
 end
 
-local function v55(p1)
-	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), list (copy), list1 (copy), CreateCleanupModule (copy), UseReportAnythingWithScreenshotModule (copy), GetMenuItemSizingsModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyService (copy), AnnotationModalModule (copy), ModalBasedSelectorDialogControllerModule (copy), AbuseReportTabClearCapturedScreenshotOnCloseFix (copy), SetTimeoutFunction (copy), ReportAbuseAnalyticsModule (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), Players (copy), IsShowSelectInSceneReportMenuModule (copy), IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy), FFlagReportFocusNavIEMButtonsModule (copy), GuiService (copy), FFlagIEMTabFocusNav (copy), FFlagHideShortcutsOnReportDropdownModule (copy), ReportAnythingAnalyticsModule (copy), ReportTypes (copy), ReportPersonMenuItemsContainerModule (copy), ReportExperienceMenuItemsContainerModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), IEMReportScrollingFix (copy), SegmentedControl (copy), ReportModes (copy), SelectInSceneReportMenuModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantFunction (copy), ReportTypeSelectorModule (copy), View (copy), Text (copy), IsShowUKOSAIllegalContentReportingLinkFunction (copy), FFlagMigrateAllOsaMessagingToCentralService (copy), IsShowEUDSAIllegalContentReportingLinkFunction (copy), DSAReportLink (copy), OSAReportLink (copy), IsShowGenericIllegalContentReportingLinkFunction (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy)
+local function v52(p1)
+	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), list (copy), list1 (copy), CreateCleanupModule (copy), UseReportAnythingWithScreenshotModule (copy), GetMenuItemSizingsModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyService (copy), AnnotationModalModule (copy), ModalBasedSelectorDialogControllerModule (copy), AbuseReportTabClearCapturedScreenshotOnCloseFix (copy), SetTimeoutFunction (copy), ReportAbuseAnalyticsModule (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), Players (copy), IsShowSelectInSceneReportMenuModule (copy), IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy), FFlagReportFocusNavIEMButtonsModule (copy), GuiService (copy), FFlagIEMTabFocusNav (copy), FFlagHideShortcutsOnReportDropdownModule (copy), ReportAnythingAnalyticsModule (copy), ReportTypes (copy), ReportPersonMenuItemsContainerModule (copy), ReportExperienceMenuItemsContainerModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), IEMReportScrollingFix (copy), SegmentedControl (copy), ReportModes (copy), SelectInSceneReportMenuModule (copy), FFlagHighlightModePreciseSelectionEnabled (copy), GetHighlightModeVariantFunction (copy), ReportTypeSelectorModule (copy), View (copy), Text (copy), IsShowUKOSAIllegalContentReportingLinkFunction (copy), IsShowGenericIllegalContentReportingLinkFunction (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(1)
@@ -413,14 +409,7 @@ local function v55(p1)
 								})
 							})
 						}),
-						DSALinkFrame = if FFlagMigrateAllOsaMessagingToCentralService or not IsShowEUDSAIllegalContentReportingLinkFunction() then nil else ReactModule.createElement("Frame", {
-							BackgroundTransparency = 1,
-							LayoutOrder = 3,
-							AutomaticSize = Enum.AutomaticSize.Y,
-							Size = UDim2.new(1, 0, 0, 0)
-						}, { DSALink = ReactModule.createElement(DSAReportLink) }),
-						OSALinkFrame = if FFlagMigrateAllOsaMessagingToCentralService or not IsShowUKOSAIllegalContentReportingLinkFunction() then nil else ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 3 }, { OSALink = ReactModule.createElement(OSAReportLink) }),
-						GenericIllegalContentReportLink = if FFlagMigrateAllOsaMessagingToCentralService and IsShowGenericIllegalContentReportingLinkFunction() then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 3 }, ReactModule.createElement(GenericReportLink)) else nil,
+						GenericIllegalContentReportLink = if IsShowGenericIllegalContentReportingLinkFunction() then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 3 }, ReactModule.createElement(GenericReportLink)) else nil,
 						TakeItDownReportLink = if FFlagAddTakeItDownReportLinkToSurfaces and GetTakeItDownReportLinkVisibilityFunction() then ReactModule.createElement(TakeItDownReportLink, { layoutOrder = 4 }) else nil
 					}) else nil
 				})
@@ -430,12 +419,12 @@ local function v55(p1)
 end
 
 return function(p1)
-	-- upvalues: Localization (copy), LocalizationService (copy), ReactModule (copy), CoreScriptsRootProvider (copy), LocalizationProvider (copy), ConstantsModule (copy), v55 (copy)
+	-- upvalues: Localization (copy), LocalizationService (copy), ReactModule (copy), CoreScriptsRootProvider (copy), LocalizationProvider (copy), ConstantsModule (copy), v52 (copy)
 	return ReactModule.createElement(CoreScriptsRootProvider, {}, {
 		LocalizationProvider = ReactModule.createElement(LocalizationProvider, {
 			localization = Localization.new(LocalizationService.RobloxLocaleId)
 		}, {
-			[ConstantsModule.LegacyAbuseReportMenuRootName] = ReactModule.createElement(v55, p1)
+			[ConstantsModule.LegacyAbuseReportMenuRootName] = ReactModule.createElement(v52, p1)
 		})
 	})
 end

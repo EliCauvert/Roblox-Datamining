@@ -27,7 +27,6 @@ local FFlagEnableSplitPane = SharedFlagsModule.FFlagEnableSplitPane
 local FFlagAXEnableExpiredUserLookCheckout = AvatarExperienceFlagsModule.FFlagAXEnableExpiredUserLookCheckout
 local FFlagAXMISSmallUIChanges = AvatarExperienceFlagsModule.FFlagAXMISSmallUIChanges
 local FFlagAXMISWithOffers = AvatarExperienceFlagsModule.FFlagAXMISWithOffers
-local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
 local FFlagAXUpdateOffersEndsUIWithBadge = AvatarExperienceFlagsModule.FFlagAXUpdateOffersEndsUIWithBadge
 local SplitPaneStore = if FFlagEnableSplitPane then require(Parent.SplitPane).SplitPaneStore else nil
 local UseSignalState = if FFlagEnableSplitPane then require(Parent.SignalsReact).useSignalState else nil
@@ -46,7 +45,7 @@ local function OnActivated()
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Parent (copy), FoundationModule (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), UseSelectorFunction (copy), selectDeviceOrientation (copy), ResponsiveModule (copy), selectStatusBarHeight (copy), UseLocalizationFunction (copy), FFlagAXMISWithOffers (copy), ReactModule (copy), Constants (copy), FFlagAXUpdateOffersEndsUIWithBadge (copy), OfferExpiryBadge (copy), FFlagAXMISWithBlackbird (copy), CheckoutPageHeaderModule (copy), CheckoutPageBodyModule (copy), FFlagAXEnableExpiredUserLookCheckout (copy), FFlagAXDurables2Option (copy), CryoModule (copy), CheckoutTotalLinesModule (copy), TutilsModule (copy), FFlagAXMISSmallUIChanges (copy), CheckoutBuyButtonModule (copy), CheckoutUnavailableButtonModule (copy), BlackbirdUpsellBanner (copy), OnActivated (copy)
+	-- upvalues: Parent (copy), FoundationModule (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), UseSelectorFunction (copy), selectDeviceOrientation (copy), ResponsiveModule (copy), selectStatusBarHeight (copy), UseLocalizationFunction (copy), FFlagAXMISWithOffers (copy), ReactModule (copy), Constants (copy), FFlagAXUpdateOffersEndsUIWithBadge (copy), OfferExpiryBadge (copy), FFlagAXMISWithBlackbird (copy), CheckoutPageHeaderModule (copy), CheckoutPageBodyModule (copy), FFlagAXEnableExpiredUserLookCheckout (copy), CryoModule (copy), CheckoutTotalLinesModule (copy), TutilsModule (copy), FFlagAXMISSmallUIChanges (copy), CheckoutBuyButtonModule (copy), CheckoutUnavailableButtonModule (copy), BlackbirdUpsellBanner (copy), OnActivated (copy)
 	local IAPExperienceModule = require(Parent.IAPExperience)
 	local PurchasePromptModule = require(Parent.PurchasePrompt)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
@@ -201,13 +200,13 @@ return ReactModule.memo(function(p1)
 					})
 				}),
 				CheckoutPageBuyOptions = if FFlagAXEnableExpiredUserLookCheckout and p1.hideBuyOptions then ReactModule.createElement(FoundationModule.View, {
-					LayoutOrder = 3,
-					tag = if FFlagAXDurables2Option then "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium" else "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium padding-top-xxlarge"
+					tag = "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium padding-top-xxlarge",
+					LayoutOrder = 3
 				}, {
 					OfferCheckboxes = if FFlagAXMISWithOffers and UseMemoResult1 and #CryoModule.Dictionary.keys(UseMemoResult1) > 0 then ReactModule.createElement(ReactModule.Fragment, nil, UseMemoResult1) else nil
 				}) else ReactModule.createElement(FoundationModule.View, {
-					LayoutOrder = 3,
-					tag = if FFlagAXDurables2Option then "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium" else "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium padding-top-xxlarge"
+					tag = "col gap-medium size-full-0 auto-y padding-x-xxlarge padding-bottom-medium padding-top-xxlarge",
+					LayoutOrder = 3
 				}, {
 					OfferCheckboxes = if FFlagAXMISWithOffers and UseMemoResult1 and #CryoModule.Dictionary.keys(UseMemoResult1) > 0 then ReactModule.createElement(ReactModule.Fragment, nil, UseMemoResult1) else nil,
 					CheckoutPageWearAfterPurchase = if FFlagAXMISWithOffers then nil else ReactModule.createElement(FoundationModule.Checkbox, {

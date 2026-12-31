@@ -1,5 +1,6 @@
 ﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ItemSlotsLayoutContextModule = require(AvatarWorkshop.Components.Layouts.ItemSlotsLayoutContext)
@@ -12,7 +13,7 @@ local Divider = FoundationModule.Divider
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), SkinColorSwatchModule (copy), View (copy), Divider (copy), SkinColorSliderModule (copy), VirtualizedGridModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), SkinColorSwatchModule (copy), View (copy), Divider (copy), SkinColorSliderModule (copy), VirtualizedGridModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy)
 	local UseContextResult = ReactModule.useContext(ItemSlotsLayoutContextModule)
 	
 	return ReactModule.createElement(View, { tag = "size-full", testId = "SkinColorContentView" }, {
@@ -28,6 +29,7 @@ return function(p1)
 				columnGap = p1.columnGap,
 				contentPaddingTop = UseTokensFunction().Padding.XSmall + UseContextResult.contentInsetTop,
 				onScroll = UseContextResult.onContentScrolled,
+				selectionInsetTop = if FFlagAvatarWorkshopGamepadSupportModule then UseContextResult.contentInsetTop else nil,
 				renderItem = function(p2, _)
 					-- upvalues: ReactModule (upval), SkinColorSwatchModule (upval)
 					return ReactModule.createElement(SkinColorSwatchModule, {

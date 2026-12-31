@@ -36,13 +36,12 @@ local FFlagEnableBlackbird = SharedFlagsModule.FFlagEnableBlackbird
 local FFlagEnableBlackbirdOnFlyoutMenu = SharedFlagsModule.FFlagEnableBlackbirdOnFlyoutMenu
 local EnableBlackbirdUpsellOnFlyoutMenu = game:DefineFastFlag("EnableBlackbirdUpsellOnFlyoutMenu", false)
 local FFlagEnableFlyoutMenuRobuxCardRefactor = SharedFlagsModule.FFlagEnableFlyoutMenuRobuxCardRefactor
-local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagEnablePlusReferralFlyoutEntry = SharedFlagsModule.FFlagEnablePlusReferralFlyoutEntry
 local FFlagEnablePlusReferralRecipientFlyoutEntry = SharedFlagsModule.FFlagEnablePlusReferralRecipientFlyoutEntry
 local FFlagFixOverlayTopInsetForDeviceSafeInsets = SharedFlagsModule.FFlagFixOverlayTopInsetForDeviceSafeInsets
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
 local FFlagFlyoutSidePanelUseProfileFrameThumbnail = SharedFlagsModule.FFlagFlyoutSidePanelUseProfileFrameThumbnail
-local UseHasRobloxSubscriptionModule = if FFlagEnableBlackbirdCheck then require(script.Parent.Parent.Hooks.useHasRobloxSubscription) else nil
+local UseHasRobloxSubscriptionModule = require(script.Parent.Parent.Hooks.useHasRobloxSubscription)
 local UsePlusReferralFlyoutBannerBlindnessModule = if FFlagEnablePlusReferralFlyoutEntry or FFlagEnablePlusReferralRecipientFlyoutEntry then require(script.Parent.Parent.Hooks.usePlusReferralFlyoutBannerBlindness) else nil
 local PlusReferralRecipientFlyoutBannerMaxImpressions = game:DefineFastInt("PlusReferralRecipientFlyoutBannerMaxImpressions", 10)
 local PlusReferralBannerModule = if FFlagEnablePlusReferralFlyoutEntry then require(script.Parent.PlusReferralBanner) else nil
@@ -63,7 +62,7 @@ local function _(p1, p2): number
 end
 
 return ReactModule.memo(function(p1, _)
-	-- upvalues: UseTokensFunction (copy), UseLocalRobuxBalanceFunction (copy), UseSelectorFunction (copy), selectStatusBarHeight (copy), selectGlobalGuiInset (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseAppPolicyFunction (copy), FFlagEnableBlackbirdCheck (copy), UseHasRobloxSubscriptionModule (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UsePlusReferralFlyoutBannerBlindnessModule (copy), PlusReferralRecipientFlyoutBannerMaxImpressions (copy), FFlagEnableBlackbird (copy), BlackbirdUpsellBannerModule (copy), FFlagEnablePlusReferralFlyoutEntry (copy), UseFlyoutNavigationItemsModule (copy), CreateNextOrderFunction (copy), UseSetDrawerVisibleFunction (copy), FFlagFlyoutSidePanelUseSharedProfileCardModule (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseFlyoutSidePanelLoggingModule (copy), ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseFlyoutSwitchAccountModule (copy), FlyoutAnalyticsModule (copy), ProfileCard (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FlyoutProfileCardModule (copy), SwitchAccountTooltipModule (copy), FFlagEnableFlyoutMenuRobuxCardRefactor (copy), RobuxPillModule (copy), FoundationModule (copy), Divider (copy), PlusReferralBannerModule (copy), PlusReferralRecipientBannerModule (copy), FlyoutNavigationListModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), FlyoutSwitchAccountButtonModule (copy), FlyoutQuickSigninButtonModule (copy), FlyoutReportLogsModule (copy), TermsPrivacyFooterModule (copy), UseDismissFlyoutOnPartyTopBannerModule (copy), DrawerContainer (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalRobuxBalanceFunction (copy), UseSelectorFunction (copy), selectStatusBarHeight (copy), selectGlobalGuiInset (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseAppPolicyFunction (copy), UseHasRobloxSubscriptionModule (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UsePlusReferralFlyoutBannerBlindnessModule (copy), PlusReferralRecipientFlyoutBannerMaxImpressions (copy), FFlagEnableBlackbird (copy), BlackbirdUpsellBannerModule (copy), FFlagEnablePlusReferralFlyoutEntry (copy), UseFlyoutNavigationItemsModule (copy), CreateNextOrderFunction (copy), UseSetDrawerVisibleFunction (copy), FFlagFlyoutSidePanelUseSharedProfileCardModule (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseFlyoutSidePanelLoggingModule (copy), ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseFlyoutSwitchAccountModule (copy), FlyoutAnalyticsModule (copy), ProfileCard (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FlyoutProfileCardModule (copy), SwitchAccountTooltipModule (copy), FFlagEnableFlyoutMenuRobuxCardRefactor (copy), RobuxPillModule (copy), FoundationModule (copy), Divider (copy), PlusReferralBannerModule (copy), PlusReferralRecipientBannerModule (copy), FlyoutNavigationListModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), FlyoutSwitchAccountButtonModule (copy), FlyoutQuickSigninButtonModule (copy), FlyoutReportLogsModule (copy), TermsPrivacyFooterModule (copy), UseDismissFlyoutOnPartyTopBannerModule (copy), DrawerContainer (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalRobuxBalanceResult: number = UseLocalRobuxBalanceFunction()
 	local UseSelectorResult = UseSelectorFunction(selectStatusBarHeight)
@@ -81,7 +80,7 @@ return ReactModule.memo(function(p1, _)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getDisableBlackbirdEntrypoints() or false
 	end)
-	local UseHasRobloxSubscriptionModuleResult = if FFlagEnableBlackbirdCheck then UseHasRobloxSubscriptionModule() else false
+	local UseHasRobloxSubscriptionModuleResult = UseHasRobloxSubscriptionModule()
 	local v1 = false
 	local IsLoading = false
 	local ReferrerId = nil
@@ -152,7 +151,7 @@ return ReactModule.memo(function(p1, _)
 		ProfileCard = if FFlagFlyoutSidePanelUseSharedProfileCardModule then ReactModule.createElement(ProfileCard, {
 			layoutOrder = NextOrder(),
 			localUserModel = p1.localUserModel,
-			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseHasRobloxSubscriptionModuleResult else nil,
+			isRobloxSubscriber = UseHasRobloxSubscriptionModuleResult,
 			onProfileActivated = UseResult2,
 			onSwitchAccountActivated = if FlyoutAccountSwitcherIXP.isUsernameAccountSwitcherEnabled() then UseFlyoutSwitchAccountModuleResult.onProfileActivated else nil,
 			switchAccountAnchorRef = if FlyoutAccountSwitcherIXP.isUsernameAccountSwitcherEnabled() then UseFlyoutSwitchAccountModuleResult.anchorRef else nil,
@@ -160,7 +159,7 @@ return ReactModule.memo(function(p1, _)
 		}) else ReactModule.createElement(FlyoutProfileCardModule, {
 			layoutOrder = NextOrder(),
 			localUserModel = p1.localUserModel,
-			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseHasRobloxSubscriptionModuleResult else nil,
+			isRobloxSubscriber = UseHasRobloxSubscriptionModuleResult,
 			onProfileActivated = p1.onProfileActivated,
 			closeDrawer = UseResult
 		}),

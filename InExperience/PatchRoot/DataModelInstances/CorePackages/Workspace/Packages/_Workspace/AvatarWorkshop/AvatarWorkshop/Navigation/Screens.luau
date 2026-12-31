@@ -12,6 +12,7 @@
 			FullBody = "Avatar.Inventory.Body.FullBody",
 			Head = "Avatar.Inventory.Body.Head",
 			Hair = "Avatar.Inventory.Body.Hair",
+			Build = "Avatar.Inventory.Body.Build",
 			Skin = "Avatar.Inventory.Body.Skin"
 		},
 		Clothing = {

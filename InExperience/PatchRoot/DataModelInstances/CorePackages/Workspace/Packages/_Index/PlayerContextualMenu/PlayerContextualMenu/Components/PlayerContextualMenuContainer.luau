@@ -7,8 +7,7 @@ local UserProfilesModule = require(Parent.UserProfiles)
 local Url = require(Parent.Http).Url
 local RoactRodux = require(Parent.RoactUtils).Hooks.RoactRodux
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local AppPage = RobloxAppEnumsModule.AppPage
+local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ToastRoduxModule = require(Parent.ToastRodux)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
@@ -101,13 +100,12 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), RoactRodux (copy), RobloxAppHooksModule (copy), NavigationModule (copy), AppSessionService (copy), FFlagSocialPlayIarcRatingLogo (copy), UseLocalizationFunction (copy), config1 (copy), ToastRoduxModule (copy), ReactModule (copy), SetupFireEventFunction (copy), AnalyticsService (copy), UseHttpRequestModule (copy), Url (copy), GetFFlagAppChatPCMFixBlockingFunction (copy), FFlagUserBlockingApiPlayerContextMenuEnabledModule (copy), BlockingModule (copy), NewResult (copy), UseDesignTokensFunction (copy), UserProfilesModule (copy), PlatformFriendsService (copy), RecommendationContextType (copy), GetPresenceIconModule (copy), GetPresenceTextModule (copy), UseRecommendationContextualInfoDisplayFunction (copy), RobloxAppEnumsModule (copy), UseGetFullRatingIcon (copy), EventNames (copy), SetGamePlaySessionFunction (copy), SessionType (copy), DiscoveryAnalyticsModule (copy), GetCurrentRouteStateFunction (copy), AppPage (copy), Button (copy), ButtonType (copy), launchGameWithAnalytics (copy), FFlagUserProfileConsoleUseNewReportFlowModule (copy), Callback (ref), AbuseVectorModule (ref), CloseCentralOverlayFunction (ref), FFlagSkipBlockModal (copy), GetResult (copy), Images (copy), PlayerContextualMenuVendorImagePath (copy), NO_OPT_CALLBACK (copy), DashModule (copy), PlayerContextualMenuComponentModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), RoactRodux (copy), RobloxAppHooksModule (copy), NavigationModule (copy), AppSessionService (copy), UseLocalizationFunction (copy), config1 (copy), ToastRoduxModule (copy), ReactModule (copy), SetupFireEventFunction (copy), AnalyticsService (copy), UseHttpRequestModule (copy), Url (copy), GetFFlagAppChatPCMFixBlockingFunction (copy), FFlagUserBlockingApiPlayerContextMenuEnabledModule (copy), BlockingModule (copy), NewResult (copy), UseDesignTokensFunction (copy), UserProfilesModule (copy), PlatformFriendsService (copy), RecommendationContextType (copy), GetPresenceIconModule (copy), GetPresenceTextModule (copy), UseRecommendationContextualInfoDisplayFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), UseGetFullRatingIcon (copy), EventNames (copy), SetGamePlaySessionFunction (copy), SessionType (copy), DiscoveryAnalyticsModule (copy), GetCurrentRouteStateFunction (copy), AppPage (copy), Button (copy), ButtonType (copy), launchGameWithAnalytics (copy), FFlagUserProfileConsoleUseNewReportFlowModule (copy), Callback (ref), AbuseVectorModule (ref), CloseCentralOverlayFunction (ref), FFlagSkipBlockModal (copy), GetResult (copy), Images (copy), PlayerContextualMenuVendorImagePath (copy), NO_OPT_CALLBACK (copy), DashModule (copy), PlayerContextualMenuComponentModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseDispatchResult = RoactRodux.useDispatch()
 	local UseLocalUserIdResult = RobloxAppHooksModule.useLocalUserId()
 	local UseNavigationResult = NavigationModule.useNavigation()
 	local UseRoactServiceResult = RobloxAppHooksModule.useRoactService(AppSessionService)
-	local UseDeviceTypeResult = if FFlagSocialPlayIarcRatingLogo then RobloxAppHooksModule.useDeviceType() else nil
 	local UseLocalizationResult = UseLocalizationFunction(config1)
 	local config2 = {
 		isLocalized = true,
@@ -212,13 +210,12 @@ return function(p1)
 	local IarcRatingIconAspectRatio = nil
 	
 	if FFlagSocialPlayIarcRatingLogo then
-		local IsUseDeviceTypeResultMatch = UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Console
 		local IsInGame: boolean = UnionResult.subjectPresence ~= nil and UnionResult.subjectPresence.status == "InGame"
 		
 		if UseGetFullRatingIcon ~= nil then
-			IarcRatingIcon, IarcRatingIconAspectRatio = UseGetFullRatingIcon(if IsUseDeviceTypeResultMatch and IsInGame and UnionResult.subjectPresence then UnionResult.subjectPresence.locationUniverseId else nil)
+			IarcRatingIcon, IarcRatingIconAspectRatio = UseGetFullRatingIcon(if IsInGame and UnionResult.subjectPresence then UnionResult.subjectPresence.locationUniverseId else nil)
 		end
-		if not IsUseDeviceTypeResultMatch or not IsInGame then
+		if not IsInGame then
 			IarcRatingIcon = nil
 			IarcRatingIconAspectRatio = nil
 		end

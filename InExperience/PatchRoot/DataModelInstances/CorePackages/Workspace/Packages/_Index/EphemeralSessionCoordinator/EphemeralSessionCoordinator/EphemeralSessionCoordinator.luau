@@ -7,6 +7,9 @@ local RoactRodux = require(Parent.RoactUtils).Hooks.RoactRodux
 local UseDispatchFunction = RoactRodux.useDispatch
 local UseSelectorFunction = RoactRodux.useSelector
 local GetFriendsCallingStoreModule = require(Parent.FriendsCalling.GetFriendsCallingStore)
+local FFlagFriendsCallingCallEndedSnackbarModule = require(Parent.FriendsCalling.FFlagFriendsCallingCallEndedSnackbar)
+local CallSnackbarMessageModule = require(Parent.FriendsCalling.CallSnackbarMessage)
+local GetCallSnackbarStoreModule = require(Parent.FriendsCalling.GetCallSnackbarStore)
 local HttpModule = require(Parent.SquadsCore.Http)
 local LeaveSquadFunction = require(Parent.SquadsCore.Thunks).leaveSquad
 local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
@@ -63,10 +66,10 @@ end
 local function resolveConflict(Current, CallId, SquadId, Current1)
 	-- upvalues: config (copy), LoggerModule (copy), FriendsCallingService (copy), isCallLive (copy)
 	if CallId == nil or SquadId == nil then
-		return "None", false
+		return "None", false, false
 	end
 	if Current ~= nil and Current.callId == CallId and Current.squadId == SquadId then
-		return Current.winner, false
+		return Current.winner, false, false
 	end
 	local Call = nil
 	if Current == nil then
@@ -75,6 +78,8 @@ local function resolveConflict(Current, CallId, SquadId, Current1)
 		local IsNotSquadIdMatch = if Current.callId == CallId then SquadId ~= Current1 or Current.isJoiningSquad else Current.winner == config.Squad and Current.squadId == SquadId
 		Call = if IsNotSquadIdMatch then config.Squad else config.Call
 	end
+	local Flag = false
+	
 	if Call == "Squad" then
 		LoggerModule:info("Squad {} is newer than call {}, ending the call", SquadId, CallId)
 		local Success, Result = pcall(function()
@@ -86,14 +91,20 @@ local function resolveConflict(Current, CallId, SquadId, Current1)
 			LoggerModule:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
 		end
 		if not Success then
+			Flag = true
 			Call = if isCallLive(CallId) then "Call" else "None"
 		end
 	end
-	return Call, Call == "Call"
+	return Call, Call == "Call", Flag
+end
+
+local _ = function(Current, CallId, SquadId, p1, p2, p3)
+	-- upvalues: CallSnackbarMessageModule (copy)
+	return if Current == nil or p3 then nil elseif p1 == "Squad" and Current.callId == CallId and Current.squadId ~= SquadId then CallSnackbarMessageModule.LeftPreviousCall elseif p2 and Current.callId ~= CallId then CallSnackbarMessageModule.LeftPreviousParty else nil
 end
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseSignalStateFunction (copy), GetFriendsCallingStoreModule (copy), UseCurrentSquadIdFunction (copy), UseSelectorFunction (copy), selectIsSquadPaused (copy), selectIsJoiningSquad (copy), resolveConflict (copy), LoggerModule (copy), LeaveSquadFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseSignalStateFunction (copy), GetFriendsCallingStoreModule (copy), UseCurrentSquadIdFunction (copy), UseSelectorFunction (copy), selectIsSquadPaused (copy), selectIsJoiningSquad (copy), resolveConflict (copy), LoggerModule (copy), LeaveSquadFunction (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), config (copy), CallSnackbarMessageModule (copy), GetCallSnackbarStoreModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
 	local UseSignalStateResult = UseSignalStateFunction(GetFriendsCallingStoreModule(false).getCallId)
@@ -103,7 +114,7 @@ return function()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseSelectorResult (copy), UseRefResult (copy), UseSignalStateResult (copy), UseRefResult1 (copy), resolveConflict (upval), UseCurrentSquadIdResult (copy), UseSelectorResult1 (copy), LoggerModule (upval), UseDispatchResult (copy), LeaveSquadFunction (upval), UseContextResult (copy)
+		-- upvalues: UseSelectorResult (copy), UseRefResult (copy), UseSignalStateResult (copy), UseRefResult1 (copy), resolveConflict (upval), UseCurrentSquadIdResult (copy), UseSelectorResult1 (copy), LoggerModule (upval), UseDispatchResult (copy), LeaveSquadFunction (upval), UseContextResult (copy), FFlagFriendsCallingCallEndedSnackbarModule (upval), config (upval), CallSnackbarMessageModule (upval), GetCallSnackbarStoreModule (upval)
 		if UseSelectorResult then
 			UseRefResult.current = nil
 			
@@ -114,7 +125,7 @@ return function()
 		if Current == nil or Current.callId ~= UseSignalStateResult then
 			UseRefResult1.current = nil
 		end
-		local ResolveConflictResult, ResolveConflictResult2 = resolveConflict(Current, UseSignalStateResult, UseCurrentSquadIdResult, UseRefResult1.current)
+		local ResolveConflictResult, ResolveConflictResult2, ResolveConflictResult3 = resolveConflict(Current, UseSignalStateResult, UseCurrentSquadIdResult, UseRefResult1.current)
 		UseRefResult.current = {
 			callId = UseSignalStateResult,
 			squadId = UseCurrentSquadIdResult,
@@ -126,6 +137,13 @@ return function()
 			LoggerModule:info("Call {} is active in squad {}, leaving the squad", UseSignalStateResult, UseCurrentSquadIdResult)
 			UseRefResult1.current = UseCurrentSquadIdResult
 			UseDispatchResult(LeaveSquadFunction(nil, UseContextResult.setSquadPrompt, nil, UseContextResult.squadLocation, true))
+		end
+		if FFlagFriendsCallingCallEndedSnackbarModule then
+			local LeftPreviousCall = if Current == nil or ResolveConflictResult3 then nil elseif ResolveConflictResult == config.Squad and Current.callId == UseSignalStateResult and Current.squadId ~= UseCurrentSquadIdResult then CallSnackbarMessageModule.LeftPreviousCall elseif ResolveConflictResult2 and Current.callId ~= UseSignalStateResult then CallSnackbarMessageModule.LeftPreviousParty else nil
+			
+			if LeftPreviousCall ~= nil then
+				GetCallSnackbarStoreModule(false).show(LeftPreviousCall)
+			end
 		end
 	end, {
 		UseSignalStateResult, UseCurrentSquadIdResult, UseSelectorResult,

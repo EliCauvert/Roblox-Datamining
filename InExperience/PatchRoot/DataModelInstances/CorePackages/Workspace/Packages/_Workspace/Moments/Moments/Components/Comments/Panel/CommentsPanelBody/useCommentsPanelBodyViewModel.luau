@@ -1,11 +1,12 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlagMomentsCommentsRevealAfterMeasure)
-local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
-local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
+local FFlagMomentsCommentsRevealAfterMeasure = SharedFlagsModule.FFlagMomentsCommentsRevealAfterMeasure
+local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
+local FFlagMomentsCommentLevelEvents = SharedFlagsModule.FFlagMomentsCommentLevelEvents
 local GetCommentCollectionStoreModule = require(Moments.Components.Comments.GetCommentCollectionStore)
 local GetCommentsListCoordinatorModule = require(Moments.Components.Comments.List.getCommentsListCoordinator)
 local _ = require(script.Parent.Parent.getCommentsPanelState)
@@ -13,7 +14,7 @@ local _ = require(script.Parent.CommentsPanelBodyView)
 local UseVisibleContentHeightModule = require(script.Parent.useVisibleContentHeight)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), UseVisibleContentHeightModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), FFlagMomentsCommentLevelEventsModule (copy)
+	-- upvalues: ReactModule (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), UseVisibleContentHeightModule (copy), FFlagMomentsCommentsRevealAfterMeasure (copy), FFlagMomentsCommentsAttachSheetScroller (copy), FFlagMomentsCommentLevelEvents (copy)
 	local FeedItemId = p1.feedItemId
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), FeedItemId (copy)
@@ -72,13 +73,13 @@ return function(p1)
 	local UseResult1 = nil
 	local RevealPlaceholdersVisible = nil
 	
-	if FFlagMomentsCommentsRevealAfterMeasureModule then
+	if FFlagMomentsCommentsRevealAfterMeasure then
 		local Text: string = `{FeedItemId or ""}:{p1.sessionId}`
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 		IsListRevealed = UseStateResult1 == Text
 		local Callback = nil
 		
-		if FFlagMomentsCommentsAttachSheetScrollerModule then
+		if FFlagMomentsCommentsAttachSheetScroller then
 			RevealPlaceholdersVisible, Callback = ReactModule.useBinding(true)
 			ReactModule.useLayoutEffect(function()
 				-- upvalues: IsListRevealed (ref), Callback (ref)
@@ -112,8 +113,8 @@ return function(p1)
 		onRetryInitial = UseResult,
 		isListRevealed = IsListRevealed,
 		onListRevealed = UseResult1,
-		scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
+		scrollingFrame = if FFlagMomentsCommentsAttachSheetScroller then p1.scrollingFrame else nil,
 		revealPlaceholdersVisible = RevealPlaceholdersVisible,
-		actionsFrame = if FFlagMomentsCommentLevelEventsModule then p1.actionsFrame else nil
+		actionsFrame = if FFlagMomentsCommentLevelEvents then p1.actionsFrame else nil
 	}
 end

@@ -1,17 +1,16 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local _ = require(script.Parent.FeedTypes)
 local FeedMessageViewModule = require(script.Parent.FeedMessageView)
-local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
-local FFlagMomentsFeedErrorStateRedesignModule = require(Moments.Flags.FFlagMomentsFeedErrorStateRedesign)
-local FFlagMomentsParentTimeLimit = MomentsCommonModule.Flags.FFlagMomentsParentTimeLimit
+local FFlagMomentsContextualMenuFocusNavigation = SharedFlagsModule.FFlagMomentsContextualMenuFocusNavigation
+local FFlagMomentsFeedErrorStateRedesign = SharedFlagsModule.FFlagMomentsFeedErrorStateRedesign
+local FFlagMomentsParentTimeLimit = SharedFlagsModule.FFlagMomentsParentTimeLimit
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local Button = FoundationModule.Button
@@ -29,11 +28,11 @@ local config1 = {
 local config2 = { retryLabel = "Feature.Moments.Action.Retry" }
 
 local function CenteredOverlay(p1)
-	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), View (copy)
+	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagMomentsContextualMenuFocusNavigation (copy), View (copy)
 	return ReactModule.createElement(FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
-		isFocusable = if FFlagMomentsContextualMenuFocusNavigationModule then p1.isFocusable else nil,
+		isFocusable = if FFlagMomentsContextualMenuFocusNavigation then p1.isFocusable else nil,
 		frameProps = if p1.zIndex == nil then nil else { ZIndex = p1.zIndex }
 	}, {
 		Content = ReactModule.createElement(View, {
@@ -108,10 +107,10 @@ local function LoadMoreRetryOverlay(p1)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsFeedErrorStateRedesignModule (copy), ReactModule (copy), CenteredOverlay (copy), FeedErrorMessage (copy), LegacyFailedMessage (copy), Text (copy), FFlagMomentsParentTimeLimit (copy), View (copy), LoadMoreRetryOverlay (copy)
+	-- upvalues: FFlagMomentsFeedErrorStateRedesign (copy), ReactModule (copy), CenteredOverlay (copy), FeedErrorMessage (copy), LegacyFailedMessage (copy), Text (copy), FFlagMomentsParentTimeLimit (copy), View (copy), LoadMoreRetryOverlay (copy)
 	local Status = p1.status
 	
-	return if FFlagMomentsFeedErrorStateRedesignModule and Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
+	return if FFlagMomentsFeedErrorStateRedesign and Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
 		Message = ReactModule.createElement(FeedErrorMessage, { onRetry = p1.onRetry })
 	}) elseif Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { Message = ReactModule.createElement(LegacyFailedMessage) }) elseif Status == "Empty" and p1.emptyState ~= nil then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { EmptyState = p1.emptyState }) elseif Status == "Empty" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
 		Message = ReactModule.createElement(Text, {

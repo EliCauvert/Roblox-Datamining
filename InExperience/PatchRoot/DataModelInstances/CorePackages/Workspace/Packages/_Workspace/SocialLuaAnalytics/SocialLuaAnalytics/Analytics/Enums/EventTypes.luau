@@ -114,6 +114,7 @@
 	SquadRegroupPromptShown = "squadRegroupPromptShown",
 	SquadRegroupPromptClicked = "squadRegroupPromptClicked",
 	SquadExperienceInviteImpression = "squadExperienceInviteImpression",
+	PartyStateImpression = "partyStateImpression",
 	LuckyRecommendationRowImpression = "luckyRecommendationRowImpression",
 	LuckyRecommendationInvoked = "luckyRecommendationInvoked",
 	LuckyRecommendationRevealShown = "luckyRecommendationRevealShown",

@@ -19,7 +19,6 @@ local Skeleton = FoundationModule.Skeleton
 local Enums = FoundationModule.Enums
 local StateLayerAffordance = Enums.StateLayerAffordance
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local config = {
 	userPresence = nil,
 	index = 1,
@@ -30,7 +29,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), React (copy), View (copy), StateLayerAffordance (copy), PlayerTile (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), Skeleton (copy), Text (copy), VerifiedBadgesModule (copy), FFlagEnableBlackbirdCheck (copy), FoundationModule (copy), Enums (copy), PlayerContext (copy)
+	-- upvalues: Llama (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), React (copy), View (copy), StateLayerAffordance (copy), PlayerTile (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), Skeleton (copy), Text (copy), VerifiedBadgesModule (copy), FoundationModule (copy), Enums (copy), PlayerContext (copy)
 	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
@@ -94,7 +93,7 @@ return function(p1)
 						fontStyle = UseTokensResult.Typography.TitleLarge,
 						Text = VerifiedBadgesModule.emoji.verified
 					}),
-					SubscriptionBadge = if FFlagEnableBlackbirdCheck and JoinResult.isRobloxSubscriber == true then React.createElement(FoundationModule.Icon, {
+					SubscriptionBadge = if JoinResult.isRobloxSubscriber == true then React.createElement(FoundationModule.Icon, {
 						LayoutOrder = 3,
 						name = Enums.IconName.RobloxPlus,
 						size = Enums.IconSize.Small,

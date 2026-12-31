@@ -3,6 +3,7 @@ local CreatorAnalyticsModule = require(BuildExperience.Parent.DataHydration.Crea
 local DeriveMetricSummaryModule = require(BuildExperience.Analytics.deriveMetricSummary)
 local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
 local MetricGranularity = CreatorAnalyticsModule.MetricGranularity
+local FFlagBuildAnalyticsPeriodSummary = CreatorAnalyticsModule.FFlagBuildAnalyticsPeriodSummary
 
 local function retentionRatio(p1, DurationSeconds, EndUnixDelta, EndUnix)
 	local NewValue: number? = nil
@@ -35,17 +36,18 @@ end
 
 return {
 	summary = function(p2)
-		-- upvalues: DeriveMetricSummaryModule (copy)
+		-- upvalues: FFlagBuildAnalyticsPeriodSummary (copy), DeriveMetricSummaryModule (copy)
 		return {
 			query = {
 				lookbackWindows = 2,
 				metric = p2.metric,
+				usePeriodSummary = if FFlagBuildAnalyticsPeriodSummary then true else nil,
 				endOffsetDays = p2.endOffsetDays,
 				filters = p2.filters
 			},
-			derive = function(p3, p4)
+			derive = function(p3, p4, p5, p6)
 				-- upvalues: DeriveMetricSummaryModule (upval)
-				local DeriveMetricSummaryModuleResult = DeriveMetricSummaryModule(p3, p4)
+				local DeriveMetricSummaryModuleResult = DeriveMetricSummaryModule(p3, p4, p5, p6)
 				
 				return if DeriveMetricSummaryModuleResult.hasData and DeriveMetricSummaryModuleResult.latest ~= nil then {
 					kind = "number",

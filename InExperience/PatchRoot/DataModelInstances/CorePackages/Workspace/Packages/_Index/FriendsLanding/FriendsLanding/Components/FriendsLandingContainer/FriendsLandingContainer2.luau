@@ -17,7 +17,6 @@ local UseFriendsListOrderedByPresenceFunction = FriendsCommonModule.Hooks.useFri
 local UseDecoratedTrustedConnectionsFunction = FriendsCommonModule.Hooks.useDecoratedTrustedConnections
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local FilterStatesModule = require(FriendsLanding.Friends.filterStates)
-local FFlagFriendsLandingLayerExposureModule = require(FriendsLanding.Flags.FFlagFriendsLandingLayerExposure)
 local AppUserLayers = require(Parent.ExperimentLayers).AppUserLayers
 local FFlagConnectionManagementChips = require(Parent.SharedFlags).FFlagConnectionManagementChips
 local FFlagFriendsPageUserListCtaEnabledModule = require(FriendsLanding.Flags.FFlagFriendsPageUserListCtaEnabled)
@@ -33,14 +32,11 @@ local config1 = {
 }
 
 function FriendsLandingContainer(_)
-	-- upvalues: ReactModule (copy), IXPServiceWrapper (copy), AppUserLayers (copy), FFlagFriendsLandingLayerExposureModule (copy), UseLocalUserIdFunction (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), UseAppPolicyFunction (copy), FriendsLandingContextModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FriendsLandingPageSize (copy), FFlagConnectionManagementChips (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseDecoratedTrustedConnectionsFunction (copy), FilterStatesModule (copy), CryoModule (copy), PresenceType1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), UserLibConstants (copy), config1 (copy), PresenceType (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), EntityType (copy), FriendsLandingPageModule (copy)
+	-- upvalues: ReactModule (copy), IXPServiceWrapper (copy), AppUserLayers (copy), UseLocalUserIdFunction (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), UseAppPolicyFunction (copy), FriendsLandingContextModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FriendsLandingPageSize (copy), FFlagConnectionManagementChips (copy), FFlagFriendsDeepLinkScrollToCandidates (copy), UseDecoratedTrustedConnectionsFunction (copy), FilterStatesModule (copy), CryoModule (copy), PresenceType1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), UserLibConstants (copy), config1 (copy), PresenceType (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), EntityType (copy), FriendsLandingPageModule (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: IXPServiceWrapper (upval), AppUserLayers (upval), FFlagFriendsLandingLayerExposureModule (upval)
+		-- upvalues: IXPServiceWrapper (upval), AppUserLayers (upval)
 		IXPServiceWrapper:LogFlagLinkedUserLayerExposure(AppUserLayers.ConnectionsHubExposureLayer)
-		
-		if FFlagFriendsLandingLayerExposureModule then
-			IXPServiceWrapper:LogFlagLinkedUserLayerExposure(AppUserLayers.SocialFriendsLandingLayer)
-		end
+		IXPServiceWrapper:LogFlagLinkedUserLayerExposure(AppUserLayers.SocialFriendsLandingLayer)
 	end, {})
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(if UseLocalUserIdResult then tostring(UseLocalUserIdResult) else nil, config) or 0

@@ -20,6 +20,8 @@ local UsePreferredTextSizeLineBudgetFunction = require(Parent.SduiSharedUtilitie
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local FindAnalyticsFieldFunction = SduiCoreSystemModule.findAnalyticsField
 local GetImpressionsTagModule = require(ServerDrivenUi.Analytics.getImpressionsTag)
+local UseHomeImpressionsSeenRecordModule = require(ServerDrivenUi.Analytics.useHomeImpressionsSeenRecord)
+local FFlagLuaAppHomeImpressionsKeepSeenInPage = require(Parent.SharedFlags).FFlagLuaAppHomeImpressionsKeepSeenInPage
 local SendLegacyGameImpressionsForSduiModule = require(ServerDrivenUi.Analytics.sendLegacyGameImpressionsForSdui)
 local ReportUnifiedLoggingImpressionsFunction = SduiCoreSystemModule.reportUnifiedLoggingImpressions
 local SduiBuilder = SduiCoreSystemModule.SduiBuilder
@@ -54,7 +56,7 @@ end
 local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), t (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), FFlagLuaAppSduiGameDwellDeferSend (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), t (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), FFlagLuaAppHomeImpressionsKeepSeenInPage (copy), UseHomeImpressionsSeenRecordModule (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), FFlagLuaAppSduiGameDwellDeferSend (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or p1.sduiContext.appCompositionEnabled)
 	local LayoutOrder = p1.layoutOrder
 	local SduiContext = p1.sduiContext
@@ -99,6 +101,12 @@ return ReactModule.memo(function(p1)
 	local VerticalGap = if FFlagLuaAppCompositionAlways1 then UseCollectionLayoutResult.verticalGap else UseSignalStateResult and UseSignalStateResult.verticalPadding or 0
 	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or t) or SduiBuilder.getComponentType(p1.componentConfig, SduiContext), ItemsPerRow1, Count, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
 	local UseRefResult1 = ReactModule.useRef({})
+	local KeepsSeenInPageRecord = nil
+	local GetSeenItemId = nil
+	
+	if FFlagLuaAppHomeImpressionsKeepSeenInPage then
+		KeepsSeenInPageRecord, GetSeenItemId = UseHomeImpressionsSeenRecordModule(SduiContext, p1.items, UseRefResult1.current)
+	end
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
 	local UseResult = ReactModule.useCallback(function(_, _)
 		-- upvalues: p1 (copy), UseCollectionImpressionsSignalResult2 (copy)
@@ -341,6 +349,8 @@ return ReactModule.memo(function(p1)
 				scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
 				sendImpressions = UseResult1,
 				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp,
+				keepsSeenInPageRecord = KeepsSeenInPageRecord,
+				getSeenItemId = GetSeenItemId,
 				visibilityObserver = if FFlagLuaAppSduiGameDwell then UseMemoResult1 else nil
 			}) else ReactModule.createElement(ScreenSizeImpressionsTracker, {
 				parentRef = UseRefResult,
@@ -349,6 +359,8 @@ return ReactModule.memo(function(p1)
 				scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
 				sendImpressions = UseResult1,
 				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp,
+				keepsSeenInPageRecord = KeepsSeenInPageRecord,
+				getSeenItemId = GetSeenItemId,
 				visibilityObserver = if FFlagLuaAppSduiGameDwell then UseMemoResult1 else nil
 			})
 		}),

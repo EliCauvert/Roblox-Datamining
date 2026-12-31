@@ -4,7 +4,6 @@ local DashModule = require(Parent.Dash)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
@@ -135,7 +134,7 @@ local function ErrorContent(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseLayoutSlotsFunction (copy), UseGroupedListLoaderFunction (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), REPORTMESSAGENOTSHOWNITEMID (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoadingContent (copy), ErrorContent (copy), Sheet (copy), View (copy), TextWithTranslationModule (copy), Text (copy), FixChatSelectorDropdownPadding (copy), InExpDropdownWithPopoverModule (copy), List (copy), Icon (copy), IconName (copy), IconVariant (copy), ListItemInputType (copy), FooterModule (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
+	-- upvalues: ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseLayoutSlotsFunction (copy), UseGroupedListLoaderFunction (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), REPORTMESSAGENOTSHOWNITEMID (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), LoadingContent (copy), ErrorContent (copy), Sheet (copy), View (copy), TextWithTranslationModule (copy), Text (copy), FixChatSelectorDropdownPadding (copy), InExpDropdownWithPopoverModule (copy), List (copy), Icon (copy), IconName (copy), IconVariant (copy), ListItemInputType (copy), FooterModule (copy), DialogSize (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.initialValue or nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
@@ -234,14 +233,12 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseGroupedListLoaderResult.loading })
 	ReactModule.useEffect(function()
-		-- upvalues: UseGroupedListLoaderResult (copy), UseRefResult6 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		-- upvalues: UseGroupedListLoaderResult (copy), UseRefResult6 (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
 		if UseGroupedListLoaderResult.error and not UseRefResult6.current then
 			UseRefResult6.current = true
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("inExpChatSelection: load failed", UseGroupedListLoaderResult.error) else {
-					error_message = "inExpChatSelection: load failed: " .. UseGroupedListLoaderResult.error
-				}
+				error_detail = FormatErrorDetailForAnalyticsFunction("inExpChatSelection: load failed", UseGroupedListLoaderResult.error)
 			})
 		end
 	end, { UseGroupedListLoaderResult.error, SendEventFunction })
@@ -508,7 +505,7 @@ return ReactModule.memo(function(p1)
 					footerItems = p1.footerItems
 				})
 			}),
-			SheetActions = if UseGroupedListLoaderResult.loading or UseGroupedListLoaderResult.error or UseStateResult == nil or UseStateResult == REPORTMESSAGENOTSHOWNITEMID and #UseMemoResult1 <= 0 then nil else ReactModule.createElement(Sheet.Actions, nil, {
+			SheetActions = if UseGroupedListLoaderResult.loading or (UseGroupedListLoaderResult.error or UseStateResult == nil or UseStateResult == REPORTMESSAGENOTSHOWNITEMID and #UseMemoResult1 <= 0) then nil else ReactModule.createElement(Sheet.Actions, nil, {
 				Button = ReactModule.createElement(Button, {
 					variant = ButtonVariant.Emphasis,
 					text = TranslateIntoStringFunction(p1.nextButtonText),

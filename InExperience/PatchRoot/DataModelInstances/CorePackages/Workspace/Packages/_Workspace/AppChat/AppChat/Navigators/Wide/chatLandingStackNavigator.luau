@@ -8,9 +8,7 @@ local CreateNewChatScreenModule = require(AppChat.Components.CreateNewChat.Creat
 local EditChatMembersScreenModule = require(AppChat.Components.EditChatMembers.EditChatMembersScreen)
 local QuickStartSquadInviteFriendsScreenModule = require(AppChat.Components.Squads.QuickStartSquadInviteFriendsScreen)
 local CreateOverlayTopBarStackNavigatorWithFocusModule = require(AppChat.Navigators.createOverlayTopBarStackNavigatorWithFocus)
-local GetFFlagAppChatRemoveDynamicRequiresModule = require(AppChat.Flags.getFFlagAppChatRemoveDynamicRequires)
 local FFlagEnablePartyQuickStartButton = require(Parent.SharedFlags).FFlagEnablePartyQuickStartButton
-local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 
 local function _(p1, p2)
 	-- upvalues: CreateOverlayTopBarStackNavigatorWithFocusModule (copy)
@@ -28,9 +26,9 @@ local List = {
 	{
 		[EnumScreensModule.ChatLanding] = {
 			screen = ChatLandingScreenWithSwitchNavigatorModule,
-			navigationOptions = if GetFFlagAppChatRemoveDynamicRequiresModule() then function()
+			navigationOptions = function()
 				return { backButtonEnabled = false, tabBarVisible = true }
-			end else { backButtonEnabled = false, tabBarVisible = true }
+			end
 		}
 	},
 	{
@@ -68,6 +66,6 @@ if SquadQuickStartExperimentation.getPartyQuickStartChangesEnabled() and FFlagEn
 	})
 end
 return RoactNavigationModule.createRobloxStackNavigator(List, {
-	defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
+	defaultNavigationOptions = { absorbInputSelectable = false },
 	mode = RoactNavigationModule.StackPresentationStyle.Overlay
 })

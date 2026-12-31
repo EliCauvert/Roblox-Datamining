@@ -44,9 +44,39 @@ local function makeTurnHandle(SessionId)
 	local t = {}
 	local Count = 0
 	local t1 = {}
-	local LatestProcessedSequenceNumber = nil
-	local LatestProcessedSequenceNumber1 = nil
+	local v1 = nil
+	local v2 = nil
+	local v3 = nil
 	local Total = 0
+	local WaitingOnClient = false
+	
+	local function noteProcessedSequenceNumber(Key)
+		-- upvalues: t1 (copy), v1 (ref), v2 (ref), v3 (ref), Total (ref)
+		if t1[Key] == true then return end
+		t1[Key] = true
+		
+		if v1 == nil then
+			v1 = Key
+			v2 = Key
+			v3 = Key
+		elseif v1 < Key then
+			Total += Key - v1 - 1
+			v1 = Key
+		elseif Key < v2 then
+			Total += v2 - Key - 1
+			v2 = Key
+			v3 = Key
+		else
+			Total -= 1
+		end
+		if v3 ~= nil then
+			local Count: number = v3
+			while t1[Count + 1] == true do
+				Count += 1
+			end
+			v3 = Count
+		end
+	end
 	
 	return {
 		state = Signal,
@@ -66,39 +96,26 @@ local function makeTurnHandle(SessionId)
 			end
 		end,
 		getLatestProcessedSequenceNumber = function()
-			-- upvalues: LatestProcessedSequenceNumber (ref)
-			return LatestProcessedSequenceNumber
+			-- upvalues: v1 (ref)
+			return v1
+		end,
+		getContiguousProcessedSequenceNumber = function()
+			-- upvalues: v3 (ref)
+			return v3
 		end,
 		hasSequenceGap = function(): boolean
 			-- upvalues: Total (ref)
 			return Total > 0
 		end,
-		noteProcessedSequenceNumber = function(SequenceId)
-			-- upvalues: t1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
-			if t1[SequenceId] == true then return end
-			t1[SequenceId] = true
-			
-			if LatestProcessedSequenceNumber == nil then
-				LatestProcessedSequenceNumber = SequenceId
-				LatestProcessedSequenceNumber1 = SequenceId
-				
-				return
-			end
-			if LatestProcessedSequenceNumber < SequenceId then
-				Total += SequenceId - LatestProcessedSequenceNumber - 1
-				LatestProcessedSequenceNumber = SequenceId
-				
-				return
-			end
-			if SequenceId < LatestProcessedSequenceNumber1 then
-				Total += LatestProcessedSequenceNumber1 - SequenceId - 1
-				LatestProcessedSequenceNumber1 = SequenceId
-				
-				return
-			else
-				Total -= 1
-			end
+		isWaitingOnClient = function()
+			-- upvalues: WaitingOnClient (ref)
+			return WaitingOnClient
 		end,
+		clearWaitingOnClient = function()
+			-- upvalues: WaitingOnClient (ref)
+			WaitingOnClient = false
+		end,
+		noteProcessedSequenceNumber = noteProcessedSequenceNumber,
 		isAccepted = Signal1,
 		cancel = function()
 			-- upvalues: Flag (ref), Signal (copy), Signal2 (copy)
@@ -116,31 +133,13 @@ local function makeTurnHandle(SessionId)
 			-- upvalues: TurnId (ref)
 			TurnId = Value
 		end,
-		setLatestProcessedSequenceNumber = function(Value)
-			-- upvalues: t1 (copy), LatestProcessedSequenceNumber (ref), LatestProcessedSequenceNumber1 (ref), Total (ref)
-			if t1[Value] == true then return end
-			t1[Value] = true
-			
-			if LatestProcessedSequenceNumber == nil then
-				LatestProcessedSequenceNumber = Value
-				LatestProcessedSequenceNumber1 = Value
-				
-				return
-			end
-			if LatestProcessedSequenceNumber < Value then
-				Total += Value - LatestProcessedSequenceNumber - 1
-				LatestProcessedSequenceNumber = Value
-				
-				return
-			end
-			if Value < LatestProcessedSequenceNumber1 then
-				Total += LatestProcessedSequenceNumber1 - Value - 1
-				LatestProcessedSequenceNumber1 = Value
-				
-				return
-			else
-				Total -= 1
-			end
+		setLatestProcessedSequenceNumber = function(p1)
+			-- upvalues: noteProcessedSequenceNumber (copy)
+			noteProcessedSequenceNumber(p1)
+		end,
+		setWaitingOnClient = function(Value)
+			-- upvalues: WaitingOnClient (ref)
+			WaitingOnClient = Value
 		end,
 		emitNotification = function()
 			-- upvalues: t (copy)
@@ -167,15 +166,15 @@ local function makeTurnHandle(SessionId)
 		end
 	}, function(p1)
 		-- upvalues: Signal (copy), Signal2 (copy)
-		local v1 = nil
+		local v4 = nil
 		if p1 == nil then
-			v1 = table.clone(Signal(false))
-			v1.status = "succeeded"
-			v1.isDone = true
+			v4 = table.clone(Signal(false))
+			v4.status = "succeeded"
+			v4.isDone = true
 		else
-			v1 = p1
+			v4 = p1
 		end
-		Signal2(v1)
+		Signal2(v4)
 	end
 end
 
@@ -210,6 +209,8 @@ return {
 		local SessionNewCalls = {}
 		local SessionLoadCalls = {}
 		local SessionLoadResults = {}
+		local SessionSyncCalls = {}
+		local SessionSyncResults = {}
 		local SessionPromptCalls = {}
 		local IngestSessionHistoryCalls = {}
 		local IngestSessionHistoryResults = {}
@@ -254,6 +255,30 @@ return {
 						RequestHandle2(SessionLoadResult)
 						
 						return RequestHandle
+					end
+				end,
+				sessionSync = function(SessionId, Params)
+					-- upvalues: SessionSyncCalls (copy), SessionSyncResults (copy), makeRequestHandle (upval)
+					table.insert(SessionSyncCalls, { sessionId = SessionId, params = Params })
+					local SessionSyncResult = SessionSyncResults[#SessionSyncCalls]
+					
+					if SessionSyncResult == nil then
+						local config = { hasMore = false, events = {} }
+						local RequestHandle, RequestHandle2 = makeRequestHandle()
+						RequestHandle2(config)
+						
+						return RequestHandle
+					elseif SessionSyncResult.events == nil and SessionSyncResult.maxSequenceId == nil and SessionSyncResult.nextPageToken == nil and SessionSyncResult.hasMore == nil then
+						local config = { hasMore = false, events = SessionSyncResult }
+						local RequestHandle3, RequestHandle2_2 = makeRequestHandle()
+						RequestHandle2_2(config)
+						
+						return RequestHandle3
+					else
+						local RequestHandle1, RequestHandle2_1 = makeRequestHandle()
+						RequestHandle2_1(SessionSyncResult)
+						
+						return RequestHandle1
 					end
 				end,
 				sessionPrompt = function(p1)
@@ -313,6 +338,8 @@ return {
 			sessionNewCalls = SessionNewCalls,
 			sessionLoadCalls = SessionLoadCalls,
 			sessionLoadResults = SessionLoadResults,
+			sessionSyncCalls = SessionSyncCalls,
+			sessionSyncResults = SessionSyncResults,
 			sessionPromptCalls = SessionPromptCalls,
 			ingestSessionHistoryCalls = IngestSessionHistoryCalls,
 			ingestSessionHistoryResults = IngestSessionHistoryResults,

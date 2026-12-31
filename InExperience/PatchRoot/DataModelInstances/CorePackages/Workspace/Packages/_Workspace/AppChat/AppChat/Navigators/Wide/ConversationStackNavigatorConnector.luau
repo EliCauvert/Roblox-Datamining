@@ -11,8 +11,6 @@ local ChatConversationTopBarModule = require(AppChat.Components.TopBar.ChatConve
 local ChatTopBarBaseModule = require(AppChat.Components.TopBar.ChatTopBarBase)
 local SystemMenuTopBarModule = require(AppChat.Components.TopBar.SystemMenuTopBar)
 local SquadAddFriendsIconButtonModule = require(AppChat.Components.Squads.SquadAddFriendsIconButton)
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local UseChatWideModeFocusModule = require(AppChat.Contexts.ChatWideModeFocus.useChatWideModeFocus)
 local config = {
@@ -21,7 +19,7 @@ local config = {
 }
 
 function ConversationStackNavigatorConnector(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseChatWideModeFocusModule (copy), ReactModule (copy), UserGameSettings (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), ChatConversationTopBarModule (copy), ChatTopBarBaseModule (copy), SquadAddFriendsIconButtonModule (copy), SystemMenuTopBarModule (copy), FFlagAppChatConsoleFocusFixesModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseChatWideModeFocusModule (copy), ReactModule (copy), UserGameSettings (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), ChatConversationTopBarModule (copy), ChatTopBarBaseModule (copy), SquadAddFriendsIconButtonModule (copy), SystemMenuTopBarModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseChatWideModeFocusModuleResult = UseChatWideModeFocusModule()
@@ -54,10 +52,7 @@ function ConversationStackNavigatorConnector(p1)
 		UnionResult.setRouter
 	})
 	local Element = nil
-	
-	if FFlagAppChatPerfTrackingModule then
-		AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
-	end
+	AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
 	local State = UnionResult.navigation and UnionResult.navigation.state
 	local RouteName = State and State.routes and State.index and State.routes[State.index] and State.routes[State.index].routeName or nil
 	
@@ -93,18 +88,18 @@ function ConversationStackNavigatorConnector(p1)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		layout = ReactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
-		topBar = if FFlagAppChatConsoleFocusFixesModule then ReactModule.createElement("Frame", {
+		topBar = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = -1,
 			Size = UDim2.new(1, 0, 0, TopBarHeightScreenProps),
 			ref = UseChatWideModeFocusModuleResult and UseChatWideModeFocusModuleResult.conversationTopBarRef
-		}, { Content = Element }) else Element,
+		}, { Content = Element }),
 		navigatorFrame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 1, -TopBarHeightScreenProps),
-			ref = if FFlagAppChatConsoleFocusFixesModule and UseChatWideModeFocusModuleResult then UseChatWideModeFocusModuleResult.conversationPanelRef else nil
+			ref = if UseChatWideModeFocusModuleResult then UseChatWideModeFocusModuleResult.conversationPanelRef else nil
 		}, {
 			navigator = ReactModule.createElement(UseMemoResult, UnionResult)
 		})

@@ -19,11 +19,13 @@ local ConstantsModule = require(Parent.Constants)
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GalleryActionContainerModule = require(Parent.Components.CapturesGallery.GalleryActionContainer)
 local GalleryGridViewModule = require(Parent.Components.CapturesGallery.GalleryGridView)
+local Scene3DSnapshotIndicatorModule = require(Parent.Components.Common.Scene3DSnapshotIndicator)
 local FFlagUseCaptureCommonComponentsModule = require(Parent.Flags.FFlagUseCaptureCommonComponents)
+local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
 local FFlagCapturesGalleryDespawnOnMenuCloseModule = require(Parent.Flags.FFlagCapturesGalleryDespawnOnMenuClose)
 
 return function(Frame)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseSystemMenuDetectionModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), EventNamesModule (copy), CarouselOpenedModule (copy), FFlagCapturesGalleryDespawnOnMenuCloseModule (copy), NormalizeFontFaceFunction (copy), FFlagUseCaptureCommonComponentsModule (copy), CaptureGridView (copy), GalleryActionContainerModule (copy), CaptureItem (copy), GalleryGridViewModule (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseSystemMenuDetectionModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), EventNamesModule (copy), CarouselOpenedModule (copy), FFlagCapturesGalleryDespawnOnMenuCloseModule (copy), NormalizeFontFaceFunction (copy), FFlagUseCaptureCommonComponentsModule (copy), CaptureGridView (copy), GalleryActionContainerModule (copy), CaptureItem (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), Scene3DSnapshotIndicatorModule (copy), GalleryGridViewModule (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStyleResult = UseStyleFunction()
@@ -87,8 +89,12 @@ return function(Frame)
 				itemCount = #UseSelectorResult
 			}),
 			renderItem = function(Capture, p1)
-				-- upvalues: ReactModule (upval), CaptureItem (upval), UseResult (copy)
-				return ReactModule.createElement(CaptureItem, { capture = Capture, onActivated = UseResult(p1) })
+				-- upvalues: ReactModule (upval), CaptureItem (upval), UseResult (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (upval), Scene3DSnapshotIndicatorModule (upval)
+				return ReactModule.createElement(CaptureItem, {
+					capture = Capture,
+					onActivated = UseResult(p1),
+					overlay = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then ReactModule.createElement(Scene3DSnapshotIndicatorModule, { capture = Capture }) else nil
+				})
 			end
 		}) else ReactModule.createElement(GalleryGridViewModule, {
 			captures = UseSelectorResult,

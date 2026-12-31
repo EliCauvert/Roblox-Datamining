@@ -16,7 +16,7 @@ local FormFactor = MomentsCommonModule.Enums.FormFactor
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
-local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayV2Redesign = require(Parent.SharedFlags).FFlagMomentsTextOverlayV2Redesign
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
 

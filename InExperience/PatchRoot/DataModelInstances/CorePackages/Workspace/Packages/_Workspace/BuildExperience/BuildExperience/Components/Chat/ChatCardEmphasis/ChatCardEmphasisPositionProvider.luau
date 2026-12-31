@@ -1,7 +1,10 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local ReactModule = require(Parent.React)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local ChatCardEmphasisPositionContextModule = require(script.Parent.ChatCardEmphasisPositionContext)
 
-return function(p1)
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatCardEmphasis.ChatCardEmphasisPositionProvider else function(p1)
 	-- upvalues: ReactModule (copy), ChatCardEmphasisPositionContextModule (copy)
 	local UseContextResult = ReactModule.useContext(ChatCardEmphasisPositionContextModule)
 	

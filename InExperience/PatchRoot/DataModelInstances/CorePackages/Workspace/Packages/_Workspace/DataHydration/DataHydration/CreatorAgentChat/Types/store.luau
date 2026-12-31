@@ -1,4 +1,6 @@
-﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
+local _ = require(DataHydration.Parent.Signals)
+local _ = require(DataHydration.DataHydrationTypes)
 local _ = require(script.Parent.common)
 local _ = require(script.Parent.acpSession)
 local _ = require(script.Parent.acpQueue)

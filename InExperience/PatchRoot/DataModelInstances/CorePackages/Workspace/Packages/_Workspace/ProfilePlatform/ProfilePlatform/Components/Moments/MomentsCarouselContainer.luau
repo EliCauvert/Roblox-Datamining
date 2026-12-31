@@ -21,13 +21,12 @@ local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagProfileMomentsFeedRootRoute = SharedFlagsModule.FFlagProfileMomentsFeedRootRoute
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
-local FFlagProfileMomentsLoadFailureAnalyticsModule = require(ProfilePlatform.Flags.FFlagProfileMomentsLoadFailureAnalytics)
 local FFlagProfileRenderAvatarMoments1 = FFlagProfileMomentsFeedRootRoute and (FFlagEnableArgus and FFlagProfileRenderAvatarMoments)
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local FFlagProfileMomentsFeedRootRoute1 = FFlagProfileMomentsFeedRootRoute or FFlagProfileRenderAvatarMoments
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseUserMomentsModule (copy), FFlagProfileMomentsLoadFailureAnalyticsModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), EventNamesModule (copy), EnumsModule (copy), MakeProfileTileFieldsModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentsCarouselModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseUserMomentsModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), EventNamesModule (copy), EnumsModule (copy), MakeProfileTileFieldsModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentsCarouselModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseNavigationResult = UseNavigationFunction()
@@ -35,15 +34,12 @@ return function(p1)
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
 	local UseUserMomentsModuleResult = UseUserMomentsModule(ProfileId)
 	local Moments = UseUserMomentsModuleResult.moments
-	
-	if FFlagProfileMomentsLoadFailureAnalyticsModule then
-		ReactModule.useEffect(function()
-			-- upvalues: UseUserMomentsModuleResult (copy), ProfileId (copy), FireAnalyticsEventFunction (upval), EventNames (upval)
-			if UseUserMomentsModuleResult.hasFailed and ProfileId ~= nil then
-				FireAnalyticsEventFunction(EventNames.ProfileLoadFailed, { userId = ProfileId })
-			end
-		end, { UseUserMomentsModuleResult.hasFailed, ProfileId })
-	end
+	ReactModule.useEffect(function()
+		-- upvalues: UseUserMomentsModuleResult (copy), ProfileId (copy), FireAnalyticsEventFunction (upval), EventNames (upval)
+		if UseUserMomentsModuleResult.hasFailed and ProfileId ~= nil then
+			FireAnalyticsEventFunction(EventNames.ProfileLoadFailed, { userId = ProfileId })
+		end
+	end, { UseUserMomentsModuleResult.hasFailed, ProfileId })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseNavigationResult (copy), EnumsModule (upval), ProfileId (copy)
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.MomentsSeeAll)

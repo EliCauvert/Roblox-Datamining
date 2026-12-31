@@ -13,6 +13,8 @@ local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local AuthButtonClickFunction = require(Parent.AuthAnalytics).Events.authButtonClick
 local FFlagAgeVerificationFocusNav = require(Parent.SharedFlags).FFlagAgeVerificationFocusNav
+local FFlagAgeCheckModalsFocusNav = require(Parent.SharedFlags).FFlagAgeCheckModalsFocusNav
+local UseFAEModalFocusNavModule = if FFlagAgeCheckModalsFocusNav then require(script.Parent.useFAEModalFocusNav) else nil
 local UseDefaultFocusBehaviorFunction = require(Parent.ReactFocusNavigation).useDefaultFocusBehavior
 local FocusNavigationUtilsModule = if FFlagAgeVerificationFocusNav then require(Parent.FocusNavigationUtils) else nil
 local InputHandlersModule = if FFlagAgeVerificationFocusNav then require(Parent.InputHandlers) else nil
@@ -25,7 +27,7 @@ local Config = if FFlagAgeVerificationFocusNav then {
 } else nil
 
 return function(p1)
-	-- upvalues: UseScreenSizeFunction (copy), UseTokensFunction (copy), UseRoactServiceFunction (copy), AppLinking (copy), UseLocalizationFunction (copy), ReactModule (copy), AuthButtonClickFunction (copy), FFlagAgeVerificationFocusNav (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), Config (copy), UseDefaultFocusBehaviorFunction (copy), PartialPageModal (copy), ButtonType (copy), Images (copy), Text (copy)
+	-- upvalues: UseScreenSizeFunction (copy), UseTokensFunction (copy), UseRoactServiceFunction (copy), AppLinking (copy), UseLocalizationFunction (copy), ReactModule (copy), AuthButtonClickFunction (copy), FFlagAgeCheckModalsFocusNav (copy), UseFAEModalFocusNavModule (copy), FFlagAgeVerificationFocusNav (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), Config (copy), UseDefaultFocusBehaviorFunction (copy), PartialPageModal (copy), ButtonType (copy), Images (copy), Text (copy)
 	local WebLink = p1.webLink
 	local OnCancelFunction = p1.onCancel
 	local SessionId = p1.sessionId
@@ -55,10 +57,15 @@ return function(p1)
 		OnCancelFunction()
 	end, { OnCancelFunction, SessionId, EntryPointEventCtx })
 	local Ref = nil
-	local v1 = nil
+	local DefaultFocusRef = nil
+	local WrapFunction = nil
 	
-	if FFlagAgeVerificationFocusNav then
-		v1, Ref = UseDefaultFocusBehaviorFunction((UseFocusRoot({
+	if FFlagAgeCheckModalsFocusNav then
+		local UseFAEModalFocusNavModuleResult = UseFAEModalFocusNavModule(UseResult1)
+		DefaultFocusRef = UseFAEModalFocusNavModuleResult.defaultFocusRef
+		WrapFunction = UseFAEModalFocusNavModuleResult.wrap
+	elseif FFlagAgeVerificationFocusNav then
+		DefaultFocusRef, Ref = UseDefaultFocusBehaviorFunction((UseFocusRoot({
 			shouldRestoreFocus = false,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 			eventMap = Config,
@@ -82,7 +89,7 @@ return function(p1)
 		onCloseClicked = UseResult1,
 		buttonStackProps = {
 			forcedFillDirection = Enum.FillDirection.Vertical,
-			disableGamepadRefs = if FFlagAgeVerificationFocusNav then true else nil,
+			disableGamepadRefs = if FFlagAgeVerificationFocusNav or FFlagAgeCheckModalsFocusNav then true else nil,
 			buttons = {
 				{
 					buttonType = ButtonType.Secondary,
@@ -97,7 +104,7 @@ return function(p1)
 						icon = Images["icons/navigation/externallink_medium"],
 						onActivated = UseResult,
 						text = UseLocalizationResult.startBtn,
-						buttonRef = if FFlagAgeVerificationFocusNav then v1 else nil
+						buttonRef = if FFlagAgeVerificationFocusNav or FFlagAgeCheckModalsFocusNav then DefaultFocusRef else nil
 					}
 				}
 			}
@@ -126,7 +133,7 @@ return function(p1)
 		})
 	})
 	
-	return if FFlagAgeVerificationFocusNav then ReactModule.createElement("Frame", {
+	return if FFlagAgeCheckModalsFocusNav then WrapFunction(Element) elseif FFlagAgeVerificationFocusNav then ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		SelectionGroup = true,
 		Size = UDim2.fromScale(1, 1),

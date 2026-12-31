@@ -2,5 +2,6 @@
 
 return {
 	RoactServices = require(script.RoactServices),
-	RoactServicesContext = require(script.RoactServicesContext)
+	RoactServicesContext = require(script.RoactServicesContext),
+	["jest.config"] = script["jest.config"]
 }

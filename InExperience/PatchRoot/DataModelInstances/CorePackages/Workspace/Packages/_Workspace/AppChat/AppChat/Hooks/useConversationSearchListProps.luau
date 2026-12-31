@@ -21,6 +21,7 @@ local UseConversationSearchModule = require(AppChat.Hooks.useConversationSearch)
 local UseChatSearchResultsTelemetryModule = require(AppChat.Hooks.useChatSearchResultsTelemetry)
 local FFlagAppChatSearchSessionTelemetryModule = require(AppChat.Flags.FFlagAppChatSearchSessionTelemetry)
 local FFlagAppChatDerivedConversationLatestActivityModule = require(AppChat.Flags.FFlagAppChatDerivedConversationLatestActivity)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local t = {}
 local t1 = {}
 
@@ -72,27 +73,46 @@ local function buildSearchItemList(Items, p1, p2)
 end
 
 return function(p3, p4, p5, p6, Callback, p7)
-	-- upvalues: UseConversationSearchModule (copy), UseDispatchFunction (copy), UseStoreFunction (copy), ReactModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), SignalsExperimentalModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), FetchLatestConversationDetailsModule (copy), t (copy), buildSearchItemList (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), t1 (copy), RoactPaginator (copy)
+	-- upvalues: UseConversationSearchModule (copy), UseDispatchFunction (copy), UseStoreFunction (copy), ReactModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), SignalsExperimentalModule (copy), ConversationRoduxSeedModule (copy), FetchLatestConversationDetailsModule (copy), ReceivedConversationModule (copy), t (copy), buildSearchItemList (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), t1 (copy), RoactPaginator (copy)
 	local UseConversationSearchModuleResult = UseConversationSearchModule(p3, p4, p7)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStoreResult = UseStoreFunction()
 	local UseResult = ReactModule.useCallback(function(p8)
-		-- upvalues: GetConversationStoreModule (upval), UseStoreResult (copy), SearchIntroducedConversationIdsModule (upval), SignalsExperimentalModule (upval), UseDispatchResult (copy), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval), FetchLatestConversationDetailsModule (upval), Callback (copy)
-		local Conversation = GetConversationStoreModule(false).getConversation(p8, false)
-		local State = UseStoreResult:getState()
-		local NoConversation: boolean = Conversation ~= nil and State.ChatAppReducer.Conversations[p8] == nil
-		
-		if NoConversation or SearchIntroducedConversationIdsModule.has(p8) then
-			SignalsExperimentalModule.batch(function()
-				-- upvalues: NoConversation (copy), UseDispatchResult (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval), Conversation (copy), SearchIntroducedConversationIdsModule (upval), p8 (copy)
-				if NoConversation then
-					UseDispatchResult(ReceivedConversationModule(ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation)))
-				end
-				SearchIntroducedConversationIdsModule.remove(p8)
-			end)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), SearchIntroducedConversationIdsModule (upval), SignalsExperimentalModule (upval), ConversationRoduxSeedModule (upval), UseDispatchResult (copy), FetchLatestConversationDetailsModule (upval), UseStoreResult (copy), ReceivedConversationModule (upval), Callback (copy)
+		if FFlagAppChatUseSignalsForConversationsModule then
+			local ConversationStoreModule = GetConversationStoreModule(false)
+			local Conversation = ConversationStoreModule.getConversation(p8, false)
 			
-			if not ConversationRoduxSeedModule.isFriendsPlaceholderConversationId(p8) then
+			if SearchIntroducedConversationIdsModule.has(p8) then
+				SignalsExperimentalModule.batch(function()
+					-- upvalues: SearchIntroducedConversationIdsModule (upval), p8 (copy), Conversation (copy), ConversationStoreModule (copy)
+					SearchIntroducedConversationIdsModule.remove(p8)
+					
+					if Conversation ~= nil then
+						ConversationStoreModule.upsertConversation(Conversation)
+					end
+				end)
+			end
+			if Conversation ~= nil and not ConversationRoduxSeedModule.isFriendsPlaceholderConversationId(p8) then
 				UseDispatchResult(FetchLatestConversationDetailsModule(p8))
+			end
+		else
+			local Conversation1 = GetConversationStoreModule(false).getConversation(p8, false)
+			local State = UseStoreResult:getState()
+			local NoConversation: boolean = Conversation1 ~= nil and State.ChatAppReducer.Conversations[p8] == nil
+			
+			if NoConversation or SearchIntroducedConversationIdsModule.has(p8) then
+				SignalsExperimentalModule.batch(function()
+					-- upvalues: NoConversation (copy), UseDispatchResult (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval), Conversation1 (copy), SearchIntroducedConversationIdsModule (upval), p8 (copy)
+					if NoConversation then
+						UseDispatchResult(ReceivedConversationModule(ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation1)))
+					end
+					SearchIntroducedConversationIdsModule.remove(p8)
+				end)
+				
+				if not ConversationRoduxSeedModule.isFriendsPlaceholderConversationId(p8) then
+					UseDispatchResult(FetchLatestConversationDetailsModule(p8))
+				end
 			end
 		end
 		if Callback ~= nil then

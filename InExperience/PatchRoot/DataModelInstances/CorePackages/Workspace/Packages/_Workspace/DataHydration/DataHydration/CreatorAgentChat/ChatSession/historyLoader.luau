@@ -1,4 +1,6 @@
-﻿local _ = require(script.Parent.Parent.types)
+﻿local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
+local FFlagCreatorAgentChatUseSessionSyncModule = require(script.Parent.Parent.FFlagCreatorAgentChatUseSessionSync)
+local _ = require(script.Parent.Parent.types)
 local SessionHistoryMergeModule = require(script.Parent.Parent.sessionHistoryMerge)
 local ConstantsModule = require(script.Parent.constants)
 local HistoryPageUtilsModule = require(script.Parent.historyPageUtils)
@@ -6,10 +8,12 @@ local _ = require(script.Parent.sessionDeps)
 
 return {
 	createHistoryLoader = function(p1, Callback)
-		-- upvalues: HistoryPageUtilsModule (copy), SessionHistoryMergeModule (copy), ConstantsModule (copy)
+		-- upvalues: HistoryPageUtilsModule (copy), SessionHistoryMergeModule (copy), ConstantsModule (copy), FFlagCreatorAgentChatUseSessionSyncModule (copy), AcpProtocolModule (copy)
 		local Count = 0
 		local CasSessionId = nil
 		local v1 = nil
+		local v2 = nil
+		local v3 = nil
 		
 		local function _(RefreshGeneration): boolean
 			-- upvalues: p1 (copy)
@@ -94,11 +98,11 @@ return {
 				local PrefetchHistoryPagesOnRefresh = ConstantsModule.getPrefetchHistoryPagesOnRefresh()
 				while PrefetchHistoryPagesOnRefresh > 0 and HistoryPageToken ~= nil do
 					if p5() or (p1.getCasSessionId() ~= p3 or p7 ~= p1.getRefreshGeneration()) or p6 ~= Count then break end
-					local v2, v3, v4 = loadHistoryPage(p3, HistoryPageToken, p5)
+					local v4, v5, v6 = loadHistoryPage(p3, HistoryPageToken, p5)
 					
-					if not v2 or (p5() or (p1.getCasSessionId() ~= p3 or p7 ~= p1.getRefreshGeneration()) or p6 ~= Count) then break end
-					p1.mergeHistoryPage(v3, v4)
-					HistoryPageToken = v4
+					if not v4 or (p5() or (p1.getCasSessionId() ~= p3 or p7 ~= p1.getRefreshGeneration()) or p6 ~= Count) then break end
+					p1.mergeHistoryPage(v5, v6)
+					HistoryPageToken = v6
 					PrefetchHistoryPagesOnRefresh -= 1
 				end
 			end)
@@ -111,10 +115,78 @@ return {
 			return Count
 		end
 		
+		local function trySyncWarmRefresh(CasSessionId, RefreshGeneration, Callback): string
+			-- upvalues: p1 (copy), FFlagCreatorAgentChatUseSessionSyncModule (upval), HistoryPageUtilsModule (upval), v2 (ref), v3 (ref), ConstantsModule (upval), AcpProtocolModule (upval), SessionHistoryMergeModule (upval)
+			local SessionSyncFunction = p1.deps.sessionSync
+			
+			if not FFlagCreatorAgentChatUseSessionSyncModule or SessionSyncFunction == nil or p1.getHasLoadedHistory == nil or not p1.getHasLoadedHistory() or p1.hasObservedModels ~= nil and not p1.hasObservedModels() then
+				return "fallback"
+			end
+			local MaxHistorySequenceIdFromMap = HistoryPageUtilsModule.getMaxHistorySequenceIdFromMap(p1.getLoadedBySequenceId())
+			
+			if MaxHistorySequenceIdFromMap == nil then
+				return "fallback"
+			end
+			local AfterSequenceId = MaxHistorySequenceIdFromMap
+			
+			if v2 == CasSessionId and v3 ~= nil and AfterSequenceId < v3 then
+				AfterSequenceId = v3
+			end
+			local t = {}
+			local t2 = {}
+			local PageToken = nil
+			local Count = 0
+			local Largest = math.max(1, ConstantsModule.getMaxReconciliationHistoryPages())
+			local AfterSequenceId1 = AfterSequenceId
+			local SessionSyncResult = nil
+			local AwaitRequestStateCancelledResult = nil
+			while true do
+				Count += 1
+				SessionSyncResult = SessionSyncFunction(CasSessionId, { afterSequenceId = AfterSequenceId, pageToken = PageToken })
+				AwaitRequestStateCancelledResult = HistoryPageUtilsModule.awaitRequestStateCancelled(SessionSyncResult.state, Callback)
+				if Callback() or (Callback() or (p1.getCasSessionId() ~= CasSessionId or RefreshGeneration ~= p1.getRefreshGeneration())) then break end
+				if AwaitRequestStateCancelledResult.status ~= "succeeded" then
+					return if AwaitRequestStateCancelledResult.errorCode == AcpProtocolModule.ErrorCodes.MethodNotFound then "fallback" else "aborted"
+				end
+				local SessionSyncEvents = HistoryPageUtilsModule.getSessionSyncEvents(AwaitRequestStateCancelledResult.result)
+				HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, SessionSyncEvents, t2)
+				local SessionSyncMaxSequenceId = HistoryPageUtilsModule.getSessionSyncMaxSequenceId(AwaitRequestStateCancelledResult.result) or HistoryPageUtilsModule.getMaxHistorySequenceId(SessionSyncEvents)
+				
+				if SessionSyncMaxSequenceId ~= nil and AfterSequenceId1 < SessionSyncMaxSequenceId then
+					AfterSequenceId1 = SessionSyncMaxSequenceId
+				end
+				local SessionSyncNextPageToken = HistoryPageUtilsModule.getSessionSyncNextPageToken(AwaitRequestStateCancelledResult.result)
+				
+				if AwaitRequestStateCancelledResult.result ~= nil and AwaitRequestStateCancelledResult.result.hasMore == true and SessionSyncNextPageToken ~= nil then
+					if Largest <= Count then
+						return "fallback"
+					end
+					PageToken = SessionSyncNextPageToken
+				end
+			end
+			if Callback() or (p1.getCasSessionId() ~= CasSessionId or RefreshGeneration ~= p1.getRefreshGeneration()) then
+				return "aborted"
+			end
+			if #t > 0 then
+				SessionHistoryMergeModule.mergeHistoryIntoMap(p1.getLoadedBySequenceId(), t, p1.getOverlayBySequenceId())
+				p1.noteHistorySequenceIds(t)
+			end
+			v2 = CasSessionId
+			v3 = AfterSequenceId1
+			
+			if p1.noteObservedSequenceId ~= nil then
+				p1.noteObservedSequenceId(AfterSequenceId1)
+			end
+			p1.notifyMergedHistoryChanged()
+			p1.markHistoryLoaded()
+			
+			return "succeeded"
+		end
+		
 		local Callback1 = nil
 		
 		local function refreshSession(Callback, p8): boolean
-			-- upvalues: p1 (copy), CasSessionId (ref), HistoryPageUtilsModule (upval), loadHistoryPage (copy), ConstantsModule (upval), commitRefreshedHistory (copy), Callback1 (ref), Count (ref)
+			-- upvalues: p1 (copy), CasSessionId (ref), FFlagCreatorAgentChatUseSessionSyncModule (upval), trySyncWarmRefresh (copy), HistoryPageUtilsModule (upval), loadHistoryPage (copy), ConstantsModule (upval), commitRefreshedHistory (copy), Callback1 (ref), Count (ref)
 			local CasSessionId1 = p1.getCasSessionId()
 			
 			if CasSessionId1 == nil or CasSessionId1 == "" then
@@ -138,22 +210,39 @@ return {
 			if not Flag then
 				return false
 			end
+			if FFlagCreatorAgentChatUseSessionSyncModule then
+				local TrySyncWarmRefreshResult = trySyncWarmRefresh(CasSessionId1, RefreshGeneration, Callback)
+				
+				if TrySyncWarmRefreshResult == "succeeded" then
+					if CasSessionId == CasSessionId1 then
+						p1.setHistoryLoadInFlight(false)
+						CasSessionId = nil
+					end
+					return true
+				elseif TrySyncWarmRefreshResult == "aborted" then
+					if CasSessionId == CasSessionId1 then
+						p1.setHistoryLoadInFlight(false)
+						CasSessionId = nil
+					end
+					return false
+				end
+			end
 			local MergedHistory = p1.buildMergedHistory()
 			local CollectSequenceIdsResult = HistoryPageUtilsModule.collectSequenceIds(MergedHistory)
-			local v2 = #MergedHistory > 0
-			local NoV32 = not v2
+			local v4 = #MergedHistory > 0
+			local NoV51 = not v4
 			local t = {}
-			local t2 = {}
+			local t3 = {}
 			local NextHistoryPageToken = nil
 			local Count1 = 0
 			repeat
 				Count1 += 1
 				local HistoryPage, HistoryPage2, HistoryPage3 = loadHistoryPage(CasSessionId1, NextHistoryPageToken, Callback)
 				if HistoryPage and (not Callback() and (p1.getCasSessionId() == CasSessionId1 and RefreshGeneration == p1.getRefreshGeneration())) then
-					if v2 and HistoryPageUtilsModule.historyOverlapsSequenceIds(HistoryPage2, CollectSequenceIdsResult) then
-						NoV32 = true
+					if v4 and HistoryPageUtilsModule.historyOverlapsSequenceIds(HistoryPage2, CollectSequenceIdsResult) then
+						NoV51 = true
 					end
-					HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, HistoryPage2, t2)
+					HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, HistoryPage2, t3)
 					NextHistoryPageToken = HistoryPage3
 				else
 					if CasSessionId == CasSessionId1 then
@@ -162,20 +251,20 @@ return {
 					end
 					return false
 				end
-			until not v2 or NoV32 or NextHistoryPageToken == nil or ConstantsModule.getMaxReconciliationHistoryPages() <= Count1
-			if v2 and NoV32 then
-				if HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, MergedHistory, t2) > 0 then
+			until not v4 or NoV51 or NextHistoryPageToken == nil or ConstantsModule.getMaxReconciliationHistoryPages() <= Count1
+			if v4 and NoV51 then
+				if HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, MergedHistory, t3) > 0 then
 					NextHistoryPageToken = p1.getNextHistoryPageToken()
 				end
-			elseif v2 then
-				HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, MergedHistory, t2)
+			elseif v4 then
+				HistoryPageUtilsModule.appendUniqueHistoryBySequenceId(t, MergedHistory, t3)
 			end
 			if commitRefreshedHistory(CasSessionId1, RefreshGeneration, t, NextHistoryPageToken, Callback) then
 				if CasSessionId == CasSessionId1 then
 					p1.setHistoryLoadInFlight(false)
 					CasSessionId = nil
 				end
-				if not v2 and NextHistoryPageToken ~= nil then
+				if not v4 and NextHistoryPageToken ~= nil then
 					if p8 then
 						Callback1(ConstantsModule.getPrefetchHistoryPagesOnRefresh(), Callback, nil)
 					else
@@ -190,11 +279,11 @@ return {
 								local PrefetchHistoryPagesOnRefresh = ConstantsModule.getPrefetchHistoryPagesOnRefresh()
 								while PrefetchHistoryPagesOnRefresh > 0 and HistoryPageToken ~= nil do
 									if Callback() or (p1.getCasSessionId() ~= CasSessionId1 or RefreshGeneration ~= p1.getRefreshGeneration()) or Count2 ~= Count then break end
-									local v3, v4, v5 = loadHistoryPage(CasSessionId1, HistoryPageToken, Callback)
+									local v5, v6, v7 = loadHistoryPage(CasSessionId1, HistoryPageToken, Callback)
 									
-									if not v3 or (Callback() or (p1.getCasSessionId() ~= CasSessionId1 or RefreshGeneration ~= p1.getRefreshGeneration()) or Count2 ~= Count) then break end
-									p1.mergeHistoryPage(v4, v5)
-									HistoryPageToken = v5
+									if not v5 or (Callback() or (p1.getCasSessionId() ~= CasSessionId1 or RefreshGeneration ~= p1.getRefreshGeneration()) or Count2 ~= Count) then break end
+									p1.mergeHistoryPage(v6, v7)
+									HistoryPageToken = v7
 									PrefetchHistoryPagesOnRefresh -= 1
 								end
 							end)
@@ -266,9 +355,9 @@ return {
 			
 			if CasSessionId == nil or p1.getNextHistoryPageToken() == nil then return end
 			local RefreshGeneration = p1.getRefreshGeneration()
-			local v3 = v1
+			local v5 = v1
 			
-			if v3 == nil or v3.sessionId ~= CasSessionId or v3.refreshGeneration ~= RefreshGeneration then
+			if v5 == nil or v5.sessionId ~= CasSessionId or v5.refreshGeneration ~= RefreshGeneration then
 				local config = {
 					sessionId = CasSessionId,
 					refreshGeneration = RefreshGeneration,
@@ -305,11 +394,11 @@ return {
 				
 				return
 			end
-			v3.minimumPagesRemaining = math.max(v3.minimumPagesRemaining, MinimumPagesRemaining)
-			v3.isCancelled = IsCancelled
+			v5.minimumPagesRemaining = math.max(v5.minimumPagesRemaining, MinimumPagesRemaining)
+			v5.isCancelled = IsCancelled
 			
 			if ShouldContinue ~= nil then
-				v3.shouldContinue = ShouldContinue
+				v5.shouldContinue = ShouldContinue
 			end
 		end
 		
@@ -330,11 +419,11 @@ return {
 							local PrefetchHistoryPagesOnRefresh = ConstantsModule.getPrefetchHistoryPagesOnRefresh()
 							while PrefetchHistoryPagesOnRefresh > 0 and HistoryPageToken ~= nil do
 								if Callback() or (p1.getCasSessionId() ~= OlderHistoryPage2 or OlderHistoryPage3 ~= p1.getRefreshGeneration()) or Count1 ~= Count then break end
-								local v4, v5, v6 = loadHistoryPage(OlderHistoryPage2, HistoryPageToken, Callback)
+								local v6, v7, v8 = loadHistoryPage(OlderHistoryPage2, HistoryPageToken, Callback)
 								
-								if not v4 or (Callback() or (p1.getCasSessionId() ~= OlderHistoryPage2 or OlderHistoryPage3 ~= p1.getRefreshGeneration()) or Count1 ~= Count) then break end
-								p1.mergeHistoryPage(v5, v6)
-								HistoryPageToken = v6
+								if not v6 or (Callback() or (p1.getCasSessionId() ~= OlderHistoryPage2 or OlderHistoryPage3 ~= p1.getRefreshGeneration()) or Count1 ~= Count) then break end
+								p1.mergeHistoryPage(v7, v8)
+								HistoryPageToken = v8
 								PrefetchHistoryPagesOnRefresh -= 1
 							end
 						end)

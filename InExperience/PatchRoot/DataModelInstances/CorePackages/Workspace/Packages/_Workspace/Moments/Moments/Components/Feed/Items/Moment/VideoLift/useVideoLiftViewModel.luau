@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -13,7 +14,7 @@ local TweenService = game:GetService("TweenService")
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local GetSmartFillScaleTypeFunction = MomentsCommonModule.Utils.getSmartFillScaleType
-local FFlagMomentsSmartVideoFill = MomentsCommonModule.Flags.FFlagMomentsSmartVideoFill
+local FFlagMomentsSmartVideoFill = SharedFlagsModule.FFlagMomentsSmartVideoFill
 local _UDim2 = UDim2.fromScale(1, 1)
 local _UDim2_1 = UDim2.fromScale(0.5, 0.5)
 

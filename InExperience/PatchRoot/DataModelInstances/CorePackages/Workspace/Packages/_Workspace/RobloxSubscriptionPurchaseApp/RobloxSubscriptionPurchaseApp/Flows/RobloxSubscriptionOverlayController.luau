@@ -20,6 +20,7 @@ local RobloxSubscriptionContainerModule = require(RobloxSubscriptionPurchaseApp.
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local FFlagSubscriptionPurchaseFollowsAppTheme = require(Parent.SharedFlags).FFlagSubscriptionPurchaseFollowsAppTheme
 local FFlagAppClassicThemeGreenButtonColors = StyleModule.FFlagAppClassicThemeGreenButtonColors
+local FFlagRobloxSubscriptionSheetOnVRAppPanelModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxSubscriptionSheetOnVRAppPanel)
 local Callback: (() -> ())? = nil
 local list = { RoduxModule.thunkMiddleware }
 
@@ -32,7 +33,7 @@ local function close()
 end
 
 local function ThemedOverlay(p1)
-	-- upvalues: UseSelectedThemeFunction (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), SignalsReactModule (copy), StyleModule (copy), ReactModule (copy), RoduxModule (copy), list (copy), RoactRoduxModule (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), SelectionCursorProvider (copy), CursorProvider (copy), FFlagAppClassicThemeGreenButtonColors (copy), FoundationProvider (copy), ProviderContainer (copy), RobloxSubscriptionContainerModule (copy)
+	-- upvalues: UseSelectedThemeFunction (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), SignalsReactModule (copy), StyleModule (copy), ReactModule (copy), RoduxModule (copy), list (copy), RoactRoduxModule (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), SelectionCursorProvider (copy), CursorProvider (copy), FFlagRobloxSubscriptionSheetOnVRAppPanelModule (copy), Parent (copy), FFlagAppClassicThemeGreenButtonColors (copy), FoundationProvider (copy), ProviderContainer (copy), RobloxSubscriptionContainerModule (copy)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
 	local UseSignalStateResult = if FFlagSubscriptionPurchaseFollowsAppTheme then SignalsReactModule.useSignalState(StyleModule.AppFoundationThemeName.getAppFoundationThemeName) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -48,7 +49,7 @@ local function ThemedOverlay(p1)
 	}, {
 		Providers = ReactModule.createElement(ProviderContainer, {
 			providers = ReactModule.useMemo(function()
-				-- upvalues: RoactRoduxModule (upval), UseMemoResult (copy), StyleProviderWithDefaultTheme (upval), UseSelectedThemeResult (copy), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), SelectionCursorProvider (upval), CursorProvider (upval)
+				-- upvalues: RoactRoduxModule (upval), UseMemoResult (copy), StyleProviderWithDefaultTheme (upval), UseSelectedThemeResult (copy), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), SelectionCursorProvider (upval), CursorProvider (upval), FFlagRobloxSubscriptionSheetOnVRAppPanelModule (upval), Parent (upval)
 				local List = {}
 				table.insert(List, {
 					class = RoactRoduxModule.StoreProvider,
@@ -70,6 +71,12 @@ local function ThemedOverlay(p1)
 				table.insert(List, { class = SelectionCursorProvider, props = {} })
 				table.insert(List, { class = CursorProvider, props = {} })
 				
+				if FFlagRobloxSubscriptionSheetOnVRAppPanelModule then
+					table.insert(List, {
+						class = require(Parent.VrCommon).getVRFoundationOverlayProvider(),
+						props = { linkStyleSheet = true }
+					})
+				end
 				return List
 			end, { UseSelectedThemeResult, UseMemoResult })
 		}, {

@@ -6,7 +6,6 @@ local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
-local FFlagBuildExperienceModelPickerChipHashModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPickerChipHash)
 local CreatorAgentChatModule = if FFlagBuildExperienceModelPickerModule then require(Parent.DataHydration.CreatorAgentChat) else nil
 local IsEnabled = FFlagBuildExperienceModelPickerModule and CreatorAgentChatModule.experimentOverride.isEnabled()
 local SignalsModule = if IsEnabled then require(Parent.Signals) else nil
@@ -16,7 +15,7 @@ local _ = require(script.Parent.ModelPickerTypes)
 local _ = require(script.Parent.ModelPickerView)
 
 return function(Frame)
-	-- upvalues: IsEnabled (copy), LocalizationModule (copy), LocalizationStringsModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsModule (copy), CreatorAgentChatModule (copy), UserInputService (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy), FFlagBuildExperienceModelPickerChipHashModule (copy)
+	-- upvalues: IsEnabled (copy), LocalizationModule (copy), LocalizationStringsModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsModule (copy), CreatorAgentChatModule (copy), UserInputService (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy)
 	local InternalTesting = if IsEnabled then Frame.internalTesting else nil
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization({
 		title = LocalizationStringsModule.MODEL_PICKER_TITLE,
@@ -152,22 +151,20 @@ return function(Frame)
 			description = DefaultDescription
 		})
 	end
-	local InternalLabel = UseLocalizationResult.title
+	local Title = UseLocalizationResult.title
 	
 	if Frame.selectedId ~= nil then
-		InternalLabel = UseLocalizationResult.unavailable
+		Title = UseLocalizationResult.unavailable
 		
 		for _, option1 in Options do
 			if option1.id == Frame.selectedId then
-				InternalLabel = option1.label
+				Title = option1.label
 				break
 			end
 		end
 	end
-	if FFlagBuildExperienceModelPickerChipHashModule and IsSelected and InternalTesting then
-		InternalLabel = if InternalTesting.previewHash == "" then UseLocalizationResult.internalLabel else InternalTesting.previewHash or UseLocalizationResult.internalLabel
-	elseif IsSelected then
-		InternalLabel = UseLocalizationResult.internalLabel
+	if IsSelected and InternalTesting then
+		Title = if InternalTesting.previewHash == "" then UseLocalizationResult.internalLabel else InternalTesting.previewHash or UseLocalizationResult.internalLabel
 	end
 	return {
 		internalTesting = if InternalTesting then {
@@ -190,7 +187,7 @@ return function(Frame)
 		selectedId = Frame.selectedId,
 		isDisabled = Frame.isDisabled,
 		LayoutOrder = Frame.LayoutOrder,
-		label = InternalLabel,
+		label = Title,
 		title = UseLocalizationResult.title,
 		unavailableText = UseLocalizationResult.unavailable,
 		isOpen = NoIsDisabled,

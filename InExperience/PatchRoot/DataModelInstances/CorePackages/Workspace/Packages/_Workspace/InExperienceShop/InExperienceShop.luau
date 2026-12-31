@@ -1,11 +1,15 @@
 ﻿local FFlagEnableExperienceShopGlobalIconModule = require(script.Flags.FFlagEnableExperienceShopGlobalIcon)
 local FFlagEnableFreeTrialTopBarChipModule = require(script.Flags.FFlagEnableFreeTrialTopBarChip)
+local FFlagShopWindowLoadOnFirstOpenModule = require(script.Flags.FFlagShopWindowLoadOnFirstOpen)
 
 return {
 	["jest.config"] = script["jest.config"],
 	["jest.main.config"] = script["jest.main.config"],
 	["jest.mockDataModel.config"] = script["jest.mockDataModel.config"],
-	ShopContainer = require(script.Components.ShopContainerWrapper.ShopContainer),
+	ShopContainer = if FFlagShopWindowLoadOnFirstOpenModule then nil else require(script.Components.ShopContainerWrapper.ShopContainer),
+	getShopContainer = function()
+		return require(script.Components.ShopContainerWrapper.ShopContainer)
+	end,
 	ShopGlobalIcon = if FFlagEnableExperienceShopGlobalIconModule then require(script.Components.ShopGlobalIcon) else nil,
 	initiateShopItemPurchase = require(script.initiateShopItemPurchase),
 	initShopGlobalIcon = if FFlagEnableExperienceShopGlobalIconModule then require(script.initShopGlobalIcon) else nil,
@@ -22,5 +26,6 @@ return {
 	FFlagMenuBadgePreferFreeTrialOverOffer = require(script.Flags.FFlagMenuBadgePreferFreeTrialOverOffer),
 	FFlagEnableFreeTrialBlueDot = require(script.Flags.FFlagEnableFreeTrialBlueDot),
 	FFlagEnableFreeTrialTopBarChip = FFlagEnableFreeTrialTopBarChipModule,
+	FFlagShopWindowLoadOnFirstOpen = FFlagShopWindowLoadOnFirstOpenModule,
 	FreeTrialTopBarSlot = if FFlagEnableFreeTrialTopBarChipModule then require(script.Components.FreeTrialTopBarSlot) else nil
 }

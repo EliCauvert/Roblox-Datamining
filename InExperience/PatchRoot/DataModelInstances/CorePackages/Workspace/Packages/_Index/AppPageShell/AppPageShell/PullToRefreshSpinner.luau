@@ -9,10 +9,9 @@ local RobloxAppEventsModule = require(Parent.RobloxAppEvents)
 local ScrollToTopModule = require(AppPageShell.scrollToTop)
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
-local FFlagAppPageShellScrollToTopFocus = require(Parent.SharedFlags).FFlagAppPageShellScrollToTopFocus
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), OtterModule (copy), RobloxAppEventsModule (copy), FFlagAppPageShellScrollToTopFocus (copy), ScrollToTopModule (copy), UserInputService (copy), RunService (copy), View (copy), Icon (copy)
+	-- upvalues: ReactModule (copy), OtterModule (copy), RobloxAppEventsModule (copy), ScrollToTopModule (copy), UserInputService (copy), RunService (copy), View (copy), Icon (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
 	local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(0)
@@ -90,10 +89,10 @@ return ReactModule.memo(function(Frame)
 		end
 	end, { Frame.onRefresh })
 	ReactModule.useEffect(function()
-		-- upvalues: Frame (copy), RobloxAppEventsModule (upval), FFlagAppPageShellScrollToTopFocus (upval), ScrollToTopModule (upval), UseResult (copy)
+		-- upvalues: Frame (copy), RobloxAppEventsModule (upval), ScrollToTopModule (upval), UseResult (copy)
 		if Frame.appEventName then
 			local ReloadPageConnection = RobloxAppEventsModule.ReloadPage:connect(function(AppEventName)
-				-- upvalues: Frame (upval), FFlagAppPageShellScrollToTopFocus (upval), ScrollToTopModule (upval), UseResult (upval)
+				-- upvalues: Frame (upval), ScrollToTopModule (upval), UseResult (upval)
 				if AppEventName ~= Frame.appEventName then return end
 				local Current = Frame.scrollingFrameRef.current
 				
@@ -102,13 +101,8 @@ return ReactModule.memo(function(Frame)
 					UseResult()
 					
 					return
-				end
-				if FFlagAppPageShellScrollToTopFocus then
-					ScrollToTopModule(Current)
-					
-					return
 				else
-					Current:ScrollToTop()
+					ScrollToTopModule(Current)
 				end
 			end)
 			
@@ -120,25 +114,22 @@ return ReactModule.memo(function(Frame)
 			return nil
 		end
 	end, { UseResult, Frame.appEventName, Frame.scrollingFrameRef })
-	
-	if FFlagAppPageShellScrollToTopFocus then
-		ReactModule.useEffect(function()
-			-- upvalues: UserInputService (upval), Frame (copy), ScrollToTopModule (upval)
-			local StatusBarTappedConnection = UserInputService.StatusBarTapped:Connect(function()
-				-- upvalues: Frame (upval), ScrollToTopModule (upval)
-				local Current = Frame.scrollingFrameRef.current
-				
-				if Current then
-					ScrollToTopModule(Current)
-				end
-			end)
+	ReactModule.useEffect(function()
+		-- upvalues: UserInputService (upval), Frame (copy), ScrollToTopModule (upval)
+		local StatusBarTappedConnection = UserInputService.StatusBarTapped:Connect(function()
+			-- upvalues: Frame (upval), ScrollToTopModule (upval)
+			local Current = Frame.scrollingFrameRef.current
 			
-			return function()
-				-- upvalues: StatusBarTappedConnection (copy)
-				StatusBarTappedConnection:Disconnect()
+			if Current then
+				ScrollToTopModule(Current)
 			end
-		end, { Frame.scrollingFrameRef })
-	end
+		end)
+		
+		return function()
+			-- upvalues: StatusBarTappedConnection (copy)
+			StatusBarTappedConnection:Disconnect()
+		end
+	end, { Frame.scrollingFrameRef })
 	ReactModule.useEffect(function()
 		-- upvalues: UserInputService (upval), UseRefResult (copy), UseRefResult1 (copy), Idle1 (copy), UseResult (copy)
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)

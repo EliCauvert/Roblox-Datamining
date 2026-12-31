@@ -21,6 +21,7 @@
 	TextBoxStateWrapper = require(script.TextBoxStateWrapper),
 	TextInputBoxWithBorder = require(script.TextInputBoxWithBorder),
 	ThirdPartySwitchAccountComponent = require(script.ThirdPartySwitchAccountComponent),
+	SwitchAccountGuardContext = require(script.SwitchAccountGuardContext),
 	WindowedListFrame = require(script.WindowedListFrame),
 	TitleAndParagraph = require(script.TitleAndParagraph),
 	DisclaimerLinks = require(script.DisclaimerLinks),

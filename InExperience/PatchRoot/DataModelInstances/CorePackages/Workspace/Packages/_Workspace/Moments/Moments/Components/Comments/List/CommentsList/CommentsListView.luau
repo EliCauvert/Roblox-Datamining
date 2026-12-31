@@ -1,12 +1,12 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
 local CommentsListItemsModule = require(script.Parent.CommentsListItems)
 local CommentsListRowContextModule = require(script.Parent.CommentsListRowContext)
 local _ = require(script.Parent.Parent.Rows.CommentRowTypes)
-local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
 
 local function AttachedCommentsListView(p1)
 	-- upvalues: ReactModule (copy), CommentsListRowContextModule (copy), ViewRecyclerModule (copy), CommentsListItemsModule (copy)
@@ -34,8 +34,8 @@ local function AttachedCommentsListView(p1)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsCommentsAttachSheetScrollerModule (copy), ReactModule (copy), AttachedCommentsListView (copy), FoundationModule (copy), CommentsListRowContextModule (copy), ViewRecyclerModule (copy), CommentsListItemsModule (copy)
-	if FFlagMomentsCommentsAttachSheetScrollerModule then
+	-- upvalues: FFlagMomentsCommentsAttachSheetScroller (copy), ReactModule (copy), AttachedCommentsListView (copy), FoundationModule (copy), CommentsListRowContextModule (copy), ViewRecyclerModule (copy), CommentsListItemsModule (copy)
+	if FFlagMomentsCommentsAttachSheetScroller then
 		return ReactModule.createElement(AttachedCommentsListView, p1)
 	else
 		local _UDim = UDim.new(0, p1.rowBleed * -2)

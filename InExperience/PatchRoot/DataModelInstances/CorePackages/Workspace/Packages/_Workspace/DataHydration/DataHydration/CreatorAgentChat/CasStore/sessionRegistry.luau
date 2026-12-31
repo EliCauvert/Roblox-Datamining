@@ -66,6 +66,7 @@ local function createAccountRegistry(p1)
 					initialize = p1.initialize,
 					sessionNew = p1.sessionNew,
 					sessionLoad = p1.sessionLoad,
+					sessionSync = p1.sessionSync,
 					sessionPrompt = p1.sessionPrompt,
 					ingestSessionHistory = p1.ingestSessionHistory,
 					submitToolResult = p1.submitToolResult,

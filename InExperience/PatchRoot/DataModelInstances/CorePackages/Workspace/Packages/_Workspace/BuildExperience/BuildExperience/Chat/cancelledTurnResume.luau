@@ -1,4 +1,6 @@
-﻿return {
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local config = {
 	isCancelConfirmed = function(p1, p2)
 		if p1.startSequenceId == nil then
 			local LatestDoneTurnStartSequenceId = p2.latestDoneTurnStartSequenceId
@@ -9,3 +11,5 @@
 		end
 	end
 }
+
+return if require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) then require(Parent.BuildUI).ChatCore.cancelledTurnResume else config

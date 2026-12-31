@@ -1,7 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local MotionModule = require(Parent.Motion)
+local FFlagBuildExperienceLibraryPreviewFrontCameraModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryPreviewFrontCamera)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local config = {
@@ -15,8 +17,15 @@ local function _(Degrees: number, Offset, Vector): number
 	return math.max(Offset.Magnitude / 2, 0.01) / math.sin((math.atan(math.tan(math.rad(Degrees) / 2) * math.min(1, if Vector.X > 0 and Vector.Y > 0 then Vector.X / Vector.Y else 1))))
 end
 
+local _ = function(p1): number
+	local LookVector = p1:GetPivot().LookVector
+	local _Vector3 = Vector3.new(LookVector.X, 0, LookVector.Z)
+	
+	return if _Vector3.Magnitude < 0.0001 then 3.141592653589793 else math.atan2(_Vector3.X, _Vector3.Z)
+end
+
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FoundationModule (copy), ReactModule (copy), MotionModule (copy), config (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), FoundationModule (copy), ReactModule (copy), MotionModule (copy), FFlagBuildExperienceLibraryPreviewFrontCameraModule (copy), config (copy), View (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local UseRefResult = ReactModule.useRef(nil)
@@ -52,7 +61,7 @@ return ReactModule.memo(function(Frame)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), Model (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), FieldOfView (copy), UseRefResult2 (copy), CameraDistanceScale (copy), UseResult (copy), IsIsInteractive (copy)
+		-- upvalues: UseRefResult (copy), Model (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), FieldOfView (copy), UseRefResult2 (copy), FFlagBuildExperienceLibraryPreviewFrontCameraModule (upval), CameraDistanceScale (copy), UseResult (copy), IsIsInteractive (copy)
 		local Current = UseRefResult.current
 		
 		if Current == nil or Model == nil then
@@ -87,7 +96,15 @@ return ReactModule.memo(function(Frame)
 		Current1.camera = Camera
 		
 		if Current1.sourceModel ~= Model then
-			Current1.yaw = 0.3490658503988659
+			local Yaw = nil
+			if FFlagBuildExperienceLibraryPreviewFrontCameraModule then
+				local LookVector = ModelClone:GetPivot().LookVector
+				local _Vector3 = Vector3.new(LookVector.X, 0, LookVector.Z)
+				Yaw = (if _Vector3.Magnitude < 0.0001 then 3.141592653589793 else math.atan2(_Vector3.X, _Vector3.Z)) + 0.3490658503988659
+			else
+				Yaw = 0.3490658503988659
+			end
+			Current1.yaw = Yaw
 			Current1.pitch = -0.2617993877991494
 			Current1.zoom = 1
 			Current1.sourceModel = Model

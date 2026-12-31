@@ -1,25 +1,21 @@
-﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
-local FFlagSocialCarouselUpdateVerticalSpacingModule = require(SocialCarousel.Flags.FFlagSocialCarouselUpdateVerticalSpacing)
-local FFlagSocialCarouselShareQREnabled = require(SocialCarousel.Parent.SharedFlags).FFlagSocialCarouselShareQREnabled
-local v1: number = if FFlagSocialCarouselUpdateVerticalSpacingModule then 38 else 45
+﻿local v1: number = if require(script:FindFirstAncestor("SocialCarousel").Flags.FFlagSocialCarouselUpdateVerticalSpacing) then 38 else 45
 
 return {
 	TILE_ICON_SCALE = 0.5,
 	ADD_FRIENDS_TITLE_OVERHANG = 1,
+	TILE_TEXT_WIDTH = 30,
 	RODUX_KEY = "FriendsCarousel",
 	LOCALIZATION = {
 		FRIENDS_LABEL = "Feature.Friends.Label.Friends",
 		FRIENDS_LABEL_WITH_COUNT = "Feature.Home.HeadingFriends",
 		ADD_FRIENDS_HEADING = "Feature.Friends.Feature.Friends.Heading.AddFriends",
 		ADD_FRIENDS_HEADING_SENTENCE_CASE = "Feature.AddFriends.Heading.AddFriends",
-		FRIENDS_HINT_TITLE = "Feature.SocialTab.Label.AddFriendHintBody",
-		FRIENDS_HINT_BODY = "Feature.Friends.Label.FindFriendsHintBody",
+		FRIENDS_HINT_BOLD = "Feature.Friends.Label.FriendsHintBold",
+		FRIENDS_HINT_PLAIN = "Feature.Friends.Label.FriendsHintPlain",
 		NEW_FRIEND_REQUESTS_MAX = "Feature.Friends.Label.NewFriendRequestsMax",
 		FRIENDS_ARE_NOW_CONNECTIONS = "Feature.Friends.Label.FriendsAreNowConnections",
 		START_SQUAD_TEXT = "Feature.Squads.Label.StartParty",
-		SHARE_QR_HEADING = "Feature.Friends.Action.ShareQR",
-		FRIENDS_HINT_BOLD = if FFlagSocialCarouselShareQREnabled then "Feature.Friends.Label.FriendsHintBold" else nil,
-		FRIENDS_HINT_PLAIN = if FFlagSocialCarouselShareQREnabled then "Feature.Friends.Label.FriendsHintPlain" else nil
+		SHARE_QR_HEADING = "Feature.Friends.Action.ShareQR"
 	},
 	ANALYTICS = {
 		CONTENT_TYPE = "User",
@@ -56,6 +52,5 @@ return {
 		}
 	},
 	TILE_TEXT_HEIGHT = v1,
-	XSMALL_TILE_TEXT_HEIGHT = v1 - 4,
-	TILE_TEXT_WIDTH = if FFlagSocialCarouselShareQREnabled then 30 else 125
+	XSMALL_TILE_TEXT_HEIGHT = v1 - 4
 }

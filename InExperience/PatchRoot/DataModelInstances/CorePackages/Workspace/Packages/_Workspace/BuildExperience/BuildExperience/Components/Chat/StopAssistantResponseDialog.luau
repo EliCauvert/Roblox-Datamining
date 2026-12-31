@@ -6,6 +6,8 @@ local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local StopAssistantResponseDialog = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.StopAssistantResponseDialog else nil
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local Dialog = FoundationModule.Dialog
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
@@ -20,7 +22,7 @@ local EventMap = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), FFlagBuildExperienceUseBuildUIModule (copy), StopAssistantResponseDialog (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		cancel = LocalizationStringsModule.CHAT_STOP_CONFIRMATION_CANCEL,
 		description = LocalizationStringsModule.CHAT_STOP_CONFIRMATION_DESCRIPTION,
@@ -47,7 +49,17 @@ return function(p1)
 		end, { OnCancelFunction })
 	})))
 	
-	return ReactModule.createElement(Dialog.Root, {
+	return if FFlagBuildExperienceUseBuildUIModule then ReactModule.createElement(StopAssistantResponseDialog, {
+		testId = "stop-assistant-response-dialog",
+		onCancel = OnCancelFunction,
+		onConfirm = p1.onConfirm,
+		title = UseLocalizationResult.title,
+		description = UseLocalizationResult.description,
+		stopLabel = UseLocalizationResult.stop,
+		cancelLabel = UseLocalizationResult.cancel,
+		dialogRef = UseDefaultFocusBehaviorResult2,
+		cancelRef = UseDefaultFocusBehaviorResult
+	}) else ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
 		testId = "stop-assistant-response-dialog",

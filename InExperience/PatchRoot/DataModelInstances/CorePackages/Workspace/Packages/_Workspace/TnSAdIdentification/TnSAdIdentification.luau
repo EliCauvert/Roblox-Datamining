@@ -1,1 +1,4 @@
-﻿return { AdIdentification = require(script.AdIdentification) }
+﻿return {
+	AdIdentification = require(script.AdIdentification),
+	["jest.config"] = script["jest.config"]
+}

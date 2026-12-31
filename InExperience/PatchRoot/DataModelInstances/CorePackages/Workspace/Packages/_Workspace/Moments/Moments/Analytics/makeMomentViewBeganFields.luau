@@ -1,11 +1,10 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local MomentsGetPostAssetStoreModule = require(Parent.DataHydration.MomentsGetPostAssetStore)
-local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFFlagMomentsRenderPostAssets)
 local FFlagMomentsAvatarLookTryOn = require(Parent.SharedFlags).FFlagMomentsAvatarLookTryOn
-local FFlagMomentsImpressionPrimaryEntityModule = require(Moments.Flags.FFlagMomentsImpressionPrimaryEntity)
 local DeriveMomentFromPostModule = require(Moments.Utils.deriveMomentFromPost)
 local config = {
 	[Enum.CaptureType.Video] = 1,
@@ -13,7 +12,7 @@ local config = {
 }
 
 local function resolveTryOnOutfitId(p1, p2)
-	-- upvalues: FFlagMomentsAvatarLookTryOn (copy), GetFFlagMomentsRenderPostAssetsModule (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy)
+	-- upvalues: FFlagMomentsAvatarLookTryOn (copy), SharedFlagsModule (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy)
 	if not FFlagMomentsAvatarLookTryOn or not p2 then
 		return 0
 	elseif p1.metadata.outfitId ~= nil then
@@ -21,7 +20,7 @@ local function resolveTryOnOutfitId(p1, p2)
 	else
 		local PostAssetId = if p1.postAsset == nil then nil else p1.postAsset.postAssetId
 		
-		if not GetFFlagMomentsRenderPostAssetsModule() or PostAssetId == nil or PostAssetId <= 0 then
+		if not SharedFlagsModule.FFlagMomentsRenderPostAssets or PostAssetId == nil or PostAssetId <= 0 then
 			return 0
 		end
 		local DataResult = MomentsGetPostAssetStoreModule(false).getCachedPostAsset(PostAssetId).data(false)
@@ -37,7 +36,7 @@ local function resolveTryOnOutfitId(p1, p2)
 end
 
 return function(p1, Entry, ViewId, Enabled)
-	-- upvalues: MomentsCommonModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), resolveTryOnOutfitId (copy), config (copy)
+	-- upvalues: MomentsCommonModule (copy), resolveTryOnOutfitId (copy), config (copy)
 	local RecommendationMetadata = p1.recommendationMetadata
 	local FeedItemId = RecommendationMetadata.feedItemId
 	
@@ -58,24 +57,22 @@ return function(p1, Entry, ViewId, Enabled)
 	if UniverseId ~= nil and UniverseId > 0 then
 		config1.destinationUniverseId = tostring(UniverseId)
 	end
-	if FFlagMomentsImpressionPrimaryEntityModule then
-		local ResolveTryOnOutfitIdResult: number = resolveTryOnOutfitId(p1, Enabled == true)
-		
-		if ResolveTryOnOutfitIdResult == nil or ResolveTryOnOutfitIdResult <= 0 then
-			if ResolveTryOnOutfitIdResult ~= nil then
-				local Entry1 = config[p1.metadata.captureType]
-				
-				if Entry1 ~= nil then
-					config1.primaryEntityType = tostring(Entry1)
-				end
-				if UniverseId ~= nil and UniverseId > 0 then
-					config1.primaryCtaEntityId = tostring(UniverseId)
-				end
+	local ResolveTryOnOutfitIdResult: number = resolveTryOnOutfitId(p1, Enabled == true)
+	
+	if ResolveTryOnOutfitIdResult == nil or ResolveTryOnOutfitIdResult <= 0 then
+		if ResolveTryOnOutfitIdResult ~= nil then
+			local Entry1 = config[p1.metadata.captureType]
+			
+			if Entry1 ~= nil then
+				config1.primaryEntityType = tostring(Entry1)
 			end
-		else
-			config1.primaryEntityType = tostring(3)
-			config1.primaryCtaEntityId = tostring(ResolveTryOnOutfitIdResult)
+			if UniverseId ~= nil and UniverseId > 0 then
+				config1.primaryCtaEntityId = tostring(UniverseId)
+			end
 		end
+	else
+		config1.primaryEntityType = tostring(3)
+		config1.primaryCtaEntityId = tostring(ResolveTryOnOutfitIdResult)
 	end
 	if ViewId ~= nil then
 		config1.viewId = ViewId
