@@ -1,0 +1,7 @@
+﻿return {
+	messages = {
+		MarketplaceAssetData = "MarketplaceAssetData|1,id,,s,,;2,name,,s,,;3,creator_name,,s,,;4,creator_has_verified_badge,,b,,;5,asset_type,,s,,;6,price,,l,,;7,description,,s,,optional;8,creator_id,,s,,optional;9,creator_type,,s,,optional;10,creating_universe_id,,s,,optional;11,taxonomy,,m,marketplace_catalog_item_common.MarketplaceCatalogTaxonomyNode,repeated;12,render_properties,,s,,repeated;13,item_restrictions,,s,,repeated;14,is_high_definition,,b,,optional;15,is_pbr,,b,,optional;16,has_resellers,,b,,optional;17,lowest_price,,l,,optional;18,lowest_resale_price,,l,,optional;19,total_quantity,,l,,optional;20,units_available_for_consumption,,l,,optional;21,favorite_count,,i,,optional;22,timed_options,,m,marketplace_catalog_item_common.MarketplaceCatalogTimedOption,repeated;23,collectible_item_id,,s,,optional;24,is_off_sale,,b,,optional;25,sale_location_type,,s,,optional;26,item_status,,s,,repeated;27,price_status,,s,,optional;28,product_id,,s,,optional;29,owned,,b,,optional;30,is_purchasable,,b,,optional;31,variant_attributes,,m,marketplace_catalog_item_common.MarketplaceCatalogVariantAttribute,repeated;32,genres,,s,,repeated;33,licensing,,m,marketplace_catalog_item_common.MarketplaceCatalogItemLicensing,;36,original_price,,l,,optional"
+	},
+	enums = {},
+	exports = { "MarketplaceAssetData" }
+}

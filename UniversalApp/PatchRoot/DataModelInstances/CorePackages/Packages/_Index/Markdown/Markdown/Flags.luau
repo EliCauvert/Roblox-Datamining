@@ -4,7 +4,9 @@ local FlagsModule = {
 	FFlagMarkdownUseRobloxProfileParser = SafeFlagsModule.createGetFFlag("MarkdownUseRobloxProfileParser")(),
 	FFlagMarkdownDefaultRobloxProfile = SafeFlagsModule.createGetFFlag("MarkdownDefaultRobloxProfile")(),
 	FFlagMarkdownCommonMarkTables = SafeFlagsModule.createGetFFlag("MarkdownCommonMarkTables")(),
-	FFlagMarkdownFormattingTags = SafeFlagsModule.createGetFFlag("MarkdownFormattingTags")()
+	FFlagMarkdownFormattingTags = SafeFlagsModule.createGetFFlag("MarkdownFormattingTags")(),
+	FFlagMarkdownMentionDisplayNames = SafeFlagsModule.createGetFFlag("MarkdownMentionDisplayNames")(),
+	FFlagMarkdownMentionNode = SafeFlagsModule.createGetFFlag("MarkdownMentionNode")()
 }
 local config = {
 	FFlagMarkdownRecycledInlineLayout = SafeFlagsModule.createGetFFlag("MarkdownRecycledInlineLayout")()

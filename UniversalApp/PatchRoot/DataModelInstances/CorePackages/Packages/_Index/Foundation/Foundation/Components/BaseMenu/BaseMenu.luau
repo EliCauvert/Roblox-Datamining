@@ -13,6 +13,7 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local BaseMenuContextModule = require(script.Parent.BaseMenuContext)
 local BaseMenuScrollContainerModule = require(script.Parent.BaseMenuScrollContainer)
 local UseSubmenuHoverModule = require(script.Parent.useSubmenuHover)
+local UseTrailingColumnModule = require(script.Parent.useTrailingColumn)
 local DeclarativeBaseMenuContentModule = require(script.Parent.DeclarativeBaseMenuContent)
 local config = { size = InputSizeModule.Medium }
 local config1 = {
@@ -21,7 +22,7 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: ReactModule (copy), config (copy), WithDefaultsModule (copy), UseBindableModule (copy), UseScaledValueModule (copy), UseSubmenuHoverModule (copy), FlagsModule (copy), DeclarativeBaseMenuContentModule (copy), config1 (copy), BaseMenuContextModule (copy), BaseMenuScrollContainerModule (copy), WithCommonPropsModule (copy), ViewModule (copy)
+	-- upvalues: ReactModule (copy), config (copy), WithDefaultsModule (copy), UseBindableModule (copy), UseScaledValueModule (copy), FlagsModule (copy), UseTrailingColumnModule (copy), UseSubmenuHoverModule (copy), DeclarativeBaseMenuContentModule (copy), config1 (copy), BaseMenuContextModule (copy), BaseMenuScrollContainerModule (copy), WithCommonPropsModule (copy), ViewModule (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
 	local Copy = table.clone(config)
 	Copy.Visible = UseBindingResult
@@ -31,6 +32,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseScaledValueModuleResult = UseScaledValueModule(260)
 	local UseScaledValueModuleResult1 = UseScaledValueModule(320)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseTrailingColumnModuleResult = if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModule() else nil
 	local UseSubmenuHoverModuleResult = UseSubmenuHoverModule()
 	ReactModule.useEffect(function()
 		-- upvalues: UseBindingResult2 (copy)
@@ -105,7 +107,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Entry = if WithDefaultsModuleResult.radius == nil then "" else config1[WithDefaultsModuleResult.radius]
 	local Element = ReactModule.createElement(BaseMenuContextModule.Provider, {
 		value = ReactModule.useMemo(function()
-			-- upvalues: WithDefaultsModuleResult (copy), UseStateResult (copy), UseResult (copy), UseSubmenuHoverModuleResult (copy)
+			-- upvalues: WithDefaultsModuleResult (copy), UseStateResult (copy), UseResult (copy), FlagsModule (upval), UseTrailingColumnModuleResult (copy), UseSubmenuHoverModuleResult (copy)
 			return {
 				depth = 1,
 				onActivated = WithDefaultsModuleResult.onActivated,
@@ -113,6 +115,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				size = WithDefaultsModuleResult.size,
 				hasLeading = UseStateResult,
 				setHasLeading = UseResult,
+				hasTrailing = if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.hasTrailing else nil,
+				trailingColumnWidth = if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.trailingColumnWidth else nil,
+				setTrailingItemWidth = if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.setTrailingItemWidth else nil,
 				hoverOpenPath = UseSubmenuHoverModuleResult.openPath,
 				hoverOpenAtDepth = UseSubmenuHoverModuleResult.openAtDepth,
 				hoverCloseAtDepth = UseSubmenuHoverModuleResult.closeAtDepth,
@@ -122,8 +127,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end, {
 			WithDefaultsModuleResult.onActivated,
 			WithDefaultsModuleResult.onNestedLeafActivated, WithDefaultsModuleResult.size,
-			UseStateResult, UseSubmenuHoverModuleResult.openPath,
-			UseSubmenuHoverModuleResult.openAtDepth,
+			UseStateResult,
+			if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.hasTrailing else nil,
+			if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.trailingColumnWidth else nil,
+			if FlagsModule.FoundationBaseMenuTrailingColumn then UseTrailingColumnModuleResult.setTrailingItemWidth else nil,
+			UseSubmenuHoverModuleResult.openPath, UseSubmenuHoverModuleResult.openAtDepth,
 			UseSubmenuHoverModuleResult.closeAtDepth, UseSubmenuHoverModuleResult.reset,
 			WithDefaultsModuleResult.maxHeight
 		})

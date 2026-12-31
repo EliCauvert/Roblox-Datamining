@@ -28,14 +28,14 @@ return ReactModule.memo(function(p1)
 		Position = UDim2.new(_Vector2.X, StatusIndicatorSizeModule1 / 2, _Vector2.Y, 0)
 	}, {
 		Indicator = if Value == nil then ReactModule.createElement(StatusIndicatorModule, {
-			variant = Indicator.variant or StatusIndicatorVariantModule.Emphasis,
+			variant = StatusIndicatorVariantModule.Emphasis,
 			size = Medium,
 			mask = Mask,
 			testId = IndicatorName
 		}) else ReactModule.createElement(StatusIndicatorModule, {
 			value = Value,
 			max = Indicator.max,
-			variant = Indicator.variant or StatusIndicatorVariantModule.Emphasis,
+			variant = StatusIndicatorVariantModule.Emphasis,
 			size = Medium,
 			mask = Mask,
 			testId = IndicatorName

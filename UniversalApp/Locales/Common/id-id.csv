@@ -183,6 +183,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,Nomor ponsel ditambahkan
 Authentication.AccountRecovery.Heading.ResetPassword,Reset Password
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Pemulihan akun Roblox
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,Apakah kami perlu mempertahankan metode verifikasi 2 langkah yang sudah ada?
+Authentication.AccountRecovery.Heading.SomethingWentWrong,Terjadi kesalahan
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,{value} ditambahkan
 Authentication.AccountRecovery.Heading.UpdateEmail,Update Email-mu
 Authentication.AccountRecovery.Heading.UseAnotherDevice,Gunakan perangkat lain
@@ -210,6 +211,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,Akun tidak ditemuka
 Authentication.AccountRecovery.Message.Error.InvalidCode,Kode tidak valid.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,Email tidak valid.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,Password tidak valid.
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,Terjadi masalah saat meng-update pengaturan keamanan akunmu. Review di Pengaturan.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,Terjadi masalah saat menghapus verifikasi 2 langkah. Mulai pemulihan lagi.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,Terlalu banyak permintaan. Coba lagi nanti.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,Coba yang lain.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,Password tidak cocok.
@@ -307,7 +310,7 @@ Authentication.Login.Action.ConnectionError.RetryWait,Coba lagi dalam: {WaitTime
 Authentication.Login.Action.Continue,
 Authentication.Login.Action.ContinueSetup,Lanjutkan pengaturan
 Authentication.Login.Action.ContinueWithProvider,Lanjutkan dengan {provider}
-Authentication.Login.Action.CreateANewAccount,
+Authentication.Login.Action.CreateANewAccount,Buat akun baru
 Authentication.Login.Action.DownloadNow,Download Sekarang
 Authentication.Login.Action.EmailACode,Kirim kode via email
 Authentication.Login.Action.EmailMeCode,Kirimi saya kode via email
@@ -321,6 +324,7 @@ Authentication.Login.Action.Leave,Keluar
 Authentication.Login.Action.LogInEmailOneTimeCode,Kirimi Saya Kode Sekali Pakai
 Authentication.Login.Action.NeedHelp,Butuh bantuan?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,Log In QQ
 Authentication.Login.Action.QrCode,Kode QR
 Authentication.Login.Action.QuickSignIn,Log in cepat
@@ -333,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Gunakan Passkey
 Authentication.Login.Action.UsernameAndPassword,Nama pengguna & password
+Authentication.Login.Action.ViewMoreOptions,Lihat opsi lainnya
 Authentication.Login.Action.WeChatLogin,Log In WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Keluar dari Roblox untuk beralih ke akun {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Gunakan akun Roblox lain
@@ -351,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Passkey hanya tersedia di pon
 Authentication.Login.Description.SigningInWith,Log in dengan <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"Kami menemukan beberapa akun Roblox yang menggunakan email ini. Pilih salah satu untuk dihubungkan dengan {provider} agar kamu bisa log in lebih cepat, atau buat akun baru."
 Authentication.Login.Description.SsoLinkSingle,"Kami menemukan akun Roblox yang menggunakan email ini. Hubungkan ke {provider} untuk log in lebih cepat, atau buat akun baru."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Jika kamu berganti akun, kami akan menghapus info yang sudah kamu masukkan."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Jika ada akun Roblox, kamu akan menerima kode verifikasi di {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Akunmu hanya memiliki passkey yang diatur untuk log in. Coba log in dengan passkey atau pulihkan akunmu.
@@ -363,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Akun Tidak Kompatibel
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Log in ke Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Log In ke Akun yang Sudah Ada
+Authentication.Login.Heading.MoreOptionsToSignIn,Opsi lainnya untuk log in
 Authentication.Login.Heading.NewAppAvailable,Download Aplikasi Roblox Baru
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Log in dengan cara lain
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,Log in dengan Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Ganti akun Xbox?
 Authentication.Login.Label.AccountSelectorTitle,Pilih Akun untuk Log In
 Authentication.Login.Label.AgedUpUsername,Tambahkan @namapengguna yang unik
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Maaf, terjadi eror saat menghubungi server kami.
@@ -1373,18 +1381,18 @@ CoreScripts.TopBar.MusicLoading,Tidak ada audio yang diputar
 CoreScripts.TopBar.MusicNotVerified,Audio yang diputar belum diverifikasi
 CoreScripts.TopBar.Traversal.History,Riwayat
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,Grafik
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Lanjutkan Bermain
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Lanjutkan bermain
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Berteleportasi
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Ditampilkan oleh Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Beranda Lainnya
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Rekomendasi Beranda
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Beranda lainnya
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Rekomendasi beranda
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portal Iklan
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portal iklan
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Iklan Pencarian
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Iklan Bersponsor
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Iklan pencarian
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Iklan bersponsor
 CreatorDashboard.Analytics.Overview.Description.D1Retention,Berapa banyak pemain baru yang kembali pada hari berikutnya.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,Berapa banyak pemain baru yang kembali seminggu kemudian.
 CreatorDashboard.Analytics.Overview.Description.DailyActiveUsers,Berapa banyak orang yang bermain game-mu setiap hari.
@@ -2415,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,Pilih set
 Feature.Avatar.Title.SingleDeleteOutfit,"Hapus ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Item sedang Tren
 Feature.Avatar.Title.TrendingLooksWidget,Gaya yang Sedang Tren
+Feature.Avatar.Title.TrendingSearchWidget,Nuansa Minggu Ini
 Feature.Avatar.Title.UnsavedChanges,Perubahan Tidak Tersimpan
 Feature.Avatar.Title.UpdateMakeupLook,Update tampilan ini?
 Feature.Avatar.Title.YourTryOns,Item yang Kamu Coba
@@ -2470,6 +2479,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Beli
 Feature.Build.Action.BuyRobux,Beli Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Salin teks
 Feature.Build.Action.Create,Buat iklan
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2500,6 +2510,10 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publikasikan yang terbaru
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,
+Feature.Build.Action.QueueSendNow,Kirim sekarang
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Pulihkan
 Feature.Build.Action.Resume,CV
@@ -2513,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Bagikan link
 Feature.Build.Action.ShowMore,Lebih banyak
+Feature.Build.Action.StartCreating,Mulai membuat
 Feature.Build.Action.Stats,Statistik
 Feature.Build.Action.Stop,Berhenti
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Perbarui rating
 Feature.Build.Action.UpdateWithChanges,Perbarui dengan perubahan
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Lihat peningkatan
 Feature.Build.Action.ViewUsage,Lihat penggunaan
 Feature.Build.Analytics.Action.AddFunnelTracking,Tambahkan pelacakan funnel
 Feature.Build.Analytics.AnalyzeChatPrompt,Analisis {analyzeName} saya selama {days} hari terakhir. Mengapa metrik ini penting dan bagaimana cara meningkatkannya?
@@ -2528,6 +2544,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,pengguna aktif harian
 Feature.Build.Analytics.AnalyzeName.PayerConversion,rasio konversi pengguna nongratis
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,tingkat penyelesaian
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,total waktu main
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} mnt
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} mnt {seconds} dtk
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} dtk
 Feature.Build.Analytics.Description.Arppu,Rata-rata pendapatan per pengguna berbayar adalah total Robux yang diperoleh dibagi jumlah pemain berbayar. Ini menunjukkan jumlah rata-rata yang dibelanjakan setiap pembeli.
 Feature.Build.Analytics.Description.D1Retention,Retensi hari pertama mengukur berapa banyak pemain yang baru pertama kali bermain yang kembali 1 hari kemudian. Ini adalah indikator awal seberapa menarik pengalaman virtualmu.
 Feature.Build.Analytics.Description.DailyActiveUsers,Pengguna aktif harian menghitung pemain unik yang meluncurkan pengalaman virtualmu setiap hari. Lacak untuk melihat berapa banyak orang yang terus kembali dan untuk melihat pertumbuhan atau penurunan.
@@ -2642,18 +2661,21 @@ Feature.Build.Description.MakeAudienceAvail,Publikasikan pengalaman virtualmu ag
 Feature.Build.Description.ManageAppearance,Kelola tampilan game-mu bagi pengguna lain.
 Feature.Build.Description.ManageDeveloperProduct,Kelola produk developer.
 Feature.Build.Description.ManagedPricingAcknowledgement,Harga Terkelola otomatis menetapkan harga yang berbeda untuk setiap wilayah.
-Feature.Build.Description.ManagedPricingCurrentProducts,Gunakan Harga Terkelola untuk semua produk saat ini
+Feature.Build.Description.ManagedPricingCurrentProducts,Gunakan Harga Terkelola untuk semua produk saat ini.
 Feature.Build.Description.ManagedPricingUnavailable,Harga Terkelola tidak tersedia untuk game ini.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Belum ada produk yang bisa menggunakan ini
 Feature.Build.Description.NoMonetizationDeveloperProducts,Produk Developer adalah item yang dapat dibeli pemain berulang kali di game-mu
-Feature.Build.Description.NoMonetizationPasses,"Dengan pas, kamu bisa menawarkan akses yang hanya perlu dibuka satu kali kepada pemain di game-mu"
+Feature.Build.Description.NoMonetizationPasses,Pas memberikan keuntungan khusus kepada pengguna di game-mu.
 Feature.Build.Description.NoMonetizationProducts,Deskripsikan item yang ingin kamu jual untuk mulai memperoleh Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,"Dengan subscription dalam game, kamu dapat menawarkan manfaat berulang kepada pengguna dengan biaya bulanan"
-Feature.Build.Description.PlayAfterPublish,Pilih siapa yang bisa bermain setelah kamu memublikasikan pengalaman virtual ini.
+Feature.Build.Description.NoMonetizationSubscriptions,Subscription memberikan keuntungan kepada pengguna di game-mu setiap bulan.
+Feature.Build.Description.PlayAfterPublish,Pilih siapa yang bisa bermain game-mu setelah kamu memublikasikannya.
 Feature.Build.Description.PlaytestLatest,Kamu sedang melakukan playtest pada versi terbarumu. Publikasikan versi tersebut jika sudah siap untuk dimainkan oleh pengguna.
 Feature.Build.Description.PlaytestLocked,Kamu dapat memulai playtest setelah membuat game pertamamu.
 Feature.Build.Description.PlaytesterAccess,Undang teman sebagai penguji tahap awal atau ubah pengaturan Audiens game-mu agar lebih banyak pengguna dapat memainkannya.
 Feature.Build.Description.PricingRules,Tetapkan aturan harga
+Feature.Build.Description.PromoSheetBody2,"Ini adalah musim untuk berkarya. Kami menambahkan penggunaan ekstra ke akun Anda, jadi buatlah sesuatu yang menyenangkan di Build sebelum kesempatan ini berakhir."
+Feature.Build.Description.PromoUsageTooltipBody,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis pada {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis.
 Feature.Build.Description.PromoteGameFree,Tampilkan game-mu kepada lebih banyak pemain dengan sekali ketuk.
 Feature.Build.Description.PromoteGamePaid,Buat iklan untuk menampilkan game-mu kepada jutaan pemain.
 Feature.Build.Description.PromoteGameWithAdCampaign,Tayangkan iklan selama {durationDays} hari agar lebih banyak pengguna bisa menemukan game-mu.
@@ -2662,9 +2684,10 @@ Feature.Build.Description.RatingAgreement,"Dengan memublikasikan, kamu menyetuju
 Feature.Build.Description.RequiredRobuxForAdvanced,Kamu membutuhkan setidaknya {ROBUX} Robux untuk terus berkreasi dengan model Lanjutan. Kamu juga bisa kembali ke model Default atau menunggu hingga kuota penggunaan gratismu direset.
 Feature.Build.Description.RequiredRobuxForDefault,"Kamu membutuhkan setidaknya {ROBUX} Robux untuk terus berkreasi, atau tunggu hingga kuota penggunaan gratismu direset."
 Feature.Build.Description.RestoreLatest,Versi ini akan menjadi versi publikasi terbarumu.
+Feature.Build.Description.RestoreVersionConfirmation,Game-mu akan kembali ke versi {VERSION} dari {CREATED_DATE}. Kamu dapat kembali ke versi lain kapan saja.
 Feature.Build.Description.RevertToVersion,"Jika kamu membatalkan perubahan ini, game-mu akan kembali ke {VERSION}."
 Feature.Build.Description.ShareLatest,Bagikan apa yang berubah di versi terbarumu.
-Feature.Build.Description.ShopButton,Tampilkan tombol toko di game-mu
+Feature.Build.Description.ShopButton,Tampilkan tombol toko di game-mu.
 Feature.Build.Description.ShortAdCampaign,Cara cepat untuk melihat pendapat para pengguna tentang game-mu.
 Feature.Build.Description.StopBuild,"Build masih berjalan. Jika kamu berhenti sekarang, kamu harus mengirimkan permintaanmu lagi."
 Feature.Build.Description.SuggestedRatingContent,"Setelah kamu memublikasikan game, kami akan menyarankan rating jika diperlukan. Kamu juga bisa menjawab sendiri pertanyaan untuk menentukan rating game."
@@ -2700,11 +2723,14 @@ Feature.Build.Header.AllVersions,Semua versi
 Feature.Build.Header.Answers,Jawaban
 Feature.Build.Header.ContentMaturity,Kedewasaan konten
 Feature.Build.Header.CustomAnswer,Jawaban kustom
-Feature.Build.Header.GameConfiguration,Penjualan dan iklan
+Feature.Build.Header.GameConfiguration,Penjualan
 Feature.Build.Header.GameDetails,Detail game
+Feature.Build.Header.MoreSettings,Pengaturan Lainnya
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Iklan sebelumnya
 Feature.Build.Header.UpdateDetails,Perbarui detail
+Feature.Build.Heading.PromoSheetTitle,Kamu dapat bonus liburan!
+Feature.Build.Heading.PromoUsageTooltipTitle,Bonus liburan
 Feature.Build.Label.Access,Akses
 Feature.Build.Label.AdClicks,Klik iklan
 Feature.Build.Label.AdViews,Tayangan iklan
@@ -2769,6 +2795,7 @@ Feature.Build.Label.InternalSpec,Spesifikasi internal
 Feature.Build.Label.InternalTesting,Uji coba internal
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Terbatas
+Feature.Build.Label.Listening,Mendengarkan...
 Feature.Build.Label.Live,Dipublikasikan
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,Harga Terkelola
@@ -2795,9 +2822,12 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,Opsi harga
 Feature.Build.Label.Private,Privat
+Feature.Build.Label.PromoEndsDate,Berakhir {date}
 Feature.Build.Label.Public,Publik
 Feature.Build.Label.PubliclyUnavailable,Tidak tersedia untuk umum
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} dalam antrean
+Feature.Build.Label.QueuePaused,Dijeda
 Feature.Build.Label.Ready,Siap
 Feature.Build.Label.RegionalPricing,Harga regional
 Feature.Build.Label.ResetsDaily,Reset setiap hari
@@ -2810,7 +2840,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Cari game
 Feature.Build.Label.SearchTasks,Cari tugas
 Feature.Build.Label.SelectOption,Pilih opsi
-Feature.Build.Label.SharedWithMe,Dibagikan kepada saya
+Feature.Build.Label.SharedWithMe,Dibagikan kepadamu
 Feature.Build.Label.ShopButton,Tombol Belanja
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Suara
@@ -2957,6 +2987,7 @@ Feature.Build.Message.FilesTrunatedSingular,Kami menambahkan 1 file. Tambahkan s
 Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
+Feature.Build.Message.FtuxHintSend,"Tambahkan detail lebih lanjut, atau kirimkan saat kamu sudah siap."
 Feature.Build.Message.GameNotCreated,Game-mu gagal dibuat. Coba lagi.
 Feature.Build.Message.GamePublishFailed,Game-mu tidak dapat dipublikasikan. Coba lagi.
 Feature.Build.Message.GameShared,Game telah dibagikan
@@ -2974,6 +3005,7 @@ Feature.Build.Message.LimitBelowSpend,Kamu sudah menghabiskan {ALREADY_SPENT} Ro
 Feature.Build.Message.LinkCopied,Link disalin ke clipboard.
 Feature.Build.Message.LoadingVersions,Me-load riwayat versi...
 Feature.Build.Message.MakeGamesByChatting,Game favoritmu berikutnya mungkin adalah buatanmu sendiri.
+Feature.Build.Message.MakeTheGame,Buat game yang selama ini ingin kamu mainkan.
 Feature.Build.Message.MaxFiles,Kamu dapat menambahkan maksimal {limit} file. Hapus satu untuk menambahkan lagi.
 Feature.Build.Message.MaxImages,Kamu dapat menambahkan maksimal {limit} gambar. Hapus satu untuk menambahkan lagi.
 Feature.Build.Message.NoAssetsFound,Belum ada aset di sini.
@@ -2993,7 +3025,7 @@ Feature.Build.Message.PublishExpandAudience,Publikasikan untuk memperluas audien
 Feature.Build.Message.PublishNotReverted,Publikasimu gagal dibatalkan. Coba lagi.
 Feature.Build.Message.PublishPromotionUpsell,"Selamat, akhirnya game-mu rilis. Kamu punya {promotionCount} iklan gratis agar lebih banyak pengguna bisa menemukannya."
 Feature.Build.Message.PublishPromotionUpsellSingular,"Selamat, akhirnya game-mu rilis. Kamu punya 1 iklan gratis agar lebih banyak pengguna bisa menemukannya."
-Feature.Build.Message.PublishedSuggestedRatingComing,Game berhasil dipublikasikan. Kami akan segera menyarankan rating untuk kamu review.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game berhasil dipublikasikan. Kami akan memberitahumu jika ratingmu perlu diubah.
 Feature.Build.Message.QuestionnaireNeeded,Game ini diedit di luar Build. Selesaikan kuesioner konten untuk memublikasikannya.
 Feature.Build.Message.ReadyToPlay,Game-mu siap dimainkan di Roblox!
 Feature.Build.Message.ResetHours,Reset dalam {HOURS} jam
@@ -3018,6 +3050,7 @@ Feature.Build.Message.TryAgain,Coba lagi.
 Feature.Build.Message.TurnToPortrait,Ubah perangkatmu ke mode potret untuk terus mengerjakan game-mu.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Untuk memainkan game ini, perbarui pengaturan preview game-mu."
 Feature.Build.Message.VersionHistoryLoad,Riwayat versi tidak dapat di-load.
+Feature.Build.Message.Welcome,Selamat datang di Build
 Feature.Build.Message.WhatToCreate,Apa yang ingin kamu buat hari ini?
 Feature.Build.Message.WorkedMinutesSeconds,Bekerja selama {MINUTES}mnt{REM_SECONDS}dtk
 Feature.Build.Message.WorkedSeconds,Bekerja selama {SECONDS}dtk
@@ -3062,15 +3095,15 @@ Feature.Build.Title.FreeUsageReached,Batas penggunaan Build gratis tercapai
 Feature.Build.Title.FriendsOnlyPlay,Hanya teman yang bisa memainkannya
 Feature.Build.Title.GameCreationDone,Pembuatan game selesai
 Feature.Build.Title.GamePass,Pas game
-Feature.Build.Title.GenericError,Terjadi kesalahan
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,
 Feature.Build.Title.InsufficientRobuxForModel,Kamu tidak memiliki cukup Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Aktifkan Harga Terkelola?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,Kamu belum membuat Produk Developer
-Feature.Build.Title.NoMonetizationPasses,Kamu belum membuat Pas
+Feature.Build.Title.NoMonetizationPasses,Kamu belum membuat pas
 Feature.Build.Title.NoMonetizationProducts,Mulai hasilkan pendapatan di game-mu
-Feature.Build.Title.NoMonetizationSubscriptions,Kamu belum membuat Subscription
+Feature.Build.Title.NoMonetizationSubscriptions,Kamu belum membuat subscription
 Feature.Build.Title.NoRobuxForUsage,Tidak ada Robux yang tersisa untuk penggunaan Build
 Feature.Build.Title.PastedText,Teks yang ditempel
 Feature.Build.Title.PickCampaign,Pilih durasi
@@ -3083,11 +3116,14 @@ Feature.Build.Title.PromoteGameFreePlural,Kamu mendapatkan {promotionCount} ikla
 Feature.Build.Title.PromoteGameFreeSingular,Kamu mendapatkan iklan gratis
 Feature.Build.Title.PromoteGamePaid,Lebih banyak pemain menanti
 Feature.Build.Title.PushNotifications,Notifikasi Push
+Feature.Build.Title.QueueTasks,Tugas
+Feature.Build.Title.QueueTasksPaused,Tugas (dijeda)
+Feature.Build.Title.RestoreVersionConfirmation,Pulihkan {VERSION}?
 Feature.Build.Title.RevertLastChange,Batalkan perubahan terakhir?
 Feature.Build.Title.StopBuild,Hentikan permintaan ini?
 Feature.Build.Title.Subscription,
 Feature.Build.Title.SuggestedRating,Rating yang disarankan: {displayName}
-Feature.Build.Title.Tasks,Tugas
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Aktivitas
 Feature.Build.Title.UseYourAdCredits,Gunakan kredit iklanmu
 Feature.Build.Title.VersionHistory,Riwayat versi
@@ -3363,7 +3399,7 @@ Feature.Catalog.Label.ReportItem,Laporkan Item
 Feature.Catalog.Label.ResaleFeePolicy,Kebijakan Biaya Penjualan Kembali
 Feature.Catalog.Label.Resellable,Dapat dijual kembali
 Feature.Catalog.Label.RobuxFee,Setelah Biaya {feePercentage}%:
-Feature.Catalog.Label.Sale,Penjualan
+Feature.Catalog.Label.Sale,
 Feature.Catalog.Label.SalePrice,Harga Jual:
 Feature.Catalog.Label.SaveAsCharacter,Simpan sebagai Karakter
 Feature.Catalog.Label.SaveOptions,Simpan Opsi
@@ -3507,7 +3543,6 @@ Feature.Chat.Action.Reply,Balas
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Laporkan Pengguna
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,Tinggal
 Feature.Chat.Action.Translate,Terjemahkan
@@ -3546,14 +3581,12 @@ Feature.Chat.Heading.PartyWithConnections,Party dengan Teman
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Berhati-hatilah saat chat dengan orang ini
 Feature.Chat.Heading.SafeChattingWithUsername,Berhati-hatilah saat chat dengan {displayName}
-Feature.Chat.Heading.ShareGameToChat,Bagikan pengalaman virtual ke chat
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} mengundangmu untuk bergabung
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} mengundangmu bergabung ke grup
 Feature.Chat.Heading.YouWereInvitedToGroup,Kamu diundang untuk bergabung ke grup
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Tersedia
 Feature.Chat.Label.Blocked,Diblokir
-Feature.Chat.Label.ByBuilder,Oleh {USERNAME}
 Feature.Chat.Label.ChatDetails,Detail Chat
 Feature.Chat.Label.ChatDisabled,Chat Dinonaktifkan
 Feature.Chat.Label.ChatGroupName,Nama Chat Grup
@@ -3589,11 +3622,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Balas ke {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Balas ke diri sendiri
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} mengatakan...
 Feature.Chat.Label.ReplyingToYourself,Kamu mengatakan...
-Feature.Chat.Label.SearchForFriendsAndChat,Cari percakapan
 Feature.Chat.Label.SearchFriends,Cari teman
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Pilih untuk menghapus
-Feature.Chat.Label.Sent,Terkirim
 Feature.Chat.Label.SnoozePartyNotifications,Bisukan notifikasi party dalam pengalaman virtual selama:
 Feature.Chat.Label.StartChatting,Mulai chat
 Feature.Chat.Label.SwipeToReplyTooltip,Geser untuk membalas
@@ -3647,9 +3678,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} dan {DISPLAY_NAME_2} sedang
 Feature.Chat.PresetChat.Disclaimer,Pesan Cepat memungkinkan pemain dari semua usia untuk berkoordinasi dalam gameplay.
 Feature.Chat.Response.ChatNameFullyModerated,Nama chat grup dimoderasi.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Nama grup dimoderasi.
-Feature.Chat.Response.Failed,Gagal
 Feature.Chat.Response.NetworkError,Jaringan Eror
-Feature.Chat.Response.Sending,Mengirim
 Feature.Chat.RobloxConnectUnavailableWithUser,"Saat ini, Roblox Connect tidak tersedia dengan pengguna ini."
 Feature.Chat.Text.NoFriends,"Kamu belum menambahkan satu teman pun. Untuk memulai, cari dan tambahkan temanmu di Roblox."
 Feature.Chat.Title.NewChat,Chat baru
@@ -3687,9 +3716,6 @@ Feature.CloudClient.Label.SelfViewUnavailableRobloxRealityV2,Tampilan Diri belum
 Feature.CloudClient.Label.StillWeakConnection,Koneksimu masih lemah.
 Feature.CloudClient.Label.TimeLeft,Waktu tersisa
 Feature.CloudClient.Label.WeakConnection,Koneksi lemah.
-Feature.CommunityLinks.Description.CommunityDefault,Bergabunglah dengan komunitas Guilded resmi untuk {experienceName} untuk melihat pengumuman dan banyak lagi!
-Feature.CommunityLinks.Heading.CommunityTitle,Bergabung ke komunitas
-Feature.CommunityLinks.Label.ViewButton,
 Feature.ContactMethodUpsell.Action.AddPhoneNumber,Tambahkan Nomor Ponsel
 Feature.ContactMethodUpsell.Action.Continue,
 Feature.ContactMethodUpsell.Action.LearnMore,
@@ -3785,8 +3811,6 @@ Feature.Durables.BottomBar.RentalDurationPlural,
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsPlural,{number} Item kedaluwarsa
 Feature.Durables.BottomBar.Repurchase.ExpiredItemsSingular,
 Feature.Durables.FTUX.Tooltip,Pilih berapa hari kamu ingin memiliki item tersebut. Timer dimulai setelah pembelian.
-Feature.Durables.Filter.All,
-Feature.Durables.Filter.TimedOptions,Hanya opsi berbatas waktu
 Feature.Durables.Filter.Title,
 Feature.Durables.InfoModal.Description,Kamu dapat memilih berapa lama kamu menyimpan item. Ikon jam menunjukkan opsi berbasis waktu yang menawarkan fleksibilitas lebih tinggi dengan harga lebih rendah.
 Feature.Durables.InfoModal.Title,Memperkenalkan opsi dengan batas waktu
@@ -3884,14 +3908,14 @@ Feature.FAE.Label.YouNeedAnAgeCheckToUseChatThisMakesChatSafer,Kamu harus melaku
 Feature.FAE.Label.YoullSoonNeedAnAgeCheckToChat,"Dalam waktu dekat, kamu harus melakukan pemeriksaan usia untuk chat"
 Feature.FAE.Label.YourSafetyMattersLetsCheckYourAge,Keselamatanmu penting bagi kami; ayo kita periksa usiamu
 Feature.FaceChat.Subtitle.FeatureDisabled,Animasi wajah tidak tersedia untuk sementara. Coba lagi nanti.
-Feature.FaceChat.Subtitle.UnableToAccessCamera,"Untuk menganimasi avatarmu, buka Pengaturan perangkat untuk memungkinkan Roblox menggunakan camera"
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,Difavoritkan
-Feature.FlyoutSidePanel.Action.ContinuePlaying,
+Feature.FlyoutSidePanel.Action.ContinuePlaying,Lanjutkan Bermain
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Sekarang kamu bisa beralih akun di sini.
 Feature.FlyoutSidePanel.Label.TooltipBody,"Profil, konten, dan pengaturanmu telah dipindahkan ke lokasi baru."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> telah dipindahkan
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Pengalih akun dipindahkan
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Kode email
 Feature.Friends.Action.AcceptFriend,Terima teman
 Feature.Friends.Action.AccountDeleted,Akun dihapus
 Feature.Friends.Action.Add,
@@ -3965,7 +3989,6 @@ Feature.Friends.Label.ConnectionRequest,Permintaan pertemanan
 Feature.Friends.Label.ContactsCaption,"Untuk membantu kamu dan temanmu bertemu satu sama lain di Roblox, Roblox akan secara berkala menyinkronkan kontakmu dan menyimpan pengguna yang juga merupakan kontakmu. Kamu dapat mengubah ini kapan saja di pengaturan akun."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Interaksi Paling Jarang
-Feature.Friends.Label.FindFriendsHintBody,Terhubung dengan teman kamu atau berteman dengan orang baru di Roblox.
 Feature.Friends.Label.Followed,Diikuti
 Feature.Friends.Label.Follower,Pengikut
 Feature.Friends.Label.Followers,
@@ -4251,6 +4274,7 @@ Feature.Groups.Heading.MyGroups,Komunitas Saya
 Feature.Groups.Heading.Primary,Utama
 Feature.Groups.Heading.Rank,Peringkat
 Feature.Groups.Heading.RemovePrimaryGroup,Hapus Komunitas Utama
+Feature.Groups.Heading.Roles,Peran
 Feature.Groups.Heading.SocialLinksNew,Link media sosial
 Feature.Groups.Heading.SocialMedia,Media Sosial
 Feature.Groups.Heading.VerificationRequired,Verifikasi Akun Diperlukan
@@ -4315,6 +4339,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifikasi akunmu untuk bergabung di kom
 - Tambahkan Nomor Ponsel DAN Tambahkan Email
 - Verifikasi Identitas
 3. Selesaikan proses verifikasi"
+Feature.Groups.NetworkError,Terjadi kesalahan. Coba lagi nanti
 Feature.Groups.Notification.FailedToFollow,Gagal mengikuti profil. Coba lagi nanti.
 Feature.Groups.Notification.FailedToJoin,Gagal bergabung ke komunitas. Coba lagi nanti.
 Feature.Groups.Notification.FailedToLoad,Gagal me-load komunitas. Coba lagi nanti.
@@ -4463,9 +4488,7 @@ Feature.Item.Message.ItemNotDeleted,Item tidak dihapus
 Feature.Landing.Action.PlayNow,Main sekarang
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Dengan melanjutkan, kamu menyetujui {startTermsTag}Ketentuan{endTermsTag} kami, termasuk arbitrase, dan memahami {startPrivacyTag}Kebijakan Privasi{endPrivacyTag} kami. Jika kamu berusia di bawah 18 tahun, orang tua atau wali sahmu harus mengizinkan akunmu dan menyetujui Ketentuan kami."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Bahasa Tidak Pantas
 Feature.Landing.Label.BrazilContentDescriptorViolence,Kekerasan
-Feature.Landing.Label.BrazilContentRatingLogoTitle,PANDUAN RATING: 12 TAHUN
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,PANDUAN RATING: 16 TAHUN
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Pembelian Dalam Game (Termasuk Item Acak)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Pengguna Berinteraksi
@@ -4525,6 +4548,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Tampilkan detail
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Potong Video
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4603,7 +4627,7 @@ Feature.Moments.Label.DeleteMomentTitle,Hapus Moment?
 Feature.Moments.Label.DeleteVoiceoverBody,Ini akan menghapus teks dan voiceover-mu. Kamu dapat memulai dari awal kapan saja.
 Feature.Moments.Label.DeleteVoiceoverTitle,Hapus voiceover?
 Feature.Moments.Label.DragHereToDelete,Tarik ke sini untuk menghapus
-Feature.Moments.Label.DurationSeconds,{seconds} dtk
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Interaksi
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,Melebihi batas karakter
@@ -4636,6 +4660,11 @@ Feature.Moments.Label.MomentsOffTitle,Moment dinonaktifkan
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Belum ada komentar
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Ada lebih banyak Moment untuk ditonton
+Feature.Moments.Label.NotInterested.Boring,Membosankan
+Feature.Moments.Label.NotInterested.Irrelevant,Tidak relevan
+Feature.Moments.Label.NotInterested.Misleading,Menyesatkan
+Feature.Moments.Label.NotInterested.Offensive,Ofensif
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,Ikhtisar
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment dihapus
@@ -4688,6 +4717,7 @@ Feature.Moments.Label.VoicePlaceholder,Ketik apa yang ingin dikatakan oleh voice
 Feature.Moments.Label.VoiceTimeoutBody,Waktu pembuatan voiceover habis.
 Feature.Moments.Label.VoiceTooManyNumbersError,Skrip berisi terlalu banyak angka
 Feature.Moments.Label.WriteComment,Tulis komentar
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Ketik pesanmu di sini
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Dekat
@@ -4726,6 +4756,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Keluar dari kreasi Moment?
 Feature.Moments.Title.MomentPosting,Memosting Moment-mu
 Feature.Moments.Title.MomentRemoved,
+Feature.Moments.Title.NotInterested,Mengapa kamu tidak tertarik?
+Feature.Moments.Title.NotInterested.TellUsMore,Beri tahu kami detail lebih lanjut tentang alasannya
 Feature.Moments.Title.ReportPost,Laporkan postingan
 Feature.Moments.Title.UnfollowConfirmationDialog,Berhenti mengikuti @{username}?
 Feature.Moments.Tooltip.PostInsightsBody,"Periksa jumlah tayangan, waktu tonton, dan respons audiens terhadap Momen tersebut."
@@ -4923,6 +4955,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,Konten yang Diblokir
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Perundungan (Bullying)
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,Kami menemukan kata-kata yang menyakitkan hati dalam aktivitasmu.
 Feature.NotApproved.Label.AbuseType.Chargeback,Tagihan Balik
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,Bertindak curang
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Kecurangan dan Eksploitasi
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Membahayakan Anak (Child Endangerment)
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Eksploitasi Anak
@@ -4970,7 +5003,7 @@ Feature.NotApproved.Label.AbuseType.IrlDangerousActivities,Aktivitas Berbahaya d
 Feature.NotApproved.Label.AbuseType.LoudEarbleeders,Volume Sangat Keras
 Feature.NotApproved.Label.AbuseType.Malicious,Perilaku Jahat
 Feature.NotApproved.Label.AbuseType.MinorSwearing,Sumpah Serapah Ringan
-Feature.NotApproved.Label.AbuseType.Misleading,Menyesatkan
+Feature.NotApproved.Label.AbuseType.Misleading,
 Feature.NotApproved.Label.AbuseType.MisusingRobloxSystems,Penyalahgunaan Sistem Roblox
 Feature.NotApproved.Label.AbuseType.Nazis,Nazi
 Feature.NotApproved.Label.AbuseType.None,
@@ -5264,6 +5297,7 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,Tambahkan dan undang
 Feature.PrivateServers.Action.CreatePrivateServer,Buat Server Pribadi
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis dengan Plus
 Feature.PrivateServers.Action.Generate,
@@ -5532,7 +5566,6 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,Kirim Robux secara gratis
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Dapatkan diskon {discountPercentage}% dengan Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,"Diskon {discountPercent}% untuk item dalam game, avatar, dan banyak lagi"
-Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,Diskon {discountPercent}% untuk item ini setelah {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"Dengan mengklik ""Lanjutkan"", kamu menyetujui {linkStart}Ketentuan Subscription Roblox{linkEnd}."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"Dengan mengklik ""Coba gratis"", kamu menyetujui {linkStart}Ketentuan Subscription Roblox.{linkEnd} Uji coba gratis kamu akan berakhir dalam 1 bulan, dan biaya akan otomatis dibebankan setiap bulan. Kamu bisa membatalkannya kapan saja."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"Dengan mengeklik ""Coba gratis"", kamu menyetujui {linkStart}Ketentuan Subscription Roblox.{linkEnd} Uji coba gratis kamu akan berakhir dalam {trialDuration} {trialPeriodLabel} dan biaya akan otomatis dibebankan setiap {billingPeriodLabel}. Kamu bisa membatalkannya kapan saja."
@@ -5727,7 +5760,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Tambahkan teman agar kamu dapat m
 Feature.SettingsHub.Label.NoFriendsScreen,Bertemanlah agar kamu dapat mengundang mereka untuk bergabung dengan kamu.
 Feature.SettingsHub.Label.ReportComment,Beri penjelasan untuk membantu kami memahami masalahnya.
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Mengirim
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Izinkan akses ke kamera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Izinkan akses ke kontak?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Perlu Akses Kamera
@@ -5750,7 +5783,6 @@ Feature.SocialShare.Label.InviterNotHereError,Pengundang Tidak di Sini
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Coba lagi nanti.
 Feature.SocialShare.ShareWithPeopleYouKnow,Bagikan kepada orang yang kamu kenal
-Feature.SocialTab.Label.AddFriendHintBody,Teman bikin Roblox jadi seru!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Buat dan jelajahi komunitas
 Feature.SocialTab.Label.Groups,
@@ -5966,7 +5998,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 la
 Feature.UniversalShareSheet.Response.SharedMessage,Pesan terkirim
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Beberapa pesan terkirim
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} lainnya
+Feature.UserLibrary.Action.RemoveFromSaved,Hapus dari Tersimpan
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Paling Banyak Disimpan
+Feature.UserLibrary.Label.Saved,Tersimpan
+Feature.UserLibrary.Label.Saves,Jumlah pengguna yang menyimpan
+Feature.UserLibrary.Message.AddedToSaved,Ditambahkan ke Tersimpan
+Feature.UserLibrary.Message.RemovedFromSaved,Dihapus dari Tersimpan
+Feature.UserLibrary.Message.SavePillTooltip,Simpan item ini agar kamu dapat menemukannya di Perpustakaanmu
 Feature.UserLibrary.Response.RefreshFailed,Tidak dapat me-refresh
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.
@@ -6037,6 +6077,7 @@ Feature.VerificationUpsell.Label.SixDigitCode,
 Feature.VerificationUpsell.Label.VerifyPhoneNumber,
 Feature.VerificationUpsell.Label.Verifying,
 Feature.VerificationUpsell.Message.Confirmation,Kami akan mengirim kode verifikasi via SMS ke {phoneNumber}. Biaya SMS mungkin berlaku.
+Feature.VerificationUpsell.Message.ConfirmationEmailNotSent,Email konfirmasi tidak terkirim. Coba lagi nanti.
 Feature.VerificationUpsell.Message.InvalidEmailAddress,
 Feature.VerificationUpsell.Message.InvalidSmsCode,
 Feature.VerificationUpsell.Message.WrongPassword,Password salah. Coba lagi.

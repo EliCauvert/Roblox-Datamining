@@ -1,0 +1,37 @@
+﻿local ChatPanelModule = require(script.ChatPanel)
+local _ = require(script.types)
+
+return {
+	AgentTurnActions = require(script.AgentTurnActions),
+	AnswerForm = require(script.AnswerForm),
+	AnswerFormView = require(script.AnswerFormView),
+	AnswersCard = require(script.AnswersCard),
+	AskUserCard = require(script.AskUserCard),
+	AssistantTurnView = require(script.AssistantTurnView),
+	ChatAttachmentMenu = require(script.ChatAttachmentMenu),
+	ChatAttachmentTile = require(script.ChatAttachmentTile),
+	ChatCardEmphasis = require(script.ChatCardEmphasis),
+	ChatComposerAttachmentRow = require(script.ChatComposerAttachmentRow),
+	ChatComposerView = require(script.ChatComposerView),
+	ChatDensityContext = require(script.ChatDensityContext),
+	ChatHistoryLoadingState = require(script.ChatHistoryLoadingState),
+	ChatImageAttachmentPreviewSheet = require(script.ChatImageAttachmentPreviewSheet),
+	ChatImagePreviewList = require(script.ChatImagePreviewList),
+	ChatMessageList = require(script.ChatMessageList),
+	ChatPanel = ChatPanelModule.ChatPanel,
+	ChatPanelView = ChatPanelModule.ChatPanelView,
+	ChatResourceAttachmentList = require(script.ChatResourceAttachmentList),
+	ChatScrollAnchorContext = require(script.ChatScrollAnchorContext),
+	ChatTextAttachmentPreviewSheet = require(script.ChatTextAttachmentPreviewSheet),
+	ClientToolSegmentView = require(script.ClientToolSegmentView),
+	MarkdownMessageView = require(script.MarkdownMessageView),
+	ModelPickerView = require(script.ModelPickerView),
+	PlanProposalCard = require(script.PlanProposalCard),
+	StepActivityRow = require(script.StepActivityRow),
+	StopAssistantResponseDialog = require(script.StopAssistantResponseDialog),
+	TurnWorkView = require(script.TurnWorkView),
+	UserMessageBubble = require(script.UserMessageBubble),
+	escapeRichText = require(script.escapeRichText),
+	getMarkdownRendererProps = require(script.getMarkdownRendererProps),
+	useAttachmentPreview = require(script.useAttachmentPreview)
+}
