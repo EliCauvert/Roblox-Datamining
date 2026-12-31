@@ -1,13 +1,25 @@
-Production channels (5 flag change(s))
-Checked 2026-12-30T16:56:17Z
+Production channels (17 flag change(s))
+Checked 2026-12-31T10:19:05Z
 
-  zproduction : Zproduction, 27769 flag(s), flipped 2026-12-30T07:02:41.022Z, flag repo 3428accb906f
+  zproduction : Zproduction, 27782 flag(s), flipped 2026-12-31T04:02:45.558Z, flag repo f266bf471578
 
 Flag changes
-  ~ zproduction DFFlagEnableAuthService: True -> False
-  ~ zproduction DFStringFlagRepoGitHashDynamicString: db20b3c8b7de4236a60e520455207151a19ee6a2 -> 3428accb906f9ac67512b046fd55a821681fd471
-  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-29T20:12:33.312Z -> 2026-12-30T07:02:41.022Z
-  ~ zproduction FStringFlagRepoGitHashFastString: db20b3c8b7de4236a60e520455207151a19ee6a2 -> 3428accb906f9ac67512b046fd55a821681fd471
-  ~ zproduction FStringFlipTimeStampFastString: 2026-12-29T20:12:33.312Z -> 2026-12-30T07:02:41.022Z
+  + zproduction DFFlagAttachmentMarkDirtyUsesRootWorld = True
+  + zproduction DFFlagCLI221401Fix = True
+  + zproduction DFFlagCLI240840 = True
+  + zproduction DFFlagCLI242070 = True
+  + zproduction DFFlagCLI243601 = True
+  + zproduction DFFlagCLI246237 = True
+  + zproduction DFFlagExplosionSkipPartsInOtherWorld = True
+  ~ zproduction DFStringFlagRepoGitHashDynamicString: 3428accb906f9ac67512b046fd55a821681fd471 -> f266bf4715782573a968f29c90962507a4d71e7c
+  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-30T07:02:41.022Z -> 2026-12-31T04:02:45.558Z
+  + zproduction FFlagCLI248795 = True
+  + zproduction FFlagCollectionThrowOnDestroyDuringMatch = True
+  + zproduction FFlagCSGMeshValidateAllLodIndices = True
+  + zproduction FFlagFacsDriverHardening = True
+  + zproduction FFlagImageHolderDefaultIsRGBA = True
+  + zproduction FFlagSimCLI243586 = True
+  ~ zproduction FStringFlagRepoGitHashFastString: 3428accb906f9ac67512b046fd55a821681fd471 -> f266bf4715782573a968f29c90962507a4d71e7c
+  ~ zproduction FStringFlipTimeStampFastString: 2026-12-30T07:02:41.022Z -> 2026-12-31T04:02:45.558Z
 
 Channel list: 234 channel(s), list in channel-list.json / channels.txt

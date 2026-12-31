@@ -1,5 +1,5 @@
 {
-    "checkedAt":  "2026-12-30T16:56:17Z",
+    "checkedAt":  "2026-12-31T10:19:05Z",
     "channelCount":  234,
     "channelsAdded":  [
 
@@ -10,38 +10,122 @@
     "flagChanges":  [
                         {
                             "channel":  "zproduction",
-                            "flag":  "DFFlagEnableAuthService",
-                            "kind":  "changed",
-                            "before":  "True",
-                            "after":  "False"
+                            "flag":  "DFFlagAttachmentMarkDirtyUsesRootWorld",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagCLI221401Fix",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagCLI240840",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagCLI242070",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagCLI243601",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagCLI246237",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "DFFlagExplosionSkipPartsInOtherWorld",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "DFStringFlagRepoGitHashDynamicString",
                             "kind":  "changed",
-                            "before":  "db20b3c8b7de4236a60e520455207151a19ee6a2",
-                            "after":  "3428accb906f9ac67512b046fd55a821681fd471"
+                            "before":  "3428accb906f9ac67512b046fd55a821681fd471",
+                            "after":  "f266bf4715782573a968f29c90962507a4d71e7c"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "DFStringFlipTimeStampDynamicString",
                             "kind":  "changed",
-                            "before":  "2026-12-29T20:12:33.312Z",
-                            "after":  "2026-12-30T07:02:41.022Z"
+                            "before":  "2026-12-30T07:02:41.022Z",
+                            "after":  "2026-12-31T04:02:45.558Z"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagCLI248795",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagCollectionThrowOnDestroyDuringMatch",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagCSGMeshValidateAllLodIndices",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagFacsDriverHardening",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagImageHolderDefaultIsRGBA",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
+                        },
+                        {
+                            "channel":  "zproduction",
+                            "flag":  "FFlagSimCLI243586",
+                            "kind":  "added",
+                            "before":  "",
+                            "after":  "True"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "FStringFlagRepoGitHashFastString",
                             "kind":  "changed",
-                            "before":  "db20b3c8b7de4236a60e520455207151a19ee6a2",
-                            "after":  "3428accb906f9ac67512b046fd55a821681fd471"
+                            "before":  "3428accb906f9ac67512b046fd55a821681fd471",
+                            "after":  "f266bf4715782573a968f29c90962507a4d71e7c"
                         },
                         {
                             "channel":  "zproduction",
                             "flag":  "FStringFlipTimeStampFastString",
                             "kind":  "changed",
-                            "before":  "2026-12-29T20:12:33.312Z",
-                            "after":  "2026-12-30T07:02:41.022Z"
+                            "before":  "2026-12-30T07:02:41.022Z",
+                            "after":  "2026-12-31T04:02:45.558Z"
                         }
                     ]
 }
