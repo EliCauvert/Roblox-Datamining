@@ -11,11 +11,7 @@ local function variantsFactory(p1)
 	return {
 		common = {
 			container = { tag = "row align-y-center auto-xy" },
-			icon = { style = p1.Color.Content.Emphasis },
-			verified = {
-				backplateStyle = p1.Color.System.Emphasis,
-				checkStyle = p1.Color.Extended.White.White_100
-			}
+			icon = { style = p1.Color.Content.Emphasis }
 		},
 		sizes = {
 			[IdentityIndicatorSizeModule.Small] = {

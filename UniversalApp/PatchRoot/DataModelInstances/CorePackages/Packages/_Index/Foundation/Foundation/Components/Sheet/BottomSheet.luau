@@ -14,9 +14,6 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
 local FlagsModule = require(Foundation.Utility.Flags)
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local TransientTierModule = require(Foundation.Enums.TransientTier)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
 local SheetContextModule = require(script.Parent.SheetContext)
 local TypesModule = require(script.Parent.Types)
 local SheetTypeModule = require(script.Parent.SheetType)
@@ -38,12 +35,11 @@ local function _(p1, p2, p3, p4: number)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), FlagsModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseTransientSlotModule (copy), TransientTierModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy), BackdropModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), FlagsModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), BackdropModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
-	local UseElevationModuleResult = if FlagsModule.FoundationSpatialModelV2 then nil else UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
-	local UseTransientSlotModuleResult = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModule({ tier = TransientTierModule.EdgeSheet }) else nil
+	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local ReducedMotion = UsePreferencesModule().reducedMotion
 	local UseScreenHeightModuleResult: number = UseScreenHeightModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if UseOverlayModuleResult then UseOverlayModuleResult.AbsoluteSize.Y else 0)
@@ -472,7 +468,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	
 	return UseOverlayModuleResult and ReactRobloxModule.createPortal(ReactModule.createElement(ViewModule, {
 		tag = "size-full",
-		ZIndex = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.zIndex else UseElevationModuleResult.zIndex,
+		ZIndex = UseElevationModuleResult.zIndex,
 		ref = UseComposedRefResult,
 		selection = TypesModule.nonSelectable,
 		selectionGroup = TypesModule.isolatedSelectionGroup,
@@ -509,8 +505,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		SheetContainer = ReactModule.createElement(ViewModule, {
 			ZIndex = 3,
 			Size = UDim2.new(1, 0, 1, 200 - Smallest2 - Bottom),
-			Position = UDim2.new(0, 0, 1, -Smallest2),
-			ref = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.rootRef else nil
+			Position = UDim2.new(0, 0, 1, -Smallest2)
 		}, {
 			Sheet = ReactModule.createElement(ViewModule, {
 				Size = if WithDefaultsModuleResult.snapPoints == nil then UDim2.fromScale(1, 0) else UDim2.new(1, 0, 0, Smallest2 + 200),
@@ -528,7 +523,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				}
 			}, {
 				GripperContainer = ReactModule.createElement("Folder", nil, { Gripper = Element }),
-				Content = ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult11 }, if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, WithDefaultsModuleResult.children) else ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))
+				Content = ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult11 }, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))
 			})
 		}),
 		Shadow = ReactModule.createElement(ViewModule, {

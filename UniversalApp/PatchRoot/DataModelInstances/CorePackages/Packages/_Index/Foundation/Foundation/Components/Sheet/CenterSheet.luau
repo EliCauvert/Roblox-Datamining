@@ -19,9 +19,6 @@ local ConstantsModule = require(Foundation.Constants)
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local TransientTierModule = require(Foundation.Enums.TransientTier)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
 local SheetContextModule = require(script.Parent.SheetContext)
 local TypesModule = require(script.Parent.Types)
@@ -40,12 +37,11 @@ local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
 local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), FlagsModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseTransientSlotModule (copy), TransientTierModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DIALOGSIZES (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), ReactRobloxModule (copy), BackdropModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DIALOGSIZES (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), FlagsModule (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), ReactRobloxModule (copy), BackdropModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
-	local UseElevationModuleResult = if FlagsModule.FoundationSpatialModelV2 then nil else UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
-	local UseTransientSlotModuleResult = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModule({ tier = TransientTierModule.CentralCenterSheet }) else nil
+	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local ReducedMotion = UsePreferencesModule().reducedMotion
 	local UseScaledValueModuleResult = UseScaledValueModule(DIALOGSIZES[WithDefaultsModuleResult.size])
 	local UseScaledValueModuleResult1 = UseScaledValueModule(600)
@@ -214,7 +210,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				WithDefaultsModuleResult.testId, UseResult1, UseStateResult1, UseRefResult1,
 				MapResult, ChildrenHasFullBleedModuleResult
 			})
-		}, if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, WithDefaultsModuleResult.children) else ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
+		}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
 		CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
 			onActivated = UseResult1,
 			action = ActionAffordanceActionModule.Dismiss,
@@ -223,7 +219,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
 			Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 			AnchorPoint = Vector2.new(1, 0),
-			ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 			Visible = UseBindingResult3:map(function(p2): boolean
 				return not p2
 			end),
@@ -235,7 +230,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			variant = if ChildrenHasFullBleedModuleResult then CloseAffordanceVariantModule.OverMedia else CloseAffordanceVariantModule.Utility,
 			Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
 			AnchorPoint = Vector2.new(1, 0),
-			ZIndex = if FlagsModule.FoundationSheetCloseAffordanceZIndex then 2 else nil,
 			Visible = UseBindingResult3:map(function(p2): boolean
 				return not p2
 			end),
@@ -268,8 +262,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	return UseOverlayModuleResult and ReactModule.createElement(ReactModule.Fragment, nil, {
 		OverlayPortal = ReactRobloxModule.createPortal(ReactModule.createElement(ViewModule, {
 			tag = "size-full",
-			ZIndex = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.zIndex else UseElevationModuleResult.zIndex,
-			ref = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.rootRef else nil,
+			ZIndex = UseElevationModuleResult.zIndex,
 			testId = `{WithDefaultsModuleResult.testId}--surface`
 		}, {
 			ShadowHost = if FlagsModule.FoundationCenterSheetOverlayShadow then ReactModule.createElement(ViewModule, {

@@ -1,7 +1,0 @@
-﻿return {
-	messages = {
-		UniverseData = "UniverseData|1,id,,l,,optional;2,name,,s,,optional;3,description,,s,,optional;4,root_place_id,,l,,optional;5,creator_type,,s,,optional;6,creator_id,,l,,optional;7,player_count,,l,,optional;8,total_up_votes,,l,,optional;9,total_down_votes,,l,,optional;10,is_voice_supported,,b,,optional;11,is_camera_supported,,b,,optional;12,localized_fiat_price,,s,,optional;13,genre_l1,,s,,optional;14,genre_l2,,s,,optional;15,maximum_server_size,,l,,optional;16,created_date,,s,,optional;17,updated_date,,s,,optional;18,favorite_count,,l,,optional;19,total_visits,,l,,optional;20,canonical_url_path,,s,,optional;21,game_minimum_age,,i,,optional;22,game_age_display_name,,s,,optional;23,content_maturity,,s,,optional;24,is_officially_licensed,,b,,optional;25,refund_policy_text,,s,,optional;26,refund_article_id,,s,,optional;27,preview_video_id,,l,,optional;28,creation_source,,s,,optional;29,promotional_text,,s,,optional;30,moment_video_asset_id,,l,,optional;31,is_community_licensed,,b,,optional;32,summary,,s,,optional;33,tags,,s,,repeated;34,rating_authority,,s,,optional;35,age_rating_display_text,,s,,optional;36,rating_minimized_icon_content_id,,s,,optional;37,rating_descriptors,,s,,repeated;38,interactive_elements,,s,,repeated;39,rating_full_icon_content_id,,s,,optional;40,rating_minimized_icon_aspect_ratio,,f,,optional;41,rating_full_icon_aspect_ratio,,f,,optional"
-	},
-	enums = {},
-	exports = { "UniverseData" }
-}

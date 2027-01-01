@@ -52,7 +52,7 @@ return {
 		-- upvalues: CardMediaPlacementModule (copy)
 		return if p1 == nil or p1.placement ~= CardMediaPlacementModule.Bottom then 0 else math.round(p2 / p1.aspectRatio)
 	end,
-	getSideMediaWidth = function(p1, p2, p3: number, Enabled)
+	getSideMediaWidth = function(p1, p2, p3)
 		-- upvalues: FlagsModule (copy), CardMediaPlacementModule (copy), ConstantsModule (copy)
 		local FoundationCardSideMediaAspectRatio = FlagsModule.FoundationCardSideMediaAspectRatio
 		
@@ -61,22 +61,10 @@ return {
 			
 			if p1 ~= nil then
 				local Placement = p1.placement
-				FoundationCardSideMediaAspectRatio = (Placement == CardMediaPlacementModule.Start or Placement == CardMediaPlacementModule.End) and not p1.hasExplicitWidth
+				FoundationCardSideMediaAspectRatio = if Placement == CardMediaPlacementModule.Start then not p1.hasExplicitWidth else Placement == CardMediaPlacementModule.End and not p1.hasExplicitWidth
 			end
 		end
-		if not FoundationCardSideMediaAspectRatio then
-			return p1.width, false
-		end
-		local ScaledCARDSIDEMEDIAMAXWIDTHSCALE = p2 * ConstantsModule.CARD_SIDE_MEDIA_MAX_WIDTH_SCALE
-		local ScaledSideAspectRatio = p3 * p1.sideAspectRatio
-		
-		if FlagsModule.FoundationCardBannerRefresh then
-			local IsEnabled: boolean = Enabled == true or ScaledCARDSIDEMEDIAMAXWIDTHSCALE < ScaledSideAspectRatio
-			
-			return math.round(if IsEnabled then math.min(p3, ScaledCARDSIDEMEDIAMAXWIDTHSCALE) else math.min(ScaledSideAspectRatio, ScaledCARDSIDEMEDIAMAXWIDTHSCALE)), IsEnabled
-		else
-			return math.round((math.min(ScaledSideAspectRatio, ScaledCARDSIDEMEDIAMAXWIDTHSCALE))), false
-		end
+		return if FoundationCardSideMediaAspectRatio then math.round((math.min(p3 * p1.sideAspectRatio, p2 * ConstantsModule.CARD_SIDE_MEDIA_MAX_WIDTH_SCALE))) else p1.width
 	end,
 	needsMeasuredHeight = function(p1)
 		-- upvalues: FlagsModule (copy), CardMediaPlacementModule (copy)
