@@ -33,7 +33,6 @@ return ReactModule.memo(function(p1)
 		rowRef = UseMarkedRowRefModuleResult or UseConversationRowBindingPresentationModuleResult.rowRef,
 		onRowActivated = UseConversationRowBindingPresentationModuleResult.onRowActivated,
 		onSquadActivated = UseConversationRowBindingPresentationModuleResult.onSquadActivated,
-		squadAnalyticsInfo = UseConversationRowBindingPresentationModuleResult.squadAnalyticsInfo,
 		showBackground = UseConversationRowBindingPresentationModuleResult.showBackground,
 		debugCellValue = UseConversationRowBindingPresentationModuleResult.debugCellValue,
 		hideDivider = UseSignalStateResult

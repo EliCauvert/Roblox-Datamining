@@ -10,6 +10,8 @@ local MomentsCreationModule = require(Parent.MomentsCreation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
 local PublishMomentWithUploadFunction = MomentsCreationModule.publishMomentWithUpload
+local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
+local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
 local LogMomentsLayerExposureFunction = MomentsCommonModule.Utils.logMomentsLayerExposure
@@ -19,9 +21,9 @@ local RefreshOwnMomentsAfterPublishModule = require(Moments.Upload.refreshOwnMom
 local SetPublishedMomentOnUploadStoreModule = require(Moments.Upload.setPublishedMomentOnUploadStore)
 local PostLifecycleSubscriptionModule = require(Moments.Upload.postLifecycleSubscription)
 local CreatePublishedPostResolverModule = require(Moments.Upload.createPublishedPostResolver)
-local FFlagMomentsHydratePublishedFeedItem = SharedFlagsModule.FFlagMomentsHydratePublishedFeedItem
-local FFlagMomentsPostFeedbackIxpEnabled = SharedFlagsModule.FFlagMomentsPostFeedbackIxpEnabled
-local FStringMomentsPostFeedbackIxpLayer = SharedFlagsModule.FStringMomentsPostFeedbackIxpLayer
+local FFlagMomentsHydratePublishedFeedItemModule = require(Moments.Flags.FFlagMomentsHydratePublishedFeedItem)
+local FFlagMomentsPostFeedbackIxpEnabledModule = require(Moments.Flags.FFlagMomentsPostFeedbackIxpEnabled)
+local FStringMomentsPostFeedbackIxpLayerModule = require(Moments.Flags.FStringMomentsPostFeedbackIxpLayer)
 local MakePostFeedbackEventFieldsModule = require(Moments.Analytics.makePostFeedbackEventFields)
 local FFlagMomentsPostFeedback = SharedFlagsModule.FFlagMomentsPostFeedback
 local FFlagMomentsRefreshOwnMomentsAfterPublish = SharedFlagsModule.FFlagMomentsRefreshOwnMomentsAfterPublish
@@ -151,8 +153,8 @@ local function setPublishedPostOnUploadStore(p2, p3, p4, Callback: (any) -> (), 
 end
 
 local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, p2, p3)
-	-- upvalues: FFlagMomentsResolvePublishedPostFeedItem (copy), SharedFlagsModule (copy), CreatePublishedPostResolverModule (copy), GetToastStoreModule (copy), GetPostStatusCardStoreModule (copy), isPendingMomentModerated (copy), FFlagMomentsPostFeedbackListener (copy), FFlagMomentsRefreshProfileOnPostStatus (copy), FFlagMomentsOptimisticProfilePending (copy), PostLifecycleSubscriptionModule (copy), GetLocalUserIdModule (copy), makeUploadedMomentItem (copy), HttpService (copy), MomentStatus (copy), FFlagMomentsPostFeedbackIxpEnabled (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsPostFeedbackIxpLayer (copy), FFlagMomentsPostFeedback (copy), MomentsGetMomentsUserStoreModule (copy), MomentsUpload (copy), FFlagMomentsHidePostStatusToast (copy), FFlagMomentsPostFeedbackResultCards (copy), setPublishedPostOnUploadStore (copy), FFlagMomentsHydratePublishedFeedItem (copy), SetPublishedMomentOnUploadStoreModule (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (copy), RefreshOwnMomentsAfterPublishModule (copy)
-	local PublishedPostResolverModule = if FFlagMomentsResolvePublishedPostFeedItem and SharedFlagsModule.FFlagMomentsUseUploadPostAsync then CreatePublishedPostResolverModule({
+	-- upvalues: FFlagMomentsResolvePublishedPostFeedItem (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), CreatePublishedPostResolverModule (copy), GetToastStoreModule (copy), GetPostStatusCardStoreModule (copy), isPendingMomentModerated (copy), FFlagMomentsPostFeedbackListener (copy), FFlagMomentsRefreshProfileOnPostStatus (copy), FFlagMomentsOptimisticProfilePending (copy), PostLifecycleSubscriptionModule (copy), GetLocalUserIdModule (copy), makeUploadedMomentItem (copy), HttpService (copy), MomentStatus (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsPostFeedbackIxpLayerModule (copy), FFlagMomentsPostFeedback (copy), MomentsGetMomentsUserStoreModule (copy), MomentsUpload (copy), FFlagMomentsHidePostStatusToast (copy), FFlagMomentsPostFeedbackResultCards (copy), setPublishedPostOnUploadStore (copy), FFlagMomentsHydratePublishedFeedItemModule (copy), SetPublishedMomentOnUploadStoreModule (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (copy), RefreshOwnMomentsAfterPublishModule (copy)
+	local PublishedPostResolverModule = if FFlagMomentsResolvePublishedPostFeedItem and GetFFlagMomentsUseUploadPostAsyncFunction() then CreatePublishedPostResolverModule({
 		captureType = Sound.CaptureType,
 		description = Description,
 		edits = Edits,
@@ -231,7 +233,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 	
 	return {
 		setUploading = if FFlagMomentsRefreshProfileOnPostStatus or PublishedPostResolverModule ~= nil then function()
-			-- upvalues: FFlagMomentsRefreshProfileOnPostStatus (upval), FFlagMomentsOptimisticProfilePending (upval), PublishedPostResolverModule (copy), PostLifecycleSubscriptionModule (upval), UploadStore (copy), MomentId (ref), GetLocalUserIdModule (upval), Sound (copy), Edits (copy), Description (copy), ResolvedTimeLength (copy), makeUploadedMomentItem (upval), HttpService (upval), MomentStatus (upval), v1 (ref), FFlagMomentsPostFeedbackIxpEnabled (upval), p3 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsPostFeedbackIxpLayer (upval), FFlagMomentsPostFeedback (upval), MomentsGetMomentsUserStoreModule (upval), MomentsUpload (upval), LocalContent (ref), StartedAtClock (ref), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), GetPostStatusCardStoreModule (upval)
+			-- upvalues: FFlagMomentsRefreshProfileOnPostStatus (upval), FFlagMomentsOptimisticProfilePending (upval), PublishedPostResolverModule (copy), PostLifecycleSubscriptionModule (upval), UploadStore (copy), MomentId (ref), GetLocalUserIdModule (upval), Sound (copy), Edits (copy), Description (copy), ResolvedTimeLength (copy), makeUploadedMomentItem (upval), HttpService (upval), MomentStatus (upval), v1 (ref), FFlagMomentsPostFeedbackIxpEnabledModule (upval), p3 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsPostFeedbackIxpLayerModule (upval), FFlagMomentsPostFeedback (upval), MomentsGetMomentsUserStoreModule (upval), MomentsUpload (upval), LocalContent (ref), StartedAtClock (ref), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), GetPostStatusCardStoreModule (upval)
 			if FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending and PublishedPostResolverModule ~= nil then
 				PostLifecycleSubscriptionModule.subscribe()
 			end
@@ -255,8 +257,8 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 					MomentId = UploadedMomentItem.momentId
 					v1 = LocalUserIdModule
 					
-					if FFlagMomentsPostFeedbackIxpEnabled and p3 then
-						LogMomentsLayerExposureFunction(FStringMomentsPostFeedbackIxpLayer)
+					if FFlagMomentsPostFeedbackIxpEnabledModule and p3 then
+						LogMomentsLayerExposureFunction(FStringMomentsPostFeedbackIxpLayerModule)
 					end
 					local ClockTime = if FFlagMomentsPostFeedback then os.clock() else nil
 					MomentsGetMomentsUserStoreModule(false).prependPendingUserMoment(LocalUserIdModule, UploadedMomentItem, ClockTime)
@@ -302,7 +304,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			end
 		end else UploadStore.setFailed,
 		setSuccess = function(AssetId)
-			-- upvalues: FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), SetPendingUserMomentCorrelationIdResult (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItem (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval)
+			-- upvalues: FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), SetPendingUserMomentCorrelationIdResult (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItemModule (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval)
 			if type(AssetId) == "number" then
 				if FFlagMomentsOptimisticProfilePending and v1 ~= nil and MomentId ~= nil then
 					local v2 = v1
@@ -365,7 +367,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 					
 					return
 				end
-				if FFlagMomentsHydratePublishedFeedItem then
+				if FFlagMomentsHydratePublishedFeedItemModule then
 					task.spawn(SetPublishedMomentOnUploadStoreModule, AssetId, UploadStore)
 					
 					return
@@ -429,20 +431,20 @@ local _ = function(Tbl, p2, p3, p4, p5, p6, p7, p8)
 end
 
 return function(p2)
-	-- upvalues: FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabled (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), UsePostFeedbackStringsModule (copy), SharedFlagsModule (copy), ReactModule (copy), GetUploadStoreModule (copy), GetToastStoreModule (copy), GenerateMomentTextModule (copy), MomentGeneratedTextFeedbackModule (copy), MomentsCreationModule (copy), IsStudioModule1 (copy), makeUploadStore (copy), FFlagMomentsPostFeedbackResultCards (copy), PublishMomentWithUploadFunction (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
+	-- upvalues: FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), UsePostFeedbackStringsModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), ReactModule (copy), GetUploadStoreModule (copy), GetToastStoreModule (copy), GenerateMomentTextModule (copy), MomentGeneratedTextFeedbackModule (copy), MomentsCreationModule (copy), IsStudioModule1 (copy), makeUploadStore (copy), FFlagMomentsPostFeedbackResultCards (copy), PublishMomentWithUploadFunction (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
 	local OnExit = p2.onExit
 	local CaptureSource = p2.captureSource
 	local IsPostFeedback = if FFlagMomentsPostFeedback then p2.postFeedback == true else nil
-	local IsLogsPostFeedbackExposure = if FFlagMomentsPostFeedbackIxpEnabled then p2.logsPostFeedbackExposure == true else nil
+	local IsLogsPostFeedbackExposure = if FFlagMomentsPostFeedbackIxpEnabledModule then p2.logsPostFeedbackExposure == true else nil
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local PostingSnackbar = if FFlagMomentsPostFeedbackPostingSnackbar then UsePostFeedbackStringsModule().postingSnackbar else nil
-	local UseRefResult = if SharedFlagsModule.FFlagEnableMomentTextGeneration then ReactModule.useRef({}) else nil
+	local UseRefResult = if GetFFlagEnableMomentTextGenerationFunction() then ReactModule.useRef({}) else nil
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: GetUploadStoreModule (upval), GetToastStoreModule (upval), SharedFlagsModule (upval), UseRefResult (ref), OnExit (copy), CaptureSource (copy), GenerateMomentTextModule (upval), MomentGeneratedTextFeedbackModule (upval), UseLocalizationResult (copy), MomentsCreationModule (upval), IsStudioModule1 (upval), makeUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), IsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabled (upval), IsLogsPostFeedbackExposure (copy), PublishMomentWithUploadFunction (upval), PostingSnackbar (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
+		-- upvalues: GetUploadStoreModule (upval), GetToastStoreModule (upval), GetFFlagEnableMomentTextGenerationFunction (upval), UseRefResult (ref), OnExit (copy), CaptureSource (copy), GenerateMomentTextModule (upval), MomentGeneratedTextFeedbackModule (upval), UseLocalizationResult (copy), MomentsCreationModule (upval), IsStudioModule1 (upval), makeUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), IsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabledModule (upval), IsLogsPostFeedbackExposure (copy), PublishMomentWithUploadFunction (upval), PostingSnackbar (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
 		local UploadStoreModule = GetUploadStoreModule(false)
 		local ToastStoreModule = GetToastStoreModule(false)
-		local FFlagEnableMomentTextGeneration = SharedFlagsModule.FFlagEnableMomentTextGeneration
+		local FFlagEnableMomentTextGeneration = GetFFlagEnableMomentTextGenerationFunction()
 		
 		local function _(p3)
 			-- upvalues: ToastStoreModule (copy), UseRefResult (upval)
@@ -526,8 +528,8 @@ return function(p2)
 			createMoment = if IsStudioModule1 then function(_, _, p3, _, _)
 				print(`[moments-creation] dev publish (not uploaded): "{p45}"`)
 			end else function(Sound, Edits, Description, CreationSessionId, ResolvedTimeLength, CommentsEnabled)
-				-- upvalues: makeUploadStore (upval), UploadStoreModule (copy), FFlagMomentsPostFeedbackResultCards (upval), IsPostFeedback (upval), FFlagMomentsPostFeedbackIxpEnabled (upval), IsLogsPostFeedbackExposure (upval), PublishMomentWithUploadFunction (upval), UseLocalizationResult (upval), PostingSnackbar (upval), ToastStoreModule (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
-				local UploadStore = makeUploadStore(UploadStoreModule, Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, if FFlagMomentsPostFeedbackResultCards then IsPostFeedback else nil, if FFlagMomentsPostFeedbackIxpEnabled then IsLogsPostFeedbackExposure else nil)
+				-- upvalues: makeUploadStore (upval), UploadStoreModule (copy), FFlagMomentsPostFeedbackResultCards (upval), IsPostFeedback (upval), FFlagMomentsPostFeedbackIxpEnabledModule (upval), IsLogsPostFeedbackExposure (upval), PublishMomentWithUploadFunction (upval), UseLocalizationResult (upval), PostingSnackbar (upval), ToastStoreModule (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
+				local UploadStore = makeUploadStore(UploadStoreModule, Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, if FFlagMomentsPostFeedbackResultCards then IsPostFeedback else nil, if FFlagMomentsPostFeedbackIxpEnabledModule then IsLogsPostFeedbackExposure else nil)
 				local config = {
 					localizations = UseLocalizationResult,
 					uploadStore = UploadStore

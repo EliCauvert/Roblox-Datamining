@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local FoundationModule = require(Parent.Foundation)
 local PromiseModule = require(Parent.Promise)
+local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local RecentlyLeftSignalsModule = require(GenericAbuseReporting.BeduiV2.Utils.Signals.recentlyLeftSignals)
 local AccessoryType = FoundationModule.Enums.AccessoryType
 
@@ -32,11 +33,11 @@ local function appendRecentlyLeftItems(List, p1, Tbl)
 end
 
 return function()
-	-- upvalues: PromiseModule (copy), Players (copy), LocalPlayer (copy), AccessoryType (copy), appendRecentlyLeftItems (copy), RecentlyLeftSignalsModule (copy)
+	-- upvalues: PromiseModule (copy), Players (copy), LocalPlayer (copy), FFlagAbuseReportInExpPlayerListV3 (copy), AccessoryType (copy), appendRecentlyLeftItems (copy), RecentlyLeftSignalsModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-		-- upvalues: Players (upval), LocalPlayer (upval), AccessoryType (upval), appendRecentlyLeftItems (upval), RecentlyLeftSignalsModule (upval)
+		-- upvalues: Players (upval), LocalPlayer (upval), FFlagAbuseReportInExpPlayerListV3 (upval), AccessoryType (upval), appendRecentlyLeftItems (upval), RecentlyLeftSignalsModule (upval)
 		local Success, Result = pcall(function()
-			-- upvalues: Players (upval), LocalPlayer (upval), AccessoryType (upval), appendRecentlyLeftItems (upval), RecentlyLeftSignalsModule (upval)
+			-- upvalues: Players (upval), LocalPlayer (upval), FFlagAbuseReportInExpPlayerListV3 (upval), AccessoryType (upval), appendRecentlyLeftItems (upval), RecentlyLeftSignalsModule (upval)
 			local Players1 = Players:GetPlayers()
 			table.sort(Players1, function(A, B): boolean
 				return A.Name:lower() < B.Name:lower()
@@ -46,7 +47,9 @@ return function()
 			
 			for _, Player in ipairs(Players1) do
 				if not LocalPlayer or Player.UserId ~= LocalPlayer.UserId then
-					t[tostring(Player.UserId)] = true
+					if FFlagAbuseReportInExpPlayerListV3 then
+						t[tostring(Player.UserId)] = true
+					end
 					table.insert(List, {
 						leading = { type = AccessoryType.Avatar, userId = Player.UserId },
 						id = tostring(Player.UserId),
@@ -56,8 +59,9 @@ return function()
 					})
 				end
 			end
-			appendRecentlyLeftItems(List, t, RecentlyLeftSignalsModule.getRecentlyLeft())
-			
+			if FFlagAbuseReportInExpPlayerListV3 then
+				appendRecentlyLeftItems(List, t, RecentlyLeftSignalsModule.getRecentlyLeft())
+			end
 			return List
 		end)
 		

@@ -83,6 +83,7 @@ local FFlagLuaAppGameDetailsAttributionFix = require(Parent.SharedFlags).FFlagLu
 local FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix = require(Parent.SharedFlags).FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix
 local FFlagGameTileMigrateOffLegacyPresence = require(Parent.SharedFlags).FFlagGameTileMigrateOffLegacyPresence
 local UseGetOnlineFriendsByUniverseId = if FFlagGameTileMigrateOffLegacyPresence then require(Parent.FriendsHydrationReact).useGetOnlineFriendsByUniverseId else nil
+local FFlagLuaAppEnableReportExperience = require(Parent.SharedFlags).FFlagLuaAppEnableReportExperience
 local FFlagLuaAppNarrowTileHideRating = require(Parent.SharedFlags).FFlagLuaAppNarrowTileHideRating
 local FFlagLuaAppNarrowTileHidePlayerCount = require(Parent.SharedFlags).FFlagLuaAppNarrowTileHidePlayerCount
 local FIntLuaAppGameTileVideoDwellTimeInSec = require(Parent.SharedFlags).FIntLuaAppGameTileVideoDwellTimeInSec
@@ -201,7 +202,7 @@ AppGameTile.validateProps = TModule.strictInterface({
 	enableSponsoredFeedback = TModule.optional(TModule.boolean),
 	availableMenuItems = TModule.optional(TModule.table),
 	enableReportAd = TModule.optional(TModule.boolean),
-	enableReportExperience = TModule.optional(TModule.boolean),
+	enableReportExperience = if FFlagLuaAppEnableReportExperience then TModule.optional(TModule.boolean) else nil,
 	compactMetadataFormat = TModule.optional(TModule.boolean),
 	hideRating = if FFlagLuaAppNarrowTileHideRating then TModule.optional(TModule.boolean) else nil,
 	hidePlayerCount = if FFlagLuaAppNarrowTileHidePlayerCount then TModule.optional(TModule.boolean) else nil,
@@ -1044,8 +1045,8 @@ end)(AppGameTile)
 if not FFlagLuaAppGameDetailsAttributionFix then
 	v1 = RoactServices.connect({ networking = RoactNetworking })(v1)
 end
-local function v108(p2)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), ResponsiveModule (copy), GameHydrationReactModule (copy), UseIsHoveredTileModule (copy), UseUiModeInfoFunction (copy), UiMode (copy), UseValidTileBadgesModule (copy), UseSelectorFunction (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), UseHasInGameFriendsModule (copy), FFlagGameTileMigrateOffLegacyPresence (copy), UseGetOnlineFriendsByUniverseId (copy), CryoModule (copy), UseInGameUserIdsModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppFixHiddenTileVideoCleanup (copy), FFlagLuaAppGameDetailsAttributionFix (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), SponsoredGamesRecordClickFunction (copy), HoverTileCoordinatorModule (copy), VideoEndReasonModule (copy), VideoPlaybackCoordinator (copy), GameCollectionItemTypes (copy), GetFFlagEnableNavigationPerformanceIntervalsFunction (copy), IntervalPerformanceTracker (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), GetAvailableGameTileOverflowMenuItemsModule (copy), UseHasVideoThumbnailSelectorModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppEdpMediaGalleryVideoPreview (copy), UsePreferredInputFunction (copy), GameVideoPlaybackDetectorModule (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy), v1 (ref)
+local function v109(p2)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), ResponsiveModule (copy), GameHydrationReactModule (copy), UseIsHoveredTileModule (copy), UseUiModeInfoFunction (copy), UiMode (copy), UseValidTileBadgesModule (copy), UseSelectorFunction (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), UseHasInGameFriendsModule (copy), FFlagGameTileMigrateOffLegacyPresence (copy), UseGetOnlineFriendsByUniverseId (copy), CryoModule (copy), UseInGameUserIdsModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppFixHiddenTileVideoCleanup (copy), FFlagLuaAppGameDetailsAttributionFix (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), SponsoredGamesRecordClickFunction (copy), HoverTileCoordinatorModule (copy), VideoEndReasonModule (copy), VideoPlaybackCoordinator (copy), GameCollectionItemTypes (copy), GetFFlagEnableNavigationPerformanceIntervalsFunction (copy), IntervalPerformanceTracker (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), GetAvailableGameTileOverflowMenuItemsModule (copy), FFlagLuaAppEnableReportExperience (copy), UseHasVideoThumbnailSelectorModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppEdpMediaGalleryVideoPreview (copy), UsePreferredInputFunction (copy), GameVideoPlaybackDetectorModule (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy), v1 (ref)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseTokensResult = UseTokensFunction()
 	local UseBreakpointXOrSmallerResult = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) else nil
@@ -1175,20 +1176,20 @@ local function v108(p2)
 	local UseTriggerFeedbackResult = UseTriggerFeedbackFunction()
 	local CallbackResult = if FFlagLuaAppContinueSortInstantPlay then Callback(p2.enableInstantPlay, p2.instantPlayTreatment) else nil
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: GetAvailableGameTileOverflowMenuItemsModule (upval), p2 (copy), FFlagLuaAppContinueSortInstantPlay (upval), CallbackResult (copy)
+		-- upvalues: GetAvailableGameTileOverflowMenuItemsModule (upval), p2 (copy), FFlagLuaAppContinueSortInstantPlay (upval), CallbackResult (copy), FFlagLuaAppEnableReportExperience (upval)
 		return GetAvailableGameTileOverflowMenuItemsModule({
 			isSponsored = p2.entry.isSponsored,
 			enableExplicitFeedback = p2.enableExplicitFeedback,
 			enableSponsoredFeedback = p2.enableSponsoredFeedback,
 			enableReportAd = p2.enableReportAd,
 			enableGameDetails = if FFlagLuaAppContinueSortInstantPlay then CallbackResult.isTreatment1 else nil,
-			enableReportExperience = p2.enableReportExperience
+			enableReportExperience = if FFlagLuaAppEnableReportExperience then p2.enableReportExperience else nil
 		})
 	end, {
 		p2.entry.isSponsored, p2.enableExplicitFeedback, p2.enableSponsoredFeedback,
 		p2.enableReportAd,
 		if FFlagLuaAppContinueSortInstantPlay then CallbackResult.isTreatment1 else nil,
-		p2.enableReportExperience
+		if FFlagLuaAppEnableReportExperience then p2.enableReportExperience else nil
 	})
 	local UseHasVideoThumbnailSelectorModuleResult = UseHasVideoThumbnailSelectorModule(p2.entry.universeId, p2.topicId)
 	local HasPrimaryWideVideoAssetId = p2.entry.primaryWideVideoAssetId ~= nil or UseHasVideoThumbnailSelectorModuleResult
@@ -1244,4 +1245,4 @@ local function v108(p2)
 	})))
 end
 
-return if FFlagSignalsNavP3fGameDetails then ReactModule.memo(v108) else v108
+return if FFlagSignalsNavP3fGameDetails then ReactModule.memo(v109) else v109

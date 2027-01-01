@@ -19,6 +19,7 @@ local _ = require(script.Parent.Parent.CatalogItemCard.Enums.CatalogItemCardStat
 local CatalogItemCardBadgeMapsModule = require(script.Parent.Parent.CatalogItemCard.CatalogItemCardBadgeMaps)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
+local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
 local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlagsModule.FFlagAXIaBPlusExclusiveUpsell
 local FFlagAXMarketplaceItemCardIndicatorStack = AvatarExperienceFlagsModule.FFlagAXMarketplaceItemCardIndicatorStack
 local FFlagAXMarketplaceLicensingItemCards = AvatarExperienceFlagsModule.FFlagAXMarketplaceLicensingItemCards
@@ -42,7 +43,7 @@ local function buildItemStatusContent(ItemStatus, Icon)
 end
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), ItemStatusIconTypeToIconMap (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), LicensingBadgeModule (copy), FoundationModule (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), ItemCardHeader (copy), ItemCardHeaderCornersOverlay (copy), ItemCardBadge (copy), ItemCardStatus (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), CatalogRowItemCardFooterModule (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), FFlagAXGifting (copy), FFlagAXIaBPlusExclusiveUpsell (copy)
+	-- upvalues: UseTokensFunction (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), ItemStatusIconTypeToIconMap (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), LicensingBadgeModule (copy), FoundationModule (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), ItemCardHeader (copy), ItemCardHeaderCornersOverlay (copy), ItemCardBadge (copy), ItemCardStatus (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), CatalogRowItemCardFooterModule (copy), FFlagAXDurables2Option (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), FFlagAXGifting (copy), FFlagAXIaBPlusExclusiveUpsell (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ItemInfoIcon = if Frame.itemInfo then ItemInfoIconMap[Frame.itemInfo] else nil
 	local ItemTypeToContent = if Frame.itemType then ItemTypeToContentMap[Frame.itemType] else nil
@@ -111,6 +112,7 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 			itemSubType = Frame.itemSubType,
 			creatorHasVerifiedBadge = if Frame.creator then Frame.creator.verified else nil,
 			priceLineContent = Frame.priceLineContent,
+			itemStatusInCheckout = if FFlagAXDurables2Option then Frame.itemStatusInCheckout else nil,
 			expirationTime = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.expirationTime else nil,
 			isOwned = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.isOwned else nil,
 			timedOptions = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.timedOptions else nil,
@@ -119,12 +121,15 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 			setSelectedTimedOptionPrice = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.setSelectedTimedOptionPrice else nil,
 			selectedTimedOptionIndexInReducer = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.selectedTimedOptionIndexInReducer else nil,
 			wearTimeSelectedOptionInList = if FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard then Frame.wearTimeSelectedOptionInList else nil,
+			onRemove = if FFlagAXDurables2Option then Frame.onRemove else nil,
 			giftButton = if FFlagAXGifting then Frame.giftButton else nil,
 			actionButton = if FFlagAXIaBPlusExclusiveUpsell then Frame.actionButton else nil,
+			hideTimedOptionSelections = if FFlagAXDurables2Option then Frame.hideTimedOptionSelections else nil,
 			Size = Frame.footerSize,
 			AutomaticSize = if Frame.footerAutomaticSize then Frame.footerAutomaticSize else Enum.AutomaticSize.Y,
 			offersLocalized = Frame.offersLocalized,
-			offerApplied = Frame.offerApplied
+			offerApplied = Frame.offerApplied,
+			showOfferPillTooltip = if FFlagAXDurables2Option then Frame.showOfferPillTooltip else nil
 		})
 	})
 end))

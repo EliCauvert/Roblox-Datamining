@@ -2,6 +2,8 @@
 local Parent = DataHydration.Parent
 local MomentsTypesModule = require(Parent.MomentsTypes)
 local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagMomentsServeEDPVideos = SharedFlagsModule.FFlagMomentsServeEDPVideos
+local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFFlagMomentsRenderPostAssets)
 local _ = require(DataHydration.Moments.MomentsStoreTypes)
 local ConvertApiMomentCommentsModule = require(DataHydration.Moments.Util.convertApiMomentComments)
 local FFlagMomentsStickerOverlayNormalizationModule = require(DataHydration.Moments.FFlagMomentsStickerOverlayNormalization)
@@ -26,7 +28,8 @@ local _ = function(Deleted)
 end
 
 local _ = function(p1)
-	return if p1 == "experience" or p1 == "ad" then p1 elseif p1 == "edpVideo" then p1 else nil
+	-- upvalues: FFlagMomentsServeEDPVideos (copy)
+	return if p1 == "experience" or p1 == "ad" then p1 elseif FFlagMomentsServeEDPVideos and p1 == "edpVideo" then p1 else nil
 end
 
 local function toEnumItem(TextXAlignment, Text: string, BuilderSansMedium)
@@ -202,7 +205,7 @@ local _ = function(p1): number?
 end
 
 local function convertApiMomentToMomentItem(p2)
-	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), normalizeCaptureEdits (copy), MomentStatus (copy), FFlagEnableMomentsCommentReporting (copy), SharedFlagsModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), ConvertApiMomentCommentsModule (copy), FFlagProfileMomentSceneOutfitPoster (copy)
+	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), normalizeCaptureEdits (copy), MomentStatus (copy), FFlagEnableMomentsCommentReporting (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), ConvertApiMomentCommentsModule (copy), FFlagProfileMomentSceneOutfitPoster (copy)
 	local CaptionedAssetMoment = p2.captionedAssetMoment
 	local PostAssetId = if FFlagMomentsRenderAvatarPostsInFeed then if p2.postAsset == nil then nil else p2.postAsset.postAssetId else nil
 	local IsPostAssetIdAbove: boolean = FFlagMomentsRenderAvatarPostsInFeed and (if CaptionedAssetMoment == nil or CaptionedAssetMoment.captureType ~= "Avatar" then p2.entityType == "avatar" and (typeof(PostAssetId) == "number" and PostAssetId > 0) else typeof(PostAssetId) == "number" and PostAssetId > 0)
@@ -211,21 +214,21 @@ local function convertApiMomentToMomentItem(p2)
 		CaptionedAssetMoment = { assetId = 0, captureType = "Avatar" }
 	end
 	local Owner = p2.owner
-	local IsEdpVideo = p2.entityType == "edpVideo"
-	local Id = if IsEdpVideo then p2.id or (if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil then nil else tostring(CaptionedAssetMoment.assetId)) else p2.entityId or p2.id
+	local IsEdpVideo = if FFlagMomentsServeEDPVideos then p2.entityType == "edpVideo" else nil
+	local Id = if FFlagMomentsServeEDPVideos and IsEdpVideo then p2.id or (if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil then nil else tostring(CaptionedAssetMoment.assetId)) else p2.entityId or p2.id
 	local FeedItemId = p2.feedItemId
 	
-	if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil or not IsEdpVideo and (Owner == nil or Owner.id == nil) or (Id == nil or FeedItemId == nil or FeedItemId == "") then
+	if CaptionedAssetMoment == nil or CaptionedAssetMoment.assetId == nil or (not FFlagMomentsServeEDPVideos or not IsEdpVideo) and (Owner == nil or Owner.id == nil) or (Id == nil or FeedItemId == nil or FeedItemId == "") then
 		return nil
 	end
 	local ExperienceCta = if p2.primaryCta == nil then nil else p2.primaryCta.experienceCta
-	local Number = if ExperienceCta == nil then if IsEdpVideo then tonumber(p2.entityId) else nil else ExperienceCta.experienceId
+	local Number = if FFlagMomentsServeEDPVideos then if ExperienceCta == nil then if IsEdpVideo then tonumber(p2.entityId) else nil else ExperienceCta.experienceId else nil
 	local Status = CaptionedAssetMoment.status or p2.status
 	local Deleted = if Status == MomentStatus.Deleted then MomentStatus.Deleted else MomentStatus.Public
 	local config = {
 		assetId = CaptionedAssetMoment.assetId,
 		channelId = if FFlagEnableMomentsCommentReporting and type(p2.channelId) == "string" and p2.channelId ~= "" then p2.channelId else nil,
-		creatorId = if Owner == nil or Owner.id == nil then 0 else Owner.id,
+		creatorId = if FFlagMomentsServeEDPVideos and (Owner == nil or Owner.id == nil) then 0 else Owner.id,
 		isModerated = CaptionedAssetMoment.isModerated
 	}
 	local Metadata = {
@@ -253,12 +256,19 @@ local function convertApiMomentToMomentItem(p2)
 	Metadata.likeCount = LikeCount
 	Metadata.partnerUploadType = CaptionedAssetMoment.partnerUploadType
 	Metadata.placeId = if ExperienceCta == nil then nil else ExperienceCta.placeId
-	Metadata.universeId = Number
+	Metadata.universeId = if FFlagMomentsServeEDPVideos then Number elseif ExperienceCta == nil then nil else ExperienceCta.experienceId
 	config.metadata = Metadata
-	local EntityType = p2.entityType
-	config.entityType = if EntityType == "experience" or EntityType == "ad" then EntityType elseif EntityType == "edpVideo" then EntityType else nil
+	local EntityType1 = nil
+	
+	if FFlagMomentsServeEDPVideos then
+		local EntityType = p2.entityType
+		EntityType1 = if EntityType == "experience" or EntityType == "ad" then EntityType elseif FFlagMomentsServeEDPVideos and EntityType == "edpVideo" then EntityType else nil
+	else
+		EntityType1 = nil
+	end
+	config.entityType = EntityType1
 	config.momentId = Id
-	config.postAsset = if FFlagMomentsRenderAvatarPostsInFeed and IsPostAssetIdAbove then { isAvatar = true, postAssetId = PostAssetId } elseif SharedFlagsModule.FFlagMomentsRenderPostAssets and p2.postAsset ~= nil and p2.postAsset.postAssetId ~= nil then { postAssetId = p2.postAsset.postAssetId } else nil
+	config.postAsset = if FFlagMomentsRenderAvatarPostsInFeed and IsPostAssetIdAbove then { isAvatar = true, postAssetId = PostAssetId } elseif GetFFlagMomentsRenderPostAssetsModule() and p2.postAsset ~= nil and p2.postAsset.postAssetId ~= nil then { postAssetId = p2.postAsset.postAssetId } else nil
 	config.recommendationMetadata = { feedItemId = FeedItemId, tracingId = p2.feedSessionId }
 	config.status = Deleted
 	
@@ -276,7 +286,7 @@ local function convertApiMomentToMomentItem(p2)
 		config.metadata.isMomentScene = true
 		local PostAsset = p2.postAsset
 		
-		if config.postAsset == nil and (PostAsset ~= nil and PostAsset.postAssetId ~= nil) then
+		if config.postAsset == nil and PostAsset ~= nil and PostAsset.postAssetId ~= nil then
 			config.postAsset = { postAssetId = PostAsset.postAssetId }
 		end
 	end

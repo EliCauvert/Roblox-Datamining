@@ -863,7 +863,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,"To protect y
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Feedback Unavailable
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,Allow the creator to reply
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,Add captures
@@ -916,7 +915,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Feature
 CoreScripts.InGameMenu.Action.DontLeaveGame,Don't Leave
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Don't Respawn
 CoreScripts.InGameMenu.Actions.AcceptFriend,Accept Friend Request
-CoreScripts.InGameMenu.Actions.AddFriend,Add friend
+CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,Block Player
 CoreScripts.InGameMenu.Actions.CancelFriend,Cancel Friend Request
 CoreScripts.InGameMenu.Actions.Continue,
@@ -928,11 +927,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,Are you sure you want to leave?
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Close More menu
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Close More Menu
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,Open More Menu
 CoreScripts.InGameMenu.ControllerBar.Respawn,Respawn
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Respawn character
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Respawn Character
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,Accessories
 CoreScripts.InGameMenu.Controls.BackExitLabel,Back / Exit
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -970,13 +969,13 @@ CoreScripts.InGameMenu.Controls.MoveForward,Move forward
 CoreScripts.InGameMenu.Controls.MoveGamepad,Move
 CoreScripts.InGameMenu.Controls.MoveLeft,Move left
 CoreScripts.InGameMenu.Controls.MoveRight,Move right
-CoreScripts.InGameMenu.Controls.NextTab,Next tab
+CoreScripts.InGameMenu.Controls.NextTab,Next Tab
 CoreScripts.InGameMenu.Controls.PerformanceStats,Perf. stats
 CoreScripts.InGameMenu.Controls.Playerlist,Leaderboard
 CoreScripts.InGameMenu.Controls.Playerlist.Friends,
 CoreScripts.InGameMenu.Controls.Playerlist.Global,Global
 CoreScripts.InGameMenu.Controls.Playerlist.Here,Here
-CoreScripts.InGameMenu.Controls.PreviousTab,Previous tab
+CoreScripts.InGameMenu.Controls.PreviousTab,Previous Tab
 CoreScripts.InGameMenu.Controls.RecordVideo,Record video
 CoreScripts.InGameMenu.Controls.ResetCameraLabel,Move / Reset Camera
 CoreScripts.InGameMenu.Controls.RightArrow,Right arrow
@@ -1001,7 +1000,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,Looking for more experie
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,Some experiences allow UI Navigation Mode which enables a selection box or virtual cursor to interact with in-experience UI.
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,How to toggle UI Navigation Mode
 CoreScripts.InGameMenu.ExitModal.ActionExit,Close Roblox
-CoreScripts.InGameMenu.ExitModal.ActionHome,Back to home
+CoreScripts.InGameMenu.ExitModal.ActionHome,Back to Home
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,Click the Home icon
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Open the Roblox menu
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,Don't Show Again
@@ -1038,7 +1037,7 @@ CoreScripts.InGameMenu.GameSettings.DeveloperConsole,Developer Console
 CoreScripts.InGameMenu.GameSettings.DisplayHeader,Display & Graphics
 CoreScripts.InGameMenu.GameSettings.Friend,Friend
 CoreScripts.InGameMenu.GameSettings.FullScreen,Full Screen
-CoreScripts.InGameMenu.GameSettings.GiveFeedback,Give feedback
+CoreScripts.InGameMenu.GameSettings.GiveFeedback,
 CoreScripts.InGameMenu.GameSettings.GiveTranslationFeedback,
 CoreScripts.InGameMenu.GameSettings.GraphicsTitle,GRAPHICS
 CoreScripts.InGameMenu.GameSettings.Haptics,Haptics
@@ -1056,7 +1055,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,Read-Only View
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,This is your view of chat as a creator based on your role permissions.
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,Stop or reduce motion effects
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,Reduce Motion
-CoreScripts.InGameMenu.GameSettings.RequestSent,
+CoreScripts.InGameMenu.GameSettings.RequestSent,Request Sent
 CoreScripts.InGameMenu.GameSettings.RestartPending,Restart pending
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,Anyone
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,Decide who can come close to you without having to fade out
@@ -1110,19 +1109,19 @@ CoreScripts.InGameMenu.PageTitle.JoinOrInviteFriends,Join or Invite Friends
 CoreScripts.InGameMenu.PageTitle.Players,People
 CoreScripts.InGameMenu.PageTitle.Report,Report
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Comfort Settings
-CoreScripts.InGameMenu.PeoplePage.SwitchServer,Switch server
-CoreScripts.InGameMenu.Prompt.BackToHome,"Yes, go home"
+CoreScripts.InGameMenu.PeoplePage.SwitchServer,Switch Server
+CoreScripts.InGameMenu.Prompt.BackToHome,"Yes, Go Home"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Are you sure you want to leave the game?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Are you sure you want to respawn your character?
-CoreScripts.InGameMenu.Prompt.LeaveGame,"Yes, leave"
+CoreScripts.InGameMenu.Prompt.LeaveGame,"Yes, Leave"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"If you leave the experience, you may lose any unsaved progress."
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,Leave this experience?
 CoreScripts.InGameMenu.Prompt.ResumeGame,Resume
 CoreScripts.InGameMenu.Prompt.VRFTUXLeaveGameBodyText,Are you sure you want to leave the experience? You can access the tutorial again from “More”.
-CoreScripts.InGameMenu.QuickActions.MuteSelf,Mute self
+CoreScripts.InGameMenu.QuickActions.MuteSelf,Mute Self
 CoreScripts.InGameMenu.QuickActions.Report,
 CoreScripts.InGameMenu.QuickActions.Respawn,
-CoreScripts.InGameMenu.QuickActions.UnmuteSelf,Unmute self
+CoreScripts.InGameMenu.QuickActions.UnmuteSelf,Unmute Self
 CoreScripts.InGameMenu.Report.AbuseBullying,Bullying
 CoreScripts.InGameMenu.Report.AbuseDating,Dating
 CoreScripts.InGameMenu.Report.AbuseDetailsPlaceHolder,"In your own words, help us understand what went wrong."
@@ -1176,7 +1175,7 @@ CoreScripts.InGameMenu.Report.WillReviewBody,Our moderators will review and make
 CoreScripts.InGameMenu.RespawnCharacter,
 CoreScripts.InGameMenu.RespawnCharacterDialogBody,Your character will respawn back at a spawn location.
 CoreScripts.InGameMenu.RespawnCharacterDialogConfirm,
-CoreScripts.InGameMenu.RespawnCharacterDialogTitle,Respawn character?
+CoreScripts.InGameMenu.RespawnCharacterDialogTitle,Respawn Character?
 CoreScripts.InGameMenu.SwitchServer.ConfirmBody,You're about to leave this server and switch to another one.
 CoreScripts.InGameMenu.SwitchServer.ConfirmHeader,Are you leaving?
 CoreScripts.InGameMenu.Traversal.HistoryDescription,Join previously visited games
@@ -1192,14 +1191,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Description
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,Your creation could not be created due to an error. A report has been sent to the developer of this experience.
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Your purchase window expired. Please try again.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,I agree that this experience will submit my avatar item to moderation and upload to My Creations.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,I agree that this experience will submit my emote to moderation and upload to My Creations.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"I agree that this experience will submit my image to moderation and upload to My Creations. The image privacy will be set to ""Open Use"". Any creator or game can use it."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Created items will be reviewed and you may not receive a refund for rejected items that do not comply with Community Standards.
-CoreScripts.PublishAssetPrompt.Heading.CreationError,
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Creation Timed Out
 CoreScripts.PublishAssetPrompt.InvalidDescription,Invalid Description
 CoreScripts.PublishAssetPrompt.InvalidName,Invalid Name
 CoreScripts.PublishAssetPrompt.Name,Name
@@ -1369,7 +1364,7 @@ CoreScripts.TopBar.DynamicAvatarMissingErrorBody,Avatar › Customize › Head &
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,Equip a dynamic head to wink!
 CoreScripts.TopBar.Emotes,Emotes
 CoreScripts.TopBar.GameNamePlaceHolder,
-CoreScripts.TopBar.HideChat,Hide chat
+CoreScripts.TopBar.HideChat,Hide Chat
 CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,Get Voice Chat
 CoreScripts.TopBar.Label.UILessHintDescription,Press ESC to open the Roblox menu
@@ -1390,7 +1385,7 @@ CoreScripts.TopBar.RobloxPermissionErrorBody,Roblox Settings › Privacy › Mic
 CoreScripts.TopBar.RobloxPermissionErrorBodyTwo,Roblox Settings › Privacy & content maturity › Communication › Camera Input
 CoreScripts.TopBar.RobloxPermissionErrorHeader,Allow Camera Access
 CoreScripts.TopBar.SelfViewLabel,Self View
-CoreScripts.TopBar.ShowChat,Show chat
+CoreScripts.TopBar.ShowChat,Show Chat
 CoreScripts.TopBar.Title.ExperienceControls,Experience Controls
 CoreScripts.TopBar.Traversal.BackButtonDefault,Previous experience
 CoreScripts.TopBar.Traversal.History,History
@@ -2110,7 +2105,6 @@ Feature.Avatar.Title.SelectSet,Select set
 Feature.Avatar.Title.SingleDeleteOutfit,"Delete ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Trending Items
 Feature.Avatar.Title.TrendingLooksWidget,Trending Styles
-Feature.Avatar.Title.TrendingSearchWidget,This Week's Vibes
 Feature.Avatar.Title.UnsavedChanges,Unsaved Changes
 Feature.Avatar.Title.UpdateMakeupLook,Update this look?
 Feature.Avatar.Title.YourTryOns,Your Try-Ons
@@ -2229,10 +2223,6 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publish latest
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,Restart
-Feature.Build.Action.QueueSendNow,Send now
 Feature.Build.Action.Reject,Reject
 Feature.Build.Action.Restore,Restore
 Feature.Build.Action.Resume,
@@ -2246,14 +2236,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Share link
 Feature.Build.Action.ShowMore,View more
-Feature.Build.Action.StartCreating,Start creating
 Feature.Build.Action.Stats,Stats
 Feature.Build.Action.Stop,Stop
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Update rating
 Feature.Build.Action.UpdateWithChanges,Update with changes
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,View boost
 Feature.Build.Action.ViewUsage,View usage
 Feature.Build.Analytics.Action.AddFunnelTracking,Add funnel tracking
 Feature.Build.Analytics.AnalyzeChatPrompt,Analyze my {analyzeName} for the past {days} days. Why does this metric matter and how can I improve it?
@@ -2263,9 +2251,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,daily active users
 Feature.Build.Analytics.AnalyzeName.PayerConversion,payer conversion rate
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,playthrough rate
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,total playtime
-Feature.Build.Analytics.CompactDurationMinutes,{minutes}m
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes}m {seconds}s
-Feature.Build.Analytics.CompactDurationSeconds,{seconds}s
 Feature.Build.Analytics.Description.Arppu,Average revenue per paying user divides total Robux earned by the number of paying players. It shows how much each buyer spends on average.
 Feature.Build.Analytics.Description.D1Retention,Day-1 retention measures how many first-time players come back one day later. It's an early signal of how sticky your experience is.
 Feature.Build.Analytics.Description.DailyActiveUsers,Daily active users counts the distinct players who launched your experience each day. Track it to see how many people keep coming back and to spot growth or drop-off.
@@ -2392,9 +2377,6 @@ Feature.Build.Description.PlaytestLatest,You're playtesting your latest version.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
 Feature.Build.Description.PricingRules,Set pricing rules
-Feature.Build.Description.PromoSheetBody2,"’Tis the season for creating. We added extra usage to your account, so go make something fun in Build before it’s gone."
-Feature.Build.Description.PromoUsageTooltipBody,Extra usage for the holidays. Use it before it's gone on {date}.
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,Extra usage for the holidays. Use it before it's gone.
 Feature.Build.Description.PromoteGameFree,Get your game in front of more players in one tap.
 Feature.Build.Description.PromoteGamePaid,Create an ad to get your game in front of millions of players.
 Feature.Build.Description.PromoteGameWithAdCampaign,Run a {durationDays}-day ad so more people can find your game.
@@ -2448,8 +2430,6 @@ Feature.Build.Header.MoreSettings,More Settings
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
 Feature.Build.Header.UpdateDetails,Update details
-Feature.Build.Heading.PromoSheetTitle,You got a holiday boost!
-Feature.Build.Heading.PromoUsageTooltipTitle,Holiday boost
 Feature.Build.Label.Access,Access
 Feature.Build.Label.AdClicks,Ad clicks
 Feature.Build.Label.AdViews,Ad views
@@ -2541,12 +2521,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Pricing
 Feature.Build.Label.PricingOptions,Pricing options
 Feature.Build.Label.Private,Private
-Feature.Build.Label.PromoEndsDate,Ends {date}
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Publicly unavailable
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,{count} queued
-Feature.Build.Label.QueuePaused,Paused
 Feature.Build.Label.Ready,Ready
 Feature.Build.Label.RegionalPricing,Regional pricing
 Feature.Build.Label.ResetsDaily,Resets daily
@@ -2706,11 +2683,6 @@ Feature.Build.Message.FilesTrunatedSingular,We added 1 file. Add the rest in you
 Feature.Build.Message.FilesTruncated,We added {count} files. Add the rest in your next message.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
-Feature.Build.Message.FtuxHintArtStyle,What should it look like?
-Feature.Build.Message.FtuxHintCoreLoop,What do players do?
-Feature.Build.Message.FtuxHintGenre,What kind of game do you want to make?
-Feature.Build.Message.FtuxHintSend,"Add more details, or send it when you're ready."
-Feature.Build.Message.FtuxHintWorld,Where does it take place?
 Feature.Build.Message.GameNotCreated,Your game wasn't created. Try again.
 Feature.Build.Message.GamePublishFailed,Your game couldn't be published. Try again.
 Feature.Build.Message.GameShared,Game shared
@@ -2839,14 +2811,12 @@ Feature.Build.Title.PromoteGameFreePlural,You've got {promotionCount} free ads
 Feature.Build.Title.PromoteGameFreeSingular,You've got a free ad
 Feature.Build.Title.PromoteGamePaid,More players are waiting
 Feature.Build.Title.PushNotifications,Push notifications
-Feature.Build.Title.QueueTasks,Tasks
-Feature.Build.Title.QueueTasksPaused,Tasks (paused)
 Feature.Build.Title.RestoreVersionConfirmation,Restore {VERSION}?
 Feature.Build.Title.RevertLastChange,Undo last change?
 Feature.Build.Title.StopBuild,Stop this request?
 Feature.Build.Title.Subscription,Subscription
 Feature.Build.Title.SuggestedRating,Suggested rating: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,Tasks
 Feature.Build.Title.TurnActivity,Activity
 Feature.Build.Title.UseYourAdCredits,Use your ad credits
 Feature.Build.Title.VersionHistory,Version history
@@ -3397,8 +3367,6 @@ Feature.Chat.Label.NotSet,Not Set
 Feature.Chat.Label.OneToOne.ThemRepliedToThem,Replied to themself
 Feature.Chat.Label.OneToOne.ThemRepliedToYou,Replied to you
 Feature.Chat.Label.OneToOne.YouRepliedToThem,You replied
-Feature.Chat.Label.PartyInvited,Party · Invited
-Feature.Chat.Label.PartyOngoing,Party · Ongoing
 Feature.Chat.Label.Pending,
 Feature.Chat.Label.PrivacySettings,Privacy Settings
 Feature.Chat.Label.Reactions,Reactions
@@ -3723,6 +3691,7 @@ Feature.Friends.Label.ConnectedOneYear,Friends for 1 year
 Feature.Friends.Label.ConnectionRequest,Friend request
 Feature.Friends.Label.ContactsCaption,"To help you and your friends find each other on Roblox, Roblox will regularly sync your contacts and store which users you match with. You can change this any time in account settings."
 Feature.Friends.Label.FewestInteractions,Fewest Interactions
+Feature.Friends.Label.FindFriendsHintBody,Connect with friends you already know or discover new ones.
 Feature.Friends.Label.Followed,Followed
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Followers
@@ -3811,16 +3780,12 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is a trusted frie
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Trusted friend removed
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Trusted friend request sent
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,View Recent Activity
-Feature.FriendsCalling.Label.CantCall,You can't call right now
-Feature.FriendsCalling.Label.CantConnect,Your call can’t connect
-Feature.FriendsCalling.Label.SomethingWentWrong,
-Feature.FriendsCalling.Label.YourCallEnded,Your call ended
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} friends selected
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} friends selected
 Feature.GameBadges.Label.Experience,
 Feature.GameDetails.Action.Continue,
 Feature.GameDetails.Action.GameDetails,
-Feature.GameDetails.Action.GiveFeedback,
+Feature.GameDetails.Action.GiveFeedback,Give feedback
 Feature.GameDetails.Action.NotInterested,Not interested
 Feature.GameDetails.Action.PauseVideo,Pause Video
 Feature.GameDetails.Action.PlayVideo,Play Video
@@ -4206,6 +4171,7 @@ Feature.Moments.Description.NoMusicResults,No music found
 Feature.Moments.Description.NonInfiniteScrollEndBody,We've paused your feed. You can decide if you'd like to continue watching.
 Feature.Moments.Description.NothingHereYet,Nothing here yet...
 Feature.Moments.Description.PublishMoment,Describe your Moment
+Feature.Moments.Description.StayFriendly,Let's keep things friendly
 Feature.Moments.Description.TimeLimitReachedBody,Limits are based on age. Watch Moments tomorrow.
 Feature.Moments.Description.TooManyUploads,You have uploaded too many videos today. Try again tomorrow.
 Feature.Moments.Disclaimer.EveryoneMoments,Everyone in Moments can view what is published
@@ -4305,7 +4271,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox partner content
 Feature.Moments.Label.RodeoPublishingTitle,Publishing your Moment
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Moments on Roblox
-Feature.Moments.Label.StayFriendlyModeration,Let's keep things friendly
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,Please wait for the AI-generated text before editing the overlay manually.
 Feature.Moments.Label.TextGenerateInProgressTitle,Generation In Progress
 Feature.Moments.Label.TextGenerateOverrideBody,Generation will replace your current text overlay and description.
@@ -4378,6 +4344,7 @@ Feature.Moments.Title.NotInterested,Why aren't you interested?
 Feature.Moments.Title.NotInterested.TellUsMore,Tell us more details why
 Feature.Moments.Title.ReportPost,Report post
 Feature.Moments.Title.UnfollowConfirmationDialog,Unfollow @{username}?
+Feature.Moments.Tooltip.Creation,Everyone in the experience can view your Moments.
 Feature.Moments.Tooltip.PostInsightsBody,"Check views, watch time, and how the Moment landed with your audience."
 Feature.Moments.Tooltip.PostInsightsTitle,Your Moment insights are here
 Feature.Moments.Tooltip.ShareFirstMomentBody,Create a Moment from your captures
@@ -4476,7 +4443,7 @@ Feature.Parents.Message.TooManyAttemptAskParent,"Too many attempts. If you’ve 
 Feature.Parents.Message.TooManyAttempts,Too many attempts. Try again later.
 Feature.Parents.Title.EnterParentEmailV2,Enter parent's email
 Feature.Parents.Title.SomethingWentWrong,
-Feature.PlayerSearchResults.Action.AddFriend,
+Feature.PlayerSearchResults.Action.AddFriend,Add friend
 Feature.PlayerSearchResults.Heading.SearchResults,Search results
 Feature.PlayerSearchResults.Label.FromSearch,From Search
 Feature.PlayerSearchResults.Label.NewUsername,New username
@@ -4493,7 +4460,6 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} isn'
 Feature.PrivateServers.Description.AnyFriendCanJoin,Any friend can join at any time without an invite. This works the same as Friends allowed in your server settings.
 Feature.PrivateServers.Description.FriendsAllowed,Anyone on your friends list can join without an invite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Private server purchases are not supported in Studio.
-Feature.PrivateServers.Description.PurchaseRenewalTerms,"By clicking ""{ctaText}"", you agree to the {linkStart}Terms of Use{linkEnd}. You will be automatically charged each month and can cancel at any time."
 Feature.PrivateServers.Description.VipServersNotSupported,This game doesn't support private servers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configure Private Server
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Add {player} to your private server?
@@ -4581,10 +4547,6 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Your name can only be chang
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Name should be at least 3 characters.
 Feature.Profile.Label.Cancel,
-Feature.Profile.Label.CommunityFollowerCountPlural,{count} Followers
-Feature.Profile.Label.CommunityFollowerCountSingular,{count} Follower
-Feature.Profile.Label.CommunityMemberCountPlural,{count} Members
-Feature.Profile.Label.CommunityMemberCountSingular,{count} Member
 Feature.Profile.Label.CustomName,Custom Name
 Feature.Profile.Label.CustomizeName,Customize name
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4665,7 +4627,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Report using highlight mode
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Error: Maximum 5 circles
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Select ""Continue"" to report the entire experience."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Select ""Next"" to report the entire experience."
 Feature.ReportAbuse.Label.CantSelectTitle,Can't highlight something?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Bullying, Harassment, Discrimination"
 Feature.ReportAbuse.Label.CategoryContent,"Inappropriate Content - Place, Image, Model"
@@ -4788,6 +4750,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,Send Robux for free
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Get {discountPercentage}% off with Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,"{discountPercent}% off in-game items, avatars, and more"
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,{discountPercent}% off these items after {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"By clicking ""Continue,"" you agree to the {linkStart}Roblox Subscription Terms{linkEnd}."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"By clicking ""Try it for free,"" you agree to the {linkStart}Roblox Subscription Terms.{linkEnd} Your free trial will end in 1 month and you will be charged automatically each month and can cancel at any time."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"By clicking ""Try it for free,"" you agree to the {linkStart}Roblox Subscription Terms.{linkEnd} Your free trial will end in {trialDuration} {trialPeriodLabel} and you will be charged automatically each {billingPeriodLabel} and can cancel at any time."
@@ -4820,17 +4783,17 @@ Feature.SettingsHub.Action.Block,
 Feature.SettingsHub.Action.Cancel,
 Feature.SettingsHub.Action.CancelSearch,
 Feature.SettingsHub.Action.CaptureScene,Capture Scene
-Feature.SettingsHub.Action.ConnectVoiceChat,Connect voice chat
+Feature.SettingsHub.Action.ConnectVoiceChat,Connect Voice Chat
 Feature.SettingsHub.Action.InviteFriend,
 Feature.SettingsHub.Action.InviteFriendsBack,
-Feature.SettingsHub.Action.MuteAll,Mute all
+Feature.SettingsHub.Action.MuteAll,Mute All
 Feature.SettingsHub.Action.NotNow,
 Feature.SettingsHub.Action.Ok,
 Feature.SettingsHub.Action.OpenSettings,Open Settings
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,Turn On
 Feature.SettingsHub.Action.Unblock,
-Feature.SettingsHub.Action.UnmuteAll,Unmute all
+Feature.SettingsHub.Action.UnmuteAll,Unmute All
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,Chat Translation Language
 Feature.SettingsHub.Chat.TranslationSetting,Automatic Chat Translation
 Feature.SettingsHub.Chat.TranslationToggleSetting,Option to View Untranslated Message
@@ -4878,7 +4841,7 @@ Feature.SettingsHub.Label.ChooseOne,Choose One
 Feature.SettingsHub.Label.Connected,Connected
 Feature.SettingsHub.Label.DefaultInviteMessage,Would you like to invite {DisplayName} to join you?
 Feature.SettingsHub.Label.Disconnected,Disconnected
-Feature.SettingsHub.Label.DontLeaveButton,Don't leave
+Feature.SettingsHub.Label.DontLeaveButton,
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,Can’t load friends. Try again later.
 Feature.SettingsHub.Label.GameInviteError,Experience invite could not be sent. Please try again later.
 Feature.SettingsHub.Label.Hide,
@@ -5034,6 +4997,7 @@ Feature.SocialShare.Label.Copied,Copied
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Copy link to share with people you know
 Feature.SocialShare.Label.ShareServerLink,Share Invite Link
 Feature.SocialShare.ShareWithPeopleYouKnow,Share with people you know
+Feature.SocialTab.Label.AddFriendHintBody,Friends make Roblox fun!
 Feature.SocialTab.Label.CreateAndExploreGroups,Create and explore communities
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5118,7 +5082,6 @@ Feature.Squads.Description.YouAddedTwoToChat,You added {username1} and {username
 Feature.Squads.Description.YouHaveNoScheduledParties,You have no upcoming parties
 Feature.Squads.Description.upsellInviteText,No responses. You can invite them again
 Feature.Squads.Label.AddFriends,Add Friends?
-Feature.Squads.Label.ArePlaying,are playing
 Feature.Squads.Label.Audio,
 Feature.Squads.Label.Connecting,Connecting
 Feature.Squads.Label.DeleteScheduledParty,Delete Scheduled Party
@@ -5148,7 +5111,6 @@ Feature.Squads.Label.PartyCountStatus,{partyCount} in the party
 Feature.Squads.Label.PartyEnded,Party has ended
 Feature.Squads.Label.PartyEndedText,Party ended
 Feature.Squads.Label.PartyFull,Party is full
-Feature.Squads.Label.PartyInGame,Party in {gameName}
 Feature.Squads.Label.PartyOperationFailed,Party operation failed
 Feature.Squads.Label.PartyStartedText,Party started
 Feature.Squads.Label.PartyVolume,Party volume
@@ -5206,8 +5168,8 @@ Feature.Toast.VoteError.NotSaved,Vote wasn’t saved
 Feature.Toast.VoteError.PlayGame,You must visit this experience before rating it.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,You can't check your age right now because you've repeatedly broken our Community Standards. You can try again after the restriction ends.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,Age checks suspended
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,voice chat
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,Voice
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,voice
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,You have been banned from playing this game because of repeated or serious rule-breaking.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,You can't play this game because your behavior broke the rules.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,Roblox banned you from this game
@@ -5241,19 +5203,17 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ot
 Feature.UniversalShareSheet.Response.SharedMessage,Message was sent
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Messages were sent
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} others
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Label.Saves,Saves
 Feature.VIPServer.Message.TooManyFreeServersOnGame,You cannot have more free private servers on this game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,You cannot have more active free private servers. Please deactivate some other servers first.
 Feature.VerificationUpsell.Action.AddPhone,Add Phone
-Feature.VerificationUpsell.Action.AddPhoneNumber,Add phone number
+Feature.VerificationUpsell.Action.AddPhoneNumber,Add Phone Number
 Feature.VerificationUpsell.Action.AddPhoneVoice,Add Phone for Voice Chat
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Change phone number
-Feature.VerificationUpsell.Action.CodeResent,Code sent
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Change Phone Number
+Feature.VerificationUpsell.Action.CodeResent,Code Sent
 Feature.VerificationUpsell.Action.ConfirmLeave,Confirm leave
 Feature.VerificationUpsell.Action.Continue,
-Feature.VerificationUpsell.Action.DontLeave,
+Feature.VerificationUpsell.Action.DontLeave,Don't leave
 Feature.VerificationUpsell.Action.EditPhoneNumber,Edit Phone Number
 Feature.VerificationUpsell.Action.EnableVoice,Enable Voice Chat
 Feature.VerificationUpsell.Action.Logout,Log out anyway
@@ -5263,7 +5223,7 @@ Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Resend code
+Feature.VerificationUpsell.Action.ResendCode,Resend Code
 Feature.VerificationUpsell.Action.ReturnWithVoice,Return with Voice Chat enabled
 Feature.VerificationUpsell.Action.SMSTerms,SMS Terms
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5286,7 +5246,7 @@ Feature.VerificationUpsell.Heading.DontLoseAccess,Don't lose access to your acco
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Phone number verified!
 Feature.VerificationUpsell.Heading.TryVoiceChat,Try Voice Chat
 Feature.VerificationUpsell.Heading.UnlockVoiceChat,Unlock Voice Chat
-Feature.VerificationUpsell.Heading.VerificationCode,Verification code
+Feature.VerificationUpsell.Heading.VerificationCode,Verification Code
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Verified successfully!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,Verify Your Phone
 Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,Voice Chat enabled! Try now in an experience.
@@ -5562,7 +5522,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Join new server
 InGame.ConnectionError.Action.JoinTheLine,Join the line
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,
+InGame.ConnectionError.Action.Restart,Restart
 InGame.ConnectionError.Action.ViewCollaborators,View collaborators
 InGame.ConnectionError.AndroidAnticheatKick,Roblox has detected missing or corrupted files. Please uninstall and reinstall Roblox from an official app store.
 InGame.ConnectionError.AndroidEmulatorKick,"We don't allow emulators for accounts without place edit access. If you're not using an emulator, contact customer support with this error code to let us know."

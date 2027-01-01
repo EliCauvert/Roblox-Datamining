@@ -1,14 +1,15 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local _ = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local FFlagMomentsCommentTranslation = require(Parent.SharedFlags).FFlagMomentsCommentTranslation
+local FFlagMomentsCommentTranslationModule = require(Moments.Flags.FFlagMomentsCommentTranslation)
 local _ = require(script.Parent.Parent.CommentRowTypes)
 local config = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
 
 return function(CommentId, TranslationState, Style)
-	-- upvalues: FFlagMomentsCommentTranslation (copy), ReactModule (copy), ReactOtterModule (copy), config (copy)
-	if FFlagMomentsCommentTranslation then
+	-- upvalues: FFlagMomentsCommentTranslationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy)
+	if FFlagMomentsCommentTranslationModule then
 		local UseRefResult = ReactModule.useRef(nil)
 		local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function(p1: number)
 			-- upvalues: UseRefResult (copy), ReactOtterModule (upval), config (upval)

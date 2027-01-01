@@ -16,6 +16,7 @@ local FormatErrorModule = require(BuildExperience.utils.formatError)
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
 local FFlagBuildExperienceMonetizationMultiKindModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationMultiKind)
 local FFlagBuildExperienceDeveloperProductContextModule = require(BuildExperience.Flags.FFlagBuildExperienceDeveloperProductContext)
+local FFlagBuildExperienceSingleLineComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceSingleLineComposer)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local FFlagBuildChatLimitAndroidComposerTextModule = require(BuildExperience.Flags.FFlagBuildChatLimitAndroidComposerText)
@@ -884,7 +885,7 @@ local function useMonetizationLocalization()
 end
 
 return function(p3)
-	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildChatLimitAndroidComposerTextModule (copy), LimitComposerTextModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
+	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildChatLimitAndroidComposerTextModule (copy), LimitComposerTextModule (copy), FFlagBuildExperienceSingleLineComposerModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
 	local UseMonetizationLocalizationResult = useMonetizationLocalization()
 	local Products = p3.products or t
 	local InitialMode = if FFlagBuildExperienceMonetizationNativeUIModule or p3.initialMode ~= "options" then p3.initialMode else nil
@@ -925,13 +926,13 @@ return function(p3)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(InitialMode or Catalog)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Product)
 	local v5 = nil
-	local Callback1 = noop
-	local t1 = {}
 	local Callback = noop
+	local t1 = {}
+	local Callback1 = noop
 	
 	if FFlagBuildExperienceMonetizationMultiKindModule then
-		v5, Callback1 = ReactModule.useState(if Product == nil then nil else Product.identity or Product.id)
-		t1, Callback = ReactModule.useState({})
+		v5, Callback = ReactModule.useState(if Product == nil then nil else Product.identity or Product.id)
+		t1, Callback1 = ReactModule.useState({})
 	end
 	local v6 = nil
 	if FFlagBuildExperienceMonetizationMultiKindModule then
@@ -973,13 +974,13 @@ return function(p3)
 	local EditPrice = UseManageProductStateResult.editPrice
 	local SetEditPriceFunction = UseManageProductStateResult.setEditPrice
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), InitialMode (copy), Catalog (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (ref), Product (copy), Callback (ref), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), SelectedProductIdRef (copy), SetIsProductSaleStatusPendingFunction (copy), SetProductSaleStatusErrorFunction (copy), SetIsProductEditPendingFunction (copy), SetProductEditErrorFunction (copy), SetEditNameFunction (copy), SetEditDescriptionFunction (copy), SetEditPriceFunction (copy)
+		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), InitialMode (copy), Catalog (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (ref), Product (copy), Callback1 (ref), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), SelectedProductIdRef (copy), SetIsProductSaleStatusPendingFunction (copy), SetProductSaleStatusErrorFunction (copy), SetIsProductEditPendingFunction (copy), SetProductEditErrorFunction (copy), SetEditNameFunction (copy), SetEditDescriptionFunction (copy), SetEditPriceFunction (copy)
 		UseRefResult1.current = nil
 		UseStateResult2(InitialMode or Catalog)
 		
 		if FFlagBuildExperienceMonetizationMultiKindModule then
-			Callback1(if Product == nil then nil else Product.identity or Product.id)
-			Callback({})
+			Callback(if Product == nil then nil else Product.identity or Product.id)
+			Callback1({})
 		else
 			UseStateResult2_1(Product)
 		end
@@ -1017,7 +1018,7 @@ return function(p3)
 	
 	if FFlagBuildExperienceMonetizationMultiKindModule then
 		ReactModule.useEffect(function()
-			-- upvalues: v5 (ref), Products (copy), SelectedProductIdRef (copy), Callback1 (ref), UseStateResult2 (copy), Catalog (copy), clearReadBackOverrides (upval), t1 (ref), Callback (ref)
+			-- upvalues: v5 (ref), Products (copy), SelectedProductIdRef (copy), Callback (ref), UseStateResult2 (copy), Catalog (copy), clearReadBackOverrides (upval), t1 (ref), Callback1 (ref)
 			if v5 ~= nil then
 				local Identity = v5
 				local v7 = nil
@@ -1036,15 +1037,15 @@ return function(p3)
 				end
 				if v7 == nil then
 					SelectedProductIdRef.current = nil
-					Callback1(nil)
+					Callback(nil)
 					UseStateResult2(Catalog)
 				end
 			end
-			clearReadBackOverrides(Products, t1, Callback)
+			clearReadBackOverrides(Products, t1, Callback1)
 		end, { Catalog, t1, Products, v5 })
 	end
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), UseStateResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), IsProductEditPending (copy), UseRefResult1 (copy), SetProductEditErrorFunction (copy), UseStateResult2 (copy), SelectedProductIdRef (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (ref), UseStateResult2_1 (copy), Catalog (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), InitialMode (copy), p3 (copy)
+		-- upvalues: UseMemoResult (copy), UseStateResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), IsProductEditPending (copy), UseRefResult1 (copy), SetProductEditErrorFunction (copy), UseStateResult2 (copy), SelectedProductIdRef (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (ref), UseStateResult2_1 (copy), Catalog (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), InitialMode (copy), p3 (copy)
 		local config = { mode = tostring(UseStateResult) }
 		
 		if config == nil then
@@ -1058,7 +1059,7 @@ return function(p3)
 					SelectedProductIdRef.current = nil
 				end
 				if FFlagBuildExperienceMonetizationMultiKindModule then
-					Callback1(nil)
+					Callback(nil)
 				else
 					UseStateResult2_1(nil)
 				end
@@ -1088,7 +1089,7 @@ return function(p3)
 		SetProductEditErrorFunction
 	})
 	local UseResult1 = ReactModule.useCallback(function(Identity)
-		-- upvalues: Products (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseStateResult2_3 (copy), SetProductSaleStatusErrorFunction (copy), SetProductEditErrorFunction (copy), SelectedProductIdRef (copy), Callback1 (ref), UseStateResult2_1 (copy), UseStateResult2 (copy)
+		-- upvalues: Products (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseStateResult2_3 (copy), SetProductSaleStatusErrorFunction (copy), SetProductEditErrorFunction (copy), SelectedProductIdRef (copy), Callback (ref), UseStateResult2_1 (copy), UseStateResult2 (copy)
 		for _, product in Products do
 			if (product.identity or product.id) == Identity then
 				local config = { productId = product.id }
@@ -1110,7 +1111,7 @@ return function(p3)
 					SelectedProductIdRef.current = product.identity or product.id
 				end
 				if FFlagBuildExperienceMonetizationMultiKindModule then
-					Callback1(Identity)
+					Callback(Identity)
 				else
 					UseStateResult2_1(product)
 				end
@@ -1129,7 +1130,7 @@ return function(p3)
 		UseStateResult2("options")
 	end, {}) else function() end
 	local UseResult3 = ReactModule.useCallback(function(IsManagedPricingEnabled)
-		-- upvalues: ApplyProductOverridesResult (copy), p3 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), FFlagBuildExperienceMonetizationKindRegionalPricingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), UseStateResult3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), IsProductSaleStatusPending (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), UseStateResult2_3 (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (ref), UseStateResult2_1 (copy), UseStateResult2_2 (copy), FormatErrorModule (upval), SelectedProductIdRef (copy)
+		-- upvalues: ApplyProductOverridesResult (copy), p3 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), FFlagBuildExperienceMonetizationKindRegionalPricingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), UseStateResult3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), IsProductSaleStatusPending (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), UseStateResult2_3 (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (ref), UseStateResult2_1 (copy), UseStateResult2_2 (copy), FormatErrorModule (upval), SelectedProductIdRef (copy)
 		local Number = if ApplyProductOverridesResult == nil then nil else tonumber(ApplyProductOverridesResult.id)
 		local OnUpdateProductManagedPricingFunction = p3.onUpdateProductManagedPricing
 		local ProductKindCapabilitiesModule = if FFlagBuildExperienceMonetizationManageKindsModule then GetProductKindCapabilitiesModule(if ApplyProductOverridesResult == nil then nil else ApplyProductOverridesResult.productKind) else nil
@@ -1161,7 +1162,7 @@ return function(p3)
 		
 		if FFlagBuildExperienceMonetizationMultiKindModule then
 			local v7 = "managedPricing"
-			Callback(function(Tbl)
+			Callback1(function(Tbl)
 				-- upvalues: Copy (copy), v7 (copy)
 				local Identity = Copy.identity or Copy.id
 				local Copy = table.clone(Tbl[Identity] or {})
@@ -1193,7 +1194,7 @@ return function(p3)
 				SendBuildExperienceEventModule("MONETIZATION_PRODUCT_UPDATE_SUCCESS", UseMemoResult, config)
 			end
 		end):catch(function(Err)
-			-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), ApplyProductOverridesResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (upval), UseMemoResult (upval), ProductKind (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), SelectedProductIdRef (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval)
+			-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), ApplyProductOverridesResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (upval), UseMemoResult (upval), ProductKind (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), SelectedProductIdRef (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval)
 			if UseRefResult.current ~= UseMemoResult1 or UseRefResult1.current ~= Current then return end
 			if FFlagBuildExperienceMonetizationNativeUIModule then
 				warn(`[{ApplyProductOverridesResult.productKind or "DeveloperProduct"}] action=managed_pricing productId={ApplyProductOverridesResult.id} failed={string.sub(string.gsub(FormatErrorModule(Err), "[\r\n]+", " "), 1, 200)}`)
@@ -1201,7 +1202,7 @@ return function(p3)
 			if FFlagBuildExperienceMonetizationMultiKindModule then
 				local Identity = ApplyProductOverridesResult.identity or ApplyProductOverridesResult.id
 				local v8 = "managedPricing"
-				Callback(function(Tbl)
+				Callback1(function(Tbl)
 					-- upvalues: Identity (copy), v8 (copy)
 					if (Tbl[Identity] or {})[v8] == nil then
 						return Tbl
@@ -1248,7 +1249,7 @@ return function(p3)
 		UseMemoResult1, p3.onUpdateProductKindManagedPricing or false
 	})
 	local UseResult4 = ReactModule.useCallback(function(IsForSale)
-		-- upvalues: ApplyProductOverridesResult (copy), p3 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), IsProductSaleStatusPending (copy), UseStateResult3 (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), SetProductSaleStatusErrorFunction (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (ref), UseStateResult2_1 (copy), SetIsProductSaleStatusPendingFunction (copy), FormatErrorModule (upval), SelectedProductIdRef (copy)
+		-- upvalues: ApplyProductOverridesResult (copy), p3 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), IsProductSaleStatusPending (copy), UseStateResult3 (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), SetProductSaleStatusErrorFunction (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (ref), UseStateResult2_1 (copy), SetIsProductSaleStatusPendingFunction (copy), FormatErrorModule (upval), SelectedProductIdRef (copy)
 		local Number = if ApplyProductOverridesResult == nil then nil else tonumber(ApplyProductOverridesResult.id)
 		local OnUpdateProductSaleStatusFunction = p3.onUpdateProductSaleStatus
 		local ProductKindCapabilitiesModule = if FFlagBuildExperienceMonetizationManageKindsModule then GetProductKindCapabilitiesModule(if ApplyProductOverridesResult == nil then nil else ApplyProductOverridesResult.productKind) else nil
@@ -1279,7 +1280,7 @@ return function(p3)
 		
 		if FFlagBuildExperienceMonetizationMultiKindModule then
 			local v7 = "saleStatus"
-			Callback(function(Tbl)
+			Callback1(function(Tbl)
 				-- upvalues: Copy (copy), v7 (copy)
 				local Identity = Copy.identity or Copy.id
 				local Copy = table.clone(Tbl[Identity] or {})
@@ -1311,7 +1312,7 @@ return function(p3)
 				SendBuildExperienceEventModule("MONETIZATION_PRODUCT_UPDATE_SUCCESS", UseMemoResult, config)
 			end
 		end):catch(function(Err)
-			-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), ApplyProductOverridesResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (upval), UseMemoResult (upval), ProductKind (copy), SendBuildExperienceEventModule (upval), SelectedProductIdRef (upval), UseStateResult2_1 (upval), SetProductSaleStatusErrorFunction (upval)
+			-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), ApplyProductOverridesResult (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (upval), UseMemoResult (upval), ProductKind (copy), SendBuildExperienceEventModule (upval), SelectedProductIdRef (upval), UseStateResult2_1 (upval), SetProductSaleStatusErrorFunction (upval)
 			if UseRefResult.current ~= UseMemoResult1 or UseRefResult1.current ~= Current then return end
 			if FFlagBuildExperienceMonetizationNativeUIModule then
 				warn(`[{ApplyProductOverridesResult.productKind or "DeveloperProduct"}] action=sale_status productId={ApplyProductOverridesResult.id} failed={string.sub(string.gsub(FormatErrorModule(Err), "[\r\n]+", " "), 1, 200)}`)
@@ -1319,7 +1320,7 @@ return function(p3)
 			if FFlagBuildExperienceMonetizationMultiKindModule then
 				local Identity = ApplyProductOverridesResult.identity or ApplyProductOverridesResult.id
 				local v8 = "saleStatus"
-				Callback(function(Tbl)
+				Callback1(function(Tbl)
 					-- upvalues: Identity (copy), v8 (copy)
 					if (Tbl[Identity] or {})[v8] == nil then
 						return Tbl
@@ -1423,7 +1424,7 @@ return function(p3)
 		UseMemoResult
 	})
 	local UseResult10 = ReactModule.useCallback(function()
-		-- upvalues: ApplyProductOverridesResult (copy), resolveProductEditSubmit (upval), p3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), IsProductEditPending (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), EditName (copy), validateProductEdit (upval), EditDescription (copy), EditPrice (copy), UseMonetizationLocalizationResult (copy), SetProductEditErrorFunction (copy), SetIsProductEditPendingFunction (copy), applyProductEditResult (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (ref), UseStateResult2_1 (copy), UseStateResult2_3 (copy), SetProductSaleStatusErrorFunction (copy), SelectedProductIdRef (copy), UseStateResult2 (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval)
+		-- upvalues: ApplyProductOverridesResult (copy), resolveProductEditSubmit (upval), p3 (copy), FFlagBuildExperienceMonetizationProductEditingModule (upval), UseRefResult (copy), UseMemoResult1 (copy), UseRefResult1 (copy), FFlagBuildExperienceMonetizationManageKindsModule (upval), GetProductKindCapabilitiesModule (upval), NoFFlagBuildExperienceMonetizationMultiKindModule (copy), IsProductEditPending (copy), UseMemoResult (copy), SendBuildExperienceEventModule (upval), EditName (copy), validateProductEdit (upval), EditDescription (copy), EditPrice (copy), UseMonetizationLocalizationResult (copy), SetProductEditErrorFunction (copy), SetIsProductEditPendingFunction (copy), applyProductEditResult (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (ref), UseStateResult2_1 (copy), UseStateResult2_3 (copy), SetProductSaleStatusErrorFunction (copy), SelectedProductIdRef (copy), UseStateResult2 (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), FormatErrorModule (upval)
 		local ResolveProductEditSubmitResult = if ApplyProductOverridesResult == nil then nil else resolveProductEditSubmit(p3, ApplyProductOverridesResult)
 		
 		if not FFlagBuildExperienceMonetizationProductEditingModule or UseRefResult.current ~= UseMemoResult1 or UseRefResult1.current ~= nil or ApplyProductOverridesResult == nil or ((ApplyProductOverridesResult == nil or not (if ApplyProductOverridesResult.productKind == nil then ApplyProductOverridesResult.canManage ~= false else ApplyProductOverridesResult.productKind == "DeveloperProduct" and ApplyProductOverridesResult.canManage ~= false)) and (not FFlagBuildExperienceMonetizationProductEditingModule or (if FFlagBuildExperienceMonetizationManageKindsModule then GetProductKindCapabilitiesModule(if ApplyProductOverridesResult == nil then nil else ApplyProductOverridesResult.productKind) else nil) == nil) or not NoFFlagBuildExperienceMonetizationMultiKindModule or ResolveProductEditSubmitResult == nil or IsProductEditPending) then return end
@@ -1452,7 +1453,7 @@ return function(p3)
 				description = EditDescription,
 				priceInRobux = ValidateProductEditResult2
 			}):andThen(function(Result)
-				-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), Tbl (copy), UseMemoResult (upval), SendBuildExperienceEventModule (upval), applyProductEditResult (upval), ApplyProductOverridesResult (copy), Match (copy), EditDescription (upval), ValidateProductEditResult2 (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval), SetProductSaleStatusErrorFunction (upval), SetProductEditErrorFunction (upval), UseMonetizationLocalizationResult (upval), SelectedProductIdRef (upval), UseStateResult2 (upval)
+				-- upvalues: UseRefResult (upval), UseMemoResult1 (upval), UseRefResult1 (upval), Current (copy), Tbl (copy), UseMemoResult (upval), SendBuildExperienceEventModule (upval), applyProductEditResult (upval), ApplyProductOverridesResult (copy), Match (copy), EditDescription (upval), ValidateProductEditResult2 (copy), FFlagBuildExperienceMonetizationMultiKindModule (upval), Callback1 (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval), SetProductSaleStatusErrorFunction (upval), SetProductEditErrorFunction (upval), UseMonetizationLocalizationResult (upval), SelectedProductIdRef (upval), UseStateResult2 (upval)
 				if UseRefResult.current ~= UseMemoResult1 or UseRefResult1.current ~= Current then return end
 				local Copy = table.clone(Tbl)
 				Copy.action = "product_details"
@@ -1466,7 +1467,7 @@ return function(p3)
 				
 				if FFlagBuildExperienceMonetizationMultiKindModule then
 					local v7 = "details"
-					Callback(function(Tbl)
+					Callback1(function(Tbl)
 						-- upvalues: ApplyProductEditResultResult (copy), v7 (copy)
 						local Identity = ApplyProductEditResultResult.identity or ApplyProductEditResultResult.id
 						local Copy = table.clone(Tbl[Identity] or {})
@@ -1587,7 +1588,6 @@ return function(p3)
 			isAssistantResponding = false,
 			canSendWhileResponding = false,
 			allowImageAttachments = false,
-			isSingleLine = true,
 			tracksExternalText = true,
 			composerText = UseBindingResult,
 			onComposerChanged = if FFlagBuildChatLimitAndroidComposerTextModule then function(p4)
@@ -1596,6 +1596,7 @@ return function(p3)
 			end else UseBindingResult2,
 			placeholder = UseMonetizationLocalizationResult.composerPlaceholder,
 			textBoxRef = UseRefResult2,
+			isSingleLine = if FFlagBuildExperienceSingleLineComposerModule then true else nil,
 			onSend = UseResult11,
 			onStop = function() end,
 			isReadOnly = not IsCanEditOnBuild,
@@ -1626,7 +1627,7 @@ return function(p3)
 		IsPermissionCanMonetize, p3.onCreateProduct, p3.sessionId, p3.universeId,
 		UseMemoResult
 	})
-	local UseResult11 = ReactModule.useCallback(function()
+	local UseResult13 = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), SendBuildExperienceEventModule (upval), p3 (copy)
 		SendBuildExperienceEventModule("MONETIZATION_RETRY_CLICK", UseMemoResult)
 		
@@ -1634,7 +1635,7 @@ return function(p3)
 			p3.onRetryCatalog()
 		end
 	end, { p3.onRetryCatalog, UseMemoResult })
-	local UseResult121 = if FFlagBuildExperienceMonetizationMultiKindModule then ReactModule.useCallback(function(p4)
+	local UseResult14 = if FFlagBuildExperienceMonetizationMultiKindModule then ReactModule.useCallback(function(p4)
 		-- upvalues: UseMemoResult (copy), SendBuildExperienceEventModule (upval), p3 (copy)
 		local config = { catalogKind = tostring(p4) }
 		
@@ -1693,7 +1694,7 @@ return function(p3)
 	config2.productManagedPricingError = UseStateResult4
 	config2.productManagedPricingErrorLabel = RegionalPricingViewState.errorLabel
 	config2.productSaleStatusError = ProductSaleStatusError ~= false
-	config2.productSaleStatusErrorLabel = if FFlagBuildExperienceMonetizationManageKindsModule and (ProductSaleStatusError and ProductKindCapabilitiesModule ~= nil) then if ProductKindCapabilitiesModule.priceRequiredForSale and PriceInRobux == nil then UseMonetizationLocalizationResult.kindPriceRequiredForSale else UseMonetizationLocalizationResult.updateError else nil
+	config2.productSaleStatusErrorLabel = if FFlagBuildExperienceMonetizationManageKindsModule and ProductSaleStatusError and ProductKindCapabilitiesModule ~= nil then if ProductKindCapabilitiesModule.priceRequiredForSale and PriceInRobux == nil then UseMonetizationLocalizationResult.kindPriceRequiredForSale else UseMonetizationLocalizationResult.updateError else nil
 	config2.productEditError = ProductEditError
 	config2.editName = EditName
 	config2.editDescription = EditDescription
@@ -1718,8 +1719,8 @@ return function(p3)
 	config2.onEditPriceChanged = UseResult8
 	config2.onCancelProductEdit = UseResult9
 	config2.onSaveProductEdit = UseResult10
-	config2.onRetryCatalog = UseResult11
-	config2.onRetryCatalogSource = UseResult121
+	config2.onRetryCatalog = UseResult13
+	config2.onRetryCatalogSource = UseResult14
 	config2.labels = {
 		title = UseMonetizationLocalizationResult.title,
 		options = UseOptionsStateResult.labels.options,

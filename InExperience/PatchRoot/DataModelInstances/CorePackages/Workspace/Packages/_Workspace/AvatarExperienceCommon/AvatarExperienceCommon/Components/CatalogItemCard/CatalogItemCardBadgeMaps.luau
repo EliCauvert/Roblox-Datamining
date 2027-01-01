@@ -3,12 +3,14 @@ local _ = require(Parent.AvatarExperienceUIKit)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local CatalogItemCardItemTypeEnumModule = require(script.Parent.Enums.CatalogItemCardItemTypeEnum)
 local CatalogItemCardStatusIconTypeEnumModule = require(script.Parent.Enums.CatalogItemCardStatusIconTypeEnum)
-local FFlagAXModeratedItemIconUpdates = require(Parent.AvatarExperienceFlags).FFlagAXModeratedItemIconUpdates
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local FFlagAXModeratedItemIconUpdates = AvatarExperienceFlagsModule.FFlagAXModeratedItemIconUpdates
+local FFlagAXShowFaeUpsell = AvatarExperienceFlagsModule.FFlagAXShowFaeUpsell
 local CircleI = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.CircleI else "icons/actions/info_small"
 local ClockDashed = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.ClockDashed else "icons/status/pending_small"
 local Clock = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.Clock else "icons/status/pending_small"
 local CircleI1 = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.CircleI else "icons/actions/info_small"
-local LockClosed = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.LockClosed else "icons/status/private"
+local LockClosed = if FFlagAXShowFaeUpsell then if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.LockClosed else "icons/status/private" else nil
 local CircleI2 = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.CircleI else "icons/status/warning_small"
 local TriangleExclamation = if FFlagAXModeratedItemIconUpdates then BuilderIconsModule.Icon.TriangleExclamation else "icons/status/error_large"
 

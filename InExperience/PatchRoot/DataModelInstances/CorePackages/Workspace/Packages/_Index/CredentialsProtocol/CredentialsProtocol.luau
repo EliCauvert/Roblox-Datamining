@@ -8,7 +8,6 @@ return {
 	["jest.config"] = script["jest.config"],
 	Flags = {
 		FFlagCacheCredentialsProtocolIsAvailable = require(script.Flags.FFlagCacheCredentialsProtocolIsAvailable),
-		FFlagCancelInFlightGetCredentials = require(script.Flags.FFlagCancelInFlightGetCredentials),
 		GetFFlagLuaAppEnableCredentialsProtocol = require(script.Flags.GetFFlagLuaAppEnableCredentialsProtocol),
 		GetFIntLuaAppCredentialsProtocolTimeout = require(script.Flags.GetFIntLuaAppCredentialsProtocolTimeout),
 		GetFIntLuaAppCredentialsProtocolAvailableTimeout = require(script.Flags.GetFIntLuaAppCredentialsProtocolAvailableTimeout),

@@ -2,17 +2,19 @@
 local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
 local NewResult = require(AppChat.Logger):new(script.Name)
 local ProcessConversationsModule = require(script.Parent.processConversations)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
+local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local ReceivedPageConversationsModule = require(AppChat.Conversations.Actions.ReceivedPageConversations)
 local RequestPageConversationsModule = require(AppChat.Conversations.Actions.RequestPageConversations)
 
 return function(p1)
-	-- upvalues: NewResult (copy), AppChatPerfTrackerModule (copy), RequestPageConversationsModule (copy), AppChatNetworkingModule (copy), ProcessConversationsModule (copy), ReceivedPageConversationsModule (copy)
+	-- upvalues: NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), RequestPageConversationsModule (copy), AppChatNetworkingModule (copy), ProcessConversationsModule (copy), ReceivedPageConversationsModule (copy)
 	NewResult:info("Fetching conversations by page with cursor {}", p1 or "nil")
 	
 	return function(p2)
-		-- upvalues: p1 (copy), AppChatPerfTrackerModule (upval), RequestPageConversationsModule (upval), AppChatNetworkingModule (upval), ProcessConversationsModule (upval), ReceivedPageConversationsModule (upval), NewResult (upval)
-		if p1 == nil then
+		-- upvalues: FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), p1 (copy), AppChatPerfTrackerModule (upval), RequestPageConversationsModule (upval), AppChatNetworkingModule (upval), ProcessConversationsModule (upval), ReceivedPageConversationsModule (upval), NewResult (upval)
+		if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule and p1 == nil then
 			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatLandingTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name)
 			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatLandingTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch)
 			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.ChatLandingTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "GetUserConversations")
@@ -20,11 +22,11 @@ return function(p1)
 		p2:dispatch(RequestPageConversationsModule())
 		
 		return p2:dispatch(AppChatNetworkingModule.rodux.GetUserConversations.API(p1)):tap(function(p3)
-			-- upvalues: p2 (copy), ProcessConversationsModule (upval), ReceivedPageConversationsModule (upval), p1 (upval), AppChatPerfTrackerModule (upval)
+			-- upvalues: p2 (copy), ProcessConversationsModule (upval), ReceivedPageConversationsModule (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), p1 (upval), AppChatPerfTrackerModule (upval)
 			p2:dispatch(ProcessConversationsModule(p3.responseBody.conversations))
 			p2:dispatch(ReceivedPageConversationsModule())
 			
-			if p1 == nil then
+			if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule and p1 == nil then
 				AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatLandingTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name)
 				AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatLandingTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataReady.Subphase.ResponseReceived)
 			end

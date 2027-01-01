@@ -8,6 +8,7 @@ local AvatarEditorSubcategories = require(Parent.AvatarExperienceModel).Enums.Av
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagRemoveClassicHeadsAndFaces = AvatarExperienceFlagsModule.FFlagRemoveClassicHeadsAndFaces
 local FFlagAXMigrateBuilderIcons = AvatarExperienceFlagsModule.FFlagAXMigrateBuilderIcons
+local FFlagAXSlotsDesktopRedesign = AvatarExperienceFlagsModule.FFlagAXSlotsDesktopRedesign
 local FFlagAXInventoryDurablesExpiredFilter = AvatarExperienceFlagsModule.FFlagAXInventoryDurablesExpiredFilter
 local FFlagAXCustomizeBackgrounds = AvatarExperienceFlagsModule.FFlagAXCustomizeBackgrounds
 local FFlagAXDownrankMakeupCustomize = AvatarExperienceFlagsModule.FFlagAXDownrankMakeupCustomize
@@ -162,8 +163,8 @@ end
 local SlotEditorCategories = {
 	[CategoriesModule.All] = {
 		name = "All",
-		nameTranslationKey = "Feature.Avatar.Heading.All",
 		hide = true,
+		nameTranslationKey = if FFlagAXSlotsDesktopRedesign then "Feature.Avatar.Heading.All" else "Feature.Catalog.Label.Avatars",
 		index = t[CategoriesModule.All],
 		slots = {},
 		disableScrollAway = if FFlagAXEnableInventorySearch then true else nil

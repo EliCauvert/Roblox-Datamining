@@ -10,6 +10,9 @@ local TextKeysModule = require(UserList.Common.TextKeys)
 local GetRowSizeSpecModule = require(script.Parent.getRowSizeSpec)
 local UseCtaWithAnalyticsActivatedModule = require(UserList.Hooks.useCtaWithAnalyticsActivated)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local FFlagFriendsPageViewBtnEnabled = require(Parent.SharedFlags).FFlagFriendsPageViewBtnEnabled
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
@@ -57,7 +60,7 @@ local function getInsigniaTileProps(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagUserRowCtaAnalytics (copy), UseCtaWithAnalyticsActivatedModule (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListXSmallRow (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), ReactModule (copy), GetRowSizeSpecModule (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), getInsigniaTileProps (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagProfilePlatformSeededPymk (copy), config1 (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), Button (copy), InputSize (copy), FillBehavior (copy), Skeleton (copy), Radius (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagUserRowCtaAnalytics (copy), UseCtaWithAnalyticsActivatedModule (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListXSmallRow (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), ReactModule (copy), GetRowSizeSpecModule (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagFriendsPageViewBtnEnabled (copy), FFlagUserListCtaIntegrationEnabled (copy), getInsigniaTileProps (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagProfilePlatformSeededPymk (copy), config1 (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), Button (copy), InputSize (copy), FillBehavior (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	local v1 = nil
 	local v2 = nil
@@ -104,7 +107,7 @@ return ReactModule.memo(function(p1)
 		Pending = TextKeysModule.Pending,
 		[EnumsModule.ButtonTypes.Invite] = TextKeysModule.Invite,
 		[EnumsModule.ButtonTypes.Invited] = TextKeysModule.Invited,
-		[EnumsModule.ButtonTypes.View] = TextKeysModule.View
+		[EnumsModule.ButtonTypes.View] = if FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled then TextKeysModule.View else nil
 	})
 	local InsigniaTileProps = getInsigniaTileProps(p1)
 	
@@ -141,7 +144,7 @@ return ReactModule.memo(function(p1)
 				avatarSize = if FFlagUserListXSmallRow then UseMemoResult.avatarSize elseif FFlagUserListClientRowProps then if p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) elseif IsRowSizeMatch then UDim2.new(0, UseTokensResult.Size.Size_1000, 0, UseTokensResult.Size.Size_1000) else nil elseif p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) else nil,
 				subtitleStyle = if FFlagUserListXSmallRow then if UseMemoResult.useSmallSubtitle then UseTokensResult.Typography.BodySmall else nil elseif FFlagUserListClientRowProps and IsRowSizeMatch then UseTokensResult.Typography.BodySmall else nil,
 				trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
-				isRobloxSubscriber = p1.isRobloxSubscriber,
+				isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
 				showInsignia = InsigniaTileProps.showInsignia,
 				showTrustedLabel = InsigniaTileProps.showTrustedLabel,
 				isVerified = InsigniaTileProps.isVerified,
@@ -165,7 +168,7 @@ return ReactModule.memo(function(p1)
 				LayoutOrder = 2,
 				icon = Icon,
 				size = IconSize.Small,
-				variant = p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
+				variant = (FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled) and p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
 				onActivated = if FFlagUserRowCtaAnalytics then v1 else p1.primaryCta.onActivated,
 				isDisabled = p1.primaryCta.isDisabled,
 				isLoading = p1.primaryCta.isLoading
@@ -180,7 +183,7 @@ return ReactModule.memo(function(p1)
 				Button = ReactModule.createElement(Button, {
 					text = UseLocalizationResult[p1.primaryCta.type],
 					size = InputSize.Small,
-					variant = p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
+					variant = (FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled) and p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
 					onActivated = if FFlagUserRowCtaAnalytics then v1 else p1.primaryCta.onActivated,
 					isDisabled = p1.primaryCta.isDisabled,
 					isLoading = p1.primaryCta.isLoading,
@@ -190,17 +193,17 @@ return ReactModule.memo(function(p1)
 				LayoutOrder = 2,
 				text = UseLocalizationResult[p1.primaryCta.type],
 				size = InputSize.Small,
-				variant = p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
+				variant = (FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled) and p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
 				onActivated = if FFlagUserRowCtaAnalytics then v1 else p1.primaryCta.onActivated,
 				isDisabled = p1.primaryCta.isDisabled,
 				isLoading = p1.primaryCta.isLoading,
 				width = if p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim.new(1, 0) else nil
-			}) elseif p1.ctaLoading and p1.layoutMode == EnumsModule.RowLayoutMode.Wide then ReactModule.createElement(Skeleton, {
+			}) elseif FFlagUserListCtaIntegrationEnabled and p1.ctaLoading and p1.layoutMode == EnumsModule.RowLayoutMode.Wide then ReactModule.createElement(Skeleton, {
 				LayoutOrder = 2,
 				Size = UDim2.fromOffset(if FFlagUserListXSmallRow and UseMemoResult.iconOnlyPrimaryCta then UseTokensResult.Size.Size_800 else p1.ctaLoading.minWidth or 0, UseTokensResult.Size.Size_800),
 				radius = Radius.Medium
 			}) else nil,
-			SecondaryActionCta = if p1.layoutMode == EnumsModule.RowLayoutMode.Wide and p1.secondaryCta and p1.secondaryCta.icon and p1.secondaryCta.onActivated then ReactModule.createElement(IconButton, {
+			SecondaryActionCta = if p1.layoutMode == EnumsModule.RowLayoutMode.Wide and (p1.secondaryCta and p1.secondaryCta.icon and p1.secondaryCta.onActivated) then ReactModule.createElement(IconButton, {
 				LayoutOrder = 3,
 				icon = p1.secondaryCta.icon,
 				size = IconSize.Small,

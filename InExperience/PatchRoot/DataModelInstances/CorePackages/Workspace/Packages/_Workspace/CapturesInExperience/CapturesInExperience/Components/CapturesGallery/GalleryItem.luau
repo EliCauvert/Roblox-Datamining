@@ -12,22 +12,18 @@ local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetContentFromObjectFunction = CapturesCommonModule.Utils.getContentFromObject
 local GetCropSizeFunction = CapturesCommonModule.Utils.getCropSize
 local GetFormatTimeModule = require(Parent.Utils.getFormatTime)
-local Scene3DSnapshotLabelModule = require(Parent.Components.Common.Scene3DSnapshotLabel)
 local _ = require(Parent.Types)
-local UseHasScene3DSnapshotModule = require(Parent.Hooks.useHasScene3DSnapshot)
 local Text = FoundationModule.Text
 local FFlagUseRbxstorageInGalleryModule = require(Parent.Flags.FFlagUseRbxstorageInGallery)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
-local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
 
 return function(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), ReactModule (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), UseHasScene3DSnapshotModule (copy), EventNamesModule (copy), CarouselOpenedModule (copy), GetCropSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetContentFromObjectFunction (copy), FFlagUseRbxstorageInGalleryModule (copy), Text (copy), GetFormatTimeModule (copy), Scene3DSnapshotLabelModule (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), ReactModule (copy), EventNamesModule (copy), CarouselOpenedModule (copy), GetCropSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetContentFromObjectFunction (copy), FFlagUseRbxstorageInGalleryModule (copy), Text (copy), GetFormatTimeModule (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Vector2.new(0, 0))
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(UDim2.fromScale(1, 1))
-	local UseHasScene3DSnapshotModuleResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then UseHasScene3DSnapshotModule(p1.capture) else false
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), CarouselOpenedModule (upval), p1 (copy)
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesCarouselOpened)
@@ -65,7 +61,6 @@ return function(p1)
 			tag = "text-title-large content-emphasis auto-xy size-full text-align-x-right text-align-y-bottom padding-x-small padding-y-xsmall",
 			Text = GetFormatTimeModule(p1.capture.videoCapture.TimeLength)
 		}) else nil,
-		Scene3DSnapshotIndicator = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule and UseHasScene3DSnapshotModuleResult then ReactModule.createElement(Scene3DSnapshotLabelModule, { isCompact = true }) else nil,
 		VideoPreview = if FFlagUseRbxstorageInGalleryModule or p1.capture.type ~= CaptureTypeModule.Video then nil else ReactModule.createElement("VideoFrame", {
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundTransparency = 1,

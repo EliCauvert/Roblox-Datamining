@@ -9,7 +9,6 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local BackHandlerContextModule = require(AppChat.Contexts.BackHandlerContext)
 local EnumsModule = require(AppChat.MessageData.Enums)
-local FFlagAppChatCloseEmptyReactionsSheetModule = require(AppChat.Flags.FFlagAppChatCloseEmptyReactionsSheet)
 local GetConversationMessageStoreModule = require(AppChat.Stores.GetConversationMessageStore)
 local GetMessageReactionsSheetStoreModule = require(AppChat.Stores.GetMessageReactionsSheetStore)
 local SendMessageReactionModule = require(AppChat.Stores.GetMessageReactionsStore.sendMessageReaction)
@@ -27,7 +26,7 @@ local function closeSheet()
 end
 
 local function OpenSheet(p1)
-	-- upvalues: UseSheetUserReactionsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), UseLocalizationFunction (copy), UserInputService (copy), ReactModule (copy), SignalsModule (copy), GetConversationMessageStoreModule (copy), EnumsModule (copy), BackHandlerContextModule (copy), closeSheet (copy), UseReactionTelemetryModule (copy), EventType (copy), Component (copy), GetViewerEmoteIdModule (copy), SendMessageReactionModule (copy), ReactionSource (copy), ReactionsUserListModule (copy), FFlagAppChatCloseEmptyReactionsSheetModule (copy)
+	-- upvalues: UseSheetUserReactionsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), UseLocalizationFunction (copy), UserInputService (copy), ReactModule (copy), SignalsModule (copy), GetConversationMessageStoreModule (copy), EnumsModule (copy), BackHandlerContextModule (copy), closeSheet (copy), UseReactionTelemetryModule (copy), EventType (copy), Component (copy), GetViewerEmoteIdModule (copy), SendMessageReactionModule (copy), ReactionSource (copy), ReactionsUserListModule (copy)
 	local UseSheetUserReactionsModuleResult = UseSheetUserReactionsModule(p1.messageId)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId)
 	local FeatureChatLabelReactions = UseLocalizationFunction({
@@ -69,8 +68,7 @@ local function OpenSheet(p1)
 			p1.messageId,
 			UseReactionTelemetryModuleResult
 		}),
-		onClose = closeSheet,
-		isOpen = if FFlagAppChatCloseEmptyReactionsSheetModule then #UseSheetUserReactionsModuleResult > 0 else nil
+		onClose = closeSheet
 	})
 end
 

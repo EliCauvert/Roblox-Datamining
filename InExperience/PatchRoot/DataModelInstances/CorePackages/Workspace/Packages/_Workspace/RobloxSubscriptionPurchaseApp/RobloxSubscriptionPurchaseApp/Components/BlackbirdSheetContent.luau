@@ -30,6 +30,7 @@ local GetPeriodTypeDisplayLabelModule = require(RobloxSubscriptionPurchaseApp.Ut
 local RobloxSubscriptionUpsellTelemetryModule = require(RobloxSubscriptionPurchaseApp.Events.RobloxSubscriptionUpsellTelemetry)
 local PromptStateModule = require(RobloxSubscriptionPurchaseApp.Enums.PromptState)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagSupportFreeTrialModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagSupportFreeTrial)
 local FFlagEnablePlusReferralLandingSheet = require(Parent.SharedFlags).FFlagEnablePlusReferralLandingSheet
 local FIntPlusReferralRewardRobux = require(Parent.SharedFlags).FIntPlusReferralRewardRobux
 local UseReferrerNameModule = require(RobloxSubscriptionPurchaseApp.Hooks.useReferrerName)
@@ -38,6 +39,7 @@ local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local PictogramsPlusRobux = FoundationCloudAssetsModule.Assets["pictograms/plus_robux"]
 FoundationCloudAssetsModule.preloadAsset("pictograms/plus_robux")
 local FFlagRobloxPlusDynamicFreeTrialLengthModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusDynamicFreeTrialLength)
+local FFlagEnablePlusReferralLegalDisclosureModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralLegalDisclosure)
 local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagTTOnboardingSheet)
 local FFlagRobloxPlusSheetSubtitleModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusSheetSubtitle)
 local FFlagRobloxPlusSheetLayoutOptionsModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusSheetLayoutOptions)
@@ -67,7 +69,7 @@ local function _(LayoutOptions)
 end
 
 return function()
-	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), FFlagEnablePlusReferralLandingSheet (copy), UseReferrerNameModule (copy), UseLocalizationFunction (copy), FIntPlusReferralRewardRobux (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), GetFreeTrialOfferModule (copy), FFlagRobloxPlusSheetSubtitleModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), config1 (copy), GetPeriodTypeDisplayLabelModule (copy), ReactModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), PromptStateModule (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), PerformRobloxSubscriptionPurchaseModule (copy), config (copy), GuiService (copy), FFlagTTOnboardingSheetModule (copy), TTSheetSlotsModule (copy), RobloxPlusSheetKindModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Text (copy), PlusHeroContentModule (copy), PictogramsPlusRobux (copy), GetIconRichTextFunction (copy), IconName (copy), RobloxSubscriptionPriceRowModule (copy), RobloxSubscriptionFeatureListModule (copy), Sheet (copy), HandleBackButtonActionModule (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), FFlagEnablePlusReferralLandingSheet (copy), UseReferrerNameModule (copy), UseLocalizationFunction (copy), FIntPlusReferralRewardRobux (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), GetFreeTrialOfferModule (copy), FFlagRobloxPlusSheetSubtitleModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), config1 (copy), GetPeriodTypeDisplayLabelModule (copy), ReactModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), PromptStateModule (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), PerformRobloxSubscriptionPurchaseModule (copy), config (copy), GuiService (copy), FFlagTTOnboardingSheetModule (copy), TTSheetSlotsModule (copy), RobloxPlusSheetKindModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), FFlagSupportFreeTrialModule (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), Text (copy), PlusHeroContentModule (copy), PictogramsPlusRobux (copy), GetIconRichTextFunction (copy), IconName (copy), RobloxSubscriptionPriceRowModule (copy), RobloxSubscriptionFeatureListModule (copy), Sheet (copy), HandleBackButtonActionModule (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local OnCtaOverride = GetResult.getOnCtaOverride()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetResult.getPurchaseUIOptions)
@@ -188,8 +190,8 @@ return function()
 			LegalDisclosure = if NoShowLegalDisclosure then ReactModule.createElement(LegalDisclosureModule, {
 				layoutOrder = 2,
 				ctaText = CtaText,
-				isFreeTrial = IsRobloxSubscriptionProductFreeTrialModule1,
-				isReferral = HasReferralInvite,
+				isFreeTrial = if FFlagSupportFreeTrialModule then IsRobloxSubscriptionProductFreeTrialModule1 else nil,
+				isReferral = if FFlagEnablePlusReferralLegalDisclosureModule then HasReferralInvite else nil,
 				shortenFreeTrialTerms = NoPurchaseMethodRequired,
 				trialDuration = if FreeTrialOfferModule then FreeTrialOfferModule.Duration else nil,
 				trialPeriodType = if FreeTrialOfferModule then FreeTrialOfferModule.PeriodType else nil,

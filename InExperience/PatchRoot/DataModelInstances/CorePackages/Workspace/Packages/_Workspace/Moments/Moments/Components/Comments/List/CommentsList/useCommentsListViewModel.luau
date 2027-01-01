@@ -6,15 +6,14 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
-local FFlagMomentsCommentActionsRealtime = SharedFlagsModule.FFlagMomentsCommentActionsRealtime
-local FFlagMomentsCommentTranslation = SharedFlagsModule.FFlagMomentsCommentTranslation
-local FFlagMomentsCommentTranslationShownByDefault = SharedFlagsModule.FFlagMomentsCommentTranslationShownByDefault
-local FFlagMomentsCommentsRevealAfterMeasure = SharedFlagsModule.FFlagMomentsCommentsRevealAfterMeasure
-local FFlagMomentsCommentsScrollToPostedComment = SharedFlagsModule.FFlagMomentsCommentsScrollToPostedComment
-local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
-local FFlagMomentsCommentLevelEvents = SharedFlagsModule.FFlagMomentsCommentLevelEvents
+local FFlagMomentsComments = require(Parent.SharedFlags).FFlagMomentsComments
+local FFlagMomentsCommentActionsRealtimeModule = require(Moments.Flags.FFlagMomentsCommentActionsRealtime)
+local FFlagMomentsCommentTranslationModule = require(Moments.Flags.FFlagMomentsCommentTranslation)
+local FFlagMomentsCommentTranslationShownByDefaultModule = require(Moments.Flags.FFlagMomentsCommentTranslationShownByDefault)
+local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlagMomentsCommentsRevealAfterMeasure)
+local FFlagMomentsCommentsScrollToPostedCommentModule = require(Moments.Flags.FFlagMomentsCommentsScrollToPostedComment)
+local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 local MomentsGetMomentsCommentsStoreModule = require(Parent.DataHydration.MomentsGetMomentsCommentsStore)
 local MomentsGetMomentsReactionsStoreModule = require(Parent.DataHydration.MomentsGetMomentsReactionsStore)
@@ -35,7 +34,7 @@ local _ = require(script.Parent.CommentsListRowContext)
 local _ = require(script.Parent.CommentsListView)
 local CreateExpandedCommentsStoreModule = require(script.Parent.createExpandedCommentsStore)
 local CreateToggledTranslationsStoreModule = require(script.Parent.createToggledTranslationsStore)
-local GetImpressionCommentsModule = if FFlagMomentsCommentLevelEvents then require(script.Parent.getImpressionComments) else nil
+local GetImpressionCommentsModule = if FFlagMomentsCommentLevelEventsModule then require(script.Parent.getImpressionComments) else nil
 local UseCommentsListRevealModule = require(script.Parent.useCommentsListReveal)
 local Players = game:GetService("Players")
 local LoadStatus = CommentCollectionTypesModule.LoadStatus
@@ -50,7 +49,7 @@ local function _(Title)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslation (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefault (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentLevelEvents (copy), FFlagMomentsCommentsRevealAfterMeasure (copy), FFlagMomentsCommentsAttachSheetScroller (copy), UseCommentsListRevealModule (copy), GetCommentsSheetStoreModule (copy), GetImpressionCommentsModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtime (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedComment (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslationModule (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefaultModule (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseCommentsListRevealModule (copy), GetCommentsSheetStoreModule (copy), GetImpressionCommentsModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtimeModule (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedCommentModule (copy)
 	local DeleteFailed = UseLocalizationFunction(config).deleteFailed
 	local LocalPlayer = Players.LocalPlayer
 	local Name = if LocalPlayer == nil then "" else LocalPlayer.Name
@@ -62,14 +61,14 @@ return function(p1)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult)
 	local UseStateResult = ReactModule.useState(CreateExpandedCommentsStoreModule)
 	local GetExpandedCommentIdsFunction = UseStateResult.getExpandedCommentIds
-	local UseStateResult1 = if FFlagMomentsCommentTranslation then ReactModule.useState(CreateToggledTranslationsStoreModule) else nil
+	local UseStateResult1 = if FFlagMomentsCommentTranslationModule then ReactModule.useState(CreateToggledTranslationsStoreModule) else nil
 	local GetToggledCommentIds = if UseStateResult1 == nil then nil else UseStateResult1.getToggledCommentIds
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult (copy), BuildCommentRowsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), GetExpandedCommentIdsFunction (copy), GetToggledCommentIds (copy), FFlagMomentsCommentTranslationShownByDefault (upval)
+		-- upvalues: SignalsModule (upval), UseMemoResult (copy), BuildCommentRowsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), GetExpandedCommentIdsFunction (copy), GetToggledCommentIds (copy), FFlagMomentsCommentTranslationShownByDefaultModule (upval)
 		local PreviousRows = nil
 		
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: UseMemoResult (upval), BuildCommentRowsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), PreviousRows (ref), GetExpandedCommentIdsFunction (upval), GetToggledCommentIds (upval), FFlagMomentsCommentTranslationShownByDefault (upval)
+			-- upvalues: UseMemoResult (upval), BuildCommentRowsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), PreviousRows (ref), GetExpandedCommentIdsFunction (upval), GetToggledCommentIds (upval), FFlagMomentsCommentTranslationShownByDefaultModule (upval)
 			local CommentRowsModule = BuildCommentRowsModule({
 				state = UseMemoResult(p2),
 				resolveComment = function(p3)
@@ -79,7 +78,7 @@ return function(p1)
 				previousRows = PreviousRows,
 				expandedCommentIds = GetExpandedCommentIdsFunction(p2),
 				translation = if GetToggledCommentIds == nil then nil else {
-					showsTranslationByDefault = FFlagMomentsCommentTranslationShownByDefault,
+					showsTranslationByDefault = FFlagMomentsCommentTranslationShownByDefaultModule,
 					toggledCommentIds = GetToggledCommentIds(p2)
 				}
 			})
@@ -158,7 +157,7 @@ return function(p1)
 	local OnRevealed = p1.onRevealed
 	local v1 = true
 	
-	if FFlagMomentsCommentLevelEvents and FFlagMomentsCommentsRevealAfterMeasure then
+	if FFlagMomentsCommentLevelEventsModule and FFlagMomentsCommentsRevealAfterMeasureModule then
 		local UseStateResult2_1
 		v1, UseStateResult2_1 = ReactModule.useState(false)
 		local OnRevealedFunction = p1.onRevealed
@@ -174,7 +173,7 @@ return function(p1)
 	local v2 = nil
 	local OnVisibleItemsPresented = nil
 	
-	if FFlagMomentsCommentsRevealAfterMeasure and FFlagMomentsCommentsAttachSheetScroller then
+	if FFlagMomentsCommentsRevealAfterMeasureModule and FFlagMomentsCommentsAttachSheetScrollerModule then
 		local UseRefResult = ReactModule.useRef(OnRevealed)
 		UseRefResult.current = OnRevealed
 		local UseResult = ReactModule.useCallback(function()
@@ -195,7 +194,7 @@ return function(p1)
 				pcall(task.cancel, DelayedThread)
 			end
 		end, { UseResult })
-	elseif FFlagMomentsCommentsRevealAfterMeasure then
+	elseif FFlagMomentsCommentsRevealAfterMeasureModule then
 		v2 = UseCommentsListRevealModule(UseStateResult2, UseMemoResult1, OnRevealed)
 	end
 	local OnVisibleRangeChanged = if v2 == nil then nil else v2.onVisibleRangeChanged
@@ -203,7 +202,7 @@ return function(p1)
 	local UseResult1 = nil
 	local Callback = nil
 	
-	if FFlagMomentsCommentLevelEvents then
+	if FFlagMomentsCommentLevelEventsModule then
 		local RecommendationSession = GetCommentsSheetStoreModule(false).getRecommendationSession(p1.feedItemId, p1.sessionId)
 		local UseRefResult2 = ReactModule.useRef(nil)
 		local UseRefResult3 = ReactModule.useRef(0)
@@ -367,15 +366,15 @@ return function(p1)
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		return CommentsListCoordinatorModule.ensureReactionPresent(p1.feedItemId, p2, p3, p4)
 	end, { CommentsListCoordinatorModule, p1.feedItemId })
-	local UseResult13 = if FFlagMomentsCommentTranslation then ReactModule.useCallback(function(CommentId)
-		-- upvalues: UseStateResult1 (copy), AnalyticsSession (copy), EventNames (upval), FFlagMomentsCommentTranslationShownByDefault (upval)
+	local UseResult13 = if FFlagMomentsCommentTranslationModule then ReactModule.useCallback(function(CommentId)
+		-- upvalues: UseStateResult1 (copy), AnalyticsSession (copy), EventNames (upval), FFlagMomentsCommentTranslationShownByDefaultModule (upval)
 		local IsNotToggledCommentId = UseStateResult1.getToggledCommentIds(false)[CommentId] ~= true
 		UseStateResult1.toggle(CommentId)
 		
 		if AnalyticsSession ~= nil then
 			AnalyticsSession.logEvent(EventNames.MomentCommentTranslationToggled, {
 				commentId = CommentId,
-				isTranslationShown = tostring(IsNotToggledCommentId ~= FFlagMomentsCommentTranslationShownByDefault)
+				isTranslationShown = tostring(IsNotToggledCommentId ~= FFlagMomentsCommentTranslationShownByDefaultModule)
 			})
 		end
 	end, { UseStateResult1, AnalyticsSession }) else nil
@@ -383,13 +382,13 @@ return function(p1)
 	local OpenMomentCommentReportFunction = UseMomentsHostResult.openMomentCommentReport
 	local ChannelId = UseSignalStateResult.channelId
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: OpenMomentCommentReportFunction (copy), ChannelId (copy), FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), FFlagMomentsCommentActionsRealtime (upval)
+		-- upvalues: OpenMomentCommentReportFunction (copy), ChannelId (copy), FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), FFlagMomentsCommentActionsRealtimeModule (upval)
 		return if OpenMomentCommentReportFunction == nil or ChannelId == nil then nil else function(CommentId, ReportedUserId)
-			-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (upval), EventNames (upval), FFlagMomentsCommentActionsRealtime (upval), OpenMomentCommentReportFunction (upval), ChannelId (upval)
+			-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (upval), EventNames (upval), FFlagMomentsCommentActionsRealtimeModule (upval), OpenMomentCommentReportFunction (upval), ChannelId (upval)
 			if FFlagMomentsComments and AnalyticsSession ~= nil then
 				AnalyticsSession.logEvent(EventNames.MomentCommentReportClicked, { commentId = CommentId })
 			end
-			if FFlagMomentsCommentActionsRealtime and AnalyticsSession ~= nil then
+			if FFlagMomentsCommentActionsRealtimeModule and AnalyticsSession ~= nil then
 				AnalyticsSession.logRealtimeEvent("MomentsCommentReport", { status = "clicked" })
 			end
 			OpenMomentCommentReportFunction({
@@ -405,26 +404,26 @@ return function(p1)
 	})
 	local OpenBlockUserFunction = UseMomentsHostResult.openBlockUser
 	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: OpenBlockUserFunction (copy), FFlagMomentsCommentActionsRealtime (upval), AnalyticsSession (copy), CommentsListCoordinatorModule (copy), p1 (copy), UseMemoResult3 (copy)
+		-- upvalues: OpenBlockUserFunction (copy), FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (copy), CommentsListCoordinatorModule (copy), p1 (copy), UseMemoResult3 (copy)
 		return if OpenBlockUserFunction == nil then nil else function(p2, UserId)
-			-- upvalues: OpenBlockUserFunction (upval), FFlagMomentsCommentActionsRealtime (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UseMemoResult3 (upval)
+			-- upvalues: OpenBlockUserFunction (upval), FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UseMemoResult3 (upval)
 			OpenBlockUserFunction({
 				userId = UserId,
 				onBlockConfirmed = function()
-					-- upvalues: FFlagMomentsCommentActionsRealtime (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UserId (copy)
-					if FFlagMomentsCommentActionsRealtime and AnalyticsSession ~= nil then
+					-- upvalues: FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UserId (copy)
+					if FFlagMomentsCommentActionsRealtimeModule and AnalyticsSession ~= nil then
 						AnalyticsSession.logRealtimeEvent("MomentsCommentAuthorBlock", { status = "attempted" })
 					end
 					CommentsListCoordinatorModule.hideCommentsByAuthor(p1.feedItemId, UserId)
 				end,
 				onBlockFailed = function()
-					-- upvalues: FFlagMomentsCommentActionsRealtime (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UserId (copy)
-					if FFlagMomentsCommentActionsRealtime and AnalyticsSession ~= nil then
+					-- upvalues: FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (upval), CommentsListCoordinatorModule (upval), p1 (upval), UserId (copy)
+					if FFlagMomentsCommentActionsRealtimeModule and AnalyticsSession ~= nil then
 						AnalyticsSession.logRealtimeEvent("MomentsCommentAuthorBlock", { status = "failed" })
 					end
 					CommentsListCoordinatorModule.restoreCommentsByAuthor(p1.feedItemId, UserId)
 				end,
-				onBlockSucceeded = if FFlagMomentsCommentActionsRealtime and AnalyticsSession ~= nil then function()
+				onBlockSucceeded = if FFlagMomentsCommentActionsRealtimeModule and AnalyticsSession ~= nil then function()
 					-- upvalues: AnalyticsSession (upval)
 					AnalyticsSession.logRealtimeEvent("MomentsCommentAuthorBlock", { status = "succeeded" })
 				end else nil,
@@ -458,7 +457,7 @@ return function(p1)
 	})
 	local ListRef = nil
 	
-	if FFlagMomentsCommentsScrollToPostedComment then
+	if FFlagMomentsCommentsScrollToPostedCommentModule then
 		local UseRefResult7 = ReactModule.useRef(nil)
 		ListRef = UseRefResult7
 		local PendingSubmission = UseSignalStateResult.pendingSubmission
@@ -510,10 +509,10 @@ return function(p1)
 			UseResult14, UseStateResult, UseResult13 or false, UseResult9, UseResult10,
 			UseResult8
 		}),
-		scrollingFrame = if FFlagMomentsCommentsAttachSheetScroller then p1.scrollingFrame else nil,
+		scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
 		listScrollingFrameRef = UseRefResult1,
 		listRef = ListRef,
-		isScrollingEnabled = if FFlagMomentsCommentsAttachSheetScroller then nil else SignalsReactModule.useSignalBinding(GetCommentsSheetStoreModule(false).getIsListScrollingEnabled),
+		isScrollingEnabled = if FFlagMomentsCommentsAttachSheetScrollerModule then nil else SignalsReactModule.useSignalBinding(GetCommentsSheetStoreModule(false).getIsListScrollingEnabled),
 		onEndReached = if UseSignalStateResult.hasMore then UseResult4 else nil,
 		onViewportChanged = UseResult6,
 		onContentLengthChanged = UseResult7,

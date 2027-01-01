@@ -35,8 +35,8 @@ local FormatExperienceThumbnailFunction = GameTileModule.formatExperienceThumbna
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local UseTextSizeOffsetFunction = require(Parent.UIBlox).Core.Style.useTextSizeOffset
 local ContentType = require(Parent.UnifiedLogging).ContentType
-local FFlagExperiencesOnProfileIxpEnabledModule = require(ProfilePlatform.Flags.FFlagExperiencesOnProfileIxpEnabled)
-local FStringExperiencesOnProfileIxpLayerModule = require(ProfilePlatform.Flags.FStringExperiencesOnProfileIxpLayer)
+local ExperiencesOnProfileIxpEnabled = game:DefineFastFlag("ExperiencesOnProfileIxpEnabled", false)
+local ExperiencesOnProfileIxpLayer = game:DefineFastString("ExperiencesOnProfileIxpLayer", "")
 local t = {}
 
 local function chunkList(p1, Amount: number)
@@ -67,7 +67,7 @@ local _ = function(Callback, p2)
 end
 
 return ReactModule.memo(function(p2)
-	-- upvalues: UseDynamicSizeMarginModule (copy), UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), ProfilePlatform (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), t (copy), chunkList (copy), NetworkingGamesModule (copy), MyRoduxNetworkingImplModule (copy), Url (copy), SetGameVotesFunction (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), FormatExperienceThumbnailFunction (copy), GameStats (copy), GameTileView (copy), GameTileViewConfig (copy), AppPage (copy), OpenGameDetailsFunction (copy), FFlagExperiencesOnProfileIxpEnabledModule (copy), IXPService (copy), FStringExperiencesOnProfileIxpLayerModule (copy), CollectionHeader (copy), CollectionCarousel (copy)
+	-- upvalues: UseDynamicSizeMarginModule (copy), UseDesignTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), ProfilePlatform (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), t (copy), chunkList (copy), NetworkingGamesModule (copy), MyRoduxNetworkingImplModule (copy), Url (copy), SetGameVotesFunction (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), FormatExperienceThumbnailFunction (copy), GameStats (copy), GameTileView (copy), GameTileViewConfig (copy), AppPage (copy), OpenGameDetailsFunction (copy), ExperiencesOnProfileIxpEnabled (copy), IXPService (copy), ExperiencesOnProfileIxpLayer (copy), CollectionHeader (copy), CollectionCarousel (copy)
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
@@ -266,9 +266,9 @@ return ReactModule.memo(function(p2)
 		end
 	end, { UseMemoResult1, ExperiencesWideCarousel })
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult1 (copy), FFlagExperiencesOnProfileIxpEnabledModule (upval), IXPService (upval), FStringExperiencesOnProfileIxpLayerModule (upval)
-		if #UseMemoResult1 > 0 and FFlagExperiencesOnProfileIxpEnabledModule then
-			IXPService:LogFlagLinkedUserLayerExposure(FStringExperiencesOnProfileIxpLayerModule)
+		-- upvalues: UseMemoResult1 (copy), ExperiencesOnProfileIxpEnabled (upval), IXPService (upval), ExperiencesOnProfileIxpLayer (upval)
+		if #UseMemoResult1 > 0 and ExperiencesOnProfileIxpEnabled then
+			IXPService:LogFlagLinkedUserLayerExposure(ExperiencesOnProfileIxpLayer)
 		end
 	end, { UseMemoResult1 })
 	

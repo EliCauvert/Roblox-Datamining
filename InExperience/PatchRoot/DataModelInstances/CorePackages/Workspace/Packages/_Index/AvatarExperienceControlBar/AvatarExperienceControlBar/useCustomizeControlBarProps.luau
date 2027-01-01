@@ -34,7 +34,6 @@ local UseMeProfileEntryTooltipModule = require(AvatarExperienceControlBar.Hooks.
 local FFlagControlBarUseProfileFrameThumbnail = AvatarExperienceFlagsModule.FFlagControlBarUseProfileFrameThumbnail
 local FFlagAXPPEReturnToEntrySurface = require(Parent.SharedFlags).FFlagAXPPEReturnToEntrySurface
 local FFlagEditProfileImageV2Enabled = require(Parent.SharedFlags).FFlagEditProfileImageV2Enabled
-local FFlagLuaAppSaveRename = require(Parent.SharedFlags).FFlagLuaAppSaveRename
 local AvatarHeadShot = Constants.RbxthumbTypes.AvatarHeadShot
 local config = {
 	[AvatarScreen.Catalog] = true,
@@ -50,7 +49,7 @@ local function selectUserId(p1)
 end
 
 return function(p1)
-	-- upvalues: UseSemanticTokensModule (copy), UseNavigationFunction (copy), FFlagAXUseProfileIconEntryPoint (copy), FFlagAXPPEReturnToEntrySurface (copy), UseAvatarRouteFunction (copy), AvatarScreen (copy), UseSelectorFunction (copy), SelectColorAdjustmentButtonColor (copy), selectUserId (copy), FFlagMeProfileEntryTooltipEnabled (copy), UseMeProfileEntryTooltipModule (copy), config (copy), UseLocalizationFunction (copy), FFlagAXAvatarSharingEntryPoint (copy), ReactModule (copy), SlotBasedEditorAnalytics (copy), MenuItemEnumModule (copy), FFlagEditProfileImageV2Enabled (copy), FFlagAXFavoritesManagerNavEntry (copy), FFlagAXHideHeadAdjustmentForDefaultHead (copy), SelectHasDynamicHead (copy), FFlagAXResetAvatarButton (copy), UseUndoRedoBarViewModelModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagControlBarUseProfileFrameThumbnail (copy), FFlagMeProfileEntryTooltipVerticalCenter (copy), PopoverAlign (copy), FFlagAXMigrateBuilderIcons (copy), IconName (copy), FFlagLuaAppSaveRename (copy)
+	-- upvalues: UseSemanticTokensModule (copy), UseNavigationFunction (copy), FFlagAXUseProfileIconEntryPoint (copy), FFlagAXPPEReturnToEntrySurface (copy), UseAvatarRouteFunction (copy), AvatarScreen (copy), UseSelectorFunction (copy), SelectColorAdjustmentButtonColor (copy), selectUserId (copy), FFlagMeProfileEntryTooltipEnabled (copy), UseMeProfileEntryTooltipModule (copy), config (copy), UseLocalizationFunction (copy), FFlagAXAvatarSharingEntryPoint (copy), ReactModule (copy), SlotBasedEditorAnalytics (copy), MenuItemEnumModule (copy), FFlagEditProfileImageV2Enabled (copy), FFlagAXFavoritesManagerNavEntry (copy), FFlagAXHideHeadAdjustmentForDefaultHead (copy), SelectHasDynamicHead (copy), FFlagAXResetAvatarButton (copy), UseUndoRedoBarViewModelModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), AvatarHeadShot (copy), FFlagControlBarUseProfileFrameThumbnail (copy), FFlagMeProfileEntryTooltipVerticalCenter (copy), PopoverAlign (copy), FFlagAXMigrateBuilderIcons (copy), IconName (copy)
 	local UseSemanticTokensModuleResult = UseSemanticTokensModule()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseAvatarRouteResult = if FFlagAXUseProfileIconEntryPoint or FFlagAXPPEReturnToEntrySurface then UseAvatarRouteFunction() else nil
@@ -180,7 +179,7 @@ return function(p1)
 	
 	return {
 		config = ReactModule.useMemo(function()
-			-- upvalues: MenuItemEnumModule (upval), p1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UseSelectorResult1 (copy), AvatarHeadShot (upval), FFlagControlBarUseProfileFrameThumbnail (upval), UseResult8 (copy), FFlagAXUseProfileIconEntryPoint (upval), IsNameMatch (copy), FFlagMeProfileEntryTooltipEnabled (upval), UseMeProfileEntryTooltipModuleResult (ref), FFlagMeProfileEntryTooltipVerticalCenter (upval), PopoverAlign (upval), UseLocalizationResult (copy), FFlagAXMigrateBuilderIcons (upval), IconName (upval), SlotBasedEditorAnalytics (upval), UseSemanticTokensModuleResult (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), FFlagAXHideHeadAdjustmentForDefaultHead (upval), UseSelectorResult2 (copy), UseResult3 (copy), UseResult4 (copy), UseSelectorResult (copy), UseResult5 (copy), FFlagAXAvatarSharingEntryPoint (upval), UseResult6 (ref), UseResult7 (ref), FFlagAXFavoritesManagerNavEntry (upval), FFlagLuaAppSaveRename (upval), UseResult9 (ref), FFlagAXResetAvatarButton (upval), UseUndoRedoBarViewModelModuleResult (copy)
+			-- upvalues: MenuItemEnumModule (upval), p1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), UseSelectorResult1 (copy), AvatarHeadShot (upval), FFlagControlBarUseProfileFrameThumbnail (upval), UseResult8 (copy), FFlagAXUseProfileIconEntryPoint (upval), IsNameMatch (copy), FFlagMeProfileEntryTooltipEnabled (upval), UseMeProfileEntryTooltipModuleResult (ref), FFlagMeProfileEntryTooltipVerticalCenter (upval), PopoverAlign (upval), UseLocalizationResult (copy), FFlagAXMigrateBuilderIcons (upval), IconName (upval), SlotBasedEditorAnalytics (upval), UseSemanticTokensModuleResult (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), FFlagAXHideHeadAdjustmentForDefaultHead (upval), UseSelectorResult2 (copy), UseResult3 (copy), UseResult4 (copy), UseSelectorResult (copy), UseResult5 (copy), FFlagAXAvatarSharingEntryPoint (upval), UseResult6 (ref), UseResult7 (ref), FFlagAXFavoritesManagerNavEntry (upval), UseResult9 (ref), FFlagAXResetAvatarButton (upval), UseUndoRedoBarViewModelModuleResult (copy)
 			local List = {
 				{
 					type = "image",
@@ -293,7 +292,7 @@ return function(p1)
 					type = "icon",
 					isActive = false,
 					id = MenuItemEnumModule.Main.Favorites,
-					icon = if FFlagLuaAppSaveRename then IconName.Bookmark else IconName.Star,
+					icon = IconName.Star,
 					onActivated = UseResult9
 				})
 			end

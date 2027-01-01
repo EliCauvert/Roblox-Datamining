@@ -14,10 +14,12 @@ local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetCaptureVideoContentModule = require(MomentsCreation.Capture.getCaptureVideoContent)
 local SampleVideoFramesModule = require(MomentsCreation.Capture.sampleVideoFrames)
 local UseTimelineSeekControllerModule = require(MomentsCreation.Hooks.useTimelineSeekController)
+local FFlagMomentsTTSScrubberDragInOverlayModule = require(MomentsCreation.Flags.FFlagMomentsTTSScrubberDragInOverlay)
+local FFlagMomentsScrubberSeekOnReleaseModule = require(MomentsCreation.Flags.FFlagMomentsScrubberSeekOnRelease)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), UseTimelineSeekControllerModule (copy), UseStateFunction (copy), UseEffectFunction (copy), GetCaptureVideoContentModule (copy), SampleVideoFramesModule (copy), UseMemoFunction (copy), ReactModule (copy), View (copy), SignalsModule (copy), UseSignalBindingFunction (copy)
+	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), UseTimelineSeekControllerModule (copy), UseStateFunction (copy), UseEffectFunction (copy), GetCaptureVideoContentModule (copy), SampleVideoFramesModule (copy), UseMemoFunction (copy), ReactModule (copy), View (copy), SignalsModule (copy), FFlagMomentsScrubberSeekOnReleaseModule (copy), UseSignalBindingFunction (copy), FFlagMomentsTTSScrubberDragInOverlayModule (copy)
 	local Playback = p1.playback
 	local UseTokensResult = UseTokensFunction()
 	local Height = p1.height or 50
@@ -66,10 +68,10 @@ return function(p1)
 		return Elements
 	end, { UseSignalStateResult, UseStateResult })
 	local UseSignalBindingResult = UseSignalBindingFunction((UseMemoFunction(function()
-		-- upvalues: SignalsModule (upval), UseTimelineSeekControllerModuleResult (copy), Playback (copy)
+		-- upvalues: SignalsModule (upval), FFlagMomentsScrubberSeekOnReleaseModule (upval), UseTimelineSeekControllerModuleResult (copy), Playback (copy)
 		return SignalsModule.createComputed(function(p2): number
-			-- upvalues: UseTimelineSeekControllerModuleResult (upval), Playback (upval)
-			if UseTimelineSeekControllerModuleResult.getDragFraction ~= nil then
+			-- upvalues: FFlagMomentsScrubberSeekOnReleaseModule (upval), UseTimelineSeekControllerModuleResult (upval), Playback (upval)
+			if FFlagMomentsScrubberSeekOnReleaseModule and UseTimelineSeekControllerModuleResult.getDragFraction ~= nil then
 				local DragFraction: number = UseTimelineSeekControllerModuleResult.getDragFraction(p2)
 				
 				if DragFraction ~= nil then
@@ -125,7 +127,7 @@ return function(p1)
 			cornerRadius = UDim.new(0, 2),
 			backgroundStyle = UseTokensResult.Color.System.Contrast
 		}),
-		PlayheadDragHandle = if Interactive then ReactModule.createElement("Frame", {
+		PlayheadDragHandle = if Interactive and FFlagMomentsTTSScrubberDragInOverlayModule then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ZIndex = 3,
 			AnchorPoint = Vector2.new(0.5, 0.5),

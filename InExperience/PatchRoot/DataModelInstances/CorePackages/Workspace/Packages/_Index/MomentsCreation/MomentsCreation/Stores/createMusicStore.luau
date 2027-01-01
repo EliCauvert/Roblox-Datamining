@@ -1,12 +1,13 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local SignalsModule = require(MomentsCreation.Parent.Signals)
 local CreateMusicSourceModule = require(MomentsCreation.Stores.createMusicSource)
+local GetFFlagMomentsCreationMusicSearchStateFixModule = require(MomentsCreation.Flags.GetFFlagMomentsCreationMusicSearchStateFix)
 local _ = require(MomentsCreation.Types.Music)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 
 return function(p1)
-	-- upvalues: CreateMusicSourceModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy)
+	-- upvalues: CreateMusicSourceModule (copy), CreateSignalFunction (copy), CreateComputedFunction (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (copy)
 	local P0 = p1 or CreateMusicSourceModule()
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction({})
@@ -47,45 +48,74 @@ return function(p1)
 	end
 	
 	local function search(p2, p3)
-		-- upvalues: v1 (ref), v2 (ref), Cursor (ref), Signal2_2 (copy), Signal2_3 (copy), Count (ref), Idle2 (copy), Signal2_1 (copy), P0 (copy), Signal (copy), Signal2 (copy)
+		-- upvalues: v1 (ref), v2 (ref), Cursor (ref), Signal2_2 (copy), Signal2_3 (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (upval), P0 (copy), Signal (copy), Signal2 (copy), Signal2_1 (copy), Count (ref), Idle2 (copy)
 		v1 = p2
 		v2 = p3
 		Cursor = nil
 		Signal2_2(false)
 		Signal2_3(false)
-		Count += 1
-		local Count1: number = Count
-		Idle2("loading")
-		Signal2_1({})
-		task.spawn(function()
-			-- upvalues: P0 (upval), p2 (copy), p3 (copy), Count1 (copy), Count (upval), Idle2 (upval), Signal (upval), Signal2 (upval), Signal2_1 (upval), Cursor (upval), Signal2_2 (upval), Signal2_3 (upval)
-			local Success, Result, Result3 = pcall(P0.searchMusic, p2, p3 or 30)
-			
-			if Count1 ~= Count then return end
-			if not Success then
-				Idle2("error")
+		
+		if GetFFlagMomentsCreationMusicSearchStateFixModule() then
+			Count += 1
+			local Count1: number = Count
+			Idle2("loading")
+			Signal2_1({})
+			task.spawn(function()
+				-- upvalues: P0 (upval), p2 (copy), p3 (copy), Count1 (copy), Count (upval), Idle2 (upval), Signal (upval), Signal2 (upval), Signal2_1 (upval), Cursor (upval), Signal2_2 (upval), Signal2_3 (upval)
+				local Success, Result, Result3 = pcall(P0.searchMusic, p2, p3 or 30)
 				
-				return
-			end
-			if #Result ~= 0 then
-				local Copy = table.clone(Signal(false))
-				
-				for _, value in Result do
-					Copy[value.AssetId] = value
+				if Count1 ~= Count then return end
+				if not Success then
+					Idle2("error")
+					
+					return
 				end
-				Signal2(Copy)
-			end
-			local AssetIds = {}
+				if #Result ~= 0 then
+					local Copy = table.clone(Signal(false))
+					
+					for _, value in Result do
+						Copy[value.AssetId] = value
+					end
+					Signal2(Copy)
+				end
+				local AssetIds = {}
+				
+				for _, value1 in Result do
+					table.insert(AssetIds, value1.AssetId)
+				end
+				Signal2_1(AssetIds)
+				Cursor = Result3
+				Signal2_2(Result3 ~= nil and not Result3.isFinished())
+				Signal2_3(false)
+				Idle2("success")
+			end)
 			
-			for _, value1 in Result do
-				table.insert(AssetIds, value1.AssetId)
-			end
-			Signal2_1(AssetIds)
-			Cursor = Result3
-			Signal2_2(Result3 ~= nil and not Result3.isFinished())
-			Signal2_3(false)
-			Idle2("success")
-		end)
+			return
+		else
+			task.spawn(function()
+				-- upvalues: P0 (upval), p2 (copy), p3 (copy), Signal (upval), Signal2 (upval), Signal2_1 (upval), Cursor (upval), Signal2_2 (upval), Signal2_3 (upval)
+				local Success, Result, Result3 = pcall(P0.searchMusic, p2, p3 or 30)
+				
+				if not Success then return end
+				if #Result ~= 0 then
+					local Copy = table.clone(Signal(false))
+					
+					for _, value in Result do
+						Copy[value.AssetId] = value
+					end
+					Signal2(Copy)
+				end
+				local AssetIds = {}
+				
+				for _, value1 in Result do
+					table.insert(AssetIds, value1.AssetId)
+				end
+				Signal2_1(AssetIds)
+				Cursor = Result3
+				Signal2_2(Result3 ~= nil and not Result3.isFinished())
+				Signal2_3(false)
+			end)
+		end
 	end
 	
 	return {
@@ -160,8 +190,26 @@ return function(p1)
 			end
 		end,
 		fetchInfo = function(Key)
-			-- upvalues: Signal (copy), t (copy), P0 (copy), Signal2 (copy)
+			-- upvalues: Signal (copy), GetFFlagMomentsCreationMusicSearchStateFixModule (upval), t (copy), P0 (copy), Signal2 (copy)
 			if Signal(false)[Key] ~= nil then return end
+			if not GetFFlagMomentsCreationMusicSearchStateFixModule() then
+				task.spawn(function()
+					-- upvalues: P0 (upval), Key (copy), Signal (upval), Signal2 (upval)
+					local Success, Result = pcall(P0.getMetadata, { Key })
+					
+					if Success then
+						if #Result == 0 then return end
+						local Copy = table.clone(Signal(false))
+						
+						for _, value in Result do
+							Copy[value.AssetId] = value
+						end
+						Signal2(Copy)
+					end
+				end)
+				
+				return
+			end
 			if not t[Key] then
 				t[Key] = true
 				task.spawn(function()

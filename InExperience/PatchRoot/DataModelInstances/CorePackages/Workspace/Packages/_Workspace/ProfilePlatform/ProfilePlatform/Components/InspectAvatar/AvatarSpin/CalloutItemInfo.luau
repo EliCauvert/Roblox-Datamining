@@ -1,10 +1,11 @@
 ﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
+local AvatarExperienceInspectAndBuyModule = require(Parent.AvatarExperienceInspectAndBuy)
 local _ = require(Parent.Foundation)
 local _ = require(ProfilePlatform.Common.Types)
 local InspectAvatarUtilsModule = require(script.Parent.Parent.InspectAvatarUtils)
 local _ = require(script.Parent.CalloutScoring)
-local GetPriceLineContentModule = require(Parent.AvatarExperienceInspectAndBuy.getPriceLineContent)
+local GetPriceLineContentFunction = AvatarExperienceInspectAndBuyModule.Utils.getPriceLineContent
 local IsItemPurchasableFunction = InspectAvatarUtilsModule.isItemPurchasable
 local GetPriceStatusFunction = InspectAvatarUtilsModule.getPriceStatus
 local PriceStatusEnum = InspectAvatarUtilsModule.PriceStatusEnum
@@ -17,29 +18,29 @@ return {
 		return if p1.isOwned or PriceStatus == PriceStatusEnum.Owned then "owned" elseif IsItemPurchasableFunction(p1) then if PriceStatus == PriceStatusEnum.PurchaseFromResale then "resale" else "purchasable" else "unavailable"
 	end,
 	getCurrentPriceLine = function(p1, p2, p3)
-		-- upvalues: GetPriceLineContentModule (copy)
-		local PriceLineContentModule = GetPriceLineContentModule(p1, p2, p3, { isShopContext = true })
+		-- upvalues: GetPriceLineContentFunction (copy)
+		local PriceLineContent = GetPriceLineContentFunction(p1, p2, p3, { isShopContext = true })
 		
-		if not PriceLineContentModule then
+		if not PriceLineContent then
 			return nil
 		end
-		local PriceLineContentModuleEntry = nil
-		for i = #PriceLineContentModule, 1, -1 do
-			PriceLineContentModuleEntry = PriceLineContentModule[i]
+		local PriceLineContentEntry = nil
+		for i = #PriceLineContent, 1, -1 do
+			PriceLineContentEntry = PriceLineContent[i]
 			
-			if not PriceLineContentModuleEntry.strikethrough then
-				if PriceLineContentModuleEntry.type == "price" then
+			if not PriceLineContentEntry.strikethrough then
+				if PriceLineContentEntry.type == "price" then
 					return {
 						type = "price",
-						price = PriceLineContentModuleEntry.price,
-						colorStyle = PriceLineContentModuleEntry.colorStyle
+						price = PriceLineContentEntry.price,
+						colorStyle = PriceLineContentEntry.colorStyle
 					}
 				end
-				if PriceLineContentModuleEntry.type == "text" then
+				if PriceLineContentEntry.type == "text" then
 					return {
 						type = "text",
-						text = PriceLineContentModuleEntry.text,
-						colorStyle = PriceLineContentModuleEntry.colorStyle
+						text = PriceLineContentEntry.text,
+						colorStyle = PriceLineContentEntry.colorStyle
 					}
 				end
 			end

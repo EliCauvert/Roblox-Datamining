@@ -22,10 +22,9 @@ local SessionHistoryCacheModule = require(script.Parent.ChatSession.sessionHisto
 local SessionScalarStateModule = require(script.Parent.ChatSession.sessionScalarState)
 local _ = require(script.Parent.ChatSession.sessionDeps)
 local FFlagBuildExperiencePromptFailureTelemetry = SharedFlagsModule.FFlagBuildExperiencePromptFailureTelemetry
-local FFlagCreatorAgentChatUseSessionSyncModule = require(script.Parent.FFlagCreatorAgentChatUseSessionSync)
 
 return function(Deps, UniverseId, PlaceId, p1)
-	-- upvalues: SessionScalarStateModule (copy), ConstantsModule (copy), SessionHistoryCacheModule (copy), ExperimentOverrideModule (copy), ChatOpenTelemetryModule (copy), SessionHistoryMergeModule (copy), SignalsModule (copy), HistoryPageUtilsModule (copy), FFlagDataHydrationAccountReset (copy), FFlagBuildExperiencePromptQueueModule (copy), HistoryLoaderModule (copy), HistoryPollingModule (copy), AcpProtocolModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), FFlagBuildExperienceChatOpenId (copy), GetFundingErrorModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), SendConfigurationModule (copy), SendPromptModule (copy), FFlagCreatorAgentChatUseSessionSyncModule (copy)
+	-- upvalues: SessionScalarStateModule (copy), ConstantsModule (copy), SessionHistoryCacheModule (copy), ExperimentOverrideModule (copy), ChatOpenTelemetryModule (copy), SessionHistoryMergeModule (copy), SignalsModule (copy), HistoryPageUtilsModule (copy), FFlagDataHydrationAccountReset (copy), FFlagBuildExperiencePromptQueueModule (copy), HistoryLoaderModule (copy), HistoryPollingModule (copy), AcpProtocolModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), FFlagBuildExperienceChatOpenId (copy), GetFundingErrorModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), SendConfigurationModule (copy), SendPromptModule (copy)
 	local LoadedBySequenceId = {}
 	local OverlayBySequenceId = {}
 	local SessionScalarState = SessionScalarStateModule.createSessionScalarState(p1)
@@ -309,15 +308,6 @@ return function(Deps, UniverseId, PlaceId, p1)
 			Signal2(buildMergedHistory())
 		end,
 		markHistoryLoaded = SessionScalarState.markHistoryLoaded,
-		getHasLoadedHistory = function()
-			-- upvalues: SessionScalarState (copy)
-			return SessionScalarState.getHasLoadedHistory(false)
-		end,
-		hasObservedModels = if FFlagDataHydrationAccountReset then function()
-			-- upvalues: SessionScalarState (copy)
-			return SessionScalarState.hasObservedModels(false)
-		end else nil,
-		noteObservedSequenceId = SessionScalarState.noteHistorySequenceId,
 		getRefreshGeneration = function()
 			-- upvalues: Generation (ref)
 			return Generation
@@ -342,8 +332,7 @@ return function(Deps, UniverseId, PlaceId, p1)
 			-- upvalues: SessionScalarState (copy)
 			return SessionScalarState.getNextHistoryPageToken(false)
 		end,
-		mergeHistoryPage = mergeHistoryPage,
-		noteObservedSequenceId = SessionScalarState.noteHistorySequenceId
+		mergeHistoryPage = mergeHistoryPage
 	}, if FFlagDataHydrationAccountReset then loadSession else nil)
 	
 	local function ensureInitialized(Callback)
@@ -856,21 +845,10 @@ return function(Deps, UniverseId, PlaceId, p1)
 			end
 		end,
 		submitActiveToolResult = function(Content, p4, TurnId, ReferenceId)
-			-- upvalues: SessionScalarState (copy), FFlagCreatorAgentChatUseSessionSyncModule (upval), Deps (copy), HistoryPolling (copy)
+			-- upvalues: SessionScalarState (copy), Deps (copy)
 			local CasSessionId = SessionScalarState.getCasSessionId(false)
 			
-			if CasSessionId == nil then
-				return nil
-			end
-			if FFlagCreatorAgentChatUseSessionSyncModule then
-				local ActiveTurnHandle = Deps.getActiveTurnHandle(CasSessionId)
-				
-				if ActiveTurnHandle ~= nil and ActiveTurnHandle.clearWaitingOnClient ~= nil then
-					ActiveTurnHandle.clearWaitingOnClient()
-				end
-				HistoryPolling.onToolResultSubmitted(CasSessionId)
-			end
-			return Deps.submitToolResult({
+			return if CasSessionId == nil then nil else Deps.submitToolResult({
 				sessionId = CasSessionId,
 				turnId = TurnId,
 				referenceId = ReferenceId,

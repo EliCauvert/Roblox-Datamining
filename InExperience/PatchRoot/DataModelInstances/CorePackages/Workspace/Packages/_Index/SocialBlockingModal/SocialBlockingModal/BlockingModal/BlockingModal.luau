@@ -28,7 +28,6 @@ local OpenDynamicAbuseReportModule = require(Parent.GenericAbuseReporting.OpenDy
 local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
 local MyUserBlockingNetworkingModule = require(SocialBlockingModal.Networking.myUserBlockingNetworking)
 local UseShowToastOnErrorModule = require(script.Parent.useShowToastOnError)
-local BlockingSheetModule = require(script.Parent.BlockingSheet)
 local AnalyticsModule = require(script.Parent.Parent.Analytics)
 local UseSocialBlockingModalAnalyticsFunction = AnalyticsModule.useSocialBlockingModalAnalytics
 local EventNames = AnalyticsModule.EventNames
@@ -37,10 +36,11 @@ local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FFlagEnableAbuseReportRevampFlow = require(Parent.SharedFlags).FFlagEnableAbuseReportRevampFlow
 local FFlagDisableBlockAndReport = require(Parent.SharedFlags).FFlagDisableBlockAndReport
-local FFlagSocialBlockingModalFoundationSheetModule = require(SocialBlockingModal.Flags.FFlagSocialBlockingModalFoundationSheet)
+local FFlagEnableMomentsCommentBlocking = require(Parent.SharedFlags).FFlagEnableMomentsCommentBlocking
+local FFlagMomentsBlockingModalInOverlay = require(Parent.SharedFlags).FFlagMomentsBlockingModalInOverlay
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), FFlagDisableBlockAndReport (copy), UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), UseLayerCollectorFunction (copy), ReactModule (copy), UseSocialBlockingModalAnalyticsFunction (copy), EventNames (copy), UseShowToastOnErrorModule (copy), MyUserBlockingNetworkingModule (copy), FFlagEnableAbuseReportRevampFlow (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), AppPage (copy), Url (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), ButtonType (copy), FFlagSocialBlockingModalFoundationSheetModule (copy), BlockingSheetModule (copy), InteractiveAlert (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), UseOverlayFunction (copy), UseTokensFunction (copy), ReactRobloxModule (copy), View (copy), StateLayerAffordance (copy)
+	-- upvalues: UseNavigationFunction (copy), FFlagDisableBlockAndReport (copy), UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), UseLayerCollectorFunction (copy), ReactModule (copy), UseSocialBlockingModalAnalyticsFunction (copy), EventNames (copy), UseShowToastOnErrorModule (copy), FFlagEnableMomentsCommentBlocking (copy), MyUserBlockingNetworkingModule (copy), FFlagEnableAbuseReportRevampFlow (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), AppPage (copy), Url (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), ButtonType (copy), InteractiveAlert (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagMomentsBlockingModalInOverlay (copy), UseOverlayFunction (copy), UseTokensFunction (copy), ReactRobloxModule (copy), View (copy), StateLayerAffordance (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local NavPropsParam = UseNavigationResult.getParam("navProps")
 	local UserId = NavPropsParam.userId
@@ -66,8 +66,8 @@ return function()
 	end, { UserId })
 	local UseShowToastOnErrorModuleResult = UseShowToastOnErrorModule()
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: NavPropsParam (copy), UseDispatchResult (copy), MyUserBlockingNetworkingModule (upval), UserId (copy), UseLocalUserIdResult (copy), OnBlockSuccessFunction (copy), UseShowToastOnErrorModuleResult (copy), UseResult (copy)
-		if NavPropsParam.onBlockConfirmed then
+		-- upvalues: FFlagEnableMomentsCommentBlocking (upval), NavPropsParam (copy), UseDispatchResult (copy), MyUserBlockingNetworkingModule (upval), UserId (copy), UseLocalUserIdResult (copy), OnBlockSuccessFunction (copy), UseShowToastOnErrorModuleResult (copy), UseResult (copy)
+		if FFlagEnableMomentsCommentBlocking and NavPropsParam.onBlockConfirmed then
 			NavPropsParam.onBlockConfirmed()
 		end
 		UseDispatchResult(MyUserBlockingNetworkingModule.BlockUserById.API({ userId = UserId, currentUserId = UseLocalUserIdResult })):andThen(function()
@@ -76,10 +76,10 @@ return function()
 				OnBlockSuccessFunction()
 			end
 		end):catch(function(Err)
-			-- upvalues: UseShowToastOnErrorModuleResult (upval), NavPropsParam (upval)
+			-- upvalues: UseShowToastOnErrorModuleResult (upval), FFlagEnableMomentsCommentBlocking (upval), NavPropsParam (upval)
 			UseShowToastOnErrorModuleResult(Err)
 			
-			if NavPropsParam.onBlockFailed then
+			if FFlagEnableMomentsCommentBlocking and NavPropsParam.onBlockFailed then
 				NavPropsParam.onBlockFailed()
 			end
 		end)
@@ -154,60 +154,6 @@ return function()
 			DisplayName = if UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UserId) else nil
 		}
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: ButtonType (upval), UseLocalizationResult (copy), UseResult4 (copy), FFlagDisableBlockAndReport (upval), DisableReportOption (copy), UseResult3 (copy), UseResult2 (copy)
-		local List = {}
-		table.insert(List, {
-			buttonType = ButtonType.Secondary,
-			props = {
-				text = UseLocalizationResult.cancelBtnText,
-				onActivated = UseResult4
-			}
-		})
-		
-		if not FFlagDisableBlockAndReport or not DisableReportOption then
-			table.insert(List, {
-				buttonType = ButtonType.Alert,
-				props = {
-					text = UseLocalizationResult.blockAndReportBtnText,
-					onActivated = UseResult3
-				}
-			})
-		end
-		table.insert(List, {
-			buttonType = ButtonType.Alert,
-			props = {
-				text = UseLocalizationResult.blockBtnText,
-				onActivated = UseResult2
-			}
-		})
-		
-		return List
-	end, {
-		UseLocalizationResult,
-		UseResult4,
-		UseResult3,
-		DisableReportOption,
-		UseResult2
-	})
-	
-	if FFlagSocialBlockingModalFoundationSheetModule then
-		return ReactModule.createElement(BlockingSheetModule, {
-			title = UseLocalizationResult.title,
-			bodyText = UseLocalizationResult.bodyText,
-			cancelText = UseLocalizationResult.cancelBtnText,
-			blockText = UseLocalizationResult.blockBtnText,
-			blockAndReportText = if FFlagDisableBlockAndReport and DisableReportOption then nil else UseLocalizationResult.blockAndReportBtnText,
-			onCancel = UseResult4,
-			onBlock = UseResult2,
-			onBlockAndReport = UseResult3,
-			onClose = function()
-				-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseResult (copy)
-				FireAnalyticsEventFunction(EventNames.SocialBlockingModalCancelPressed)
-				UseResult()
-			end
-		})
-	end
 	local Element = ReactModule.createElement(FocusRoot, {
 		isIsolated = true,
 		isAutoFocusRoot = true,
@@ -219,11 +165,48 @@ return function()
 			screenSize = UseScreenSizeResult,
 			title = UseLocalizationResult.title,
 			bodyText = UseLocalizationResult.bodyText,
-			buttonStackInfo = { buttons = UseMemoResult or {} }
+			buttonStackInfo = {
+				buttons = ReactModule.useMemo(function()
+					-- upvalues: ButtonType (upval), UseLocalizationResult (copy), UseResult4 (copy), FFlagDisableBlockAndReport (upval), DisableReportOption (copy), UseResult3 (copy), UseResult2 (copy)
+					local List = {}
+					table.insert(List, {
+						buttonType = ButtonType.Secondary,
+						props = {
+							text = UseLocalizationResult.cancelBtnText,
+							onActivated = UseResult4
+						}
+					})
+					
+					if not FFlagDisableBlockAndReport or not DisableReportOption then
+						table.insert(List, {
+							buttonType = ButtonType.Alert,
+							props = {
+								text = UseLocalizationResult.blockAndReportBtnText,
+								onActivated = UseResult3
+							}
+						})
+					end
+					table.insert(List, {
+						buttonType = ButtonType.Alert,
+						props = {
+							text = UseLocalizationResult.blockBtnText,
+							onActivated = UseResult2
+						}
+					})
+					
+					return List
+				end, {
+					UseLocalizationResult,
+					UseResult4,
+					UseResult3,
+					DisableReportOption,
+					UseResult2
+				}) or {}
+			}
 		})
 	})
 	
-	if NavPropsParam.presentInOverlay then
+	if FFlagMomentsBlockingModalInOverlay and NavPropsParam.presentInOverlay then
 		local UseOverlayResult = UseOverlayFunction()
 		local UseTokensResult = UseTokensFunction()
 		

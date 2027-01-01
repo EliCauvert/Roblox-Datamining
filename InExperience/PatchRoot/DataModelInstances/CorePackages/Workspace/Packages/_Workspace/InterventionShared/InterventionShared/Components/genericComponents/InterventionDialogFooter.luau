@@ -30,8 +30,7 @@ return ReactModule.memo(function(p1)
 			size = ButtonSize.Medium,
 			text = p1.ctaText,
 			onActivated = p1.onCtaActivated,
-			width = UDim.new(1, 0),
-			ref = p1.ctaRef
+			width = UDim.new(1, 0)
 		}),
 		DsaMessage = p1.dsaMessage and (p1.dsaMessage ~= "" and ReactModule.createElement(Text, {
 			tag = "auto-xy text-caption-small text-wrap text-align-x-left content-default",

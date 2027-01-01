@@ -11,6 +11,7 @@ local _ = require(script.Parent.PastCampaignRow)
 local CreateAdCampaignSheetContainerModule = require(script.Parent.CreateAdCampaignSheet.CreateAdCampaignSheetContainer)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildAdsManagerUniverseUrlModule = require(BuildExperience.Flags.FFlagBuildAdsManagerUniverseUrl)
+local FFlagBuildAdsDataDelayDisclaimerModule = require(BuildExperience.Flags.FFlagBuildAdsDataDelayDisclaimer)
 local Icon = FoundationModule.Icon
 local Text = FoundationModule.Text
 local View = FoundationModule.View
@@ -152,11 +153,11 @@ local function EmptyState(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), Text (copy), LoadingSkeleton (copy), EmptyState (copy), renderActiveCampaign (copy), View (copy), PastCampaignsListModule (copy)
+	-- upvalues: FFlagBuildAdsDataDelayDisclaimerModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), Text (copy), LoadingSkeleton (copy), EmptyState (copy), renderActiveCampaign (copy), View (copy), PastCampaignsListModule (copy)
 	local TestId = p1.testId or "AdsStatsView"
-	local UseLocalizationResult = UseLocalizationFunction({
+	local UseLocalizationResult = if FFlagBuildAdsDataDelayDisclaimerModule then UseLocalizationFunction({
 		dataDelayDisclaimer = LocalizationStringsModule.ADS_STATS_DATA_DELAY_DISCLAIMER
-	})
+	}) else nil
 	local config = {
 		PromotionSheet = ReactModule.createElement(CreateAdCampaignSheetContainerModule, {
 			waitForCreateResult = true,
@@ -194,13 +195,16 @@ return function(p1)
 			end
 			config.ActiveCampaigns = ReactModule.createElement(View, {
 				LayoutOrder = 1,
+				tag = "col gap-large size-full-0 auto-y",
+				testId = `{TestId}-active-campaigns`
+			}, t)
+		end
+		if UseLocalizationResult ~= nil and config.ActiveCampaigns ~= nil then
+			config.ActiveCampaigns = ReactModule.createElement(View, {
+				LayoutOrder = 1,
 				tag = "col gap-medium size-full-0 auto-y"
 			}, {
-				Campaigns = ReactModule.createElement(View, {
-					LayoutOrder = 1,
-					tag = "col gap-large size-full-0 auto-y",
-					testId = `{TestId}-active-campaigns`
-				}, t),
+				Campaigns = config.ActiveCampaigns,
 				DataDelayDisclaimer = ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "size-full-0 auto-y text-caption-small text-wrap text-align-x-left content-default",

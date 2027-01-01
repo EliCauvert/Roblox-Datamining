@@ -1,7 +1,6 @@
 ﻿local Players = game:GetService("Players")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -23,6 +22,10 @@ local Loading = FoundationModule.Loading
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
+local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
+local GetFFlagMomentsCoachmarkPersistenceFunction = MomentsCommonModule.Flags.GetFFlagMomentsCoachmarkPersistence
+local GetFIntMomentsCoachmarkMaxImpressionsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkMaxImpressions
+local GetFIntMomentsCoachmarkAutoDismissSecondsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkAutoDismissSeconds
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -91,7 +94,7 @@ local function PersistentToolCoachmark(p1)
 end
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SharedFlagsModule (copy), Loading (copy), FoundationModule (copy), Icon (copy), Text (copy), PersistentToolCoachmark (copy), VoiceCoachmark (copy), GradientBackdrop (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), GetFFlagEnableMomentTextGenerationFunction (copy), Loading (copy), FoundationModule (copy), Icon (copy), Text (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), PersistentToolCoachmark (copy), GetFIntMomentsCoachmarkMaxImpressionsFunction (copy), GetFIntMomentsCoachmarkAutoDismissSecondsFunction (copy), VoiceCoachmark (copy), GradientBackdrop (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local IsLoadingMap = p1.isLoadingMap
@@ -126,7 +129,7 @@ return function(p1)
 				p1.onToolSelected(Kind)
 			end
 		}, {
-			Icon = if IsIsLoading then if SharedFlagsModule.FFlagEnableMomentTextGeneration then ReactModule.createElement(View, { LayoutOrder = 2, tag = "auto-xy", scale = SizeRatio }, {
+			Icon = if IsIsLoading then if GetFFlagEnableMomentTextGenerationFunction() then ReactModule.createElement(View, { LayoutOrder = 2, tag = "auto-xy", scale = SizeRatio }, {
 				Loading = ReactModule.createElement(Loading, { size = FoundationModule.Enums.IconSize.Large })
 			}) else ReactModule.createElement(Loading, {
 				LayoutOrder = 2,
@@ -147,14 +150,14 @@ return function(p1)
 			Elements["Tool_" .. Kind] = Element
 			continue
 		end
-		if SharedFlagsModule.FFlagMomentsCoachmarkPersistence and Coachmark.impressionCache ~= nil then
+		if GetFFlagMomentsCoachmarkPersistenceFunction() and Coachmark.impressionCache ~= nil then
 			Elements["Tool_" .. Kind] = ReactModule.createElement(PersistentToolCoachmark, {
 				layoutOrder = tool1.cta.order or i,
 				titleKey = Coachmark.titleKey,
 				textKey = Coachmark.textKey,
 				impressionCache = Coachmark.impressionCache,
-				maxImpressions = Coachmark.maxImpressions or SharedFlagsModule.FIntMomentsCoachmarkMaxImpressions,
-				autoDismissSeconds = Coachmark.autoDismissSeconds or SharedFlagsModule.FIntMomentsCoachmarkAutoDismissSeconds,
+				maxImpressions = Coachmark.maxImpressions or GetFIntMomentsCoachmarkMaxImpressionsFunction(),
+				autoDismissSeconds = Coachmark.autoDismissSeconds or GetFIntMomentsCoachmarkAutoDismissSecondsFunction(),
 				hidden = p1.hidden
 			}, Element)
 		else

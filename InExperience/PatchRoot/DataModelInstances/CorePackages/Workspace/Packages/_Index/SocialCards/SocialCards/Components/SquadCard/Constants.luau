@@ -1,1 +1,0 @@
-﻿return { CARD_WIDTH = 280 }

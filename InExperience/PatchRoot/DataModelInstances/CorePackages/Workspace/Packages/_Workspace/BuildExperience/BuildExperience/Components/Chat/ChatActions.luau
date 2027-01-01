@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
+local FFlagBuildExperienceSingleLineComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceSingleLineComposer)
 local FFlagBuildEnableFTUXChipsModule = require(BuildExperience.Flags.FFlagBuildEnableFTUXChips)
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
@@ -183,7 +184,7 @@ local function useDictationOptions(Frame, PromptChips, p1)
 end
 
 return function(Frame)
-	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CreateComposerAttachmentTelemetryModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), UseMaxAttachmentsMessageModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), FFlagBuildChatSingularTruncatedMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), countNewCaptures (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), FFlagBuildExperiencePromptQueueModule (copy), PromptQueuePanelModule (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ChatTypesModule (copy), PastedTextAttachmentModule (copy), FFlagBuildExperienceInGameShellComposer (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), ChatSessionTelemetryGranularityContextModule (copy)
+	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CreateComposerAttachmentTelemetryModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), UseMaxAttachmentsMessageModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), FFlagBuildChatSingularTruncatedMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), countNewCaptures (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), FFlagBuildExperiencePromptQueueModule (copy), PromptQueuePanelModule (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ChatTypesModule (copy), PastedTextAttachmentModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), ChatSessionTelemetryGranularityContextModule (copy)
 	local Images = Frame.images or {}
 	local ResourceAttachments = Frame.resourceAttachments or {}
 	local PromptChips = Frame.promptChips or {}
@@ -316,8 +317,10 @@ return function(Frame)
 					count = if PickError == nil or PickError.addedCount == nil then MAXIMAGEATTACHMENTS else PickError.addedCount
 				}
 				break
+			else
+				CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = nil
+				continue
 			end
-			CHATATTACHMENTIMAGESTRUNCATEDSINGULAR = nil
 		until true
 		config.imagesTruncated = CHATATTACHMENTIMAGESTRUNCATEDSINGULAR
 		v6 = UseLocalizationFunction(config)
@@ -608,7 +611,7 @@ return function(Frame)
 		onStop = Frame.onStop,
 		queuesWhileResponding = if FFlagBuildExperiencePromptQueueModule and Frame.promptQueue ~= nil then Frame.promptQueue.queuesWhileResponding else nil,
 		maxLines = Frame.maxLines,
-		isSingleLine = Frame.isSingleLine,
+		isSingleLine = if FFlagBuildExperienceSingleLineComposerModule then Frame.isSingleLine else nil,
 		composerDebug = Frame.composerDebug
 	})
 	config2.PromptChips = if v5 then ReactModule.createElement(PromptChipGroupModule, {
@@ -623,7 +626,7 @@ return function(Frame)
 		LayoutOrder = LayoutOrder + 1,
 		Text = Frame.ftuxGuidanceText
 	}) else nil
-	config2.Gallery = if Unmounted == "unmounted" or UseRefResult == nil or UseRefResult.current == nil then nil else ReactModule.createElement(ChatCaptureGalleryContainerModule, {
+	config2.Gallery = if Unmounted == "unmounted" or (UseRefResult == nil or UseRefResult.current == nil) then nil else ReactModule.createElement(ChatCaptureGalleryContainerModule, {
 		captureSource = UseRefResult.current,
 		initialCaptures = InitialCaptures,
 		isOpen = Unmounted == "open",

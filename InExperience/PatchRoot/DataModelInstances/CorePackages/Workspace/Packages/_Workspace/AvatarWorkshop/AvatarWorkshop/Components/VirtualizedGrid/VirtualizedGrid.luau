@@ -1,10 +1,7 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FlatList = require(Parent.VirtualizedList).FlatList
-local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
-local UseScrollSelectionIntoViewModule = require(AvatarWorkshop.Hooks.useScrollSelectionIntoView)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 local function _(p1, p2, p3)
@@ -26,7 +23,7 @@ local function chunkIntoRows(p1, ItemsPerRow: number)
 end
 
 return function(p2)
-	-- upvalues: UseTokensFunction (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), ReactModule (copy), UseScrollSelectionIntoViewModule (copy), chunkIntoRows (copy), FoundationModule (copy), FlatList (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), chunkIntoRows (copy), FoundationModule (copy), FlatList (copy)
 	local UseTokensResult = UseTokensFunction()
 	local MinItemWidth = p2.minItemWidth
 	local MinColumns = p2.minColumns or 1
@@ -38,11 +35,6 @@ return function(p2)
 	local HasListFooterSlot = p2.ListFooterSlot ~= nil
 	local ScaledXSmall = UseTokensResult.Padding.XSmall * 2
 	local KeyExtractorFunction = p2.keyExtractor
-	local UseRefResult = if FFlagAvatarWorkshopGamepadSupportModule then ReactModule.useRef(nil) else nil
-	
-	if FFlagAvatarWorkshopGamepadSupportModule then
-		UseScrollSelectionIntoViewModule(UseRefResult, p2.selectionInsetTop or 0)
-	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p2.lastMeasuredGridWidth or 0)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2 (copy), p2 (copy)
@@ -126,7 +118,6 @@ return function(p2)
 		onAbsoluteSizeChanged = UseResult
 	}, {
 		List = if IsUseStateResultMatch then nil else ReactModule.createElement(FlatList, {
-			ref = if FFlagAvatarWorkshopGamepadSupportModule then UseRefResult else nil,
 			data = UseMemoResult,
 			renderItem = UseResult1,
 			keyExtractor = UseResult2,

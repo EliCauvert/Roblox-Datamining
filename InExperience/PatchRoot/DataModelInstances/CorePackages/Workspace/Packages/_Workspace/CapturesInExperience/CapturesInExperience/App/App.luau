@@ -1,5 +1,6 @@
 ﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
+local FFlagCapturesInExpUseMomentsCreationModule = require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation)
 local AppStorageService = game:GetService("AppStorageService")
 local CaptureService = game:GetService("CaptureService")
 local LocalizationService = game:GetService("LocalizationService")
@@ -9,35 +10,31 @@ local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
 local DashModule = require(Parent1.Dash)
+local MomentsCreationFlowModule = if FFlagCapturesInExpUseMomentsCreationModule then nil else require(Parent1.MomentsCreationFlow)
 local ReactModule = require(Parent1.React)
 local RoactModule = require(Parent1.Roact)
 local RoduxModule = require(Parent1.Rodux)
 local Signal = require(Parent1.AppCommonLib).Signal
-local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
 local AnalyticsServiceModule = require(Parent.Analytics.AnalyticsService)
-local CaptureManagerScreenModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.CaptureManager.CaptureManagerScreen)
+local CaptureManagerScreenModule = require(Parent.Components.CaptureManager.CaptureManagerScreen)
 local CaptureOverlayModule = require(Parent.Components.CoreUI.CaptureOverlay)
-local MomentsCreationFlowScreenModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.MomentsCreationFlow.MomentsCreationFlowScreen)
+local MomentsCreationFlowScreenModule = require(Parent.Components.MomentsCreationFlow.MomentsCreationFlowScreen)
 local CapturesActivatedModule = require(Parent.Actions.CapturesActivated)
 local CapturesCoreGuiDisabledModule = require(Parent.Actions.CapturesCoreGuiDisabled)
 local CapturesCoreGuiEnabledModule = require(Parent.Actions.CapturesCoreGuiEnabled)
-local CapturesCoreUIModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.CoreUI.CapturesCoreUI)
+local CapturesCoreUIModule = require(Parent.Components.CoreUI.CapturesCoreUI)
 local CapturesDeactivatedModule = require(Parent.Actions.CapturesDeactivated)
-local CaptureServicePromptsModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.CaptureService.CaptureServicePrompts)
-local CapturesPageModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.CoreUI.CapturesPage)
+local CaptureServicePromptsModule = require(Parent.Components.CaptureService.CaptureServicePrompts)
+local CapturesPageModule = require(Parent.Components.CoreUI.CapturesPage)
 local CapturesPolicyModule = require(Parent.App.CapturesPolicy)
-local CapturesToastTypeModule = require(Parent.Enums.CapturesToastType)
-local CoreUIListenersModule = require(Parent.Components.CoreUI.CoreUIListeners)
-local CarouselScreenModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Components.CapturesCarousel.CarouselScreen)
+local CarouselScreenModule = require(Parent.Components.CapturesCarousel.CarouselScreen)
 local ConstantsModule = require(Parent.Constants)
-local EngineStateTrackerModule = require(Parent.Utils.EngineStateTracker)
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetLocalUserIdModule = require(Parent.Utils.getLocalUserId)
 local GetLatestCaptureStoreModule = require(Parent.Stores.GetLatestCaptureStore)
 local GetUserIdsFromStringModule = require(Parent.Utils.getUserIdsFromString)
 local InstallReducerModule = require(Parent.installReducer)
-local _ = require(Parent.installReducer.installReducer)
-local MakeCaptureSavedHandlerModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Utils.makeCaptureSavedHandler)
+local MakeCaptureSavedHandlerModule = require(Parent.Utils.makeCaptureSavedHandler)
 local MakeVideoCaptureInProgressHandlerModule = require(Parent.Utils.makeVideoCaptureInProgressHandler)
 local MakeWrapWithProvidersModule = require(Parent.Utils.makeWrapWithProviders)
 local MenuClosedModule = require(Parent.Actions.MenuClosed)
@@ -46,18 +43,17 @@ local MomentsCreationFlowClosedModule = require(Parent.Actions.MomentsCreationFl
 local NetworkingModule = require(Parent.App.Networking)
 local OnToggleActivationModule = require(Parent.Utils.onToggleActivation)
 local OnViewportSizeChangedFunction = require(Parent1.CapturesCommon).Utils.onViewportSizeChanged
-local CheckMomentsEligibilityModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Thunks.CheckMomentsEligibility)
+local CheckMomentsEligibilityModule = require(Parent.Thunks.CheckMomentsEligibility)
 local RetrieveCapturesModule = require(Parent.Thunks.RetrieveCaptures)
 local ScreenSizeModule = require(Parent.installReducer.ScreenSize)
 local ScreenSizeChangedModule = require(Parent.Actions.ScreenSizeChanged)
 local ServerTypeModule = require(Parent.installReducer.ServerType)
 local ServerTypeDetectedModule = require(Parent.Actions.ServerTypeDetected)
 local SetupFireEventModule = require(Parent.Analytics.setupFireEvent)
-local TakeCaptureModule = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else require(Parent.Thunks.TakeCapture)
+local TakeCaptureModule = require(Parent.Thunks.TakeCapture)
 local _ = require(Parent.Types)
 local FFlagCapturesVideoCaptureTriggerHandlerEnabledModule = require(Parent.Flags.FFlagCapturesVideoCaptureTriggerHandlerEnabled)
 local FFlagCapturesControlsGalleryButtonModule = require(Parent.Flags.FFlagCapturesControlsGalleryButton)
-local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 local FFlagCreateMomentsToastModule = require(Parent.Flags.FFlagCreateMomentsToast)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
@@ -67,19 +63,10 @@ local SSUIMetaLuaEngineFeature = game:GetEngineFeature("SSUIMetaLua")
 
 return {
 	createApp = function(p1)
-		-- upvalues: DashModule (copy), AnalyticsServiceModule (copy), AppStorageService (copy), CaptureService (copy), LocalizationService (copy), NotificationService (copy), Players (copy), RbxAnalyticsService (copy), RobloxReplicatedStorage (copy), StarterGui (copy), SetupFireEventModule (copy), ConstantsModule (copy), GetLocalUserIdModule (copy), InstallReducerModule (copy), NetworkingModule (copy), ScreenSizeModule (copy), ServerTypeModule (copy), RoduxModule (copy), RetrieveCapturesModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), Parent (copy), CheckMomentsEligibilityModule (copy), MakeCaptureSavedHandlerModule (copy), FFlagCapturesVideoCaptureTriggerHandlerEnabledModule (copy), MakeVideoCaptureInProgressHandlerModule (copy), GetUserIdsFromStringModule (copy), CapturesActivatedModule (copy), CapturesDeactivatedModule (copy), ServerTypeDetectedModule (copy), MenuClosedModule (copy), MenuOpenedModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), TakeCaptureModule (copy), FIntCapturesCoreGuiEventsPerMyriadModule (copy), EventNamesModule (copy), CapturesCoreGuiEnabledModule (copy), CapturesCoreGuiDisabledModule (copy), Signal (copy), SSUIMetaLuaEngineFeature (copy), FFlagCapturesInExpReportMomentsCreationUIModule (copy), OnViewportSizeChangedFunction (copy), ScreenSizeChangedModule (copy), OnToggleActivationModule (copy), MakeWrapWithProvidersModule (copy), CapturesPolicyModule (copy), RoactModule (copy), Parent1 (copy), MomentsCreationFlowClosedModule (copy), ReactModule (copy), CaptureManagerScreenModule (copy), CaptureOverlayModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), CarouselScreenModule (copy), EngineStateTrackerModule (copy), CoreUIListenersModule (copy), CapturesToastTypeModule (copy), CaptureServicePromptsModule (copy), CapturesCoreUIModule (copy), CapturesPageModule (copy), MomentsCreationFlowScreenModule (copy)
+		-- upvalues: DashModule (copy), AnalyticsServiceModule (copy), AppStorageService (copy), CaptureService (copy), LocalizationService (copy), NotificationService (copy), Players (copy), RbxAnalyticsService (copy), RobloxReplicatedStorage (copy), StarterGui (copy), SetupFireEventModule (copy), ConstantsModule (copy), GetLocalUserIdModule (copy), InstallReducerModule (copy), NetworkingModule (copy), ScreenSizeModule (copy), ServerTypeModule (copy), MomentsCreationFlowModule (copy), RoduxModule (copy), RetrieveCapturesModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), FFlagCreateMomentsToastModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), CheckMomentsEligibilityModule (copy), MakeCaptureSavedHandlerModule (copy), FFlagCapturesVideoCaptureTriggerHandlerEnabledModule (copy), MakeVideoCaptureInProgressHandlerModule (copy), GetUserIdsFromStringModule (copy), CapturesActivatedModule (copy), CapturesDeactivatedModule (copy), ServerTypeDetectedModule (copy), MenuClosedModule (copy), MenuOpenedModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), TakeCaptureModule (copy), FIntCapturesCoreGuiEventsPerMyriadModule (copy), EventNamesModule (copy), CapturesCoreGuiEnabledModule (copy), CapturesCoreGuiDisabledModule (copy), Signal (copy), SSUIMetaLuaEngineFeature (copy), FFlagCapturesInExpReportMomentsCreationUIModule (copy), OnViewportSizeChangedFunction (copy), ScreenSizeChangedModule (copy), OnToggleActivationModule (copy), MakeWrapWithProvidersModule (copy), CapturesPolicyModule (copy), RoactModule (copy), FFlagCapturesInExpUseMomentsCreationModule (copy), Parent1 (copy), MomentsCreationFlowClosedModule (copy), ReactModule (copy), CaptureManagerScreenModule (copy), CaptureOverlayModule (copy), CarouselScreenModule (copy), CaptureServicePromptsModule (copy), CapturesCoreUIModule (copy), CapturesPageModule (copy), MomentsCreationFlowScreenModule (copy)
 		local config = {
 			_momentsCreationFlowDestroyingConnection = nil,
-			_momentsCreationFlowHandle = nil,
-			_momentsCreationFlowCancelMount = nil,
-			_momentsCreationFlowRequest = nil,
-			_store = RoduxModule.Store.new(RoduxModule.combineReducers({
-				[ConstantsModule.RoduxKey] = InstallReducerModule(),
-				NetworkStatus = NetworkingModule.RoduxNetworking.installReducer(),
-				ScreenSize = ScreenSizeModule,
-				ServerType = ServerTypeModule,
-				ShareLinks = NetworkingModule.ShareLinksRodux.installReducer()
-			}), {}, { RoduxModule.thunkMiddleware })
+			_momentsCreationFlowHandle = nil
 		}
 		local JoinResult = DashModule.join({
 			AnalyticsService = AnalyticsServiceModule,
@@ -102,23 +89,25 @@ return {
 				universeId = tostring(game.GameId)
 			}
 		})
+		local config1 = {
+			[ConstantsModule.RoduxKey] = InstallReducerModule(),
+			NetworkStatus = NetworkingModule.RoduxNetworking.installReducer(),
+			ScreenSize = ScreenSizeModule,
+			ServerType = ServerTypeModule,
+			ShareLinks = NetworkingModule.ShareLinksRodux.installReducer()
+		}
+		
+		if MomentsCreationFlowModule then
+			config1[MomentsCreationFlowModule.Constants.RoduxKey] = MomentsCreationFlowModule.installReducer()
+		end
+		config._store = RoduxModule.Store.new(RoduxModule.combineReducers(config1), {}, { RoduxModule.thunkMiddleware })
 		config._store:dispatch(RetrieveCapturesModule())
 		
 		if not FFlagCapturesInExpLazyMomentsEligibilityModule and (FFlagCreateMomentsToastModule or FFlagMomentsCaptureEndIxpEnabledModule) then
-			config._store:dispatch((if FFlagCapturesInExpLoadUIOnFirstUseModule then require(Parent.Thunks.CheckMomentsEligibility) else CheckMomentsEligibilityModule)(game.GameId))
+			config._store:dispatch(CheckMomentsEligibilityModule(game.GameId))
 		end
-		if FFlagCapturesInExpLoadUIOnFirstUseModule then
-			local Callback = nil
-			JoinResult.CaptureService.CaptureSavedInternal:Connect(function(...)
-				-- upvalues: Callback (ref), Parent (upval), config (copy), JoinResult (copy), SetupFireEventModuleResult (copy)
-				if Callback == nil then
-					Callback = require(Parent.Utils.makeCaptureSavedHandler)(config._store, JoinResult, SetupFireEventModuleResult)
-				end
-				Callback(...)
-			end)
-		else
-			JoinResult.CaptureService.CaptureSavedInternal:Connect((MakeCaptureSavedHandlerModule(config._store, JoinResult, SetupFireEventModuleResult)))
-		end
+		JoinResult.CaptureService.CaptureSavedInternal:Connect((MakeCaptureSavedHandlerModule(config._store, JoinResult, SetupFireEventModuleResult)))
+		
 		if FFlagCapturesVideoCaptureTriggerHandlerEnabledModule then
 			JoinResult.CaptureService.VideoCaptureInProgress:Connect((MakeVideoCaptureInProgressHandlerModule(config._store, JoinResult, SetupFireEventModuleResult)))
 		end
@@ -165,8 +154,8 @@ return {
 		end
 		
 		function config.takeCapture(p2)
-			-- upvalues: config (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), Parent (upval), TakeCaptureModule (upval)
-			config._store:dispatch((if FFlagCapturesInExpLoadUIOnFirstUseModule then require(Parent.Thunks.TakeCapture) else TakeCaptureModule)(p2))
+			-- upvalues: config (copy), TakeCaptureModule (upval)
+			config._store:dispatch(TakeCaptureModule(p2))
 		end
 		
 		local function maybeSendCoreGuiEvent(AllTypeChanged, p2)
@@ -279,38 +268,10 @@ return {
 		local ReadResult = CapturesPolicyModule.PolicyImplementation.read()
 		local EligibleForCapturesFeatureResult = if ReadResult then CapturesPolicyModule.Mapper(ReadResult).eligibleForCapturesFeature() else false
 		local EnableCapturesBulkManagementResult = if ReadResult then CapturesPolicyModule.Mapper(ReadResult).enableCapturesBulkManagement() else false
-		local config1 = { fireAnalyticsEvent = SetupFireEventModuleResult }
-		
-		local function mountWhenNeeded(Callback, Callback1: () -> ())
-			-- upvalues: config (copy), ConstantsModule (upval)
-			if Callback(config._store:getState()[ConstantsModule.RoduxKey]) then
-				Callback1()
-				
-				return function() end
-			else
-				local Flag = false
-				local ChangedConnection = nil
-				ChangedConnection = config._store.changed:connect(function(Value)
-					-- upvalues: Flag (ref), Callback (copy), ConstantsModule (upval), ChangedConnection (ref), Callback1 (copy)
-					if not Flag and Callback(Value[ConstantsModule.RoduxKey]) then
-						Flag = true
-						ChangedConnection:disconnect()
-						task.spawn(Callback1)
-					end
-				end)
-				
-				return function()
-					-- upvalues: Flag (ref), ChangedConnection (ref)
-					if not Flag then
-						Flag = true
-						ChangedConnection:disconnect()
-					end
-				end
-			end
-		end
+		local config2 = { fireAnalyticsEvent = SetupFireEventModuleResult }
 		
 		local function unmountMomentsCreationFlow()
-			-- upvalues: config (copy), RoactModule (upval), ConstantsModule (upval), Parent1 (upval), MomentsCreationFlowClosedModule (upval)
+			-- upvalues: config (copy), RoactModule (upval), FFlagCapturesInExpUseMomentsCreationModule (upval), ConstantsModule (upval), Parent1 (upval), MomentsCreationFlowClosedModule (upval)
 			local MomentsCreationFlowDestroyingConnection = config._momentsCreationFlowDestroyingConnection
 			config._momentsCreationFlowDestroyingConnection = nil
 			
@@ -323,7 +284,7 @@ return {
 			if MomentsCreationFlowHandle then
 				RoactModule.unmount(MomentsCreationFlowHandle)
 			end
-			if config._store:getState()[ConstantsModule.RoduxKey].MomentsCreationFlow.IsOpen then
+			if FFlagCapturesInExpUseMomentsCreationModule and config._store:getState()[ConstantsModule.RoduxKey].MomentsCreationFlow.IsOpen then
 				local MomentsCreationModule = require(Parent1.MomentsCreation)
 				MomentsCreationModule.resetCreationFlow(MomentsCreationModule.Enums.CreationFlowState.Preview)
 				config._store:dispatch(MomentsCreationFlowClosedModule())
@@ -331,31 +292,21 @@ return {
 		end
 		
 		function config.mountCaptureManager(p2)
-			-- upvalues: EnableCapturesBulkManagementResult (copy), EligibleForCapturesFeatureResult (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), config1 (copy), ReactModule (upval), Parent (upval), CaptureManagerScreenModule (upval)
+			-- upvalues: EnableCapturesBulkManagementResult (copy), EligibleForCapturesFeatureResult (copy), config (copy), WrapWithProvidersModule (copy), config2 (copy), ReactModule (upval), CaptureManagerScreenModule (upval)
 			if not EnableCapturesBulkManagementResult then return end
-			if not EligibleForCapturesFeatureResult then return end
-			if FFlagCapturesInExpLoadUIOnFirstUseModule then
-				mountWhenNeeded(function(p3)
-					return p3.CaptureManager.IsOpen
-				end, function()
-					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (upval), ReactModule (upval), Parent (upval)
-					config._captureManagerHandle = WrapWithProvidersModule(p2, config1, {
-						CaptureManager = ReactModule.createElement(require(Parent.Components.CaptureManager.CaptureManagerScreen))
-					})
-				end)
-				
-				return
-			else
-				config._captureManagerHandle = WrapWithProvidersModule(p2, config1, {
+			if EligibleForCapturesFeatureResult then
+				config._captureManagerHandle = WrapWithProvidersModule(p2, config2, {
 					CaptureManager = ReactModule.createElement(CaptureManagerScreenModule)
 				})
+				
+				return
 			end
 		end
 		
 		function config.mountCaptureOverlay(p2)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), ReactModule (upval), CaptureOverlayModule (upval), config (copy), WrapWithProvidersModule (copy), config1 (copy)
+			-- upvalues: EligibleForCapturesFeatureResult (copy), ReactModule (upval), CaptureOverlayModule (upval), config (copy), WrapWithProvidersModule (copy), config2 (copy)
 			if EligibleForCapturesFeatureResult then
-				config._captureOverlayHandle = WrapWithProvidersModule(p2, config1, {
+				config._captureOverlayHandle = WrapWithProvidersModule(p2, config2, {
 					CaptureOverlay = ReactModule.createElement(CaptureOverlayModule)
 				})
 				
@@ -363,149 +314,61 @@ return {
 			end
 		end
 		
-		local Callback1 = nil
-		
 		function config.mountCarousel(p2)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesGalleryScene3DViewerModule (upval), Callback1 (ref), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), Parent (upval), CarouselScreenModule (upval)
-			if not EligibleForCapturesFeatureResult then return end
-			local config1 = {
-				fireAnalyticsEvent = SetupFireEventModuleResult,
-				closeSettingsMenu = if FFlagCapturesGalleryScene3DViewerModule then function()
-					-- upvalues: Callback1 (upval)
-					if Callback1 ~= nil then
-						Callback1()
-					end
-				end else nil
-			}
-			
-			if FFlagCapturesInExpLoadUIOnFirstUseModule then
-				mountWhenNeeded(function(p3)
-					return p3.Carousel.IsOpen
-				end, function()
-					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (copy), ReactModule (upval), Parent (upval)
-					config._carouselHandle = WrapWithProvidersModule(p2, config1, {
-						CarouselScreen = ReactModule.createElement(require(Parent.Components.CapturesCarousel.CarouselScreen))
-					})
-				end)
-				
-				return
-			else
-				config._carouselHandle = WrapWithProvidersModule(p2, config1, {
+			-- upvalues: EligibleForCapturesFeatureResult (copy), ReactModule (upval), CarouselScreenModule (upval), config (copy), WrapWithProvidersModule (copy), config2 (copy)
+			if EligibleForCapturesFeatureResult then
+				config._carouselHandle = WrapWithProvidersModule(p2, config2, {
 					CarouselScreen = ReactModule.createElement(CarouselScreenModule)
 				})
+				
+				return
 			end
 		end
 		
 		function config.mountCoreUI(p2, ChromeEnabled, p3)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesControlsGalleryButtonModule (upval), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), EngineStateTrackerModule (upval), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), CoreUIListenersModule (upval), mountWhenNeeded (copy), CapturesToastTypeModule (upval), Parent (upval), CaptureServicePromptsModule (upval), CapturesCoreUIModule (upval)
-			if not EligibleForCapturesFeatureResult then return end
-			local config1 = {
-				chromeEnabled = ChromeEnabled,
-				fireAnalyticsEvent = SetupFireEventModuleResult,
-				openGallery = if FFlagCapturesControlsGalleryButtonModule then p3 else nil
-			}
-			
-			if FFlagCapturesInExpLoadUIOnFirstUseModule then
-				EngineStateTrackerModule.start()
-				config._coreUiListenersHandle = WrapWithProvidersModule(p2, config1, {
-					CoreUIListeners = ReactModule.createElement(CoreUIListenersModule)
-				}, "CapturesCoreUIListeners", { withFoundationProvider = false })
-				mountWhenNeeded(function(p4): boolean
-					-- upvalues: CapturesToastTypeModule (upval)
-					return p4.IsActive == true or (p4.Toast.ToastType ~= CapturesToastTypeModule.None or p4.Prompts[1] ~= nil or p4.IsVideoCaptureActive.status == true)
-				end, function()
-					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (copy), ReactModule (upval), Parent (upval)
-					config._coreUiHandle = WrapWithProvidersModule(p2, config1, {
-						CaptureServicePrompts = ReactModule.createElement(require(Parent.Components.CaptureService.CaptureServicePrompts)),
-						CapturesCoreUI = ReactModule.createElement(require(Parent.Components.CoreUI.CapturesCoreUI))
-					}, "CapturesCoreUI")
-				end)
-				
-				return
-			else
-				config._coreUiHandle = WrapWithProvidersModule(p2, config1, {
+			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesControlsGalleryButtonModule (upval), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), CaptureServicePromptsModule (upval), CapturesCoreUIModule (upval)
+			if EligibleForCapturesFeatureResult then
+				config._coreUiHandle = WrapWithProvidersModule(p2, {
+					chromeEnabled = ChromeEnabled,
+					fireAnalyticsEvent = SetupFireEventModuleResult,
+					openGallery = if FFlagCapturesControlsGalleryButtonModule then p3 else nil
+				}, {
 					CaptureServicePrompts = ReactModule.createElement(CaptureServicePromptsModule),
 					CapturesCoreUI = ReactModule.createElement(CapturesCoreUIModule)
 				}, "CapturesCoreUI")
+				
+				return
 			end
 		end
 		
 		function config.mountMenuPage(p2, CloseSettingsMenu, ChromeEnabled)
-			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), FFlagCapturesGalleryScene3DViewerModule (upval), Callback1 (ref), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), EngineStateTrackerModule (upval), mountWhenNeeded (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), Parent (upval), CapturesPageModule (upval)
-			if not EligibleForCapturesFeatureResult then return end
-			local config1 = {
-				chromeEnabled = ChromeEnabled,
-				fireAnalyticsEvent = SetupFireEventModuleResult
-			}
-			
-			if FFlagCapturesGalleryScene3DViewerModule then
-				Callback1 = CloseSettingsMenu
-			end
-			if FFlagCapturesInExpLoadUIOnFirstUseModule then
-				EngineStateTrackerModule.start()
-				mountWhenNeeded(function(p3)
-					return p3.IsMenuOpen
-				end, function()
-					-- upvalues: config (upval), WrapWithProvidersModule (upval), p2 (copy), config1 (copy), ReactModule (upval), Parent (upval), CloseSettingsMenu (copy)
-					config._menuPageHandle = WrapWithProvidersModule(p2, config1, {
-						CapturesPage = ReactModule.createElement(require(Parent.Components.CoreUI.CapturesPage), { closeSettingsMenu = CloseSettingsMenu })
-					})
-				end)
-				
-				return
-			else
-				config._menuPageHandle = WrapWithProvidersModule(p2, config1, {
+			-- upvalues: EligibleForCapturesFeatureResult (copy), SetupFireEventModuleResult (copy), config (copy), WrapWithProvidersModule (copy), ReactModule (upval), CapturesPageModule (upval)
+			if EligibleForCapturesFeatureResult then
+				config._menuPageHandle = WrapWithProvidersModule(p2, {
+					chromeEnabled = ChromeEnabled,
+					fireAnalyticsEvent = SetupFireEventModuleResult
+				}, {
 					CapturesPage = ReactModule.createElement(CapturesPageModule, { closeSettingsMenu = CloseSettingsMenu })
 				})
+				
+				return
 			end
 		end
 		
 		function config.mountMomentsCreationFlow(p2)
-			-- upvalues: FFlagCreateMomentsToastModule (upval), EligibleForCapturesFeatureResult (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (upval), config (copy), unmountMomentsCreationFlow (copy), mountWhenNeeded (copy), WrapWithProvidersModule (copy), config1 (copy), ReactModule (upval), Parent (upval), MomentsCreationFlowScreenModule (upval)
+			-- upvalues: FFlagCreateMomentsToastModule (upval), EligibleForCapturesFeatureResult (copy), FFlagCapturesInExpUseMomentsCreationModule (upval), config (copy), unmountMomentsCreationFlow (copy), WrapWithProvidersModule (copy), config2 (copy), ReactModule (upval), MomentsCreationFlowScreenModule (upval)
 			if not FFlagCreateMomentsToastModule then return end
 			if not EligibleForCapturesFeatureResult then return end
-			if FFlagCapturesInExpLoadUIOnFirstUseModule then
-				if config._momentsCreationFlowHandle or config._momentsCreationFlowDestroyingConnection then
-					unmountMomentsCreationFlow()
-				end
-				if config._momentsCreationFlowCancelMount then
-					config._momentsCreationFlowCancelMount()
-				end
-				local MomentsCreationFlowRequest = {}
-				config._momentsCreationFlowRequest = MomentsCreationFlowRequest
-				config._momentsCreationFlowDestroyingConnection = p2.Destroying:Connect(function()
-					-- upvalues: config (upval), MomentsCreationFlowRequest (copy), unmountMomentsCreationFlow (upval)
-					if config._momentsCreationFlowRequest == MomentsCreationFlowRequest then
-						config._momentsCreationFlowRequest = nil
-						
-						if config._momentsCreationFlowCancelMount then
-							config._momentsCreationFlowCancelMount()
-							config._momentsCreationFlowCancelMount = nil
-						end
-					end
-					unmountMomentsCreationFlow()
-				end)
-				config._momentsCreationFlowCancelMount = mountWhenNeeded(function(p3)
-					return p3.MomentsCreationFlow.IsOpen
-				end, function()
-					-- upvalues: config (upval), MomentsCreationFlowRequest (copy), WrapWithProvidersModule (upval), p2 (copy), config1 (upval), ReactModule (upval), Parent (upval)
-					if config._momentsCreationFlowRequest == MomentsCreationFlowRequest then
-						config._momentsCreationFlowHandle = WrapWithProvidersModule(p2, config1, {
-							MomentsCreationFlowScreen = ReactModule.createElement(require(Parent.Components.MomentsCreationFlow.MomentsCreationFlowScreen))
-						}, nil, { withFoundationProvider = false })
-						
-						return
-					end
-				end)
-				
-				return
-			else
-				if config._momentsCreationFlowHandle then
-					unmountMomentsCreationFlow()
-				end
-				config._momentsCreationFlowHandle = WrapWithProvidersModule(p2, config1, {
-					MomentsCreationFlowScreen = ReactModule.createElement(MomentsCreationFlowScreenModule)
-				}, nil, { withFoundationProvider = false })
+			if FFlagCapturesInExpUseMomentsCreationModule and config._momentsCreationFlowHandle then
+				unmountMomentsCreationFlow()
+			end
+			config._momentsCreationFlowHandle = WrapWithProvidersModule(p2, config2, {
+				MomentsCreationFlowScreen = ReactModule.createElement(MomentsCreationFlowScreenModule)
+			}, nil, {
+				withFoundationProvider = not FFlagCapturesInExpUseMomentsCreationModule
+			})
+			
+			if FFlagCapturesInExpUseMomentsCreationModule then
 				config._momentsCreationFlowDestroyingConnection = p2.Destroying:Connect(unmountMomentsCreationFlow)
 			end
 		end

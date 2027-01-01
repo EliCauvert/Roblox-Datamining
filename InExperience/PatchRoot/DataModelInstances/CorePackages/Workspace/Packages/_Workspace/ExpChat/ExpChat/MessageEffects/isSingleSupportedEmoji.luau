@@ -1,7 +1,4 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
-local Parent = ExpChat.Parent
-local FFlagExpChatLoadEmojiListOnFirstUseModule = require(ExpChat.Flags.FFlagExpChatLoadEmojiListOnFirstUse)
-local EmojiListModule = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else require(Parent.EmojiList)
+﻿local EmojiListModule = require(script:FindFirstAncestor("ExpChat").Parent.EmojiList)
 local ExpChatLargerSingularEmojiBlacklist = game:DefineFastString("ExpChatLargerSingularEmojiBlacklist", "")
 local Character = utf8.char(65039)
 
@@ -23,11 +20,8 @@ end
 local v1 = nil
 
 local function getSupportedEmojis()
-	-- upvalues: v1 (ref), FFlagExpChatLoadEmojiListOnFirstUseModule (copy), EmojiListModule (ref), Parent (copy), ExpChatLargerSingularEmojiBlacklist (copy), Character (copy)
+	-- upvalues: v1 (ref), ExpChatLargerSingularEmojiBlacklist (copy), EmojiListModule (copy), Character (copy)
 	if not v1 then
-		if FFlagExpChatLoadEmojiListOnFirstUseModule then
-			EmojiListModule = require(Parent.EmojiList)
-		end
 		local t = {}
 		
 		for i in string.gmatch(ExpChatLargerSingularEmojiBlacklist, "[^,%s]+") do

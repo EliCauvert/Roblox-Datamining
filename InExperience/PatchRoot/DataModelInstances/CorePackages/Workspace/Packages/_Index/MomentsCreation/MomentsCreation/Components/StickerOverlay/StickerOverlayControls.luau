@@ -22,7 +22,6 @@ local ReactionAssets = MomentsCommonModule.Components.ReactionAssets
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
-local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local ConstantsModule = require(MomentsCreation.Constants)
 local StickerPickerItemModule = require(MomentsCreation.Components.StickerOverlay.StickerPickerItem)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
@@ -33,7 +32,7 @@ local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), MakeDefaultStickerOverlayEditModule (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactionType (copy), ReactionAssets (copy), ReactModule (copy), StickerPickerItemModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), Button (copy), ScrollView (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), MakeDefaultStickerOverlayEditModule (copy), MakeCreationEventFieldsModule (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactionType (copy), ReactionAssets (copy), ReactModule (copy), StickerPickerItemModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), Button (copy), ScrollView (copy)
 	local Controller = p1.controller
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
@@ -74,7 +73,7 @@ return function(p1)
 		Controller.commitActiveTool()
 	end, { Controller })
 	local UseCallbackResult3 = UseCallbackFunction(function(StickerURI)
-		-- upvalues: Controller (copy), DashModule (upval), MakeDefaultStickerOverlayEditModule (upval), MakeCreationEventFieldsModule (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
+		-- upvalues: Controller (copy), DashModule (upval), MakeDefaultStickerOverlayEditModule (upval), MakeCreationEventFieldsModule (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
 		local ActiveSession = Controller.getActiveSession(false)
 		
 		if ActiveSession == nil then return end
@@ -96,8 +95,7 @@ return function(p1)
 		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("sticker") do
 			config[i] = value
 		end
-		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
-		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields(CreationEditSessionId) do
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
 			config[i1] = value1
 		end
 		FireAnalyticsEventModule(EventNames.EditingFlowStickerSelected, config)

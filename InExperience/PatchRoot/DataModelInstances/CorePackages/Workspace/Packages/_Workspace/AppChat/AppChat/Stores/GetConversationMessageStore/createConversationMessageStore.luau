@@ -3,6 +3,8 @@ local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local CreateProxyFunction = require(Parent.SignalsExperimental).createProxy
 local _ = require(AppChat.MessageData.Types)
+local SignalsMigrationConfigModule = require(AppChat.Flags.SignalsMigrationConfig)
+local FFlagAppChatParseMessageTimestampsOnceModule = require(AppChat.Flags.FFlagAppChatParseMessageTimestampsOnce)
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
 
 local function keepSendingMessageStableKey(p1, p2)
@@ -39,7 +41,7 @@ local function withCreatedAtUnixMillis(JoinResult, p1)
 end
 
 return function()
-	-- upvalues: CreateProxyFunction (copy), keepSendingMessageStableKey (copy), withCreatedAtUnixMillis (copy), CryoModule (copy)
+	-- upvalues: CreateProxyFunction (copy), SignalsMigrationConfigModule (copy), keepSendingMessageStableKey (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), withCreatedAtUnixMillis (copy), CryoModule (copy)
 	local Proxy = CreateProxyFunction({})
 	
 	return {
@@ -49,17 +51,28 @@ return function()
 			return Proxy(p2)[p1]
 		end,
 		upsertMessages = function(List)
-			-- upvalues: keepSendingMessageStableKey (upval), Proxy (copy), withCreatedAtUnixMillis (upval)
+			-- upvalues: SignalsMigrationConfigModule (upval), keepSendingMessageStableKey (upval), Proxy (copy), FFlagAppChatParseMessageTimestampsOnceModule (upval), withCreatedAtUnixMillis (upval)
 			for i, value in List do
-				Proxy[i] = withCreatedAtUnixMillis(keepSendingMessageStableKey(Proxy[i], value), Proxy[i])
+				if SignalsMigrationConfigModule.shouldUseViewRecyclerMessageList then
+					value = keepSendingMessageStableKey(Proxy[i], value)
+				end
+				if FFlagAppChatParseMessageTimestampsOnceModule then
+					value = withCreatedAtUnixMillis(value, Proxy[i])
+				end
+				Proxy[i] = value
 			end
 		end,
 		updateMessage = function(Key, p1)
-			-- upvalues: Proxy (copy), CryoModule (upval), withCreatedAtUnixMillis (upval)
+			-- upvalues: Proxy (copy), CryoModule (upval), FFlagAppChatParseMessageTimestampsOnceModule (upval), withCreatedAtUnixMillis (upval)
 			local ProxyEntry = Proxy[Key]
 			
 			if ProxyEntry ~= nil then
-				Proxy[Key] = withCreatedAtUnixMillis(CryoModule.Dictionary.join(ProxyEntry, p1), ProxyEntry)
+				local JoinResult = CryoModule.Dictionary.join(ProxyEntry, p1)
+				
+				if FFlagAppChatParseMessageTimestampsOnceModule then
+					JoinResult = withCreatedAtUnixMillis(JoinResult, ProxyEntry)
+				end
+				Proxy[Key] = JoinResult
 			end
 		end,
 		removeMessage = function(Key)

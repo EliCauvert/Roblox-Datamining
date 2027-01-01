@@ -1,11 +1,12 @@
 ﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local ReactModule = require(Parent.React)
 local UseImpressionsTaggerFunction = require(Parent.Impressions).useImpressionsTagger
+local FFlagAppPageShellScrollToTopFocus = require(Parent.SharedFlags).FFlagAppPageShellScrollToTopFocus
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseImpressionsTaggerFunction (copy)
+	-- upvalues: ReactModule (copy), FFlagAppPageShellScrollToTopFocus (copy), UseImpressionsTaggerFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
-	local UseResult = ReactModule.useCallback(function(Current)
+	local UseResult = if FFlagAppPageShellScrollToTopFocus then ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult (copy), p1 (copy)
 		UseRefResult.current = Current
 		
@@ -17,14 +18,14 @@ return ReactModule.memo(function(p1)
 		if type(p1.defaultFocusRef) == "table" then
 			p1.defaultFocusRef.current = Current
 		end
-	end, { p1.defaultFocusRef })
+	end, { p1.defaultFocusRef }) else nil
 	UseImpressionsTaggerFunction(UseRefResult, p1.impressionsTag, p1.index)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		SelectionGroup = true,
-		ref = UseResult,
+		ref = if FFlagAppPageShellScrollToTopFocus then UseResult else UseRefResult,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		SelectionBehaviorLeft = p1.selectionBehaviorLeft,

@@ -8,13 +8,11 @@ local CreateSignalFunction = SignalsModule.createSignal
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local BodyPartColorsModule = require(AvatarWorkshop.Utils.BodyPartColors)
 local HumanoidDescriptionAssetsModule = require(AvatarWorkshop.Utils.HumanoidDescriptionAssets)
-local ApplyScalesModule = require(AvatarWorkshop.Utils.applyScales)
 local CreateAvatarStateFromOutfitDetailModule = require(AvatarWorkshop.Utils.createAvatarStateFromOutfitDetail)
 local EquipOutfitModule = require(AvatarWorkshop.Utils.equipOutfit)
 local _ = require(AvatarWorkshop.Utils.getOutfitKind)
 local IsWearingOutfitModule = require(AvatarWorkshop.Utils.isWearingOutfit)
 local SaveAvatarModule = require(AvatarWorkshop.Utils.saveAvatar)
-local FFlagAvatarWorkshopBuildPageModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopBuildPage)
 local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
 local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
 local SendCounterModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendCounter) else nil
@@ -22,7 +20,7 @@ local SendStatModule = if FFlagAvatarWorkshopTelemetryModule then require(Avatar
 local AssetTypeFromId = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings).assetTypeFromId
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), FFlagAvatarWorkshopBuildPageModule (copy), ApplyScalesModule (copy), AvatarInventoryModule (copy), CreateAvatarStateFromOutfitDetailModule (copy), HumanoidDescriptionAssetsModule (copy), BodyPartColorsModule (copy), AssetTypeFromId (copy), IsWearingOutfitModule (copy), EquipOutfitModule (copy), Players (copy), FFlagAvatarWorkshopTelemetryModule (copy), SendCounterModule (copy), TelemetryModule (copy), SaveAvatarModule (copy), SendStatModule (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), AvatarInventoryModule (copy), CreateAvatarStateFromOutfitDetailModule (copy), HumanoidDescriptionAssetsModule (copy), BodyPartColorsModule (copy), AssetTypeFromId (copy), IsWearingOutfitModule (copy), EquipOutfitModule (copy), Players (copy), FFlagAvatarWorkshopTelemetryModule (copy), SendCounterModule (copy), TelemetryModule (copy), SaveAvatarModule (copy), SendStatModule (copy)
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Computed = CreateComputedFunction(function(p1)
 		-- upvalues: Signal (copy)
@@ -50,67 +48,9 @@ return function()
 	end
 	
 	local Signal1, Signal2_1 = CreateSignalFunction(nil)
-	local Signal3 = nil
-	local Callback = nil
-	local GetPreviewedAvatarState = Signal
-	
-	if FFlagAvatarWorkshopBuildPageModule then
-		Signal3, Callback = CreateSignalFunction(nil)
-		GetPreviewedAvatarState = CreateComputedFunction(function(p1)
-			-- upvalues: Signal (copy), Signal3 (ref)
-			local SignalResult = Signal(p1)
-			local SignalResult1 = Signal3(p1)
-			
-			if SignalResult == nil or SignalResult1 == nil then
-				return SignalResult
-			end
-			local HumanoidDescription = SignalResult.humanoidDescription:Clone()
-			
-			if SignalResult1(HumanoidDescription) then
-				return table.freeze({
-					humanoidDescription = HumanoidDescription,
-					rigType = SignalResult.rigType,
-					gearId = SignalResult.gearId
-				})
-			else
-				HumanoidDescription:Destroy()
-				
-				return SignalResult
-			end
-		end)
-	end
-	local function previewEdit(p1)
-		-- upvalues: FFlagAvatarWorkshopBuildPageModule (upval), Callback (ref)
-		if FFlagAvatarWorkshopBuildPageModule then
-			if p1 then
-				Callback(function()
-					-- upvalues: p1 (copy)
-					return p1
-				end)
-				
-				return
-			end
-			Callback(nil)
-		end
-	end
-	
-	local function setScales(p1)
-		-- upvalues: editDescription (copy), ApplyScalesModule (upval), FFlagAvatarWorkshopBuildPageModule (upval), Callback (ref)
-		editDescription(function(p2)
-			-- upvalues: ApplyScalesModule (upval), p1 (copy)
-			return ApplyScalesModule(p2, p1)
-		end)
-		
-		if FFlagAvatarWorkshopBuildPageModule then
-			Callback(nil)
-		end
-	end
 	
 	local function load(p1)
-		-- upvalues: FFlagAvatarWorkshopBuildPageModule (upval), Callback (ref), Signal2 (copy)
-		if FFlagAvatarWorkshopBuildPageModule then
-			Callback(nil)
-		end
+		-- upvalues: Signal2 (copy)
 		Signal2(table.freeze({
 			humanoidDescription = p1.humanoidDescription:Clone(),
 			rigType = p1.rigType,
@@ -119,7 +59,7 @@ return function()
 	end
 	
 	local Flag = false
-	local Signal4, Signal2_2 = CreateSignalFunction(false)
+	local Signal3, Signal2_2 = CreateSignalFunction(false)
 	
 	local function loadCurrentAvatar()
 		-- upvalues: Flag (ref), Signal (copy), Signal2_2 (copy), AvatarInventoryModule (upval), CreateAvatarStateFromOutfitDetailModule (upval), HumanoidDescriptionAssetsModule (upval), load (copy), Signal2_1 (copy)
@@ -336,7 +276,7 @@ return function()
 		-- upvalues: Signal (copy), Signal1 (copy)
 		return Signal(p7) ~= Signal1(p7)
 	end)
-	local Signal5, Signal2_3 = CreateSignalFunction(false)
+	local Signal4, Signal2_3 = CreateSignalFunction(false)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if LocalPlayer then
@@ -369,20 +309,17 @@ return function()
 		getHumanoidDescription = Computed,
 		getRigType = Computed1,
 		getGearId = Computed2,
-		getLoadCurrentAvatarFailed = Signal4,
+		getLoadCurrentAvatarFailed = Signal3,
 		getEquippedAssetIds = Computed3,
 		getEquippedEmotes = Computed4,
 		getHasChanges = Computed5,
-		getHasPendingAvatar = Signal5,
-		getPreviewedAvatarState = GetPreviewedAvatarState,
+		getHasPendingAvatar = Signal4,
 		load = load,
 		toggleOutfit = toggleOutfit,
 		loadCurrentAvatar = loadCurrentAvatar,
 		setRigType = setRigType,
 		setGearId = setGearId,
 		setBodyPartColors = setBodyPartColors,
-		setScales = setScales,
-		previewEdit = previewEdit,
 		toggleAsset = toggleAsset,
 		equipEmote = equipEmote,
 		unequipEmote = unequipEmote,

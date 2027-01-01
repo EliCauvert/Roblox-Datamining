@@ -36,7 +36,6 @@ local FFlagShopUseMockGamePassTrialRedemptionModule = require(InExperienceShop.F
 local FFlagMockGetGamePassOwnershipModule = require(InExperienceShop.Flags.FFlagMockGetGamePassOwnership)
 local FFlagUseGetGamePassOwnershipApi = SharedFlagsModule.FFlagUseGetGamePassOwnershipApi
 local FFlagLuaAppEnableGamePassFreeTrialsModule = require(InExperienceShop.Flags.FFlagLuaAppEnableGamePassFreeTrials)
-local FFlagUseRedeemGamePassFreeTrialApiModule = require(InExperienceShop.Flags.FFlagUseRedeemGamePassFreeTrialApi)
 local FFlagEnableFreeTrialTopBarChipModule = require(InExperienceShop.Flags.FFlagEnableFreeTrialTopBarChip)
 local FFlagEnableGamePassTrialUnifiedLoggingModule = require(InExperienceShop.Flags.FFlagEnableGamePassTrialUnifiedLogging)
 local FFlagCloseShopOnTrialRedemptionModule = require(InExperienceShop.Flags.FFlagCloseShopOnTrialRedemption)
@@ -80,7 +79,7 @@ local _ = function()
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), ConstantsModule (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ShopDebugLoggerModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PioneerInfo (copy), SortRobuxPackagesByAmountDescendingModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FindTopPicksSectionIndexModule (copy), MoveItemToPositionInShopModule (copy), FFlagEnableInExperienceShop (copy), BonusPromotionEligibilityModule (copy), FFlagUseGetGamePassOwnershipApi (copy), Players (copy), PromiseModule (copy), FFlagMockGetGamePassOwnershipModule (copy), MockGetPassOwnershipModule (copy), GetPassOwnershipModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassModule (copy), FFlagShopUseMockGamePassTrialAvailabilitiesModule (copy), MockGamePassTrialAvailabilitiesModule (copy), FetchGamePassTrialAvailabilitiesModule (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (copy), InExperienceShop (copy), FFlagUseRedeemGamePassFreeTrialApiModule (copy), MarketplaceService (copy), ParseGamePassTrialRedeemErrorCodeModule (copy), FFlagShopUseMockGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), RedeemGamePassTrialModule (copy), FFlagEnableExperienceShopGlobalIconModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), InExperienceOffersModule (copy), HasOfferEligibleCategoryModule (copy), FFlagShopUseMockDataModule (copy), FFlagShopUseMockMultiGetProductInfoModule (copy), MockMultiGetProductInfoModule (copy), StreamMultiGetProductInfoModule (copy), LogCounterModule (copy), ProductInfoFailedItemsCounterModule (copy), ErrorsModule (copy), FFlagEnableOffersPrefetch (copy), list (copy), FFlagEnablePartialDisplayInExperienceShopModule (copy), FetchShopWidgetsOnlyModule (copy), MockFetchAllShopDataModule (copy), FetchAllShopDataModule (copy), MultiGetProductInfoModule (copy), FFlagOfferNineDotActivityIndicator (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableShopExposureLoggingModule (copy), Parent (copy), FStringExperienceShopLayer1Module (copy), FStringExperienceShopLayer2Module (copy), FFlagEnableShopFlagLinkedExposureLoggingModule (copy), FStringExperienceShopFlagLinkedLayerModule (copy), FetchRobuxWidgetsAfterPurchaseModule (copy), MergeRobuxShopDataModule (copy), FFlagRefetchShopWidgetsAfterPassPurchaseModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), UserOwnsGamePassHttpModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagLuaAppEnableNativePurchaseFinishedV2Signals (copy)
+	-- upvalues: CreateSignalFunction (copy), ConstantsModule (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ShopDebugLoggerModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PioneerInfo (copy), SortRobuxPackagesByAmountDescendingModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FindTopPicksSectionIndexModule (copy), MoveItemToPositionInShopModule (copy), FFlagEnableInExperienceShop (copy), BonusPromotionEligibilityModule (copy), FFlagUseGetGamePassOwnershipApi (copy), Players (copy), PromiseModule (copy), FFlagMockGetGamePassOwnershipModule (copy), MockGetPassOwnershipModule (copy), GetPassOwnershipModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassModule (copy), FFlagShopUseMockGamePassTrialAvailabilitiesModule (copy), MockGamePassTrialAvailabilitiesModule (copy), FetchGamePassTrialAvailabilitiesModule (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (copy), InExperienceShop (copy), MarketplaceService (copy), ParseGamePassTrialRedeemErrorCodeModule (copy), FFlagShopUseMockGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), RedeemGamePassTrialModule (copy), FFlagEnableExperienceShopGlobalIconModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), InExperienceOffersModule (copy), HasOfferEligibleCategoryModule (copy), FFlagShopUseMockDataModule (copy), FFlagShopUseMockMultiGetProductInfoModule (copy), MockMultiGetProductInfoModule (copy), StreamMultiGetProductInfoModule (copy), LogCounterModule (copy), ProductInfoFailedItemsCounterModule (copy), ErrorsModule (copy), FFlagEnableOffersPrefetch (copy), list (copy), FFlagEnablePartialDisplayInExperienceShopModule (copy), FetchShopWidgetsOnlyModule (copy), MockFetchAllShopDataModule (copy), FetchAllShopDataModule (copy), MultiGetProductInfoModule (copy), FFlagOfferNineDotActivityIndicator (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableShopExposureLoggingModule (copy), Parent (copy), FStringExperienceShopLayer1Module (copy), FStringExperienceShopLayer2Module (copy), FFlagEnableShopFlagLinkedExposureLoggingModule (copy), FStringExperienceShopFlagLinkedLayerModule (copy), FetchRobuxWidgetsAfterPurchaseModule (copy), MergeRobuxShopDataModule (copy), FFlagRefetchShopWidgetsAfterPassPurchaseModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), UserOwnsGamePassHttpModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagLuaAppEnableNativePurchaseFinishedV2Signals (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction({})
 	local Signal3, Signal2_2 = CreateSignalFunction(false)
@@ -398,24 +397,18 @@ return function()
 		Signal2_16(Copy)
 	end
 	
-	local _ = function(p2, StartTime, EndTime)
-		-- upvalues: Players (upval), FFlagUseRedeemGamePassFreeTrialApiModule (upval), MarketplaceService (upval)
+	local _ = function(p2)
+		-- upvalues: Players (upval), MarketplaceService (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer == nil then return end
 		local Success, Result = pcall(function()
-			-- upvalues: FFlagUseRedeemGamePassFreeTrialApiModule (upval), MarketplaceService (upval), LocalPlayer (copy), p2 (copy), StartTime (copy), EndTime (copy)
-			if FFlagUseRedeemGamePassFreeTrialApiModule then
-				MarketplaceService:RedeemGamePassFreeTrial(LocalPlayer, p2, StartTime or "", EndTime or "")
-				
-				return
-			else
-				MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, p2)
-			end
+			-- upvalues: MarketplaceService (copy), LocalPlayer (copy), p2 (copy)
+			MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, p2)
 		end)
 		
 		if not Success then
-			warn(if FFlagUseRedeemGamePassFreeTrialApiModule then "[Shop] RedeemGamePassFreeTrial failed" else "[Shop] SignalGamePassFreeTrialRedeemed failed", p2, Result)
+			warn("[Shop] SignalGamePassFreeTrialRedeemed failed", p2, Result)
 		end
 	end
 	
@@ -454,7 +447,7 @@ return function()
 	end
 	
 	local function redeemGamePassTrial(ItemId, PurchaseContext, p2)
-		-- upvalues: Signal17 (copy), FFlagShopUseMockGamePassTrialRedemptionModule (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), InExperienceShop (upval), sendTrialEvent (copy), markGamePassTrialActive (copy), FFlagEnableFreeTrialTopBarChipModule (upval), Signal2_17 (copy), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (copy), Signal20 (copy), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), FFlagUseRedeemGamePassFreeTrialApiModule (upval), Players (upval), MarketplaceService (upval), Signal2_16 (copy), RedeemGamePassTrialModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), Signal2_9 (copy), Flag1 (ref), ParseGamePassTrialRedeemErrorCodeModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Signal2_20 (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Callback (ref)
+		-- upvalues: Signal17 (copy), FFlagShopUseMockGamePassTrialRedemptionModule (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), InExperienceShop (upval), sendTrialEvent (copy), markGamePassTrialActive (copy), FFlagEnableFreeTrialTopBarChipModule (upval), Signal2_17 (copy), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (copy), Signal20 (copy), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), Players (upval), MarketplaceService (upval), Signal2_16 (copy), RedeemGamePassTrialModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), Signal2_9 (copy), Flag1 (ref), ParseGamePassTrialRedeemErrorCodeModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Signal2_20 (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Callback (ref)
 		if Signal17(false)[ItemId] then return end
 		local PurchaseContext1 = if typeof(PurchaseContext) == "table" then PurchaseContext else {}
 		
@@ -484,30 +477,17 @@ return function()
 			local Number1: number? = tonumber(ItemId)
 			
 			if Number1 ~= nil then
-				local IsoDate = nil
-				local IsoDate1 = nil
-				
-				if FFlagUseRedeemGamePassFreeTrialApiModule then
-					local UnixTimestamp: number = DateTime.now().UnixTimestamp
-					IsoDate = DateTime.fromUnixTimestamp(UnixTimestamp):ToIsoDate()
-					IsoDate1 = DateTime.fromUnixTimestamp(UnixTimestamp + 300):ToIsoDate()
-				end
 				local LocalPlayer = Players.LocalPlayer
 				
 				if LocalPlayer == nil then return end
+				local MarketplaceService1 = MarketplaceService
 				local Success, Result = pcall(function()
-					-- upvalues: FFlagUseRedeemGamePassFreeTrialApiModule (upval), MarketplaceService (upval), LocalPlayer (copy), Number1 (copy), IsoDate (copy), IsoDate1 (copy)
-					if FFlagUseRedeemGamePassFreeTrialApiModule then
-						MarketplaceService:RedeemGamePassFreeTrial(LocalPlayer, Number1, IsoDate or "", IsoDate1 or "")
-						
-						return
-					else
-						MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number1)
-					end
+					-- upvalues: MarketplaceService1 (copy), LocalPlayer (copy), Number1 (copy)
+					MarketplaceService1:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number1)
 				end)
 				
 				if not Success then
-					warn(if FFlagUseRedeemGamePassFreeTrialApiModule then "[Shop] RedeemGamePassFreeTrial failed" else "[Shop] SignalGamePassFreeTrialRedeemed failed", Number1, Result)
+					warn("[Shop] SignalGamePassFreeTrialRedeemed failed", Number1, Result)
 				end
 			end
 			return
@@ -532,8 +512,8 @@ return function()
 			Copy[ItemId] = true
 			Signal2_16(Copy)
 			local Flag2 = false
-			RedeemGamePassTrialModule.redeemGamePassTrial(Number):andThen(function(Result)
-				-- upvalues: Flag2 (ref), Flag (ref), InExperienceShop (upval), ClockTime (ref), sendTrialEvent (upval), ItemId (copy), PurchaseContext1 (copy), FFlagEnableFreeTrialTopBarChipModule (upval), p2 (copy), Signal2_17 (upval), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (upval), Signal20 (upval), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (upval), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), FFlagUseRedeemGamePassFreeTrialApiModule (upval), Number (copy), Players (upval), MarketplaceService (upval), FetchGamePassTrialAvailabilitiesModule (upval)
+			RedeemGamePassTrialModule.redeemGamePassTrial(Number):andThen(function()
+				-- upvalues: Flag2 (ref), Flag (ref), InExperienceShop (upval), ClockTime (ref), sendTrialEvent (upval), ItemId (copy), PurchaseContext1 (copy), FFlagEnableFreeTrialTopBarChipModule (upval), p2 (copy), Signal2_17 (upval), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (upval), Signal20 (upval), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (upval), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), Number (copy), Players (upval), MarketplaceService (upval), FetchGamePassTrialAvailabilitiesModule (upval)
 				Flag2 = true
 				
 				if Flag then
@@ -555,29 +535,16 @@ return function()
 					WithoutFeaturedPromotionResult = MoveItemToPositionInShopModule(WithoutFeaturedPromotionResult, TopPicksSectionIndexModule, ItemId, "GamePass", 1)
 				end
 				Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
-				local StartTime = nil
-				local EndTime = nil
-				
-				if FFlagUseRedeemGamePassFreeTrialApiModule then
-					StartTime = if typeof(Result) == "table" and type(Result.startTime) == "string" then Result.startTime else ""
-					EndTime = if typeof(Result) == "table" and type(Result.endTime) == "string" then Result.endTime else ""
-				end
 				local LocalPlayer = Players.LocalPlayer
 				
 				if LocalPlayer ~= nil then
-					local Success, Result1 = pcall(function()
-						-- upvalues: FFlagUseRedeemGamePassFreeTrialApiModule (upval), MarketplaceService (upval), LocalPlayer (copy), Number (copy), StartTime (copy), EndTime (copy)
-						if FFlagUseRedeemGamePassFreeTrialApiModule then
-							MarketplaceService:RedeemGamePassFreeTrial(LocalPlayer, Number, StartTime or "", EndTime or "")
-							
-							return
-						else
-							MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number)
-						end
+					local Success, Result = pcall(function()
+						-- upvalues: MarketplaceService (copy), LocalPlayer (copy), Number (copy)
+						MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number)
 					end)
 					
 					if not Success then
-						warn(if FFlagUseRedeemGamePassFreeTrialApiModule then "[Shop] RedeemGamePassFreeTrial failed" else "[Shop] SignalGamePassFreeTrialRedeemed failed", Number, Result1)
+						warn("[Shop] SignalGamePassFreeTrialRedeemed failed", Number, Result)
 					end
 				end
 				return FetchGamePassTrialAvailabilitiesModule.fetchGamePassTrialAvailabilities(game.GameId)

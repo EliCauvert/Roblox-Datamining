@@ -4,8 +4,6 @@ local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local UseClosableFocusRootModule = require(BuildExperience.utils.useClosableFocusRoot)
 local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local PromptQueueDragModule = require(script.Parent.promptQueueDrag)
@@ -14,23 +12,6 @@ local UseMeasurableRefFunction = FoundationModule.Hooks.useMeasurableRef
 local View = FoundationModule.View
 
 local function noop() end
-
-local function useLabels(Count)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy)
-	return (UseLocalizationFunction({
-		tasks = LocalizationStringsModule.PROMPT_QUEUE_TASKS,
-		tasksPaused = LocalizationStringsModule.PROMPT_QUEUE_TASKS_PAUSED,
-		count = {
-			LocalizationStringsModule.PROMPT_QUEUE_COUNT,
-			count = Count
-		},
-		resume = LocalizationStringsModule.PROMPT_QUEUE_RESUME,
-		paused = LocalizationStringsModule.PROMPT_QUEUE_PAUSED,
-		sendNow = LocalizationStringsModule.PROMPT_QUEUE_SEND_NOW,
-		edit = LocalizationStringsModule.PROMPT_QUEUE_EDIT,
-		remove = LocalizationStringsModule.PROMPT_QUEUE_REMOVE
-	}))
-end
 
 local function _(Text: string): string
 	return (string.gsub(Text, "%s*\n%s*", " "))
@@ -175,7 +156,7 @@ local function itemRow(p1)
 	local Element1 = ReactModule.createElement(Menu, {
 		LayoutOrder = 2,
 		ref = p1.menuFocusRootRef,
-		testId = `--build-experience-menu-prompt-queue-item-{p3.item.id}`,
+		testId = `--build-experience-menu-prompt-queue-item-{p2.item.id}`,
 		anchorRef = p1.menuAnchorRef,
 		align = if p1.isMenuAlignEnd then Enums.PopoverAlign.End else Enums.PopoverAlign.Start,
 		isOpen = p1.isMenuOpen,
@@ -200,30 +181,30 @@ local function itemRow(p1)
 	}, { Line = Element, Surface = Frame, Menu = Element1 })
 end
 
-local function menuItemsOf(Labels, IsNotIsPending, p1, IsDisabled, p2)
+local function menuItemsOf(IsNotIsPending, p1, IsDisabled, p2)
 	-- upvalues: FoundationModule (copy)
 	local List = {}
 	
 	if IsNotIsPending then
 		table.insert(List, {
 			id = "send-now",
-			icon = FoundationModule.Enums.IconName.CircleArrowUp,
-			text = Labels.sendNow
+			text = "Send now",
+			icon = FoundationModule.Enums.IconName.CircleArrowUp
 		})
 	end
 	if p1 then
 		table.insert(List, {
 			id = "edit",
+			text = "Edit",
 			icon = FoundationModule.Enums.IconName.Pencil,
-			text = Labels.edit,
 			isDisabled = IsDisabled
 		})
 	end
 	if p2 then
 		table.insert(List, {
 			id = "remove",
-			icon = FoundationModule.Enums.IconName.XSmall,
-			text = Labels.remove
+			text = "Remove",
+			icon = FoundationModule.Enums.IconName.XSmall
 		})
 	end
 	return List
@@ -233,14 +214,14 @@ local _ = function(p1, p2, p3): boolean
 	return p1 ~= nil and (not p2 and (p3 ~= nil and p1.itemId == p3.id))
 end
 
-local _ = function(p1, p2, p3, p4)
-	if p2 then
-		return if p3 then p1.tasksPaused else p1.tasks
-	elseif p4 == nil then
+local _ = function(p1, p2, p3): string
+	if p1 then
+		return if p2 then "Tasks (Paused)" else "Tasks"
+	elseif p3 == nil then
 		return ""
 	else
-		local Replaced = string.gsub(p4.text, "%s*\n%s*", " ")
-		local AttachmentCount = p4.attachmentCount or 0
+		local Replaced = string.gsub(p3.text, "%s*\n%s*", " ")
+		local AttachmentCount = p3.attachmentCount or 0
 		
 		return if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
 	end
@@ -272,9 +253,9 @@ local function trailingNode(p1)
 	
 	return if p1.isPaused then if p1.onResume == nil then ReactModule.createElement(FoundationModule.Text, {
 		LayoutOrder = 2,
+		Text = "Paused",
 		tag = "auto-xy text-caption-medium content-muted",
-		testId = "PromptQueuePanel.PausedLabel",
-		Text = p1.labels.paused
+		testId = "PromptQueuePanel.PausedLabel"
 	}) else ReactModule.createElement(View, {
 		LayoutOrder = 2,
 		tag = "auto-xy row align-y-center",
@@ -282,8 +263,8 @@ local function trailingNode(p1)
 		onActivated = if p1.isBusy then nil else p1.onResume
 	}, {
 		Label = if p1.busy == nil or p1.busy.kind ~= "resume" then ReactModule.createElement(FoundationModule.Text, {
+			Text = "Resume",
 			testId = "PromptQueuePanel.Resume.Label",
-			Text = p1.labels.resume,
 			tag = "auto-xy text-title-small " .. (if p1.isBusy then "content-muted" else "content-emphasis")
 		}) else ReactModule.createElement(FoundationModule.Skeleton, {
 			testId = "PromptQueuePanel.Resume.Loading",
@@ -299,12 +280,12 @@ local function trailingNode(p1)
 		LayoutOrder = 2,
 		tag = "auto-xy text-caption-medium content-muted",
 		testId = "PromptQueuePanel.Count",
-		Text = p1.labels.count
+		Text = p1.countLabel
 	})
 end
 
 return function(Frame: Frame)
-	-- upvalues: FoundationModule (copy), UserInputService (copy), ReactModule (copy), UseMeasurableRefFunction (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), PromptQueueDragModule (copy), useLabels (copy), menuItemsOf (copy), itemRow (copy), trailingNode (copy), View (copy), headerLabelNode (copy), noop (copy)
+	-- upvalues: FoundationModule (copy), UserInputService (copy), ReactModule (copy), UseMeasurableRefFunction (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), PromptQueueDragModule (copy), menuItemsOf (copy), itemRow (copy), trailingNode (copy), View (copy), headerLabelNode (copy), noop (copy)
 	local PromptQueue = Frame.promptQueue
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local MaxVisibleRows = Frame.maxVisibleRows
@@ -596,7 +577,6 @@ return function(Frame: Frame)
 		end
 	end, {})
 	local CountItems = #PromptQueue.items
-	local UseLabelsResult = useLabels(CountItems)
 	local IsIsDispatching = PromptQueue.isDispatching == true
 	
 	if CountItems == 0 and not IsIsDispatching then
@@ -615,7 +595,7 @@ return function(Frame: Frame)
 		local Id = Item.id
 		local IsNotIsPending: boolean = OnSteerFunction ~= nil and (Item.isPinned ~= true and Item.isPending ~= true)
 		local OnRemoveFunction = PromptQueue.onRemove
-		local MenuItemsOfResult = menuItemsOf(UseLabelsResult, IsNotIsPending, OnEditFunction ~= nil, PromptQueue.isEditDisabled == true, OnRemoveFunction ~= nil)
+		local MenuItemsOfResult = menuItemsOf(IsNotIsPending, OnEditFunction ~= nil, PromptQueue.isEditDisabled == true, OnRemoveFunction ~= nil)
 		
 		local function remove()
 			-- upvalues: OnRemoveFunction (copy), Id (copy)
@@ -707,6 +687,7 @@ return function(Frame: Frame)
 		})
 	end
 	local Enums = FoundationModule.Enums
+	local QueuedName: string = `{CountItems} queued`
 	local Notice = PromptQueue.notice
 	local NoNotice: boolean = CountItems == 1 and (not HasPaused and (not IsIsDispatching and Notice == nil))
 	
@@ -724,16 +705,16 @@ return function(Frame: Frame)
 	})
 	local Item1 = PromptQueue.items[1]
 	local IsItemIdMatch: boolean = Busy ~= nil and (not UseStateResult and (Item1 ~= nil and Busy.itemId == Item1.id))
-	local TasksPaused = nil
+	local Replaced1 = nil
 	
 	if UseStateResult then
-		TasksPaused = if HasPaused then UseLabelsResult.tasksPaused else UseLabelsResult.tasks
+		Replaced1 = if HasPaused then "Tasks (Paused)" else "Tasks"
 	elseif Item1 == nil then
-		TasksPaused = ""
+		Replaced1 = ""
 	else
 		local Replaced = string.gsub(Item1.text, "%s*\n%s*", " ")
 		local AttachmentCount = Item1.attachmentCount or 0
-		TasksPaused = if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
+		Replaced1 = if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
 	end
 	local TrailingNodeResult = trailingNode({
 		isPaused = HasPaused,
@@ -741,7 +722,7 @@ return function(Frame: Frame)
 		isBusy = HasBusy,
 		busy = Busy,
 		onResume = PromptQueue.onResume,
-		labels = UseLabelsResult
+		countLabel = QueuedName
 	})
 	local Element1 = if CountItems == 0 then nil else ReactModule.createElement(View, {
 		LayoutOrder = 1,
@@ -753,7 +734,7 @@ return function(Frame: Frame)
 		Label = headerLabelNode({
 			notice = Notice,
 			isLoading = IsItemIdMatch,
-			text = TasksPaused,
+			text = Replaced1,
 			isOpen = UseStateResult
 		}),
 		Count = TrailingNodeResult,

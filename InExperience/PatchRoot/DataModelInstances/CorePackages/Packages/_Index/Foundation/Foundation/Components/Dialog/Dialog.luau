@@ -31,9 +31,6 @@ local UseDialogResponsiveSizeModule = require(script.Parent.useDialogResponsiveS
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local TransientTierModule = require(Foundation.Enums.TransientTier)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
 local config = {
 	disablePortal = true,
 	hasBackdrop = false,
@@ -44,14 +41,13 @@ local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
 local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 local function Dialog(p1)
-	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), FlagsModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseTransientSlotModule (copy), TransientTierModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
+	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), FlagsModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
 	local AssignResult = DashModule.assign({}, p1, { LayoutOrder = 1 })
 	local UseDialogVariantsResult = UseDialogVariantsFunction()
 	local UseScaledValueModuleResult = UseScaledValueModule(UseDialogVariantsResult.inner.maxWidth)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new(0, 0))
 	local UseOverlayModuleResult = UseOverlayModule()
-	local UseElevationModuleResult = if FlagsModule.FoundationSpatialModelV2 then nil else UseElevationModule(ElevationLayerModule.Dialog, { stackAboveOwner = false })
-	local UseTransientSlotModuleResult = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModule({ tier = TransientTierModule.CentralDialog }) else nil
+	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Dialog, { stackAboveOwner = false })
 	local UseDialogModuleResult = UseDialogModule()
 	UseDialogResponsiveSizeModule(AssignResult.size)
 	local UseTokensModuleResult = UseTokensModule()
@@ -191,13 +187,12 @@ local function Dialog(p1)
 					end
 				end,
 				testId = `{AssignResult.testId}--body`
-			}, if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, AssignResult.children) else ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, AssignResult.children))
+			}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, AssignResult.children))
 		})
 	})
 	local Element2 = ReactModule.createElement(ViewModule, {
 		tag = "size-full padding-y-xlarge",
-		ZIndex = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.zIndex else UseElevationModuleResult.zIndex,
-		ref = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.rootRef else nil,
+		ZIndex = UseElevationModuleResult.zIndex,
 		testId = `{AssignResult.testId}--container`
 	}, {
 		Backdrop = if AssignResult.hasBackdrop then if FlagsModule.FoundationDialogInternalBackdrop then ReactModule.createElement(BackdropModule, {

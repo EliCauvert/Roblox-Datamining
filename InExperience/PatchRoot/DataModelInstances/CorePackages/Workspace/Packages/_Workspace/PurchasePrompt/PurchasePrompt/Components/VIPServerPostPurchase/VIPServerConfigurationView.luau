@@ -1,8 +1,6 @@
-﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
-local Parent = PurchasePrompt.Parent
+﻿local Parent = script:FindFirstAncestor("PurchasePrompt").Parent
 local ReactModule = require(Parent.React)
 local GetFirstFocusableDescendantFunction = require(Parent.FocusNavigationUtils).getFirstFocusableDescendant
-local AnimateScrollViewToSelectionHelperFunction = require(Parent.AppBlox).AnimateScrollViewToSelectionHelper
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
@@ -24,7 +22,6 @@ local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputFocusBehavior = FoundationModule.Enums.InputFocusBehavior
 local InputSize = FoundationModule.Enums.InputSize
-local FFlagVIPServerConfigurationConsoleFixesModule = require(PurchasePrompt.Flags.FFlagVIPServerConfigurationConsoleFixes)
 local SnapPoints = { 0.5, 0.9 }
 
 local function renderPlayerRow(p1, p2, LayoutOrder)
@@ -71,46 +68,6 @@ local function renderPlayerList(ViewProps)
 	t.MaxHeight = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(1e999, 180) })
 	
 	return t
-end
-
-local function PlayerList(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), AnimateScrollViewToSelectionHelperFunction (copy), renderPlayerList (copy), ScrollView (copy)
-	local UseTokensResult = UseTokensFunction()
-	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(p1.AbsoluteContentSize.Y)
-	end, {})
-	ReactModule.useEffect(function()
-		-- upvalues: AnimateScrollViewToSelectionHelperFunction (upval), UseStateResult1 (copy)
-		local AnimateScrollViewToSelectionHelperResult = AnimateScrollViewToSelectionHelperFunction(UseStateResult1, 0.2, nil, true)
-		
-		return function()
-			-- upvalues: AnimateScrollViewToSelectionHelperResult (copy)
-			for _, Connection in AnimateScrollViewToSelectionHelperResult do
-				Connection:Disconnect()
-			end
-		end
-	end, { UseStateResult1 })
-	local RenderPlayerListResult = renderPlayerList(Frame.viewProps)
-	RenderPlayerListResult.ListLayout = ReactModule.createElement("UIListLayout", {
-		FillDirection = Enum.FillDirection.Vertical,
-		Padding = UDim.new(0, UseTokensResult.Gap.Small),
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		[ReactModule.Change.AbsoluteContentSize] = UseResult
-	})
-	
-	return ReactModule.createElement(ScrollView, {
-		scrollingFrameRef = UseStateResult2_1,
-		selection = { Selectable = false },
-		Size = UDim2.new(1, 0, 0, (math.min(UseStateResult, 180))),
-		scroll = {
-			ScrollingDirection = Enum.ScrollingDirection.Y,
-			CanvasSize = UDim2.fromOffset(0, UseStateResult)
-		},
-		LayoutOrder = Frame.LayoutOrder
-	}, RenderPlayerListResult)
 end
 
 local function renderAddedPlayerChips(ViewProps)
@@ -268,9 +225,7 @@ local function renderPrivateServerLink(ViewProps)
 end
 
 return function(ViewProps)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Sheet (copy), SnapPoints (copy), Text (copy), FFlagVIPServerConfigurationConsoleFixesModule (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), TextInput (copy), PeopleSearch (copy), renderAddedPlayerChips (copy), PlayerList (copy), ScrollView (copy), renderPlayerList (copy), Toggle (copy), renderPrivateServerLink (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
-	local UseTokensResult = UseTokensFunction()
-	
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Sheet (copy), SnapPoints (copy), Text (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), TextInput (copy), PeopleSearch (copy), renderAddedPlayerChips (copy), ScrollView (copy), renderPlayerList (copy), Toggle (copy), renderPrivateServerLink (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	return ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,
 		testId = "VIPServerConfigurationView",
@@ -285,10 +240,7 @@ return function(ViewProps)
 				Text = ViewProps.locales.title
 			})
 		}),
-		Content = ReactModule.createElement(Sheet.Content, {
-			LayoutOrder = 2,
-			Selectable = not FFlagVIPServerConfigurationConsoleFixesModule and nil
-		}, {
+		Content = ReactModule.createElement(Sheet.Content, { LayoutOrder = 2 }, {
 			Body = ReactModule.createElement(View, { tag = "col gap-large size-full-0 auto-y" }, {
 				Purchased = ReactModule.createElement(View, {
 					tag = "row align-y-center gap-small size-full-0 auto-y",
@@ -330,13 +282,13 @@ return function(ViewProps)
 						LayoutOrder = 4,
 						Text = ViewProps.locales.inThisServer
 					}),
-					PlayerList = if FFlagVIPServerConfigurationConsoleFixesModule then ReactModule.createElement(PlayerList, { LayoutOrder = 5, viewProps = ViewProps }) else ReactModule.createElement(ScrollView, {
+					PlayerList = ReactModule.createElement(ScrollView, {
 						LayoutOrder = 5,
 						Size = UDim2.fromScale(1, 0),
 						AutomaticSize = Enum.AutomaticSize.Y,
 						layout = {
 							FillDirection = Enum.FillDirection.Vertical,
-							Padding = UDim.new(0, UseTokensResult.Gap.Small)
+							Padding = UDim.new(0, UseTokensFunction().Gap.Small)
 						},
 						scroll = {
 							ScrollingDirection = Enum.ScrollingDirection.Y,

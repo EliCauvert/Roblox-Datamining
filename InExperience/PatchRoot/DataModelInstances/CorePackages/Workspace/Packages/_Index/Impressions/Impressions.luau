@@ -13,7 +13,5 @@
 	FrameBoundsImpressionsTracker = require(script.FrameBoundsImpressionsTracker),
 	ScreenSizeImpressionsTracker = require(script.ScreenSizeImpressionsTracker),
 	ContentThresholdImpressionsDetector = require(script.ContentThresholdImpressionsDetector),
-	ViewportVisibilityImpressionsDetector = require(script.ViewportVisibilityImpressionsDetector),
-	createImpressionsSeenStore = require(script.createImpressionsSeenStore),
-	useImpressionsSeenStore = require(script.useImpressionsSeenStore)
+	ViewportVisibilityImpressionsDetector = require(script.ViewportVisibilityImpressionsDetector)
 }

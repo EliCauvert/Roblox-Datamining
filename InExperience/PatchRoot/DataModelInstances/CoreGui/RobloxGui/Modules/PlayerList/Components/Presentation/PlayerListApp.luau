@@ -23,9 +23,10 @@ local Connection = Parent1.Components.Connection
 local EventConnectionsModule = require(Connection.EventConnections)
 local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
+local FFlagPlayerListFixPlatformLeaderboardSizing = PlayerListModule.Flags.FFlagPlayerListFixPlatformLeaderboardSizing
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
 local config = { dampingRatio = 1, frequency = 7 }
-local Signal = if FFlagPlayerListTwoTabsOnLegacy then SignalsModule.createSignal(false) else nil
+local Signal = if FFlagPlayerListFixPlatformLeaderboardSizing and FFlagPlayerListTwoTabsOnLegacy then SignalsModule.createSignal(false) else nil
 local PlayerListApp = RoactModule.PureComponent:extend("PlayerListApp")
 
 local function _(List): boolean
@@ -87,9 +88,9 @@ function PlayerListApp.init(p1)
 end
 
 function PlayerListApp.render(p1)
-	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), EventConnectionsModule (copy), WithLayoutValuesFunction (copy), StatsUtilsModule (copy), Constants (copy), Players (copy), getTeamCount (copy), PlayerEntryContainerModule (copy), PlayerListDisplayContainerModule (copy), TenFootSideBarModule (copy)
+	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), EventConnectionsModule (copy), WithLayoutValuesFunction (copy), StatsUtilsModule (copy), FFlagPlayerListFixPlatformLeaderboardSizing (copy), Constants (copy), Players (copy), getTeamCount (copy), PlayerEntryContainerModule (copy), PlayerListDisplayContainerModule (copy), TenFootSideBarModule (copy)
 	return if p1.state.visible then WithLayoutValuesFunction(function(Frame)
-		-- upvalues: p1 (copy), StatsUtilsModule (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), TenFootSideBarModule (upval)
+		-- upvalues: p1 (copy), StatsUtilsModule (upval), FFlagPlayerListFixPlatformLeaderboardSizing (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), TenFootSideBarModule (upval)
 		local ContainerPosition = Frame.ContainerPosition
 		local ContainerSize = Frame.ContainerSize
 		local AnchorPoint = Frame.AnchorPoint
@@ -110,7 +111,7 @@ function PlayerListApp.render(p1)
 			EntrySizeX = Frame.EntryBaseSizeX + math.min(4, Smallest) * Frame.EntrySizeIncreasePerStat
 			local NewContainerSize = ContainerSize + UDim2.new(0, Frame.ExtraContainerPadding, 0, 0)
 			
-			if p1.props.hasPlatformLeaderboard then
+			if FFlagPlayerListFixPlatformLeaderboardSizing and p1.props.hasPlatformLeaderboard then
 				EntrySizeX = math.max(EntrySizeX, Constants.PLATFORM_PANEL_WIDTH - NewContainerSize.X.Offset)
 			end
 			local NewOffset = NewContainerSize.X.Offset + Frame.ContainerPadding * 2 + (Frame.PlayerDropDownSizeX + Frame.PlayerDropDownOffset)
@@ -123,7 +124,7 @@ function PlayerListApp.render(p1)
 		local NewMaxPlayers = if Players.MaxPlayers >= 6 and Players.MaxPlayers <= 12 then Players.MaxPlayers * 26 + getTeamCount(p1.props.teams, p1.props.players) * 20 else 1e999
 		local ZeroVector = Vector2.zero
 		
-		if p1.props.hasPlatformLeaderboard then
+		if FFlagPlayerListFixPlatformLeaderboardSizing and p1.props.hasPlatformLeaderboard then
 			ZeroVector = Vector2.new(math.min(Constants.PLATFORM_PANEL_WIDTH, ContainerSize.X.Offset), Constants.LEGACY_PLATFORM_PANEL_MIN_HEIGHT)
 			NewMaxPlayers = math.max(NewMaxPlayers, ZeroVector.Y)
 		end
@@ -233,7 +234,7 @@ return RoactRoduxModule.connect(function(p2)
 		teams = p2.teams
 	}
 end, nil)(function(p2)
-	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), UsePlatformLeaderboardFunction (copy), Signal (copy), RoactModule (copy), PlayerListApp (copy), CryoModule (copy)
+	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagPlayerListFixPlatformLeaderboardSizing (copy), FFlagPlayerListTwoTabsOnLegacy (copy), UsePlatformLeaderboardFunction (copy), Signal (copy), RoactModule (copy), PlayerListApp (copy), CryoModule (copy)
 	local UseLeaderboardStoreResult = UseLeaderboardStoreFunction()
 	local UseSignalStateResult = SignalsReactModule.useSignalState((SignalsModule.createComputed(function(p3)
 		-- upvalues: UseLeaderboardStoreResult (copy), p2 (copy)
@@ -241,7 +242,7 @@ end, nil)(function(p2)
 	end)))
 	local UseSignalStateResult1 = false
 	
-	if FFlagPlayerListTwoTabsOnLegacy then
+	if FFlagPlayerListFixPlatformLeaderboardSizing and FFlagPlayerListTwoTabsOnLegacy then
 		local UsePlatformLeaderboardResult = UsePlatformLeaderboardFunction()
 		UseSignalStateResult1 = SignalsReactModule.useSignalState(if UsePlatformLeaderboardResult then UsePlatformLeaderboardResult.getHasActiveLeaderboard else Signal)
 	end

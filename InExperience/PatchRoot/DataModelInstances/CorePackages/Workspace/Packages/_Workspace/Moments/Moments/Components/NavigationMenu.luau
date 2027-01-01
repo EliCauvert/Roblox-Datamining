@@ -5,7 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
-local FFlagMomentsFollowingFeed = require(Parent.SharedFlags).FFlagMomentsFollowingFeed
+local FFlagMomentsFollowingFeedModule = require(Moments.Flags.FFlagMomentsFollowingFeed)
 local UseTrendingFeedLabelModule = require(Moments.Hooks.useTrendingFeedLabel)
 local ThreeDotsHorizontal = BuilderIconsModule.Icon.ThreeDotsHorizontal
 local IconButton = FoundationModule.IconButton
@@ -20,9 +20,9 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsFollowingFeed (copy), UseTrendingFeedLabelModule (copy), UseToggleStateFunction (copy), ReactModule (copy), IconButton (copy), ThreeDotsHorizontal (copy), ButtonVariant (copy), InputSize (copy), Menu (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsFollowingFeedModule (copy), UseTrendingFeedLabelModule (copy), UseToggleStateFunction (copy), ReactModule (copy), IconButton (copy), ThreeDotsHorizontal (copy), ButtonVariant (copy), InputSize (copy), Menu (copy), FoundationModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
-	local UseTrendingFeedLabelModuleResult = if FFlagMomentsFollowingFeed then UseTrendingFeedLabelModule() else UseLocalizationResult.trending
+	local UseTrendingFeedLabelModuleResult = if FFlagMomentsFollowingFeedModule then UseTrendingFeedLabelModule() else UseLocalizationResult.trending
 	local UseToggleStateResult = UseToggleStateFunction()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseToggleStateResult (copy), p1 (copy)

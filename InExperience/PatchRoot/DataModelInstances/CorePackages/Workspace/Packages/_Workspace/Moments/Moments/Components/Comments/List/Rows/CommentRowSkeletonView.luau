@@ -1,9 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FFlagMomentsCommentRowRedesign = SharedFlagsModule.FFlagMomentsCommentRowRedesign
-local FFlagMomentsCommentRowTrailingReaction = SharedFlagsModule.FFlagMomentsCommentRowTrailingReaction
+local FFlagMomentsCommentRowRedesignModule = require(Moments.Flags.FFlagMomentsCommentRowRedesign)
+local FFlagMomentsCommentRowTrailingReactionModule = require(Moments.Flags.FFlagMomentsCommentRowTrailingReaction)
 local GetLineHeightsModule = require(script.Parent.getLineHeights)
 local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
@@ -11,11 +11,11 @@ local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), GetLineHeightsModule (copy), FFlagMomentsCommentRowRedesign (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), FFlagMomentsCommentRowTrailingReaction (copy)
+	-- upvalues: UseTokensFunction (copy), GetLineHeightsModule (copy), FFlagMomentsCommentRowRedesignModule (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), FFlagMomentsCommentRowTrailingReactionModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size300 = UseTokensResult.Size.Size_300
-	local LineHeightsModule = GetLineHeightsModule(if FFlagMomentsCommentRowRedesign then UseTokensResult.Typography.TitleMedium else UseTokensResult.Typography.TitleSmall)
-	local Size800 = if FFlagMomentsCommentRowRedesign then UseTokensResult.Size.Size_800 else UseTokensResult.Size.Size_700
+	local LineHeightsModule = GetLineHeightsModule(if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Typography.TitleMedium else UseTokensResult.Typography.TitleSmall)
+	local Size800 = if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Size.Size_800 else UseTokensResult.Size.Size_700
 	local LineHeightsModule1, LineHeightsModule2 = GetLineHeightsModule(UseTokensResult.Typography.BodyMedium)
 	local Elements = {}
 	
@@ -36,7 +36,7 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		tag = {
 			["row gap-medium size-full-0 auto-y padding-top-small"] = true,
-			["padding-bottom-small"] = FFlagMomentsCommentRowRedesign
+			["padding-bottom-small"] = FFlagMomentsCommentRowRedesignModule
 		},
 		testId = Frame.testId
 	}, {
@@ -50,16 +50,16 @@ return function(Frame)
 			LayoutOrder = 2,
 			tag = {
 				["col fill auto-y"] = true,
-				["gap-xsmall"] = FFlagMomentsCommentRowRedesign,
-				["gap-small"] = not FFlagMomentsCommentRowRedesign
+				["gap-xsmall"] = FFlagMomentsCommentRowRedesignModule,
+				["gap-small"] = not FFlagMomentsCommentRowRedesignModule
 			}
 		}, {
 			MainContent = ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = {
 					["col size-full-0 auto-y"] = true,
-					["gap-xxsmall"] = FFlagMomentsCommentRowRedesign,
-					["gap-xsmall"] = not FFlagMomentsCommentRowRedesign
+					["gap-xxsmall"] = FFlagMomentsCommentRowRedesignModule,
+					["gap-xsmall"] = not FFlagMomentsCommentRowRedesignModule
 				}
 			}, {
 				Header = ReactModule.createElement(View, {
@@ -73,7 +73,7 @@ return function(Frame)
 						radius = Radius.Medium,
 						testId = `{Frame.testId}--author`
 					}),
-					Timestamp = if FFlagMomentsCommentRowRedesign then nil else ReactModule.createElement(Skeleton, {
+					Timestamp = if FFlagMomentsCommentRowRedesignModule then nil else ReactModule.createElement(Skeleton, {
 						LayoutOrder = 2,
 						Size = UDim2.fromOffset(Frame.timestampWidth, Size300),
 						radius = Radius.Medium,
@@ -82,7 +82,7 @@ return function(Frame)
 				}),
 				Body = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col size-full-0 auto-y" }, Elements)
 			}),
-			Reaction = if FFlagMomentsCommentRowRedesign then nil else ReactModule.createElement(View, {
+			Reaction = if FFlagMomentsCommentRowRedesignModule then nil else ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "row align-y-center gap-xsmall auto-xy padding-bottom-small",
 				testId = `{Frame.testId}--reaction`
@@ -98,7 +98,7 @@ return function(Frame)
 					radius = Radius.Medium
 				})
 			}),
-			Footer = if FFlagMomentsCommentRowRedesign then ReactModule.createElement(View, {
+			Footer = if FFlagMomentsCommentRowRedesignModule then ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "row align-y-center gap-small",
 				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_600),
@@ -111,7 +111,7 @@ return function(Frame)
 						testId = `{Frame.testId}--timestamp`
 					})
 				}),
-				Reaction = if FFlagMomentsCommentRowTrailingReaction then nil else ReactModule.createElement(View, {
+				Reaction = if FFlagMomentsCommentRowTrailingReactionModule then nil else ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = "row align-y-center gap-xsmall auto-xy padding-right-small",
 					testId = `{Frame.testId}--reaction`
@@ -130,7 +130,7 @@ return function(Frame)
 				})
 			}) else nil
 		}),
-		Trailing = if FFlagMomentsCommentRowTrailingReaction then ReactModule.createElement(View, {
+		Trailing = if FFlagMomentsCommentRowTrailingReactionModule then ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "col align-x-right align-y-center self-stretch auto-x"
 		}, {

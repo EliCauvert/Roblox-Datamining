@@ -9,6 +9,7 @@ local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventE
 local ContentTypeModule = require(UnifiedLogging.ContentType)
 local FFlagLuaAppLoosenCollectionIdTypeInterface = require(Parent.SharedFlags).FFlagLuaAppLoosenCollectionIdTypeInterface
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
+local FFlagItemImpressionsAddGameMetadata = require(Parent.SharedFlags).FFlagItemImpressionsAddGameMetadata
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
 local FFlagLuaAppMigrateItemEventsTelemetryService = require(Parent.SharedFlags).FFlagLuaAppMigrateItemEventsTelemetryService
 local FFlagLuaAppItemEventsTelemetryServiceShadowTraffic = require(Parent.SharedFlags).FFlagLuaAppItemEventsTelemetryServiceShadowTraffic
@@ -30,6 +31,7 @@ local Config1 = if FFlagLuaAppItemEventsTelemetryServiceShadowTraffic then {
 	lastUpdated = { 26, 3, 4 }
 } else nil
 local IntersectionResult = nil
+local IntersectionResult1 = nil
 local UnionResult = TModule.union(TModule.interface({
 	collectionId = if FFlagLuaAppLoosenCollectionIdTypeInterface then TModule.union(TModule.string, TModule.number) else TModule.number,
 	collectionIdStr = TModule.optional(TModule.string)
@@ -49,29 +51,33 @@ local config = {
 	positionsInRow = TModule.optional(TModule.string),
 	positionsInTopic = TModule.optional(TModule.string)
 }
-IntersectionResult = TModule.intersection(UnionResult, TModule.interface(config))
-local IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
-	universeId_arr = TModule.string,
-	placeId_arr = TModule.string
+IntersectionResult1 = TModule.intersection(UnionResult, TModule.interface(config))
+local IntersectionResult2 = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
+	sourceCarousel = TModule.string,
+	friendStatuses = TModule.string,
+	presences = TModule.string,
+	presenceUniverseIds = TModule.string
 })))
+
+if FFlagItemImpressionsAddGameMetadata then
+	IntersectionResult = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
+		universeId_arr = TModule.string,
+		placeId_arr = TModule.string
+	})))
+end
 local config1 = {
-	[ContentTypeModule.User] = TModule.intersection(UnionResult, TModule.interface(CryoModule.Dictionary.join(config, {
-		sourceCarousel = TModule.string,
-		friendStatuses = TModule.string,
-		presences = TModule.string,
-		presenceUniverseIds = TModule.string
-	}))),
-	[ContentTypeModule.Game] = if FFlagProfilePlatformEnableImpressions then IntersectionResult1 else nil,
-	[ContentTypeModule.Song] = if FFlagEnableTopSongsSort then IntersectionResult else nil,
-	[ContentTypeModule.Badge] = IntersectionResult
+	[ContentTypeModule.User] = IntersectionResult2,
+	[ContentTypeModule.Game] = if FFlagItemImpressionsAddGameMetadata and FFlagProfilePlatformEnableImpressions then IntersectionResult elseif FFlagProfilePlatformEnableImpressions then IntersectionResult1 else nil,
+	[ContentTypeModule.Song] = if FFlagEnableTopSongsSort then IntersectionResult1 else nil,
+	[ContentTypeModule.Badge] = IntersectionResult1
 }
 
 return function(p1, EventContext, p2, Tbl)
-	-- upvalues: FFlagLuaAppItemImpressionsInteractionUuidModule (copy), HttpService (copy), config1 (copy), IntersectionResult (ref), DiscoveryEventErrorLogger (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
+	-- upvalues: FFlagLuaAppItemImpressionsInteractionUuidModule (copy), HttpService (copy), config1 (copy), IntersectionResult1 (ref), DiscoveryEventErrorLogger (copy), FFlagLuaAppMigrateItemEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppItemEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
 	if FFlagLuaAppItemImpressionsInteractionUuidModule and not Tbl.interactionUuid then
 		Tbl.interactionUuid = HttpService:GenerateGUID(false)
 	end
-	local Entry = config1[p2] or IntersectionResult
+	local Entry = config1[p2] or IntersectionResult1
 	
 	if Entry then
 		local EntryResult, EntryResult2 = Entry(Tbl)

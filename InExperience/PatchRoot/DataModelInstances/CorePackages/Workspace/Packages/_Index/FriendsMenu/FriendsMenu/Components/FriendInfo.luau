@@ -15,6 +15,7 @@ local OpenTypeSupport = UIBloxModule.Utility.OpenTypeSupport
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local GetLocalizedStringsFunction = require(Parent.NotificationsCommon).LocalizationHelper.getLocalizedStrings
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local config = {
 	online = "Common.Presence.Label.Online",
@@ -28,7 +29,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), GetLocalizedStringsFunction (copy), config (copy), UserModel (copy), UseIsRobloxSubscriberFunction (copy), ReactModule (copy), Skeleton (copy), Radius (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), ImageSetLabel (copy), IconsLogoStudiologoSmall (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
+	-- upvalues: UseStyleFunction (copy), GetLocalizedStringsFunction (copy), config (copy), UserModel (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), Skeleton (copy), Radius (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), ImageSetLabel (copy), IconsLogoStudiologoSmall (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
 	local UseStyleResult = UseStyleFunction()
 	local Theme = UseStyleResult.Theme
 	local UseStyleResultFont = UseStyleResult.Font
@@ -38,7 +39,7 @@ return function(p1)
 	local Friend = p1.friend
 	assert(Friend, "friend should be non-nil. Silence type checker.")
 	local IsPresenceMatch = Friend.presence == UserModel.PresenceType.IN_STUDIO
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if Friend.id then Friend.id else nil)
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck and Friend.id then Friend.id else nil)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -58,7 +59,7 @@ return function(p1)
 			LayoutOrder = 1,
 			Size = UDim2.new(0, 120, 0, 10),
 			radius = Radius.Small
-		}) elseif UseIsRobloxSubscriberResult then ReactModule.createElement("Frame", {
+		}) elseif FFlagEnableBlackbirdCheck and UseIsRobloxSubscriberResult then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, ScaledBaseSize),

@@ -9,12 +9,10 @@ local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormF
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local UseProfileScrollContextModule = require(ProfilePlatform.Contexts.ProfileScrollContext.useProfileScrollContext)
 local GetPeekViewOpenHeightByProfileTypeModule = require(ProfilePlatform.Utils.getPeekViewOpenHeightByProfileType)
-local FFlagLuaProfileWebParity = require(Parent.SharedFlags).FFlagLuaProfileWebParity
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
-local YOffset: number = if require(Parent.SharedFlags).FFlagProfileExistingCarouselsToTDUI or FFlagLuaProfileWebParity then 56 else 8
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), UseStyleFunction (copy), FFlagProfilePlatformEnableImpressions (copy), UseProfileAnalyticsContextModule (copy), CryoModule (copy), ReactModule (copy), YOffset (copy), GetPeekViewOpenHeightByProfileTypeModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), UseStyleFunction (copy), FFlagProfilePlatformEnableImpressions (copy), UseProfileAnalyticsContextModule (copy), CryoModule (copy), ReactModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy)
 	local ProfileType = UseProfileWrapperContextModule().profileType
 	local UseProfileScrollContextModuleResult = UseProfileScrollContextModule()
 	local UseProfileFormFactorModuleResult = UseProfileFormFactorModule()
@@ -40,7 +38,7 @@ return function(p1)
 		bottomPadding = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 99999,
-			Size = UDim2.fromOffset(0, YOffset)
+			Size = UDim2.fromOffset(0, 8)
 		})
 	}, p1.children)))
 end

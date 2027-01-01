@@ -13,6 +13,7 @@ local BaseCellModule = require(script.Parent.BaseCell)
 local ConversationFacePileModule = require(AppChat.Components.Cells.ConversationFacePile)
 local AvatarCircleModule = require(script.Parent.AvatarCircle)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagAppChatFixPlusBadgeAlignmentModule = require(AppChat.Flags.FFlagAppChatFixPlusBadgeAlignment)
 local FFlagAppChatTimestampInSubtitleModule = require(AppChat.Flags.FFlagAppChatTimestampInSubtitle)
 local config = {
@@ -61,22 +62,22 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTextSizeOffsetFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), BaseCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), ConversationFacePileModule (copy), AvatarCircleModule (copy), Skeleton (copy), Radius (copy), FFlagAppChatFixPlusBadgeAlignmentModule (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), ImageSetLabel (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseTextSizeOffsetFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), BaseCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), ConversationFacePileModule (copy), AvatarCircleModule (copy), Skeleton (copy), Radius (copy), FFlagAppChatFixPlusBadgeAlignmentModule (copy), NormalizeFontFaceFunction (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), ImageSetLabel (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
 	local NewSubTitleTextSize = JoinResult.subTitleTextSize + UseTextSizeOffsetResult
 	local NewTitleTextSize = JoinResult.titleTextSize + UseTextSizeOffsetResult
 	local NewSubTitleTextSize1 = JoinResult.subTitleTextSize + UseTextSizeOffsetResult
-	local Callback1 = nil
 	local Callback = nil
+	local Callback1 = nil
 	local MapResult = nil
 	local UseMemoResult = nil
 	
 	if FFlagAppChatTimestampInSubtitleModule then
 		local UseBindingResult
-		UseBindingResult, Callback1 = ReactModule.useBinding(1e999)
+		UseBindingResult, Callback = ReactModule.useBinding(1e999)
 		local UseBindingResult1
-		UseBindingResult1, Callback = ReactModule.useBinding(0)
+		UseBindingResult1, Callback1 = ReactModule.useBinding(0)
 		MapResult = ReactModule.joinBindings({ UseBindingResult, UseBindingResult1 }):map(function(Entry): Vector2
 			return Vector2.new(math.max(0, Entry[1] - Entry[2]), 1e999)
 		end)
@@ -230,7 +231,6 @@ return ReactModule.memo(function(p1)
 					}),
 					secondaryTitle = ReactModule.createElement("TextLabel", {
 						BackgroundTransparency = 1,
-						LayoutOrder = 3,
 						Size = UDim2.new(0, 0, 0, JoinResult.secondaryTitleTextSize),
 						TextSize = JoinResult.secondaryTitleTextSize,
 						TextColor3 = JoinResult.secondaryTitleTextColor3,
@@ -238,7 +238,8 @@ return ReactModule.memo(function(p1)
 						FontFace = NormalizeFontFaceFunction(JoinResult.secondaryTitleFont),
 						Text = JoinResult.secondaryTitleText or "",
 						TextTruncate = Enum.TextTruncate.AtEnd,
-						TextXAlignment = Enum.TextXAlignment.Left
+						TextXAlignment = Enum.TextXAlignment.Left,
+						LayoutOrder = if FFlagEnableBlackbirdCheck then 3 else 2
 					}, {
 						flex = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill })
 					})
@@ -252,8 +253,8 @@ return ReactModule.memo(function(p1)
 					Size = UDim2.new(1, 0, 0, NewSubTitleTextSize),
 					LayoutOrder = 2,
 					[ReactModule.Change.AbsoluteSize] = if FFlagAppChatTimestampInSubtitleModule then function(Frame)
-						-- upvalues: Callback1 (ref)
-						Callback1(Frame.AbsoluteSize.X)
+						-- upvalues: Callback (ref)
+						Callback(Frame.AbsoluteSize.X)
 					end else nil
 				}, {
 					layout = ReactModule.createElement("UIListLayout", {
@@ -290,7 +291,7 @@ return ReactModule.memo(function(p1)
 					}, if FFlagAppChatTimestampInSubtitleModule then {
 						sizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = MapResult })
 					} else nil),
-					timestampLabel = if FFlagAppChatTimestampInSubtitleModule and (JoinResult.subTitleTimestamp and not JoinResult.isLoading) then ReactModule.createElement("TextLabel", {
+					timestampLabel = if FFlagAppChatTimestampInSubtitleModule and JoinResult.subTitleTimestamp and not JoinResult.isLoading then ReactModule.createElement("TextLabel", {
 						BackgroundTransparency = 1,
 						AutomaticSize = Enum.AutomaticSize.X,
 						Size = UDim2.new(0, 0, 0, NewSubTitleTextSize1),
@@ -302,8 +303,8 @@ return ReactModule.memo(function(p1)
 						FontFace = NormalizeFontFaceFunction(JoinResult.subTitleTextFont),
 						LayoutOrder = 3,
 						[ReactModule.Change.AbsoluteSize] = function(Frame)
-							-- upvalues: Callback (ref)
-							Callback(Frame.AbsoluteSize.X)
+							-- upvalues: Callback1 (ref)
+							Callback1(Frame.AbsoluteSize.X)
 						end
 					}) else nil
 				}) else nil

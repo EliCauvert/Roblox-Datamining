@@ -12,8 +12,7 @@ local AppSessionService = require(Parent.RoactServiceTags).AppSessionService
 local RoactServices = require(Parent.RoactServices).RoactServices
 local GetAppLoadedStoreModule = require(AppChat.Stores.GetAppLoadedStore)
 local EnteredChatFromEntryPointModule = require(AppChat.Actions.EnteredChatFromEntryPoint)
-local FFlagAppChatLoadWindowOnFirstShowModule = require(AppChat.Flags.FFlagAppChatLoadWindowOnFirstShow)
-local InExperienceAppChatContainerModule = if FFlagAppChatLoadWindowOnFirstShowModule then nil else require(AppChat.App.InExperienceAppChatContainer)
+local InExperienceAppChatContainerModule = require(AppChat.App.InExperienceAppChatContainer)
 local UseIsChatBesideSideSheetModule = require(AppChat.App.useIsChatBesideSideSheet)
 local GetAllFriendsAsyncModule = require(AppChat.Conversations.Thunks.getAllFriendsAsync)
 local GetLocalUserFriendsCountModule = require(AppChat.Conversations.Thunks.getLocalUserFriendsCount)
@@ -37,6 +36,7 @@ local ColorMode = FoundationModule.Enums.ColorMode
 local OverlayHostModule = require(AppChat.Components.OSA.OverlayHost)
 local DebugAppChatDisplayOnJoin = game:DefineFastFlag("DebugAppChatDisplayOnJoin", false)
 local AppChatInExperienceDisplayOrder = game:DefineFastInt("AppChatInExperienceDisplayOrder", 5)
+local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local FFlagKeepSideSheetOpenBesideMenu = require(Parent.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagAppChatGateInExpSquadEventReceiverModule = require(AppChat.Flags.FFlagAppChatGateInExpSquadEventReceiver)
@@ -75,7 +75,7 @@ function wrapWithFocusRoot(p1, EventHandlers, p2)
 end
 
 function InExperienceAppChat()
-	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseIsAppChatVisibleModule (copy), DebugAppChatDisplayOnJoin (copy), ParentContainerContextModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), IsSideSheetEnabledModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseDrawerVisibleFunction (copy), UseDrawerAnimatingFunction (copy), UseParentContainerVisibilitySignalModule (copy), UseAppChatUpdateSessionModule (copy), UsePreventExperienceControlsModule (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), GetAppLoadedStoreModule (copy), GetAllFriendsAsyncModule (copy), PartyPageCarouselExperimentation (copy), GetLocalUserFriendsCountModule (copy), GetLocalUserFunction (copy), GetFFlagIsSquadEnabledFunction (copy), UseSelectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppPolicyFunction (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), NotificationSnoozeMenuVisibleSignal (copy), EnteredChatFromEntryPointModule (copy), FFlagFriendsCallingClientGateDEV (copy), SocialCommonModule (copy), FFlagAppChatGateInExpSquadEventReceiverModule (copy), AppChatInExperienceDisplayOrder (copy), Parent (copy), SquadEventReceiverModule (copy), AppChatPersistentEventReceiversModule (copy), AppChatToastManagerInExpModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), AppChatOpenConversationEventReceiverModule (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), DesignTokenProvider (copy), SquadOverlayModule (copy), LayerCollectorProvider (copy), ResponsiveModule (copy), RoactServices (copy), AppSessionService (copy), SessionService (copy), FFlagAppChatLoadWindowOnFirstShowModule (copy), AppChat (copy), InExperienceAppChatContainerModule (copy), OverlayHostModule (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseIsAppChatVisibleModule (copy), DebugAppChatDisplayOnJoin (copy), ParentContainerContextModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), IsSideSheetEnabledModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseDrawerVisibleFunction (copy), UseDrawerAnimatingFunction (copy), UseParentContainerVisibilitySignalModule (copy), UseAppChatUpdateSessionModule (copy), UsePreventExperienceControlsModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), GetAppLoadedStoreModule (copy), GetAllFriendsAsyncModule (copy), PartyPageCarouselExperimentation (copy), GetLocalUserFriendsCountModule (copy), GetLocalUserFunction (copy), GetFFlagIsSquadEnabledFunction (copy), UseSelectorFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseAppPolicyFunction (copy), FFlagEnableAppChatSnoozeMenuFocus (copy), NotificationSnoozeMenuVisibleSignal (copy), EnteredChatFromEntryPointModule (copy), FFlagFriendsCallingClientGateDEV (copy), SocialCommonModule (copy), FFlagAppChatGateInExpSquadEventReceiverModule (copy), AppChatInExperienceDisplayOrder (copy), Parent (copy), SquadEventReceiverModule (copy), AppChatPersistentEventReceiversModule (copy), AppChatToastManagerInExpModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), AppChatOpenConversationEventReceiverModule (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), DesignTokenProvider (copy), SquadOverlayModule (copy), LayerCollectorProvider (copy), ResponsiveModule (copy), RoactServices (copy), AppSessionService (copy), SessionService (copy), InExperienceAppChatContainerModule (copy), OverlayHostModule (copy), FoundationModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseIsAppChatVisibleModuleResult, UseIsAppChatVisibleModuleResult2 = UseIsAppChatVisibleModule(DebugAppChatDisplayOnJoin)
@@ -101,7 +101,10 @@ function InExperienceAppChat()
 	UseParentContainerVisibilitySignalModule()
 	UseAppChatUpdateSessionModule(UseIsAppChatVisibleModuleResult)
 	UsePreventExperienceControlsModule(UseIsAppChatVisibleModuleResult)
-	UsePartyChatReactiveFeatureRestrictionModule(UseIsAppChatVisibleModuleResult)
+	
+	if FFlagAppChatReactiveFeatureRestrictions then
+		UsePartyChatReactiveFeatureRestrictionModule(UseIsAppChatVisibleModuleResult)
+	end
 	ReactModule.useEffect(function()
 		-- upvalues: UseIsAppChatVisibleModuleResult (copy), GetAppLoadedStoreModule (upval), UseDispatchResult (copy), GetAllFriendsAsyncModule (upval), PartyPageCarouselExperimentation (upval), GetLocalUserFriendsCountModule (upval)
 		if UseIsAppChatVisibleModuleResult then
@@ -254,7 +257,7 @@ function InExperienceAppChat()
 					AppChat = if UseIsAppChatVisibleModuleResult then ReactModule.createElement(LayerCollectorProvider, {}, {
 						containerRef = ReactModule.createElement(ResponsiveModule.ContainerRef.Provider, { value = UseRefResult }, {
 							ReactModule.createElement(RoactServices.ServiceProvider, { services = { [AppSessionService] = SessionService } }, {
-								InExperienceAppChatContainer = ReactModule.createElement(if FFlagAppChatLoadWindowOnFirstShowModule then require(AppChat.App.InExperienceAppChatContainer) else InExperienceAppChatContainerModule, {
+								InExperienceAppChatContainer = ReactModule.createElement(InExperienceAppChatContainerModule, {
 									hideAppChat = UseIsAppChatVisibleModuleResult2,
 									initialConversationId = UseStateResult,
 									setInitialConversationId = UseStateResult2,

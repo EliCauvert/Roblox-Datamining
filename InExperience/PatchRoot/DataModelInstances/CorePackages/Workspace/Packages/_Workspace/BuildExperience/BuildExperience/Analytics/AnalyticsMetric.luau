@@ -4,7 +4,6 @@ local FoundationModule = require(Parent.Foundation)
 local AnalyticsKeysModule = require(BuildExperience.Analytics.AnalyticsKeys)
 local CreatorAnalyticsModule = require(Parent.DataHydration.CreatorAnalytics)
 local AnalyticsUnitModule = require(BuildExperience.Analytics.AnalyticsUnit)
-local FFlagBuildAnalyticsPeriodSummary = CreatorAnalyticsModule.FFlagBuildAnalyticsPeriodSummary
 local FFlagBuildAnalyticsGoalsModule = require(BuildExperience.Flags.FFlagBuildAnalyticsGoals)
 local MetricId = CreatorAnalyticsModule.MetricId
 local IconName = FoundationModule.Enums.IconName
@@ -41,7 +40,6 @@ local PlaythroughRate = {
 	analyzeNameKey = AnalyticsKeysModule.ANALYTICS_METRIC_ANALYZE_NAME_PLAYTHROUGH_RATE
 }
 local D1Retention = {
-	endOffsetDays = 1,
 	overviewPath = "analytics/retention",
 	id = MetricId.ForwardD1Retention,
 	titleKey = if FFlagBuildAnalyticsGoalsModule then AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_D1_RETENTION else AnalyticsKeysModule.ANALYTICS_METRIC_TITLE_D1_RETENTION,
@@ -76,7 +74,7 @@ local Arppu = {
 }
 local NewUserSessionTime = {
 	overviewPath = "analytics/engagement",
-	id = if FFlagBuildAnalyticsPeriodSummary then MetricId.AverageSessionLengthMinutes else MetricId.AveragePlayTimeMinutesPerDAU,
+	id = MetricId.AveragePlayTimeMinutesPerDAU,
 	titleKey = if FFlagBuildAnalyticsGoalsModule then AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_NEW_USER_SESSION_TIME else AnalyticsKeysModule.ANALYTICS_METRIC_TITLE_NEW_USER_SESSION_TIME,
 	summaryKey = AnalyticsKeysModule.ANALYTICS_METRIC_SUMMARY_AVERAGE_OVER_SELECTED_PERIOD,
 	unit = AnalyticsUnitModule.Minutes,
@@ -92,7 +90,6 @@ local NewUserSessionTime = {
 	}
 }
 local D7Retention = {
-	endOffsetDays = 7,
 	overviewPath = "analytics/retention",
 	id = MetricId.ForwardD7Retention,
 	titleKey = if FFlagBuildAnalyticsGoalsModule then AnalyticsKeysModule.ANALYTICS_OVERVIEW_METRIC_TITLE_D7_RETENTION else AnalyticsKeysModule.ANALYTICS_METRIC_TITLE_D7_RETENTION,

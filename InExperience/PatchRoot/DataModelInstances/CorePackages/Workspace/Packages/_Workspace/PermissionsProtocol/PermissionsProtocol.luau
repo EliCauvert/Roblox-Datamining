@@ -1,6 +1,5 @@
 ﻿local _ = require(script.PermissionsProtocolTypes)
 
 return {
-	PermissionsProtocol = require(script.PermissionsProtocol),
-	["jest.config"] = script["jest.config"]
+	PermissionsProtocol = require(script.PermissionsProtocol)
 }

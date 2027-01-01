@@ -3,7 +3,6 @@ local FoundationModule = require(Parent.Foundation)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local ImagePile = require(Parent.AppBlox).ImagePile
 local ReactModule = require(Parent.React)
-local _ = require(Parent.Squads.PartyStatesInChat)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -113,8 +112,7 @@ return function(p1)
 					UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
 				end,
 				squadButtonSource = SquadButtonSourceEnum.PartyStartedCard,
-				squadLocation = p1.squadLocation,
-				analyticsInfo = p1.analyticsInfo
+				squadLocation = p1.squadLocation
 			})
 		})
 	})

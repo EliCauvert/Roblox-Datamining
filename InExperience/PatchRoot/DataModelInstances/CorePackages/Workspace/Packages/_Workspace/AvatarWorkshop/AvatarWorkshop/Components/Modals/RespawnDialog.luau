@@ -1,15 +1,12 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
-local UseDialogGamepadFocusModule = require(AvatarWorkshop.Hooks.useDialogGamepadFocus)
-local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local FoundationModule = require(Parent.Foundation)
 local Dialog = FoundationModule.Dialog
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ButtonVariant (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), UseDialogGamepadFocusModule (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ButtonVariant (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		heading = "Feature.AvatarSwitcher.Heading.RespawnToSwitch",
 		respawnLaterMessage = "Feature.AvatarSwitcher.Label.RespawnLater",
@@ -23,7 +20,6 @@ return function(p1)
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
-		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseDialogGamepadFocusModule(if HasSavingChoice then nil else p1.onClose) else nil,
 		size = FoundationModule.Enums.DialogSize.Small,
 		onClose = if HasSavingChoice then nil else p1.onClose
 	}, {

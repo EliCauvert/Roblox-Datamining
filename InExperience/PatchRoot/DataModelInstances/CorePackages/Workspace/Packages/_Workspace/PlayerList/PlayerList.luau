@@ -9,9 +9,11 @@ return {
 	Flags = {
 		FFlagEnableMobilePlayerListOnGamepad = require(script.Flags.FFlagEnableMobilePlayerListOnGamepad),
 		FFlagPlayerListFoundationSubscriptionIcon = require(script.Flags.FFlagPlayerListFoundationSubscriptionIcon),
+		FFlagPlayerListFixPlatformLeaderboardSizing = require(script.Flags.FFlagPlayerListFixPlatformLeaderboardSizing),
 		FFlagPlayerListReskin = require(script.Flags.FFlagPlayerListReskin),
 		FFlagPlayerListTwoTabsOnLegacy = require(script.Flags.FFlagPlayerListTwoTabsOnLegacy),
 		FFlagPlayerListLocalizeGameText = require(script.Flags.FFlagPlayerListLocalizeGameText),
+		FFlagPlayerListContrastingTeamText = require(script.Flags.FFlagPlayerListContrastingTeamText),
 		FFlagEnablePlayerListExposureEvents = require(script.Flags.FFlagEnablePlayerListExposureEvents),
 		FStringPlayerListIXPLayer = require(script.Flags.FStringPlayerListIXPLayer)
 	},

@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("ExpChat").Parent.Dev.JestConfigs).createReactProfileConfig("ExpChatReactProfiles")

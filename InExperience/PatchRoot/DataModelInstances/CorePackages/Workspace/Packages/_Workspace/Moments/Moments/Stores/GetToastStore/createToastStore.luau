@@ -1,20 +1,21 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local SignalsModule = require(Parent.Signals)
-local FFlagMomentsLinkCopiedOnce = require(Parent.SharedFlags).FFlagMomentsLinkCopiedOnce
+local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
 local CreateSignalFunction = SignalsModule.createSignal
 
-local function v3(_): boolean
+local function v4(_): boolean
 	return false
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), v3 (copy), FFlagMomentsLinkCopiedOnce (copy), Parent (copy), SignalsModule (copy)
+	-- upvalues: CreateSignalFunction (copy), v4 (copy), FFlagMomentsLinkCopiedOnceModule (copy), Parent (copy), SignalsModule (copy)
 	local Id = 0
 	local Signal, Signal2 = CreateSignalFunction({})
 	local v1 = nil
-	local GetHasPendingReplacement = v3
+	local GetHasPendingReplacement = v4
 	
-	if FFlagMomentsLinkCopiedOnce then
+	if FFlagMomentsLinkCopiedOnceModule then
 		local Signal1, Signal2_1 = CreateSignalFunction(false)
 		v1 = { pending = {}, setHasPending = Signal2_1 }
 		GetHasPendingReplacement = Signal1
@@ -98,11 +99,11 @@ return function()
 			return if #SignalResult == 0 then nil else SignalResult[#SignalResult].data
 		end),
 		triggerToast = function(Data)
-			-- upvalues: Id (ref), FFlagMomentsLinkCopiedOnce (upval), v1 (ref), triggerReplacingToast (copy), Signal (copy), Signal2 (copy)
+			-- upvalues: Id (ref), FFlagMomentsLinkCopiedOnceModule (upval), v1 (ref), triggerReplacingToast (copy), Signal (copy), Signal2 (copy)
 			Id += 1
 			local config = { id = Id, data = Data }
 			
-			if FFlagMomentsLinkCopiedOnce and v1 ~= nil and Data.replaceKey ~= nil then
+			if FFlagMomentsLinkCopiedOnceModule and v1 ~= nil and Data.replaceKey ~= nil then
 				return (triggerReplacingToast(v1, config, Data.replaceKey))
 			end
 			local SignalResult = Signal(false)
@@ -123,8 +124,8 @@ return function()
 			return config.id
 		end,
 		dismissToast = function(Id)
-			-- upvalues: FFlagMomentsLinkCopiedOnce (upval), v1 (ref), cancelPendingReplacement (copy), Signal (copy), Signal2 (copy)
-			if FFlagMomentsLinkCopiedOnce and v1 ~= nil then
+			-- upvalues: FFlagMomentsLinkCopiedOnceModule (upval), v1 (ref), cancelPendingReplacement (copy), Signal (copy), Signal2 (copy)
+			if FFlagMomentsLinkCopiedOnceModule and v1 ~= nil then
 				cancelPendingReplacement(v1, Id)
 			end
 			local List = {}

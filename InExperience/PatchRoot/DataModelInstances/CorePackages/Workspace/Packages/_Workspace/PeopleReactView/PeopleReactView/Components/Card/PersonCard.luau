@@ -7,10 +7,9 @@ local View = require(Parent.Foundation).View
 local CardDetailsModule = require(PeopleReactView.Components.Card.CardDetails)
 local CardThumbnailModule = require(PeopleReactView.Components.Card.CardThumbnail)
 local CardTooltipModule = require(PeopleReactView.Components.Card.CardTooltip)
-local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactIsModule (copy), ReactModule (copy), LocalPlayer (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), CardThumbnailModule (copy), CardDetailsModule (copy), CardTooltipModule (copy)
+	-- upvalues: ReactIsModule (copy), ReactModule (copy), LocalPlayer (copy), View (copy), CardThumbnailModule (copy), CardDetailsModule (copy), CardTooltipModule (copy)
 	local MapResult = if ReactIsModule.isBinding(p1.width) then p1.width:map(function(XOffset): UDim2
 		return UDim2.new(0, XOffset, 0, 0)
 	end) else UDim2.new(0, p1.width, 0, 0)
@@ -27,7 +26,6 @@ return ReactModule.memo(function(p1)
 	
 	return ReactModule.createElement(View, {
 		tag = "auto-y",
-		testId = if FFlagLuaAppAddTestIdsForArrow then `--core-ui-people-tab-person-row-{p0.person.UserId}` else nil,
 		Size = MapResult,
 		ZIndex = if UseStateResult then 2 else 1,
 		LayoutOrder = p1.layoutOrder

@@ -7,7 +7,8 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FollowAttributionModule = require(Parent.SocialCommon.FollowAttribution)
+local FFlagSocialFollowAttribution = SharedFlagsModule.FFlagSocialFollowAttribution
+local FollowAttributionModule = if FFlagSocialFollowAttribution then require(Parent.SocialCommon.FollowAttribution) else nil
 local Analytics = require(Parent.MomentsCommon).Analytics
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
 local EventNames = Analytics.EventNames
@@ -35,11 +36,11 @@ local UseUsernameModule = require(Moments.Hooks.useUsername)
 local UseCreatorVerifiedModule = require(Moments.Hooks.useCreatorVerified)
 local FFlagMomentsCreatorFollow = SharedFlagsModule.FFlagMomentsCreatorFollow
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
-local FFlagMomentsFlushDwellBeforeNavigation = SharedFlagsModule.FFlagMomentsFlushDwellBeforeNavigation
+local FFlagMomentsFlushDwellBeforeNavigationModule = require(Moments.Flags.FFlagMomentsFlushDwellBeforeNavigation)
 local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinationType)
-local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
-local FFlagMomentsCreatorFollowPreference = SharedFlagsModule.FFlagMomentsCreatorFollowPreference
-local FFlagMomentsHideFollowSuccessToast = SharedFlagsModule.FFlagMomentsHideFollowSuccessToast
+local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
+local FFlagMomentsCreatorFollowPreferenceModule = require(Moments.Flags.FFlagMomentsCreatorFollowPreference)
+local FFlagMomentsHideFollowSuccessToastModule = require(Moments.Flags.FFlagMomentsHideFollowSuccessToast)
 local SignalActionTypeModule = require(Moments.Enums.SignalActionType)
 local SignalPreferenceTypeModule = require(Moments.Enums.SignalPreferenceType)
 local FollowingModule = require(Parent.DataHydration.Following)
@@ -179,7 +180,7 @@ local function UnfollowConfirmationDialog(p1)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), FFlagMomentsCreatorFollow (copy), UseLocalizationFunction (copy), config1 (copy), ReactModule (copy), FollowingStore (copy), SignalsReactModule (copy), ReactOtterModule (copy), UseUsernameModule (copy), UseCreatorVerifiedModule (copy), UseMomentsHostFunction (copy), FFlagMomentsFlushDwellBeforeNavigation (copy), FeedContextModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), Character (copy), MomentsCreatorFollow (ref), Parent (copy), GetToastStoreModule (copy), FollowAttributionModule (copy), FFlagMomentsCreatorFollowPreference (copy), SignalPreferenceTypeModule (copy), SignalActionTypeModule (copy), FFlagMomentsHideFollowSuccessToast (copy), FollowingUpdateErrorTypeEnum (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), StateLayerAffordance (copy), ControlState (copy), ImageWithSkeletonModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), Radius (copy), GetColorStyleWithTransparencyModule (copy), config (copy), Text (copy), Skeleton (copy), _Vector2 (copy), GetLocalUserIdModule (copy), Loading (copy), IconSize (copy), UnfollowConfirmationDialog (copy)
+	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), FFlagMomentsCreatorFollow (copy), UseLocalizationFunction (copy), config1 (copy), ReactModule (copy), FollowingStore (copy), SignalsReactModule (copy), ReactOtterModule (copy), UseUsernameModule (copy), UseCreatorVerifiedModule (copy), UseMomentsHostFunction (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), FeedContextModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), Character (copy), MomentsCreatorFollow (ref), Parent (copy), GetToastStoreModule (copy), FFlagSocialFollowAttribution (copy), FollowAttributionModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), SignalPreferenceTypeModule (copy), SignalActionTypeModule (copy), FFlagMomentsHideFollowSuccessToastModule (copy), FollowingUpdateErrorTypeEnum (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), StateLayerAffordance (copy), ControlState (copy), ImageWithSkeletonModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), Radius (copy), GetColorStyleWithTransparencyModule (copy), config (copy), Text (copy), Skeleton (copy), _Vector2 (copy), GetLocalUserIdModule (copy), Loading (copy), IconSize (copy), UnfollowConfirmationDialog (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local Data = UseMomentResult.store.getData(false)
@@ -222,21 +223,21 @@ return ReactModule.memo(function(Frame)
 	local UseUsernameModuleResult = UseUsernameModule(Data.creatorId)
 	local UseCreatorVerifiedModuleResult = UseCreatorVerifiedModule(Data.creatorId)
 	local OpenProfileFunction = UseMomentsHostFunction().openProfile
-	local UseFeedOptionalResult = if FFlagMomentsCreatorFollow or FFlagMomentsFlushDwellBeforeNavigation then FeedContextModule.useFeedOptional() else nil
+	local UseFeedOptionalResult = if FFlagMomentsCreatorFollow or FFlagMomentsFlushDwellBeforeNavigationModule then FeedContextModule.useFeedOptional() else nil
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: OpenProfileFunction (copy), MakeFeedActionFieldsModule (upval), Data (copy), FireAnalyticsEventFunction (upval), EventNames (upval), FFlagMomentsFlushDwellBeforeNavigation (upval), UseFeedOptionalResult (ref), FFlagMomentsNavigationEvent (upval), NavigationDestinationTypeModule (upval)
+		-- upvalues: OpenProfileFunction (copy), MakeFeedActionFieldsModule (upval), Data (copy), FireAnalyticsEventFunction (upval), EventNames (upval), FFlagMomentsFlushDwellBeforeNavigationModule (upval), UseFeedOptionalResult (ref), FFlagMomentsNavigationEventModule (upval), NavigationDestinationTypeModule (upval)
 		if OpenProfileFunction ~= nil then
 			local FeedActionFieldsModule = MakeFeedActionFieldsModule(Data.momentId, Data.feedItemId, Data.feedSessionId)
 			
 			if FeedActionFieldsModule ~= nil then
 				FireAnalyticsEventFunction(EventNames.ProfileCreatorInfoTapped, FeedActionFieldsModule)
 			end
-			if FFlagMomentsFlushDwellBeforeNavigation and UseFeedOptionalResult ~= nil then
-				UseFeedOptionalResult.flushView(if FFlagMomentsNavigationEvent then NavigationDestinationTypeModule.CreatorProfile else nil)
+			if FFlagMomentsFlushDwellBeforeNavigationModule and UseFeedOptionalResult ~= nil then
+				UseFeedOptionalResult.flushView(if FFlagMomentsNavigationEventModule then NavigationDestinationTypeModule.CreatorProfile else nil)
 			end
 			OpenProfileFunction(Data.creatorId)
 		end
-	end, if FFlagMomentsFlushDwellBeforeNavigation then {
+	end, if FFlagMomentsFlushDwellBeforeNavigationModule then {
 		OpenProfileFunction, UseFeedOptionalResult, Data.creatorId, Data.momentId,
 		Data.feedItemId, Data.feedSessionId
 	} else {
@@ -249,7 +250,7 @@ return ReactModule.memo(function(Frame)
 	local Size800 = UseTokensResult.Size.Size_800
 	local Text1 = if UseUsernameModuleResult and UseCreatorVerifiedModuleResult then `{UseUsernameModuleResult} {Character}` else UseUsernameModuleResult
 	local UseResult1 = if FFlagMomentsCreatorFollow then ReactModule.useCallback(function(p1)
-		-- upvalues: UseRefResult (ref), v1 (ref), Callback (ref), Callback1 (ref), MomentsCreatorFollow (upval), Parent (upval), Data (copy), FollowingStore (upval), GetToastStoreModule (upval), FollowAttributionModule (upval), UseFeedOptionalResult (ref), FFlagMomentsCreatorFollowPreference (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), FFlagMomentsHideFollowSuccessToast (upval), FollowingUpdateErrorTypeEnum (upval)
+		-- upvalues: UseRefResult (ref), v1 (ref), Callback (ref), Callback1 (ref), MomentsCreatorFollow (upval), Parent (upval), Data (copy), FollowingStore (upval), GetToastStoreModule (upval), FFlagSocialFollowAttribution (upval), FollowAttributionModule (upval), UseFeedOptionalResult (ref), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), FFlagMomentsHideFollowSuccessToastModule (upval), FollowingUpdateErrorTypeEnum (upval)
 		if UseRefResult.current then return end
 		local v5 = v1
 		UseRefResult.current = true
@@ -312,12 +313,12 @@ return ReactModule.memo(function(Frame)
 		
 		if Success then
 			return Result:andThen(function()
-				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), p1 (copy), FollowAttributionModule (upval), Data (upval), UseFeedOptionalResult (upval), FFlagMomentsCreatorFollowPreference (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), MomentsCreatorFollow (upval), Parent (upval), FFlagMomentsHideFollowSuccessToast (upval), v5 (copy), GetToastStoreModule (upval)
+				-- upvalues: UseRefResult (upval), Callback (upval), Callback1 (upval), FFlagSocialFollowAttribution (upval), p1 (copy), FollowAttributionModule (upval), Data (upval), UseFeedOptionalResult (upval), FFlagMomentsCreatorFollowPreferenceModule (upval), SignalPreferenceTypeModule (upval), SignalActionTypeModule (upval), MomentsCreatorFollow (upval), Parent (upval), FFlagMomentsHideFollowSuccessToastModule (upval), v5 (copy), GetToastStoreModule (upval)
 				UseRefResult.current = false
 				Callback(nil)
 				Callback1(false)
 				
-				if p1 then
+				if FFlagSocialFollowAttribution and p1 then
 					FollowAttributionModule.reportFollowSuccess({
 						surface = FollowAttributionModule.Surface.Moments,
 						source = FollowAttributionModule.Source.MomentsFeed
@@ -325,10 +326,10 @@ return ReactModule.memo(function(Frame)
 				end
 				local FeedItemId = Data.feedItemId
 				
-				if UseFeedOptionalResult ~= nil and (FFlagMomentsCreatorFollowPreference or FeedItemId ~= nil and FeedItemId ~= "") then
+				if UseFeedOptionalResult ~= nil and (FFlagMomentsCreatorFollowPreferenceModule or FeedItemId ~= nil and FeedItemId ~= "") then
 					local Success, Result = pcall(function()
-						-- upvalues: FFlagMomentsCreatorFollowPreference (upval), UseFeedOptionalResult (upval), p1 (upval), SignalPreferenceTypeModule (upval), Data (upval), FeedItemId (copy), SignalActionTypeModule (upval)
-						if FFlagMomentsCreatorFollowPreference then
+						-- upvalues: FFlagMomentsCreatorFollowPreferenceModule (upval), UseFeedOptionalResult (upval), p1 (upval), SignalPreferenceTypeModule (upval), Data (upval), FeedItemId (copy), SignalActionTypeModule (upval)
+						if FFlagMomentsCreatorFollowPreferenceModule then
 							local LogPreferenceFunction: (any, any) -> () = UseFeedOptionalResult.logPreference
 							assert(LogPreferenceFunction ~= nil, "Expected preference telemetry when follow preferences are enabled")
 							LogPreferenceFunction(if p1 then SignalPreferenceTypeModule.AddFollow else SignalPreferenceTypeModule.RemoveFollow, {
@@ -355,7 +356,7 @@ return ReactModule.memo(function(Frame)
 				end
 				MomentsCreatorFollow:debug("request succeeded creatorId={}", Data.creatorId)
 				
-				if not FFlagMomentsHideFollowSuccessToast then
+				if not FFlagMomentsHideFollowSuccessToastModule then
 					GetToastStoreModule(false).triggerToast({
 						text = "",
 						title = if p1 then v5.followed else v5.unfollowed
@@ -417,7 +418,7 @@ return ReactModule.memo(function(Frame)
 	return ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center gap-small auto-xy",
 		LayoutOrder = Frame.LayoutOrder,
-		testId = if FFlagMomentsFlushDwellBeforeNavigation or FFlagLuaAppAddTestIdsForArrow then "--moments-creator-attribution" else nil,
+		testId = if FFlagMomentsFlushDwellBeforeNavigationModule or FFlagLuaAppAddTestIdsForArrow then "--moments-creator-attribution" else nil,
 		stateLayer = { affordance = StateLayerAffordance.None },
 		onActivated = if OpenProfileFunction == nil then nil else UseResult,
 		onStateChanged = function(Pressed)

@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -23,13 +22,13 @@ local ConstantsModule = require(MomentsCreation.Constants)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
-local FFlagMomentsReframeTool = SharedFlagsModule.FFlagMomentsReframeTool
+local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), ReactModule (copy), CryoModule (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), UseCallbackFunction (copy), FFlagMomentsReframeTool (copy), CaptureItemModule (copy), View (copy), Text (copy), Chip (copy), FoundationModule (copy), Image (copy), VideoCamera (copy), ScrollingGridView (copy), ConstantsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), ReactModule (copy), CryoModule (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), UseCallbackFunction (copy), FFlagMomentsReframeToolModule (copy), CaptureItemModule (copy), View (copy), Text (copy), Chip (copy), FoundationModule (copy), Image (copy), VideoCamera (copy), ScrollingGridView (copy), ConstantsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
@@ -53,10 +52,10 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		p1.onCaptureSelected(p2)
 	end, { p1.onCaptureSelected })
-	local ReframeBadgeLabel = if FFlagMomentsReframeTool then UseCreationFlowStringsModuleResult.ReframeBadgeLabel else nil
+	local ReframeBadgeLabel = if FFlagMomentsReframeToolModule then UseCreationFlowStringsModuleResult.ReframeBadgeLabel else nil
 	local List = { p1.selectedCapture, UseCallbackResult }
 	
-	if FFlagMomentsReframeTool then
+	if FFlagMomentsReframeToolModule then
 		table.insert(List, ReframeBadgeLabel)
 	end
 	return ReactModule.createElement(View, {

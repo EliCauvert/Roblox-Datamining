@@ -7,7 +7,6 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseStyleSheetFunction = require(Foundation.Providers.Style.StyleSheetContext).useStyleSheet
 local _ = require(Foundation.Components.Types)
 local OverlayContextModule = require(script.Parent.OverlayContext)
-local SpatialProviderModule = require(Foundation.Providers.Spatial.SpatialProvider)
 local ViewportBreakpointContextModule = require(script.Parent.ViewportBreakpointContext)
 local UseKeyboardAwareSizeModule = require(script.Parent.useKeyboardAwareSize)
 local UseSharedViewportBreakpointModule = require(script.Parent.useSharedViewportBreakpoint)
@@ -16,7 +15,7 @@ local ReactRobloxModule = require(Parent.ReactRoblox)
 local config = { DisplayOrder = ConstantsModule.MAX_LAYOUT_ORDER - 1 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseKeyboardAwareSizeModule (copy), UseStyleSheetFunction (copy), GetMainGuiModule (copy), FlagsModule (copy), UseSharedViewportBreakpointModule (copy), SpatialProviderModule (copy), OverlayContextModule (copy), ReactRobloxModule (copy), ViewportBreakpointContextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseKeyboardAwareSizeModule (copy), UseStyleSheetFunction (copy), GetMainGuiModule (copy), FlagsModule (copy), UseSharedViewportBreakpointModule (copy), OverlayContextModule (copy), ReactRobloxModule (copy), ViewportBreakpointContextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.gui)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -34,7 +33,6 @@ return function(p1)
 	local UseStateResult3 = if WithDefaultsModuleResult.gui == nil then UseStateResult else WithDefaultsModuleResult.gui
 	local Parent1 = if WithDefaultsModuleResult.gui == nil then Parent else WithDefaultsModuleResult.gui
 	local UseSharedViewportBreakpointModuleResult = if FlagsModule.FoundationSharedViewportBreakpoint then UseSharedViewportBreakpointModule(Parent1) else nil
-	local Element = if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(SpatialProviderModule, nil, WithDefaultsModuleResult.children) else WithDefaultsModuleResult.children
 	
 	return ReactModule.createElement(OverlayContextModule.Provider, {
 		value = ReactModule.useMemo(function()
@@ -62,6 +60,6 @@ return function(p1)
 			}),
 			FoundationStyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult })
 		}), MainGuiModule) else nil,
-		Children = if FlagsModule.FoundationSharedViewportBreakpoint then ReactModule.createElement(ViewportBreakpointContextModule.Provider, { value = UseSharedViewportBreakpointModuleResult }, Element) else ReactModule.createElement(ReactModule.Fragment, nil, Element)
+		Children = if FlagsModule.FoundationSharedViewportBreakpoint then ReactModule.createElement(ViewportBreakpointContextModule.Provider, { value = UseSharedViewportBreakpointModuleResult }, WithDefaultsModuleResult.children) else ReactModule.createElement(ReactModule.Fragment, nil, WithDefaultsModuleResult.children)
 	})
 end

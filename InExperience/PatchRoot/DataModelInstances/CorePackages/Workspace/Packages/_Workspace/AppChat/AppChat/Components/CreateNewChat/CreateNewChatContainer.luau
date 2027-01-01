@@ -15,7 +15,6 @@ local UseStateFunction = ReactModule.useState
 local UseRefFunction = ReactModule.useRef
 local AppNavBarModule = require(Parent.AppNavBar)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
-local ConversationModule = require(AppChat.Models.Conversation)
 local _ = require(AppChat.Models.ConversationChannels)
 local CreateConversationModule = require(AppChat.Conversations.Thunks.createConversation)
 local ParseCreateConversationErrorsModule = require(AppChat.Conversations.Thunks.parseCreateConversationErrors)
@@ -27,6 +26,7 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAppIaScrollAwayFixSocial = SharedFlagsModule.FFlagAppIaScrollAwayFixSocial
 local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
+local FFlagFixPaginatedChatMembersCutoffModule = require(AppChat.Flags.FFlagFixPaginatedChatMembersCutoff)
 local config = {
 	topBarHeight = nil,
 	minSelections = 1,
@@ -34,13 +34,13 @@ local config = {
 	maxConversationSize = 5,
 	systemButtonText = if GetFFlagIsSquadEnabledFunction() then "Feature.Chat.Action.Create" else "Feature.Chat.Action.StartChatWithFriends",
 	pageHeaderText = if GetFFlagIsSquadEnabledFunction() then if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then "Feature.Chat.Title.NewChat" else "Feature.Chat.Heading.PartyWithFriends" else "Feature.Chat.Heading.ChatWithConnections",
-	conversation = ConversationModule.empty(),
+	conversation = require(AppChat.Models.Conversation).empty(),
 	setSystemButtonActivated = function(_) end,
 	setSystemButtonEnabled = function(_) end
 }
 
 function CreateNewChatContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAppIaScrollAwayFixSocial (copy), UseIsInExperienceModule (copy), UseIsGroupChatEnabledModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), UseAnalyticsModule (copy), PromiseModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), EventNamesModule (copy), CreateConversationErrorModule (copy), UseEffectFunction (copy), ReactModule (copy), AppNavBarModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAppIaScrollAwayFixSocial (copy), UseIsInExperienceModule (copy), UseIsGroupChatEnabledModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), UseAnalyticsModule (copy), PromiseModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), EventNamesModule (copy), CreateConversationErrorModule (copy), UseEffectFunction (copy), ReactModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), AppNavBarModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseRefResult = UseRefFunction({})
 	local UseRefResult1 = UseRefFunction(false)
@@ -112,8 +112,8 @@ function CreateNewChatContainer(p1)
 		BackgroundTransparency = 1,
 		Active = true,
 		AutoButtonColor = false,
-		Selectable = false,
-		Size = UDim2.new(1, 0, 1, 0)
+		Size = UDim2.new(1, 0, 1, 0),
+		Selectable = not FFlagFixPaginatedChatMembersCutoffModule and nil
 	}, {
 		UIPadding = if FFlagAppIaScrollAway and not FFlagAppIaScrollAwayFixSocial and not UseIsInExperienceModuleResult and AppNavBarModule.getScrollAwayEnabled() and JoinResult.topBarHeight ~= nil then ReactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, JoinResult.topBarHeight) }) else nil,
 		responseIndicator = UseStateResult and ReactModule.createElement(ResponseIndicator, {

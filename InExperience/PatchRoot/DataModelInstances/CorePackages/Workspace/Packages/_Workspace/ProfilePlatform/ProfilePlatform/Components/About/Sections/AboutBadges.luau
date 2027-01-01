@@ -6,9 +6,9 @@ local LocalizationModule = require(Parent.Localization)
 local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local UserProfilesModule = require(Parent.UserProfiles)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
-local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
+local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local TrustedConnectionsStore = DataHydrationModule.TrustedConnections.TrustedConnectionsStore
 local View = FoundationModule.View
@@ -43,7 +43,7 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), TrustedConnectionsStore (copy), SignalsModule (copy), UseSignalStateFunction (copy), UseIsRobloxSubscriberFunction (copy), list (copy), Badge (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy), View (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), TrustedConnectionsStore (copy), SignalsModule (copy), UseSignalStateFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), list (copy), Badge (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy), View (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		trusted = TextKeysModule.InsigniaTrusted,
 		verified = TextKeysModule.InsigniaVerified,
@@ -61,7 +61,7 @@ return function(p1)
 			end)
 		end, { p1.userId }))) == true,
 		verified = p1.isVerified == true,
-		robloxPlus = UseIsRobloxSubscriberFunction(p1.userId) == true,
+		robloxPlus = (if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(p1.userId) else nil) == true,
 		robloxAdmin = p1.isRobloxAdmin == true
 	}
 	local TestId = p1.testId or "--about-badges"

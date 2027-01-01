@@ -12,7 +12,6 @@ local SduiErrors = SduiCoreSystemModule.SduiErrors
 local AddSduiErrorContextFieldsFunction = SduiCoreSystemModule.addSduiErrorContextFields
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSduiIndividualFeedItemSpacing = SharedFlagsModule.FFlagSduiIndividualFeedItemSpacing
-local FFlagSduiPageListContent = SharedFlagsModule.FFlagSduiPageListContent
 local FFlagSduiErrorPaths = SharedFlagsModule.FFlagSduiErrorPaths
 local SduiFeedImpressionsDetectorModule = require(SduiSharedUtilities.SduiFeedImpressionsDetector)
 local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
@@ -23,7 +22,6 @@ local SduiListVideoAutoplayModule = require(SduiSharedUtilities.SduiListVideoAut
 local GetSpacingAfterFeedItemModule = require(SduiSharedUtilities.getSpacingAfterFeedItem)
 local SduiPoolLayoutStoreWiringModule = require(SduiSharedUtilities.SduiPoolLayoutStoreWiring)
 local SduiVerticalFeedRulesModule = require(SduiSharedUtilities.SduiVerticalFeedRules)
-local UseListFirstRowFocusRefModule = require(script.Parent.useListFirstRowFocusRef)
 local t = {}
 
 local function _(p1)
@@ -58,7 +56,7 @@ local _ = function(YOffset)
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), AppNavBarModule (copy), ReactModule (copy), SignalsModule (copy), SduiListContentAdapterModule (copy), SignalsReactModule (copy), t (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiErrors (copy), FFlagSduiPageListContent (copy), SduiVerticalFeedRulesModule (copy), UseListFirstRowFocusRefModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), GetSpacingAfterFeedItemModule (copy), SduiListRowModule (copy), SduiFeedImpressionsDetectorModule (copy), SduiPoolLayoutStoreWiringModule (copy), SduiListVideoAutoplayModule (copy), SduiListFeedContextProviderModule (copy)
+	-- upvalues: FoundationModule (copy), AppNavBarModule (copy), ReactModule (copy), SignalsModule (copy), SduiListContentAdapterModule (copy), SignalsReactModule (copy), t (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiErrors (copy), SduiVerticalFeedRulesModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), GetSpacingAfterFeedItemModule (copy), SduiListRowModule (copy), SduiFeedImpressionsDetectorModule (copy), SduiPoolLayoutStoreWiringModule (copy), SduiListVideoAutoplayModule (copy), SduiListFeedContextProviderModule (copy)
 	local RootConfig = p1.rootConfig
 	local ListContent = p1.listContent
 	local SduiContext = p1.sduiContext
@@ -106,19 +104,8 @@ return function(p1)
 		SduiContext.appPage
 	})
 	local ImpressionsTag = UseSignalStateResult and UseSignalStateResult.impressionsTag or (SduiContext.routeName or SduiContext.appPage)
-	local HasScrollOnlyProp: boolean = UseSignalStateResult ~= nil and UseSignalStateResult.scrollOnlyProp ~= nil
-	local NoHasScrollOnlyProp: boolean = ListContent ~= nil and (not LacksItemsProp and not HasScrollOnlyProp)
-	local UseListFirstRowFocusRefModuleResult = if FFlagSduiPageListContent then UseListFirstRowFocusRefModule(DefaultFocusRef, (ReactModule.useMemo(function()
-		-- upvalues: NoHasScrollOnlyProp (copy), DefaultFocusRef (copy), Configs (copy), SduiVerticalFeedRulesModule (upval), SduiContext (copy)
-		return if NoHasScrollOnlyProp and DefaultFocusRef ~= nil and Configs[1] ~= nil then SduiVerticalFeedRulesModule.getChildComponentType(Configs[1], SduiContext) else nil
-	end, {
-		NoHasScrollOnlyProp,
-		DefaultFocusRef,
-		Configs,
-		SduiContext
-	}))) else DefaultFocusRef
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: RootConfig (copy), SduiVerticalFeedRulesModule (upval), UseNavBarPlacementResult (copy), UseSignalStateResult (copy), ListContent (copy), UseTokensResult (copy), FFlagSduiIndividualFeedItemSpacing (upval), GetSpacingAfterFeedItemModule (upval), Configs (copy), SduiListContentAdapterModule (upval), SduiContext (copy), ImpressionsTag (copy), RefreshSignal (copy), UseListFirstRowFocusRefModuleResult (ref), ReactModule (upval), SduiListRowModule (upval)
+		-- upvalues: RootConfig (copy), SduiVerticalFeedRulesModule (upval), UseNavBarPlacementResult (copy), UseSignalStateResult (copy), ListContent (copy), UseTokensResult (copy), FFlagSduiIndividualFeedItemSpacing (upval), GetSpacingAfterFeedItemModule (upval), Configs (copy), SduiListContentAdapterModule (upval), SduiContext (copy), ImpressionsTag (copy), RefreshSignal (copy), DefaultFocusRef (copy), ReactModule (upval), SduiListRowModule (upval)
 		local ComponentType = if RootConfig then RootConfig.componentType else ""
 		local SelectionBehaviors, SelectionBehaviors2 = SduiVerticalFeedRulesModule.getSelectionBehaviors(UseNavBarPlacementResult, if UseSignalStateResult then UseSignalStateResult.selectionBehaviorLeft else nil, if UseSignalStateResult then UseSignalStateResult.selectionBehaviorRight else nil)
 		local NoListContent: boolean = ListContent == nil or ListContent.itemGapProp == nil
@@ -132,7 +119,7 @@ return function(p1)
 			selectionBehaviorLeft = SelectionBehaviors,
 			selectionBehaviorRight = SelectionBehaviors2,
 			refreshSignal = RefreshSignal,
-			defaultFocusRef = UseListFirstRowFocusRefModuleResult
+			defaultFocusRef = DefaultFocusRef
 		}
 		local PageBottomPadding = UseSignalStateResult and UseSignalStateResult.pageBottomPadding or SduiVerticalFeedRulesModule.DEFAULT_BOTTOM_PADDING
 		
@@ -177,8 +164,8 @@ return function(p1)
 		})
 	end, {
 		ListContent, RootConfig, UseSignalStateResult, Configs, ImpressionsTag,
-		SduiContext, RefreshSignal, UseListFirstRowFocusRefModuleResult,
-		UseTokensResult, UseNavBarPlacementResult
+		SduiContext, RefreshSignal, DefaultFocusRef, UseTokensResult,
+		UseNavBarPlacementResult
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), SduiFeedImpressionsDetectorModule (upval), SduiContext (copy), Configs (copy), ImpressionsTag (copy), SduiPoolLayoutStoreWiringModule (upval), ConfigKey (copy), ViewportVideoAutoplayController (copy), SduiListVideoAutoplayModule (upval)
@@ -212,6 +199,7 @@ return function(p1)
 			}
 		}
 	end, { UseMemoResult, UseMemoResult1 })
+	local HasScrollOnlyProp: boolean = UseSignalStateResult ~= nil and UseSignalStateResult.scrollOnlyProp ~= nil
 	
-	return if NoHasScrollOnlyProp then UseMemoResult2 else nil
+	return if ListContent == nil or LacksItemsProp or HasScrollOnlyProp then nil else UseMemoResult2
 end

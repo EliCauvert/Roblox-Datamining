@@ -191,20 +191,6 @@ function ChallengeWebViewModule:open()
 	end
 end
 
-function ChallengeWebViewModule:disconnect()
-	self.isOpen = false
-	self.visible = self.opensVisible
-	
-	if self.hybridCallbackConnection ~= nil then
-		self.hybridCallbackConnection:Disconnect()
-		self.hybridCallbackConnection = nil
-	end
-	if self.closeCallbackConnection ~= nil then
-		self.closeCallbackConnection:Disconnect()
-		self.closeCallbackConnection = nil
-	end
-end
-
 function ChallengeWebViewModule:close()
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy)
 	self.isOpen = false

@@ -1,5 +1,7 @@
-﻿local RoactNavigationModule = require(script:FindFirstAncestor("AppChat").Parent.RoactNavigation)
+﻿local AppChat = script:FindFirstAncestor("AppChat")
+local RoactNavigationModule = require(AppChat.Parent.RoactNavigation)
 local ChatLandingStackNavigatorScreensModule = require(script.Parent.chatLandingStackNavigatorScreens)
+local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 
 local function instantTransitionConfig()
 	return {
@@ -8,9 +10,9 @@ local function instantTransitionConfig()
 end
 
 return function(p1)
-	-- upvalues: RoactNavigationModule (copy), ChatLandingStackNavigatorScreensModule (copy), instantTransitionConfig (copy)
+	-- upvalues: RoactNavigationModule (copy), ChatLandingStackNavigatorScreensModule (copy), FFlagAppChatDisableAbsorbInputSelectableModule (copy), instantTransitionConfig (copy)
 	return RoactNavigationModule.createRobloxStackNavigator(ChatLandingStackNavigatorScreensModule, {
-		defaultNavigationOptions = { absorbInputSelectable = false },
+		defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
 		transitionConfig = if p1 then instantTransitionConfig else nil
 	})
 end

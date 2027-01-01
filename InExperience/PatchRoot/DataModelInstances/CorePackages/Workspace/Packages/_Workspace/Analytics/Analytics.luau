@@ -7,6 +7,5 @@
 	Events = {
 		pageHeartbeat = require(script.Events.pageHeartbeat),
 		userInteractions = require(script.Events.userInteractions)
-	},
-	["jest.config"] = script["jest.config"]
+	}
 }

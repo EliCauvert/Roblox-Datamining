@@ -3,7 +3,6 @@ local Parent = InGameAssetReporting.Parent
 local _ = require(InGameAssetReporting.Analysis.SceneAnalysis)
 local GetHumanoidDescriptionFunction = require(Parent.GetHumanoidDescription).getHumanoidDescription
 local FFlagDropUnroutableMultiReportOptions = require(Parent.SharedFlags).FFlagDropUnroutableMultiReportOptions
-local IGARReportAnimatedImageEnabledModule = require(InGameAssetReporting.Flags.IGARReportAnimatedImageEnabled)
 local HttpService = game:GetService("HttpService")
 local config = { Variant = { IGARv1 = "IGARv1", IGARv3 = "IGARv3" } }
 
@@ -39,7 +38,7 @@ function serializeTargetPlayersIntoTagValues(Inputs)
 	return List
 end
 
-local function v7(List)
+local function v6(List)
 	local t = {}
 	
 	for _, value in ipairs(List) do
@@ -49,14 +48,13 @@ local function v7(List)
 end
 
 local function _(p2): boolean
-	-- upvalues: IGARReportAnimatedImageEnabledModule (copy)
 	local ExtractedAssets = p2.extractedAssets
 	
-	return #ExtractedAssets.Image > 0 or (#ExtractedAssets.Mesh > 0 or (#ExtractedAssets.Model > 0 or (#ExtractedAssets.Package > 0 or (#ExtractedAssets.Text > 0 or IGARReportAnimatedImageEnabledModule and ExtractedAssets.AnimatedImage ~= nil))))
+	return #ExtractedAssets.Image > 0 or (#ExtractedAssets.Mesh > 0 or (#ExtractedAssets.Model > 0 or (#ExtractedAssets.Package > 0 or #ExtractedAssets.Text > 0)))
 end
 
 function buildReport(p2, Data, p3, Data1, Data2, Data3, p4, p5, Text)
-	-- upvalues: FFlagDropUnroutableMultiReportOptions (copy), config (copy), HttpService (copy), v7 (copy), IGARReportAnimatedImageEnabledModule (copy)
+	-- upvalues: FFlagDropUnroutableMultiReportOptions (copy), config (copy), HttpService (copy), v6 (copy)
 	local config1 = {
 		tags = {
 			ENTRY_POINT = { valueList = { { data = "in-experience" } } },
@@ -80,7 +78,7 @@ function buildReport(p2, Data, p3, Data1, Data2, Data3, p4, p5, Text)
 				valueList = { { data = HttpService:JSONEncode(p3.stats) } }
 			},
 			IGAR_ANNOTATION_COORDINATES = {
-				valueList = { { data = HttpService:JSONEncode((v7(p4))) } }
+				valueList = { { data = HttpService:JSONEncode((v6(p4))) } }
 			}
 		}
 	}
@@ -100,7 +98,7 @@ function buildReport(p2, Data, p3, Data1, Data2, Data3, p4, p5, Text)
 	if p5 then
 		local ExtractedAssets = p5.extractedAssets
 		
-		if #ExtractedAssets.Image > 0 or (#ExtractedAssets.Mesh > 0 or (#ExtractedAssets.Model > 0 or (#ExtractedAssets.Package > 0 or (#ExtractedAssets.Text > 0 or IGARReportAnimatedImageEnabledModule and ExtractedAssets.AnimatedImage ~= nil)))) then
+		if #ExtractedAssets.Image > 0 or (#ExtractedAssets.Mesh > 0 or (#ExtractedAssets.Model > 0 or (#ExtractedAssets.Package > 0 or #ExtractedAssets.Text > 0))) then
 			config1.tags.IGAR_REPORT_TARGET_GUI_ASSETS = {
 				valueList = { { data = HttpService:JSONEncode(p5.extractedAssets) } }
 			}

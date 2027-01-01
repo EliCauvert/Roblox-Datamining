@@ -956,7 +956,11 @@ else
 	
 	function LoadingScreen.renderRatingBadge(p2)
 		-- upvalues: ReactModule (copy), RatingBadgeSlotModule (copy)
-		return if p2.props.ratingDisplay then ReactModule.createElement(RatingBadgeSlotModule, { LayoutOrder = 2, ratingDisplay = p2.props.ratingDisplay }) else nil
+		return if p2.props.ratingDisplay then ReactModule.createElement(RatingBadgeSlotModule, {
+			variant = "Card",
+			LayoutOrder = 2,
+			ratingDisplay = p2.props.ratingDisplay
+		}) else nil
 	end
 	
 	function LoadingScreen.renderQueueStack(p2)

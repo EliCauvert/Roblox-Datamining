@@ -1,7 +1,4 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
-local CreateTurnWorkTelemetry = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.createTurnWorkTelemetry else nil
 local CreateAppVisibilityTrackerModule = require(BuildExperience.Telemetry.createAppVisibilityTracker)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local SummarizeStepsModule = require(BuildExperience.Telemetry.summarizeSteps)
@@ -25,61 +22,7 @@ local function getWallClockSeconds()
 end
 
 return function(Callback, p1)
-	-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), CreateTurnWorkTelemetry (copy), SendBuildExperienceEventModule (copy), getWallClockSeconds (copy), v1 (ref), CreateAppVisibilityTrackerModule (copy), getIsNeverHidden (copy), SummarizeStepsModule (copy)
-	if FFlagBuildExperienceUseBuildUIModule and CreateTurnWorkTelemetry ~= nil then
-		return CreateTurnWorkTelemetry({
-			onTurnWorkToggle = function(_, p2)
-				-- upvalues: SendBuildExperienceEventModule (upval), Callback (copy)
-				local config = {
-					target = p2.target,
-					expanded = tostring(p2.expanded),
-					whileRunning = tostring(p2.whileRunning),
-					stepCount = tostring(p2.stepCount)
-				}
-				
-				if p2.stepIndex ~= nil then
-					config.stepIndex = tostring(p2.stepIndex)
-				end
-				SendBuildExperienceEventModule("TURN_WORK_TOGGLE", Callback(), config)
-			end,
-			onTurnWorkOpenTime = function(_, Identity)
-				-- upvalues: SendBuildExperienceEventModule (upval), Callback (copy)
-				local config = {
-					target = Identity.target,
-					openMs = tostring(Identity.openMs),
-					whileRunning = tostring(Identity.whileRunning)
-				}
-				
-				if Identity.stepIndex ~= nil then
-					config.stepIndex = tostring(Identity.stepIndex)
-				end
-				SendBuildExperienceEventModule("TURN_WORK_OPEN_TIME", Callback(), config)
-			end,
-			onTurnWorkFinished = function(_, p2)
-				-- upvalues: SendBuildExperienceEventModule (upval), Callback (copy)
-				SendBuildExperienceEventModule("TURN_WORK_FINISHED", Callback(), {
-					completed = tostring(p2.completed),
-					outcome = tostring(p2.outcome),
-					turnMs = tostring(p2.turnMs),
-					foregroundMs = tostring(p2.foregroundMs),
-					backgroundMs = tostring(p2.backgroundMs),
-					backgroundCount = tostring(p2.backgroundCount),
-					stepCount = tostring(p2.stepCount),
-					titleHeading = tostring(p2.titleHeading or 0),
-					titleSummary = tostring(p2.titleSummary or 0),
-					titleFallback = tostring(p2.titleFallback or 0),
-					titleFailed = tostring(p2.titleFailed or 0),
-					titleAskedUser = tostring(p2.titleAskedUser or 0),
-					fallbackTools = p2.fallbackTools or "",
-					headerExpanded = tostring(p2.headerExpanded),
-					headerToggleCount = tostring(p2.headerToggleCount),
-					stepToggleCount = tostring(p2.stepToggleCount)
-				})
-			end
-		}, function()
-			return {}
-		end, p1)
-	end
+	-- upvalues: getWallClockSeconds (copy), v1 (ref), CreateAppVisibilityTrackerModule (copy), getIsNeverHidden (copy), SummarizeStepsModule (copy), SendBuildExperienceEventModule (copy)
 	local P0 = p1 or {}
 	local Now = P0.now or getWallClockSeconds
 	local AppLifecycleObserverService = nil

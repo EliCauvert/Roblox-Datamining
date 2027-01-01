@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("AvatarWorkshopPreviewDynamicHeadMood", false)

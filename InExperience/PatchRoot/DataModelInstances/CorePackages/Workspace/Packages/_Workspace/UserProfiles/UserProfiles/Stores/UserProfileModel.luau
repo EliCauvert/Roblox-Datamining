@@ -1,10 +1,12 @@
 ﻿local Parent = script:FindFirstAncestor("UserProfiles").Parent
 local CreateSignalFunction = require(Parent.Signals).createSignal
-local FFlagEnableVerifiedBadgeStore = require(Parent.SharedFlags).FFlagEnableVerifiedBadgeStore
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagEnableVerifiedBadgeStore = SharedFlagsModule.FFlagEnableVerifiedBadgeStore
+local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 
 return {
 	update = function(p1, p2)
-		-- upvalues: FFlagEnableVerifiedBadgeStore (copy)
+		-- upvalues: FFlagEnableVerifiedBadgeStore (copy), FFlagEnableBlackbirdCheck (copy)
 		if not p2 or type(p2) ~= "table" then return end
 		local Names = p2.names
 		
@@ -55,14 +57,14 @@ return {
 		if IsVerified ~= nil and type(IsVerified) == "boolean" then
 			p1.setIsVerified(IsVerified)
 		end
-		local HasRobloxSubscription = p2.hasRobloxSubscription
+		local HasRobloxSubscription = if FFlagEnableBlackbirdCheck then p2.hasRobloxSubscription else nil
 		
 		if HasRobloxSubscription ~= nil and type(HasRobloxSubscription) == "boolean" then
 			p1.setHasRobloxSubscription(HasRobloxSubscription)
 		end
 	end,
 	create = function(UserId)
-		-- upvalues: CreateSignalFunction (copy), FFlagEnableVerifiedBadgeStore (copy)
+		-- upvalues: CreateSignalFunction (copy), FFlagEnableVerifiedBadgeStore (copy), FFlagEnableBlackbirdCheck (copy)
 		local Signal, Signal2 = CreateSignalFunction("")
 		local Signal1, Signal2_1 = CreateSignalFunction("")
 		local Signal3, Signal2_2 = CreateSignalFunction("")
@@ -75,10 +77,14 @@ return {
 		local v2 = nil
 		
 		if FFlagEnableVerifiedBadgeStore then
-			v1, v30 = CreateSignalFunction(false)
+			v1, v32 = CreateSignalFunction(false)
 		end
-		local Signal9, Signal2_8 = CreateSignalFunction(false)
+		local v3 = nil
+		local v4 = nil
 		
+		if FFlagEnableBlackbirdCheck then
+			v3, v34 = CreateSignalFunction(false)
+		end
 		return {
 			userId = UserId,
 			names = {
@@ -101,8 +107,8 @@ return {
 			setPlatformProfileId = Signal2_7,
 			getIsVerified = if FFlagEnableVerifiedBadgeStore then v1 else nil,
 			setIsVerified = if FFlagEnableVerifiedBadgeStore then v2 else nil,
-			getHasRobloxSubscription = Signal9,
-			setHasRobloxSubscription = Signal2_8
+			getHasRobloxSubscription = if FFlagEnableBlackbirdCheck then v3 else nil,
+			setHasRobloxSubscription = if FFlagEnableBlackbirdCheck then v4 else nil
 		}
 	end
 }

@@ -24,10 +24,9 @@ local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeatur
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAddIEMProfilePage = SharedFlagsModule.FFlagAddIEMProfilePage
 local FFlagSideSheetOpenPeoplePage = SharedFlagsModule.FFlagSideSheetOpenPeoplePage
-local FFlagPeoplePageCardsOpenProfileOnReuseModule = require(PeopleReactView.Flags.FFlagPeoplePageCardsOpenProfileOnReuse)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FFlagAddIEMProfilePage (copy), UseGetPeopleServiceModule (copy), UseInExperienceCombinedNameModule (copy), UseIsComponentInputEndedModule (copy), ControlState (copy), FFlagSideSheetOpenPeoplePage (copy), PersonButtonConfigsModule (copy), SignalsReactModule (copy), IconName (copy), IconVariant (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), GuiService (copy), FFlagPeoplePageCardsOpenProfileOnReuseModule (copy), ConnectButtonModule (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Text (copy), FormatUsernameFunction (copy)
+	-- upvalues: ReactModule (copy), FFlagAddIEMProfilePage (copy), UseGetPeopleServiceModule (copy), UseInExperienceCombinedNameModule (copy), UseIsComponentInputEndedModule (copy), ControlState (copy), FFlagSideSheetOpenPeoplePage (copy), PersonButtonConfigsModule (copy), SignalsReactModule (copy), IconName (copy), IconVariant (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), GuiService (copy), ConnectButtonModule (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Text (copy), FormatUsernameFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local PeopleAnalyticsManager = if FFlagAddIEMProfilePage then UseGetPeopleServiceModule("PeopleAnalyticsManager") else nil
 	local SettingsHubService = if FFlagAddIEMProfilePage then UseGetPeopleServiceModule("SettingsHubService") else nil
@@ -88,7 +87,7 @@ return ReactModule.memo(function(p1)
 				end
 			})
 		end
-	end, if FFlagPeoplePageCardsOpenProfileOnReuseModule then { p1.person.UserId } else {}) else nil
+	end, {}) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = "row size-full-1400 align-y-center padding-x-small radius-medium",

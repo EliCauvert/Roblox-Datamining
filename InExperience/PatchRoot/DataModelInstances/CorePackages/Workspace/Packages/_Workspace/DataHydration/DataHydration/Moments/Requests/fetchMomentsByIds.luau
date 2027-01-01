@@ -10,21 +10,25 @@ local ExtractCommentsByFeedItemIdModule = require(DataHydration.Moments.Util.ext
 local ExtractReactionsByMomentIdModule = require(DataHydration.Moments.Util.extractReactionsByMomentId)
 local ExtractShareInfoByMomentIdModule = require(DataHydration.Moments.Util.extractShareInfoByMomentId)
 local ConstructApiUrlModule = require(DataHydration.Moments.Util.constructApiUrl)
+local MomentsFixBatchedGetMomentsQueryParams = game:DefineFastFlag("MomentsFixBatchedGetMomentsQueryParams", false)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local MomentGetIdType = MomentsTypesModule.Enums.MomentGetIdType
 local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 
-return function(Ids, Network, FeedItemId)
-	-- upvalues: ConstructApiUrlModule (copy), ShareLinkTargetIdType (copy), MomentGetIdType (copy), HttpModule (copy), HttpClientModule (copy), ConvertApiMomentsToMomentItemsModule (copy), ExtractReactionsByMomentIdModule (copy), ExtractShareInfoByMomentIdModule (copy), FFlagMomentsComments (copy), ExtractCommentsByFeedItemIdModule (copy)
+return function(List, Network, FeedItemId)
+	-- upvalues: ConstructApiUrlModule (copy), MomentsFixBatchedGetMomentsQueryParams (copy), ShareLinkTargetIdType (copy), MomentGetIdType (copy), HttpModule (copy), HttpClientModule (copy), ConvertApiMomentsToMomentItemsModule (copy), ExtractReactionsByMomentIdModule (copy), ExtractShareInfoByMomentIdModule (copy), FFlagMomentsComments (copy), ExtractCommentsByFeedItemIdModule (copy)
 	local GetMoments, GetMoments2 = ConstructApiUrlModule("content-captures-api/v2/moments/get-moments")
+	local config = { Ids = table.concat(List, ",") }
+	
+	if MomentsFixBatchedGetMomentsQueryParams then
+		config.Ids = List
+	end
+	config.type = if FeedItemId == ShareLinkTargetIdType.FeedItemId then MomentGetIdType.FeedItemId else MomentGetIdType.MomentId
 	
 	return HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "moments.get-moments",
-		url = `{GetMoments}?{HttpModule.Url:makeQueryString({
-			Ids = Ids,
-			type = if FeedItemId == ShareLinkTargetIdType.FeedItemId then MomentGetIdType.FeedItemId else MomentGetIdType.MomentId
-		})}`,
+		url = `{GetMoments}?{HttpModule.Url:makeQueryString(config)}`,
 		headers = GetMoments2,
 		network = Network,
 		decode = function(p1)

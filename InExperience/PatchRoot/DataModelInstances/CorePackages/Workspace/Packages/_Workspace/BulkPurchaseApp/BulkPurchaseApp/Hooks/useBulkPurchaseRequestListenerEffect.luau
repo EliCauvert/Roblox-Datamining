@@ -97,7 +97,7 @@ return function()
 						local DiscountInformation = Response.discountInformation
 						
 						if Player == Players.LocalPlayer then
-							if FFlagBulkPurchaseEnablePurchaseOptionsModule then
+							if FFlagBulkPurchaseEnablePurchaseOptionsModule and require(BulkPurchaseApp.Flags.FFlagBulkPurchaseReportsMissingPurchaseOptions) then
 								require(BulkPurchaseApp.Utils.reportBulkPurchaseRequestIssues)(Response.displayData)
 							end
 							if AXAddPlusUpsellToBulkPurchaseExposure then
@@ -133,7 +133,7 @@ return function()
 			local PromptBulkPurchaseRequestedV2Connection = if UseDispatchResult and UseNetworkResult then MarketplaceService.PromptBulkPurchaseRequestedV2:Connect(function(Player, DisplayData, OrderRequest, PurchaserRobuxBalance, OrderTotalRobux, Options, DiscountInformation)
 				-- upvalues: Players (upval), FFlagBulkPurchaseEnablePurchaseOptionsModule (upval), BulkPurchaseApp (upval), AXAddPlusUpsellToBulkPurchaseExposure (upval), IXPServiceWrapper (upval), AXAddPlusUpsellToBulkPurchaseLayerName (upval), UseDispatchResult (upval), InitiateBulkPurchaseFlowModule (upval), UseNetworkResult (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval)
 				if Player == Players.LocalPlayer then
-					if FFlagBulkPurchaseEnablePurchaseOptionsModule then
+					if FFlagBulkPurchaseEnablePurchaseOptionsModule and require(BulkPurchaseApp.Flags.FFlagBulkPurchaseReportsMissingPurchaseOptions) then
 						require(BulkPurchaseApp.Utils.reportBulkPurchaseRequestIssues)(DisplayData)
 					end
 					if AXAddPlusUpsellToBulkPurchaseExposure then

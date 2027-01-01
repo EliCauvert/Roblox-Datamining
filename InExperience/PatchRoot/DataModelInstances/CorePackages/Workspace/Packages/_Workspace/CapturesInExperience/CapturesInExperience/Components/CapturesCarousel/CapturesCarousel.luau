@@ -23,7 +23,6 @@ local UseCarouselControllerModule = require(Parent.Hooks.useCarouselController)
 local FFlagUseRbxstorageInGalleryModule = require(Parent.Flags.FFlagUseRbxstorageInGallery)
 local FFlagCapturesCarouselMomentsButtonModule = require(Parent.Flags.FFlagCapturesCarouselMomentsButton)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
-local FFlagCapturesGalleryScene3DViewerModule = require(Parent.Flags.FFlagCapturesGalleryScene3DViewer)
 
 local function _(p1, p2)
 	local X: number = (p2 - p1).X
@@ -50,7 +49,7 @@ local _ = function(): boolean
 end
 
 return function(Frame)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), EventNamesModule (copy), CarouselScrolledModule (copy), UseCarouselControllerModule (copy), UseSignalFunction (copy), GetClosestItemToCenterModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), CarouselItemModule (copy), FFlagUseRbxstorageInGalleryModule (copy), FFlagCapturesGalleryScene3DViewerModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), UserInputService (copy), UserGameSettings (copy), CarouselNavArrowModule (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), EventNamesModule (copy), CarouselScrolledModule (copy), UseCarouselControllerModule (copy), UseSignalFunction (copy), GetClosestItemToCenterModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), CarouselItemModule (copy), FFlagUseRbxstorageInGalleryModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), UserInputService (copy), UserGameSettings (copy), CarouselNavArrowModule (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseScreenSizeResult = UseScreenSizeFunction()
@@ -71,8 +70,8 @@ return function(Frame)
 	local _Vector2 = Vector2.new(math.floor(UseScreenSizeResult.X - ClampedValue * 2), (math.floor(Frame.maxHeight)))
 	local ScaledX = _Vector2.X * #UseSelectorResult
 	local X: number = (UseScreenSizeResult - _Vector2).X
-	local XOffset = nil
 	local XRatio1 = nil
+	local XOffset = nil
 	
 	if X % 2 == 0 then
 		local XRatio = X / 2
@@ -140,7 +139,7 @@ return function(Frame)
 	end, { UseStateResult })
 	local IsIsPlaybackPaused = if FFlagCapturesCarouselMomentsButtonModule then Frame.isPlaybackPaused == true else nil
 	local UseResult3 = ReactModule.useCallback(function(Capture, ItemIndex)
-		-- upvalues: UseStateResult3 (copy), ReactModule (upval), CarouselItemModule (upval), UseSelectorResult1 (copy), SelectedItemFadeOutBinding (copy), PostDeletionItemBinding (copy), Floored (copy), FFlagUseRbxstorageInGalleryModule (upval), FFlagCapturesGalleryScene3DViewerModule (upval), Frame (copy), IsIsPlaybackPaused (copy), _Vector2 (copy), UseResult2 (copy), UseResult1 (copy)
+		-- upvalues: UseStateResult3 (copy), ReactModule (upval), CarouselItemModule (upval), UseSelectorResult1 (copy), SelectedItemFadeOutBinding (copy), PostDeletionItemBinding (copy), Floored (copy), FFlagUseRbxstorageInGalleryModule (upval), Frame (copy), IsIsPlaybackPaused (copy), _Vector2 (copy), UseResult2 (copy), UseResult1 (copy)
 		if UseStateResult3 + 3 < ItemIndex or ItemIndex < UseStateResult3 - 3 then
 			return nil
 		else
@@ -152,7 +151,7 @@ return function(Frame)
 				fadeOutBinding = if ItemIndex == UseSelectorResult1 then SelectedItemFadeOutBinding else nil,
 				transitionBinding = if ItemIndex == UseSelectorResult1 then SelectedItemFadeOutBinding elseif IsItemIndexMatch then PostDeletionItemBinding else nil,
 				imagePadding = Floored,
-				isDisabled = if FFlagUseRbxstorageInGalleryModule or FFlagCapturesGalleryScene3DViewerModule then Frame.isDisabled and UseSelectorResult1 == ItemIndex else nil,
+				isDisabled = if FFlagUseRbxstorageInGalleryModule then Frame.isDisabled and UseSelectorResult1 == ItemIndex else nil,
 				isPlaybackPaused = IsIsPlaybackPaused,
 				isSelected = UseSelectorResult1 == ItemIndex,
 				itemIndex = ItemIndex,

@@ -12,10 +12,11 @@ local PurchaseBulkItemsModule = require(ProfilePlatform.Networking.PurchaseBulkI
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local HandlePurchaseItemsSuccessModule = require(ProfilePlatform.Components.InspectAvatar.HandlePurchaseItemsSuccess)
 local SendProfilePurchaseEventsModule = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
+local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.FFlagProfileUnifiedPurchaseLogging)
 local UseRecentActivityPurchaseSelectionModule = require(script.Parent.useRecentActivityPurchaseSelection)
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), RobloxAppHooksModule (copy), UseProfileWrapperContextModule (copy), UseRecentActivityPurchaseSelectionModule (copy), ReactModule (copy), UseLocalizationFunction (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), PurchaseBulkItemsModule (copy), HandlePurchaseItemsSuccessModule (copy), GetIsInsufficientRobuxErrorFunction (copy), SetCurrentToastMessageFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), RobloxAppHooksModule (copy), UseProfileWrapperContextModule (copy), UseRecentActivityPurchaseSelectionModule (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), PurchaseBulkItemsModule (copy), HandlePurchaseItemsSuccessModule (copy), GetIsInsufficientRobuxErrorFunction (copy), SetCurrentToastMessageFunction (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalRobuxBalanceResult = RobloxAppHooksModule.useLocalRobuxBalance()
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
@@ -73,44 +74,44 @@ return function(p1)
 			end
 		end, { PurchaseData, LocalUserId, UseLocalRobuxBalanceResult }),
 		onConfirmPurchase = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult (copy), PurchaseData (copy), LocalUserId (copy), UseStateResult2 (copy), SendProfilePurchaseEventsModule (upval), MarketplaceUnifiedAction (upval), UseProfileWrapperContextModuleResult (copy), PurchaseBulkItemsModule (upval), HandlePurchaseItemsSuccessModule (upval), UseDispatchResult (copy), UseMemoResult (copy), UseStateResult2_1 (copy), p1 (copy), GetIsInsufficientRobuxErrorFunction (upval), UseStateResult2_2 (copy), SetCurrentToastMessageFunction (upval), UseLocalizationResult (copy)
-			if not UseStateResult and #PurchaseData.lineItems ~= 0 and LocalUserId then
-				UseStateResult2(true)
-				SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_ATTEMPT, PurchaseData.purchasedItems, UseProfileWrapperContextModuleResult.profileType)
-				PurchaseBulkItemsModule({ userId = LocalUserId, lineItems = PurchaseData.lineItems }):andThen(function(Result)
-					-- upvalues: HandlePurchaseItemsSuccessModule (upval), PurchaseData (upval), UseProfileWrapperContextModuleResult (upval), UseDispatchResult (upval), UseMemoResult (upval), UseStateResult2_1 (upval), p1 (upval)
-					HandlePurchaseItemsSuccessModule({
-						result = Result,
-						purchasedItems = PurchaseData.purchasedItems,
-						profileWrapperContext = UseProfileWrapperContextModuleResult,
-						dispatch = UseDispatchResult,
-						localized = UseMemoResult
-					})
-					UseStateResult2_1(false)
-					p1.onClose()
-				end):catch(function(Err)
-					-- upvalues: UseStateResult2_1 (upval), GetIsInsufficientRobuxErrorFunction (upval), UseStateResult2_2 (upval), UseDispatchResult (upval), SetCurrentToastMessageFunction (upval), UseLocalizationResult (upval), p1 (upval)
-					UseStateResult2_1(false)
-					
-					if GetIsInsufficientRobuxErrorFunction(Err) then
-						UseStateResult2_2(true)
-						
-						return
-					else
-						UseDispatchResult(SetCurrentToastMessageFunction({
-							isLocalized = true,
-							toastType = "PurchaseMessage",
-							toastMessage = UseLocalizationResult.purchaseFailed
-						}))
-						p1.onClose()
-					end
-				end):finally(function()
-					-- upvalues: UseStateResult2 (upval)
-					UseStateResult2(false)
-				end)
-				
-				return
+			-- upvalues: UseStateResult (copy), PurchaseData (copy), LocalUserId (copy), UseStateResult2 (copy), FFlagProfileUnifiedPurchaseLoggingModule (upval), SendProfilePurchaseEventsModule (upval), MarketplaceUnifiedAction (upval), UseProfileWrapperContextModuleResult (copy), PurchaseBulkItemsModule (upval), HandlePurchaseItemsSuccessModule (upval), UseDispatchResult (copy), UseMemoResult (copy), UseStateResult2_1 (copy), p1 (copy), GetIsInsufficientRobuxErrorFunction (upval), UseStateResult2_2 (copy), SetCurrentToastMessageFunction (upval), UseLocalizationResult (copy)
+			if UseStateResult or #PurchaseData.lineItems == 0 or not LocalUserId then return end
+			UseStateResult2(true)
+			
+			if FFlagProfileUnifiedPurchaseLoggingModule then
+				SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_ATTEMPT, PurchaseData.purchasedItems or {}, UseProfileWrapperContextModuleResult.profileType)
 			end
+			PurchaseBulkItemsModule({ userId = LocalUserId, lineItems = PurchaseData.lineItems }):andThen(function(Result)
+				-- upvalues: HandlePurchaseItemsSuccessModule (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), PurchaseData (upval), UseProfileWrapperContextModuleResult (upval), UseDispatchResult (upval), UseMemoResult (upval), UseStateResult2_1 (upval), p1 (upval)
+				HandlePurchaseItemsSuccessModule({
+					result = Result,
+					purchasedItems = if FFlagProfileUnifiedPurchaseLoggingModule then PurchaseData.purchasedItems else nil,
+					profileWrapperContext = UseProfileWrapperContextModuleResult,
+					dispatch = UseDispatchResult,
+					localized = UseMemoResult
+				})
+				UseStateResult2_1(false)
+				p1.onClose()
+			end):catch(function(Err)
+				-- upvalues: UseStateResult2_1 (upval), GetIsInsufficientRobuxErrorFunction (upval), UseStateResult2_2 (upval), UseDispatchResult (upval), SetCurrentToastMessageFunction (upval), UseLocalizationResult (upval), p1 (upval)
+				UseStateResult2_1(false)
+				
+				if GetIsInsufficientRobuxErrorFunction(Err) then
+					UseStateResult2_2(true)
+					
+					return
+				else
+					UseDispatchResult(SetCurrentToastMessageFunction({
+						isLocalized = true,
+						toastType = "PurchaseMessage",
+						toastMessage = UseLocalizationResult.purchaseFailed
+					}))
+					p1.onClose()
+				end
+			end):finally(function()
+				-- upvalues: UseStateResult2 (upval)
+				UseStateResult2(false)
+			end)
 		end, {
 			UseStateResult, PurchaseData, LocalUserId,
 			UseProfileWrapperContextModuleResult, UseDispatchResult, UseMemoResult,

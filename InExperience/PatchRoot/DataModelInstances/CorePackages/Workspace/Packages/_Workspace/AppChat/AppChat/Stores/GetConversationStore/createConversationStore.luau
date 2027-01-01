@@ -1,9 +1,7 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
 local CreateProxyFunction = require(Parent.SignalsExperimental).createProxy
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-local Nones = {
+local config = {
 	oldestConversationIsFetched = false,
 	isFetchingConversations = false,
 	isFetchingNextPage = false,
@@ -22,7 +20,6 @@ for _, value in list do
 	t[value] = true
 end
 local function normalizeConversation(p1)
-	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy)
 	return if p1 == nil or p1.id == nil then nil else {
 		id = tostring(p1.id),
 		source = p1.source,
@@ -31,7 +28,6 @@ local function normalizeConversation(p1)
 		clientId = p1.clientId,
 		initiator = p1.initiator,
 		participants = p1.participants,
-		otherParticipants = if FFlagAppChatUseSignalsForConversationsModule then p1.otherParticipants else nil,
 		conversationType = p1.conversationType,
 		title = p1.title,
 		titleForViewer = p1.titleForViewer,
@@ -82,17 +78,16 @@ local _ = function(List)
 end
 
 return function()
-	-- upvalues: CreateProxyFunction (copy), Nones (copy), FFlagAppChatUseSignalsForConversationsModule (copy), list (copy), normalizeConversation (copy), CryoModule (copy), t (copy)
+	-- upvalues: CreateProxyFunction (copy), config (copy), list (copy), normalizeConversation (copy), CryoModule (copy), t (copy)
 	local Proxy = CreateProxyFunction({})
 	local Proxy1 = CreateProxyFunction({})
-	local Proxy2 = CreateProxyFunction(table.clone(Nones))
+	local Proxy2 = CreateProxyFunction(table.clone(config))
 	local List = {}
-	local T = if FFlagAppChatUseSignalsForConversationsModule then {} else nil
 	
 	return {
 		getConversation = function(p2, p3)
-			-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), Proxy (copy)
-			return if FFlagAppChatUseSignalsForConversationsModule and p2 == nil then nil else Proxy(p3)[p2]
+			-- upvalues: Proxy (copy)
+			return Proxy(p3)[p2]
 		end,
 		getConversations = function(p2)
 			-- upvalues: Proxy (copy)
@@ -106,8 +101,8 @@ return function()
 			return List
 		end,
 		getParticipantMetadata = function(p3, p4)
-			-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), Proxy1 (copy)
-			return if FFlagAppChatUseSignalsForConversationsModule and p3 == nil then nil else Proxy1(p4)[p3]
+			-- upvalues: Proxy1 (copy)
+			return Proxy1(p4)[p3]
 		end,
 		getListStatus = function(p3)
 			-- upvalues: Proxy2 (copy), list (upval)
@@ -125,16 +120,13 @@ return function()
 			table.insert(List, p4)
 		end,
 		upsertConversation = function(p4, Enabled)
-			-- upvalues: normalizeConversation (upval), T (copy), Proxy (copy), CryoModule (upval)
+			-- upvalues: normalizeConversation (upval), Proxy (copy), CryoModule (upval)
 			local NormalizeConversationResult = normalizeConversation(p4)
 			
 			if NormalizeConversationResult == nil then return end
 			local Id = NormalizeConversationResult.id
-			
-			if T then
-				T[Id] = nil
-			end
 			local JoinResult = nil
+			
 			if Enabled == false then
 				JoinResult = NormalizeConversationResult
 			else
@@ -147,47 +139,14 @@ return function()
 			end
 			Proxy[Id] = JoinResult
 		end,
-		removeConversation = function(Key, p4)
-			-- upvalues: T (copy), Proxy (copy), Proxy1 (copy)
-			if T and p4 then
-				T[Key] = true
-			end
+		removeConversation = function(Key)
+			-- upvalues: Proxy (copy), Proxy1 (copy)
 			Proxy[Key] = nil
 			Proxy1[Key] = nil
 		end,
-		isConversationRemoved = function(p4): boolean
-			-- upvalues: T (copy)
-			return T ~= nil and T[p4] == true
-		end,
-		clearConversations = function(p4)
-			-- upvalues: T (copy), Proxy (copy), List (copy)
-			if T then
-				if p4 then
-					for i, value in Proxy do
-						if value ~= nil then
-							T[i] = true
-						end
-					end
-				else
-					table.clear(T)
-				end
-			end
-			for i1 in Proxy do
-				Proxy[i1] = nil
-			end
-			for _, value1 in List do
-				value1()
-			end
-		end,
-		setParticipantMetadata = function(Key, p5)
+		setParticipantMetadata = function(Key, p4)
 			-- upvalues: Proxy1 (copy)
-			Proxy1[Key] = p5
-		end,
-		clearParticipantMetadata = function()
-			-- upvalues: Proxy1 (copy)
-			for i in Proxy1 do
-				Proxy1[i] = nil
-			end
+			Proxy1[Key] = p4
 		end,
 		setUsersTyping = function(Key, UsersTyping)
 			-- upvalues: Proxy (copy), CryoModule (upval)
@@ -207,22 +166,8 @@ return function()
 				end
 			end
 		end,
-		resetListStatus = function()
-			-- upvalues: Proxy2 (copy), Nones (upval), t (upval), CryoModule (upval)
-			for i in Proxy2 do
-				Proxy2[i] = nil
-			end
-			for i1, none in Nones do
-				if t[i1] == true then
-					Proxy2[i1] = if none == CryoModule.None then nil else none
-				end
-			end
-		end,
 		clear = function()
-			-- upvalues: T (copy), Proxy (copy), Proxy1 (copy), Proxy2 (copy), Nones (upval), t (upval), CryoModule (upval), List (copy)
-			if T then
-				table.clear(T)
-			end
+			-- upvalues: Proxy (copy), Proxy1 (copy), Proxy2 (copy), config (upval), t (upval), CryoModule (upval), List (copy)
 			for i in Proxy do
 				Proxy[i] = nil
 			end
@@ -232,13 +177,13 @@ return function()
 			for i2 in Proxy2 do
 				Proxy2[i2] = nil
 			end
-			for i3, none in Nones do
+			for i3, value in config do
 				if t[i3] == true then
-					Proxy2[i3] = if none == CryoModule.None then nil else none
+					Proxy2[i3] = if value == CryoModule.None then nil else value
 				end
 			end
-			for _, value in List do
-				value()
+			for _, value1 in List do
+				value1()
 			end
 		end
 	}

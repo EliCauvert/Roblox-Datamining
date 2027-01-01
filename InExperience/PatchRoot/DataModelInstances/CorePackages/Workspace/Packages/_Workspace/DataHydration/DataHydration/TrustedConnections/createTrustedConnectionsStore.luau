@@ -14,6 +14,7 @@ local MergeListsWithoutDuplicatesFunction = require(DataHydration.DataHydrationU
 local FFlagConnectionManagementChips = require(Parent.SharedFlags).FFlagConnectionManagementChips
 local FFlagAddFriendsPageTrustedFriendRequestSection = require(Parent.SharedFlags).FFlagAddFriendsPageTrustedFriendRequestSection
 local FIntTrustedFriendRequestsPageSize = require(Parent.SharedFlags).FIntTrustedFriendRequestsPageSize
+local FFlagProfileTFCardUseQrScanContext = require(Parent.SharedFlags).FFlagProfileTFCardUseQrScanContext
 local FFlagTrustedFriendCandidatesSection = require(Parent.SharedFlags).FFlagTrustedFriendCandidatesSection
 local TrustedConnectionsStoreDataTtlSec = game:DefineFastInt("TrustedConnectionsStoreDataTtlSec", 0)
 game:DefineFastInt("TrustedConnectionsStoreProcessDelaySec", 1)
@@ -37,7 +38,7 @@ local config = {
 }
 
 return function()
-	-- upvalues: TrustedConnectionsStoreDataTtlSec (copy), CreateDataCacheModule (copy), FFlagConnectionManagementChips (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), FFlagTrustedFriendCandidatesSection (copy), GetLocalPlayerUserIdFunction (copy), MergeListsWithoutDuplicatesFunction (copy), CryoModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), CreateTrustedConnectionEventListenerModule (copy), TrustedConnectionStatusModule (copy), CreateFriendshipEventListenerModule (copy), PromiseModule (copy), FIntTrustedFriendRequestsPageSize (copy), TrustedFriendCandidatesPageSize (copy), config (copy), TrustedFriendCandidatesMaxReadsPerFetch (copy)
+	-- upvalues: TrustedConnectionsStoreDataTtlSec (copy), CreateDataCacheModule (copy), FFlagConnectionManagementChips (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), FFlagTrustedFriendCandidatesSection (copy), GetLocalPlayerUserIdFunction (copy), MergeListsWithoutDuplicatesFunction (copy), CryoModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), CreateTrustedConnectionEventListenerModule (copy), TrustedConnectionStatusModule (copy), CreateFriendshipEventListenerModule (copy), PromiseModule (copy), FIntTrustedFriendRequestsPageSize (copy), TrustedFriendCandidatesPageSize (copy), config (copy), TrustedFriendCandidatesMaxReadsPerFetch (copy), FFlagProfileTFCardUseQrScanContext (copy)
 	local TrustedConnectionsStoreDataTtlSec1 = if TrustedConnectionsStoreDataTtlSec > 0 then TrustedConnectionsStoreDataTtlSec else 1e999
 	local DataCacheModule = CreateDataCacheModule(TrustedConnectionsStoreDataTtlSec1)
 	local DataCacheModule1 = CreateDataCacheModule(TrustedConnectionsStoreDataTtlSec1)
@@ -411,10 +412,10 @@ return function()
 		refetchTrustedFriendCandidates = if FFlagTrustedFriendCandidatesSection then Callback5 else nil,
 		refetchStatus = if FFlagTrustedFriendCandidatesSection then v7 else nil,
 		sendTrustedConnectionRequest = function(p3, p4)
-			-- upvalues: RequestsModule (upval), PromiseModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval)
+			-- upvalues: RequestsModule (upval), FFlagProfileTFCardUseQrScanContext (upval), PromiseModule (upval), DataCacheModule (copy), TrustedConnectionStatusModule (upval)
 			return RequestsModule.PostUserSendTrustedConnectionRequest(p3, p4):andThen(function(Result)
-				-- upvalues: PromiseModule (upval), DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval)
-				if Result and Result.responseBody and Result.responseBody.success == false then
+				-- upvalues: FFlagProfileTFCardUseQrScanContext (upval), PromiseModule (upval), DataCacheModule (upval), p3 (copy), TrustedConnectionStatusModule (upval)
+				if FFlagProfileTFCardUseQrScanContext and Result and Result.responseBody and Result.responseBody.success == false then
 					return PromiseModule.reject("Trusted connection request was not sent")
 				else
 					DataCacheModule.updateItems({ [p3] = TrustedConnectionStatusModule.RequestSent })

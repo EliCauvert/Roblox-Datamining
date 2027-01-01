@@ -5,8 +5,6 @@ local SignalsModule = require(Parent.Signals)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local GetConversationTitleModule = require(AppChat.Conversations.getConversationTitle)
 local UseIsUserPendingModule = require(AppChat.Hooks.useIsUserPending)
-local ConversationHasSquadAccessModule = require(AppChat.Utils.conversationHasSquadAccess)
-local GetPartyMessageFunction = require(AppChat.Components.ChatConversation.PartyCards.partyMessageVisibility).getPartyMessage
 local ShouldShowOSAForConversationModule = require(AppChat.Utils.shouldShowOSAForConversation)
 local ShouldShowU13ChatOptInForConversationModule = require(AppChat.Utils.shouldShowU13ChatOptInForConversation)
 local _ = require(AppChat.Stores.GetConversationStore.createConversationStore)
@@ -24,19 +22,6 @@ local MessageVisibility = EnumsModule.MessageVisibility
 
 local function _(Entry)
 	return if type(Entry) == "table" and type(Entry[1]) == "table" and type(Entry[1].alt_text) == "string" then Entry[1].alt_text else nil
-end
-
-local _ = function(p1)
-	-- upvalues: MessageType (copy), MessageVisibility (copy), GetPartyMessageFunction (copy)
-	if p1 == nil or p1.type ~= MessageType.System then
-		return nil
-	elseif p1.visibility == MessageVisibility.Hidden then
-		return nil
-	else
-		local PartyMessage = GetPartyMessageFunction(p1.cards)
-		
-		return if PartyMessage == nil then nil else PartyMessage.kind
-	end
 end
 
 local _ = function(Text: string)
@@ -146,12 +131,12 @@ local _ = function(p1, Key, Key1, p2)
 end
 
 return function(p1, p2, p3)
-	-- upvalues: GetConversationTitleModule (copy), SignalsModule (copy), FFlagAppChatDerivedConversationLatestActivityModule (copy), GetUnixTimestampMillisModule (copy), getSubtitle (copy), MessageType (copy), MessageVisibility (copy), GetPartyMessageFunction (copy), ConversationHasSquadAccessModule (copy), UseIsUserPendingModule (copy), ShouldShowOSAForConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), DomLocatorsModule (copy)
+	-- upvalues: GetConversationTitleModule (copy), SignalsModule (copy), FFlagAppChatDerivedConversationLatestActivityModule (copy), GetUnixTimestampMillisModule (copy), getSubtitle (copy), UseIsUserPendingModule (copy), ShouldShowOSAForConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), DomLocatorsModule (copy)
 	local t = {}
 	
 	local function _(Key)
 		-- upvalues: t (copy), p3 (copy), p2 (copy), SignalsModule (upval)
-		local function v58(p4)
+		local function v54(p4)
 			-- upvalues: p3 (upval), Key (copy), p2 (upval)
 			local Message = nil
 			for _, value in p3.getOrderedIds(Key, p4) do
@@ -176,63 +161,16 @@ return function(p1, p2, p3)
 			Entry = {}
 			t[Key] = Entry
 		end
-		local Computed = SignalsModule.createComputed(v58)
+		local Computed = SignalsModule.createComputed(v54)
 		Entry.newestPreviewableMessage = Computed
 		
 		return Computed
 	end
 	
-	local _ = function(p4, Key, p5)
-		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (upval), t (copy), p3 (copy), p2 (copy), SignalsModule (upval), GetUnixTimestampMillisModule (upval)
-		repeat
-			if not FFlagAppChatDerivedConversationLatestActivityModule then break end
-			local function v63(p6)
-				-- upvalues: p3 (upval), Key (copy), p2 (upval)
-				local Message = nil
-				for _, value in p3.getOrderedIds(Key, p6) do
-					Message = p2.getMessage(value, p6)
-					
-					if Message ~= nil and Message.is_previewable == true then
-						return Message
-					end
-				end
-				return nil
-			end
-			
-			local Entry = t[Key]
-			local Callback = nil
-			repeat
-				if Entry then
-					local NewestPreviewableMessage = Entry.newestPreviewableMessage
-					
-					if NewestPreviewableMessage ~= nil then
-						Callback = NewestPreviewableMessage
-						break
-					end
-				else
-					Entry = {}
-					t[Key] = Entry
-				end
-				local Computed = SignalsModule.createComputed(v63)
-				Entry.newestPreviewableMessage = Computed
-				Callback = Computed
-			until true
-			local CallbackResult = Callback(p5)
-			
-			if CallbackResult == nil then break end
-			local UnixTimestampMillisModule = GetUnixTimestampMillisModule(p4.lastUpdated)
-			local UnixTimestampMillisModule1 = GetUnixTimestampMillisModule(CallbackResult.created_at)
-			
-			if UnixTimestampMillisModule1 == nil or UnixTimestampMillisModule ~= nil and UnixTimestampMillisModule > UnixTimestampMillisModule1 then break end
-			return CallbackResult
-		until true
-		return if p4.previewMessageId == nil then nil else p2.getMessage(p4.previewMessageId, p5)
-	end
-	
 	return {
 		getTitle = function(Key)
 			-- upvalues: t (copy), p1 (copy), GetConversationTitleModule (upval), SignalsModule (upval)
-			local function v53(p4)
+			local function v49(p4)
 				-- upvalues: p1 (upval), Key (copy), GetConversationTitleModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -251,14 +189,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v53)
+			local Computed = SignalsModule.createComputed(v49)
 			Entry.title = Computed
 			
 			return Computed
 		end,
 		getSubtitle = function(Key)
 			-- upvalues: t (copy), p1 (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), p3 (copy), p2 (copy), SignalsModule (upval), GetUnixTimestampMillisModule (upval), getSubtitle (upval)
-			local function v70(p4)
+			local function v59(p4)
 				-- upvalues: p1 (upval), Key (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), t (upval), p3 (upval), p2 (upval), SignalsModule (upval), GetUnixTimestampMillisModule (upval), getSubtitle (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -267,7 +205,7 @@ return function(p1, p2, p3)
 				end
 				repeat
 					if not FFlagAppChatDerivedConversationLatestActivityModule then break end
-					local function v75(p5)
+					local function v64(p5)
 						-- upvalues: p3 (upval), Key (copy), p2 (upval)
 						local Message = nil
 						for _, value in p3.getOrderedIds(Key, p5) do
@@ -294,7 +232,7 @@ return function(p1, p2, p3)
 							Entry = {}
 							t[Key] = Entry
 						end
-						local Computed = SignalsModule.createComputed(v75)
+						local Computed = SignalsModule.createComputed(v64)
 						Entry.newestPreviewableMessage = Computed
 						Callback = Computed
 					until true
@@ -322,14 +260,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v70)
+			local Computed = SignalsModule.createComputed(v59)
 			Entry.subtitle = Computed
 			
 			return Computed
 		end,
 		getIsSubtitlePending = function(Key)
 			-- upvalues: t (copy), p1 (copy), UseIsUserPendingModule (upval), SignalsModule (upval)
-			local function v117(p4)
+			local function v71(p4)
 				-- upvalues: p1 (upval), Key (copy), UseIsUserPendingModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -348,14 +286,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v117)
+			local Computed = SignalsModule.createComputed(v71)
 			Entry.isSubtitlePending = Computed
 			
 			return Computed
 		end,
 		getHasUnreadMessages = function(Key)
 			-- upvalues: t (copy), p1 (copy), SignalsModule (upval)
-			local function v122(p4): boolean
+			local function v76(p4): boolean
 				-- upvalues: p1 (upval), Key (copy)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -374,14 +312,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v122)
+			local Computed = SignalsModule.createComputed(v76)
 			Entry.hasUnreadMessages = Computed
 			
 			return Computed
 		end,
 		getHasGroupUp = function(Key)
 			-- upvalues: t (copy), p1 (copy), SignalsModule (upval)
-			local function v127(p4): boolean
+			local function v81(p4): boolean
 				-- upvalues: p1 (upval), Key (copy)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -400,212 +338,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v127)
+			local Computed = SignalsModule.createComputed(v81)
 			Entry.hasGroupUp = Computed
-			
-			return Computed
-		end,
-		getIsPreviewPartyMessage = function(Key)
-			-- upvalues: t (copy), p1 (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), p3 (copy), p2 (copy), SignalsModule (upval), GetUnixTimestampMillisModule (upval), MessageType (upval), MessageVisibility (upval), GetPartyMessageFunction (upval)
-			local function v82(p4): boolean
-				-- upvalues: p1 (upval), Key (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), t (upval), p3 (upval), p2 (upval), SignalsModule (upval), GetUnixTimestampMillisModule (upval), MessageType (upval), MessageVisibility (upval), GetPartyMessageFunction (upval)
-				local Conversation = p1.getConversation(Key, p4)
-				local Message = nil
-				
-				if Conversation == nil then
-					return false
-				end
-				repeat
-					if FFlagAppChatDerivedConversationLatestActivityModule then
-						local function v87(p5)
-							-- upvalues: p3 (upval), Key (copy), p2 (upval)
-							local Message = nil
-							for _, value in p3.getOrderedIds(Key, p5) do
-								Message = p2.getMessage(value, p5)
-								
-								if Message ~= nil and Message.is_previewable == true then
-									return Message
-								end
-							end
-							return nil
-						end
-						
-						local Entry = t[Key]
-						local Callback = nil
-						repeat
-							if Entry then
-								local NewestPreviewableMessage = Entry.newestPreviewableMessage
-								
-								if NewestPreviewableMessage ~= nil then
-									Callback = NewestPreviewableMessage
-									break
-								end
-							else
-								Entry = {}
-								t[Key] = Entry
-							end
-							local Computed = SignalsModule.createComputed(v87)
-							Entry.newestPreviewableMessage = Computed
-							Callback = Computed
-						until true
-						local CallbackResult = Callback(p4)
-						
-						if CallbackResult ~= nil then
-							local UnixTimestampMillisModule = GetUnixTimestampMillisModule(Conversation.lastUpdated)
-							local UnixTimestampMillisModule1 = GetUnixTimestampMillisModule(CallbackResult.created_at)
-							
-							if UnixTimestampMillisModule1 ~= nil and (UnixTimestampMillisModule == nil or UnixTimestampMillisModule <= UnixTimestampMillisModule1) then
-								Message = CallbackResult
-								break
-							end
-						end
-					end
-					Message = if Conversation.previewMessageId == nil then nil else p2.getMessage(Conversation.previewMessageId, p4)
-				until true
-				local Kind = nil
-				if Message == nil or Message.type ~= MessageType.System then
-					Kind = nil
-				elseif Message.visibility == MessageVisibility.Hidden then
-					Kind = nil
-				else
-					local PartyMessage = GetPartyMessageFunction(Message.cards)
-					Kind = if PartyMessage == nil then nil else PartyMessage.kind
-				end
-				return Kind ~= nil
-			end
-			
-			local Entry = t[Key]
-			
-			if Entry then
-				local IsPreviewPartyMessage = Entry.isPreviewPartyMessage
-				
-				if IsPreviewPartyMessage ~= nil then
-					return IsPreviewPartyMessage
-				end
-			else
-				Entry = {}
-				t[Key] = Entry
-			end
-			local Computed = SignalsModule.createComputed(v82)
-			Entry.isPreviewPartyMessage = Computed
-			
-			return Computed
-		end,
-		getIsPreviewPartyEnded = function(Key)
-			-- upvalues: t (copy), p1 (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), p3 (copy), p2 (copy), SignalsModule (upval), GetUnixTimestampMillisModule (upval), MessageType (upval), MessageVisibility (upval), GetPartyMessageFunction (upval)
-			local function v97(p4): boolean
-				-- upvalues: p1 (upval), Key (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), t (upval), p3 (upval), p2 (upval), SignalsModule (upval), GetUnixTimestampMillisModule (upval), MessageType (upval), MessageVisibility (upval), GetPartyMessageFunction (upval)
-				local Conversation = p1.getConversation(Key, p4)
-				local Message = nil
-				
-				if Conversation == nil then
-					return false
-				end
-				repeat
-					if FFlagAppChatDerivedConversationLatestActivityModule then
-						local function v102(p5)
-							-- upvalues: p3 (upval), Key (copy), p2 (upval)
-							local Message = nil
-							for _, value in p3.getOrderedIds(Key, p5) do
-								Message = p2.getMessage(value, p5)
-								
-								if Message ~= nil and Message.is_previewable == true then
-									return Message
-								end
-							end
-							return nil
-						end
-						
-						local Entry = t[Key]
-						local Callback = nil
-						repeat
-							if Entry then
-								local NewestPreviewableMessage = Entry.newestPreviewableMessage
-								
-								if NewestPreviewableMessage ~= nil then
-									Callback = NewestPreviewableMessage
-									break
-								end
-							else
-								Entry = {}
-								t[Key] = Entry
-							end
-							local Computed = SignalsModule.createComputed(v102)
-							Entry.newestPreviewableMessage = Computed
-							Callback = Computed
-						until true
-						local CallbackResult = Callback(p4)
-						
-						if CallbackResult ~= nil then
-							local UnixTimestampMillisModule = GetUnixTimestampMillisModule(Conversation.lastUpdated)
-							local UnixTimestampMillisModule1 = GetUnixTimestampMillisModule(CallbackResult.created_at)
-							
-							if UnixTimestampMillisModule1 ~= nil and (UnixTimestampMillisModule == nil or UnixTimestampMillisModule <= UnixTimestampMillisModule1) then
-								Message = CallbackResult
-								break
-							end
-						end
-					end
-					Message = if Conversation.previewMessageId == nil then nil else p2.getMessage(Conversation.previewMessageId, p4)
-				until true
-				local Kind = nil
-				if Message == nil or Message.type ~= MessageType.System then
-					Kind = nil
-				elseif Message.visibility == MessageVisibility.Hidden then
-					Kind = nil
-				else
-					local PartyMessage = GetPartyMessageFunction(Message.cards)
-					Kind = if PartyMessage == nil then nil else PartyMessage.kind
-				end
-				return Kind == "ended"
-			end
-			
-			local Entry = t[Key]
-			
-			if Entry then
-				local IsPreviewPartyEnded = Entry.isPreviewPartyEnded
-				
-				if IsPreviewPartyEnded ~= nil then
-					return IsPreviewPartyEnded
-				end
-			else
-				Entry = {}
-				t[Key] = Entry
-			end
-			local Computed = SignalsModule.createComputed(v97)
-			Entry.isPreviewPartyEnded = Computed
-			
-			return Computed
-		end,
-		getHasPartyAccess = function(Key)
-			-- upvalues: t (copy), p1 (copy), ConversationHasSquadAccessModule (upval), SignalsModule (upval)
-			local function v112(p4)
-				-- upvalues: p1 (upval), Key (copy), ConversationHasSquadAccessModule (upval)
-				local Conversation = p1.getConversation(Key, p4)
-				
-				return Conversation ~= nil and ConversationHasSquadAccessModule(Conversation)
-			end
-			
-			local Entry = t[Key]
-			
-			if Entry then
-				local HasPartyAccess = Entry.hasPartyAccess
-				
-				if HasPartyAccess ~= nil then
-					return HasPartyAccess
-				end
-			else
-				Entry = {}
-				t[Key] = Entry
-			end
-			local Computed = SignalsModule.createComputed(v112)
-			Entry.hasPartyAccess = Computed
 			
 			return Computed
 		end,
 		getShouldShowOSA = function(Key)
 			-- upvalues: t (copy), p1 (copy), ShouldShowOSAForConversationModule (upval), SignalsModule (upval)
-			local function v132(p4): boolean
+			local function v86(p4): boolean
 				-- upvalues: p1 (upval), Key (copy), ShouldShowOSAForConversationModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -624,14 +364,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v132)
+			local Computed = SignalsModule.createComputed(v86)
 			Entry.shouldShowOSA = Computed
 			
 			return Computed
 		end,
 		getShouldShowU13ChatOptIn = function(Key)
 			-- upvalues: t (copy), p1 (copy), ShouldShowU13ChatOptInForConversationModule (upval), SignalsModule (upval)
-			local function v137(p4): boolean
+			local function v91(p4): boolean
 				-- upvalues: p1 (upval), Key (copy), ShouldShowU13ChatOptInForConversationModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -650,14 +390,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v137)
+			local Computed = SignalsModule.createComputed(v91)
 			Entry.shouldShowU13ChatOptIn = Computed
 			
 			return Computed
 		end,
 		getConversationType = function(Key)
 			-- upvalues: t (copy), p1 (copy), SignalsModule (upval)
-			local function v142(p4)
+			local function v96(p4)
 				-- upvalues: p1 (upval), Key (copy)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -676,14 +416,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v142)
+			local Computed = SignalsModule.createComputed(v96)
 			Entry.conversationType = Computed
 			
 			return Computed
 		end,
 		getUnixTime = function(Key)
 			-- upvalues: t (copy), p1 (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), p3 (copy), p2 (copy), SignalsModule (upval), GetUnixTimestampMillisModule (upval)
-			local function v147(p4)
+			local function v101(p4)
 				-- upvalues: p1 (upval), Key (copy), FFlagAppChatDerivedConversationLatestActivityModule (upval), t (upval), p3 (upval), p2 (upval), SignalsModule (upval), GetUnixTimestampMillisModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -691,7 +431,7 @@ return function(p1, p2, p3)
 					if Conversation == nil then
 						return nil
 					end
-					local function v152(p5)
+					local function v106(p5)
 						-- upvalues: p3 (upval), Key (copy), p2 (upval)
 						local Message = nil
 						for _, value in p3.getOrderedIds(Key, p5) do
@@ -718,7 +458,7 @@ return function(p1, p2, p3)
 							Entry = {}
 							t[Key] = Entry
 						end
-						local Computed = SignalsModule.createComputed(v152)
+						local Computed = SignalsModule.createComputed(v106)
 						Entry.newestPreviewableMessage = Computed
 						Callback = Computed
 					until true
@@ -749,14 +489,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v147)
+			local Computed = SignalsModule.createComputed(v101)
 			Entry.unixTime = Computed
 			
 			return Computed
 		end,
 		getTestId = function(Key)
 			-- upvalues: t (copy), p1 (copy), DomLocatorsModule (upval), GetConversationTitleModule (upval), SignalsModule (upval)
-			local function v161(p4)
+			local function v115(p4)
 				-- upvalues: p1 (upval), Key (copy), DomLocatorsModule (upval), GetConversationTitleModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				
@@ -775,14 +515,14 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v161)
+			local Computed = SignalsModule.createComputed(v115)
 			Entry.testId = Computed
 			
 			return Computed
 		end,
 		getLocatorTitle = function(Key)
 			-- upvalues: t (copy), p1 (copy), GetConversationTitleModule (upval), SignalsModule (upval)
-			local function v166(p4)
+			local function v120(p4)
 				-- upvalues: p1 (upval), Key (copy), GetConversationTitleModule (upval)
 				local Conversation = p1.getConversation(Key, p4)
 				local Title = nil
@@ -811,7 +551,7 @@ return function(p1, p2, p3)
 				Entry = {}
 				t[Key] = Entry
 			end
-			local Computed = SignalsModule.createComputed(v166)
+			local Computed = SignalsModule.createComputed(v120)
 			Entry.locatorTitle = Computed
 			
 			return Computed

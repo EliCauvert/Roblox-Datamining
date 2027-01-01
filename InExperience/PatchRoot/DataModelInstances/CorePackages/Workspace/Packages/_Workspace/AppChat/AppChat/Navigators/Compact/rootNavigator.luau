@@ -4,6 +4,7 @@ local RoactModule = require(Parent.Roact)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ToastScreenModule = require(AppChat.Components.Toast.ToastScreen)
+local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 local ChatLandingWithDialogsNavigatorModule = require(script.Parent.chatLandingWithDialogsNavigator)
 local ChatLandingWithDialogsNavigatorConnector = RoactModule.Component:extend("ChatLandingWithDialogsNavigatorConnector")
 ChatLandingWithDialogsNavigatorConnector.router = ChatLandingWithDialogsNavigatorModule.router
@@ -28,6 +29,6 @@ return RoactNavigationModule.createRobloxStackNavigator({
 		}
 	}
 }, {
-	defaultNavigationOptions = { absorbInputSelectable = false },
+	defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
 	mode = RoactNavigationModule.StackPresentationStyle.Overlay
 })

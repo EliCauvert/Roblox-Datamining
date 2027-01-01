@@ -643,12 +643,11 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,आप अपना रि�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,"यह एक टेस्ट ऐड है. असली ऐड नहीं दिखाए जाएँगे, क्योंकि आपका एक्सपीरिएंस ज़रूरी शर्तें पूरी नहीं करता है."
 CoreScripts.Ads.Label.SkipAd,ऐड छोड़ें
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} में छोड़ें
-CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} में गेम लोड हो रहा है
+CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} सेकंड में गेम पर जाएँ
 CoreScripts.Ads.Label.SponsoredAds,स्पॉन्सर्ड
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"स्पॉन्सर किए गए एक्सपीरिएंस का पेमेंट क्रिएटर्स करते हैं. EU के यूज़र के लिए, डिवाइस टाइप, लोकेशन और डेमोग्राफ़िक के बारे में सामान्य जानकारी के आधार पर ऐड दिखाया जा सकता है. EU के बाहर, अतिरिक्त जानकारी के आधार पर भी ऐड दिखाए जा सकते हैं."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,यहाँ एक वीडियो ऐड चलेगा
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,"इस ऐड के चलने के दौरान, गेम बैकग्राउंड में लोड होता है. पक्का करें कि गेम जॉइन करने पर शुरू होने वाले मोमेंट, ऐड खत्म होने के बाद ही शुरू हों"
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,प्लेयर एम्युलेटर में इसे चालू या बंद करें.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,प्रीरोल ऐड का प्लेसहोल्डर
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,प्लेयर एम्युलेटर में ऐड सिम्युलेशन को टॉगल करें
 CoreScripts.Ads.Label.Teleporting,टेलीपोर्ट किया जा रहा है...
 CoreScripts.Ads.Label.WhyThisAd,यह ऐड क्यों दिखाया जा रहा है?
 CoreScripts.AssetPreviewView.Action.ResetView,व्यू रीसेट करें
@@ -845,7 +844,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,"युवा
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,फ़ीडबैक उपलब्ध नहीं है
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,क्रिएटर को जवाब देने की परमिशन दें
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,कैप्चर जोड़ें
@@ -910,11 +908,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,क्या आप वाकई अभी गेम छोड़ना चाहते हैं?
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,'ज़्यादा' मेन्यू बंद करें
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,और मेन्यू बंद करें
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,और मेन्यू खोलें
 CoreScripts.InGameMenu.ControllerBar.Respawn,
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,कैरेक्टर को दोबारा स्पॉन करें
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,कैरेक्टर रीसेट करें
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,ऐक्सेसरीज़
 CoreScripts.InGameMenu.Controls.BackExitLabel,वापस जाएँ / बाहर निकलें
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -983,7 +981,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,ज़्यादा �
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,"कुछ एक्सपीरिएंस UI नेविगेशन मोड की परमिशन देते हैं, जो इन-एक्सपीरिएंस UI के साथ इंटरैक्ट करने के लिए सिलेक्शन बॉक्स या वर्चुअल कर्सर को चालू करता है."
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,UI नेविगेशन मोड कैसे टॉगल करें
 CoreScripts.InGameMenu.ExitModal.ActionExit,Roblox बंद करें
-CoreScripts.InGameMenu.ExitModal.ActionHome,होम पेज पर वापस जाएँ
+CoreScripts.InGameMenu.ExitModal.ActionHome,होमपेज पर वापस जाएँ
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,होम आइकॉन पर क्लिक करें
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Roblox मेन्यू खोलें
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,फिर से न दिखाएँ
@@ -1092,11 +1090,11 @@ CoreScripts.InGameMenu.PageTitle.JoinOrInviteFriends,जॉइन करें �
 CoreScripts.InGameMenu.PageTitle.Players,लोग
 CoreScripts.InGameMenu.PageTitle.Report,रिपोर्ट करें
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,कम्फ़र्ट सेटिंग्स
-CoreScripts.InGameMenu.PeoplePage.SwitchServer,सर्वर बदलें
-CoreScripts.InGameMenu.Prompt.BackToHome,"हाँ, होम पेज पर जाएँ"
+CoreScripts.InGameMenu.PeoplePage.SwitchServer,सर्वर स्विच करें
+CoreScripts.InGameMenu.Prompt.BackToHome,होमपेज पर जाएँ
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,क्या आपको वाकई गेम छोड़ना है?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,क्या आपको वाकई अपना कैरेक्टर रीस्पॉन करना है?
-CoreScripts.InGameMenu.Prompt.LeaveGame,"हाँ, गेम छोड़ें"
+CoreScripts.InGameMenu.Prompt.LeaveGame,
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"एक्सपीरिएंस को छोड़ने पर, आपके सेव नहीं किए गए ऐक्शन वापस नहीं मिलेंगे."
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,इस एक्सपीरिएंस को छोड़ना है?
 CoreScripts.InGameMenu.Prompt.ResumeGame,फिर से शुरू करें
@@ -1174,14 +1172,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,विवरण
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,किसी गड़बड़ी की वजह से आपका क्रिएशन नहीं बन सका. इस एक्सपीरिएंस के डेवलपर को रिपोर्ट भेज दी गई है.
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,आपकी खरीदारी की समयसीमा खत्म हो गई है. कृपया दोबारा कोशिश करें.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,मैं इस बात से सहमत हूँ कि यह एक्सपीरिएंस मेरे अवतार आइटम को मॉडरेशन में सबमिट करेगा और उसे 'मेरे क्रिएशन' पर अपलोड करेगा.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,मैं इस बात से सहमत हूँ कि यह एक्सपीरिएंस मेरे emote को मॉडरेशन में सबमिट करेगा और उसे 'मेरे क्रिएशन' पर अपलोड करेगा.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"मैं इससे सहमत हूँ कि यह एक्सपीरिएंस मेरी इमेज को मॉडरेशन के लिए सबमिट करेगा और उसे 'मेरे क्रिएशन' में अपलोड करेगा. इमेज की प्राइवेसी को ""ओपन यूज़"" पर सेट किया जाएगा. कोई भी क्रिएटर या गेम इसका इस्तेमाल कर सकता है."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"क्रिएट किए गए आइटम रिव्यू किए जाएँगे. हो सकता है कि आपको नामंज़ूर किए गए उन आइटम का रिफ़ंड न मिले, जो कम्यूनिटी स्टैंडर्ड का पालन नहीं करते हैं."
-CoreScripts.PublishAssetPrompt.Heading.CreationError,कोई गड़बड़ी हुई
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,क्रिएशन का टाइम आउट हो गया
 CoreScripts.PublishAssetPrompt.InvalidDescription,विवरण अमान्य है
 CoreScripts.PublishAssetPrompt.InvalidName,अमान्य नाम
 CoreScripts.PublishAssetPrompt.Name,नाम
@@ -1366,7 +1360,7 @@ CoreScripts.TopBar.MoreMenu,और मेन्यू
 CoreScripts.TopBar.Music,म्यूज़िक
 CoreScripts.TopBar.MusicLoading,कोई ऑडियो नहीं चल रहा
 CoreScripts.TopBar.MusicNotVerified,प्ले किया जा रहा ऑडियो वेरिफ़ाइड नहीं है
-CoreScripts.TopBar.Respawn,कैरेक्टर रीसेट करें
+CoreScripts.TopBar.Respawn,
 CoreScripts.TopBar.RobloxMenu,
 CoreScripts.TopBar.RobloxMenuReferralRewardTooltip,फ़्रेंड्स को {referralRewardName} के लिए इनवाइट करें
 CoreScripts.TopBar.RobloxPermissionErrorBody,Roblox सेटिंग्स › प्राइवेसी › माइक्रोफ़ोन और कैमरा इनपुट
@@ -1408,14 +1402,14 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,ख�
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,टेलीपोर्ट करें
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Roblox ने फ़ीचर किया है
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,होम पेज पर अन्य सेक्शन
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,होम पेज पर अन्य
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,होम पेज का सुझाव
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,पोर्टल ऐड्स
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,ऐड्स सर्च करें
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,स्पॉन्सर किए गए ऐड
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,स्पॉन्सर्ड ऐड
 CreatorDashboard.Analytics.Overview.Description.D1Retention,अगले दिन वापस आने वाले नए प्लेयर्स की संख्या.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,एक हफ़्ते बाद वापस आने वाले प्लेयर्स की संख्या.
 CreatorDashboard.Analytics.Overview.Description.DailyActiveUsers,हर दिन आपका गेम खेलने वाले लोगों की संख्या.
@@ -2092,7 +2086,6 @@ Feature.Avatar.Title.SelectSet,सेट चुनें
 Feature.Avatar.Title.SingleDeleteOutfit,"""{outfitName}"" को डिलीट करना है?"
 Feature.Avatar.Title.TrendingItemWidget,ट्रेंडिंग आइटम
 Feature.Avatar.Title.TrendingLooksWidget,ट्रेंडिंग स्टाइल
-Feature.Avatar.Title.TrendingSearchWidget,इस हफ़्ते की वाइब्स
 Feature.Avatar.Title.UnsavedChanges,बदलाव सेव नहीं किए गए हैं
 Feature.Avatar.Title.UpdateMakeupLook,इस लुक को अपडेट करना है?
 Feature.Avatar.Title.YourTryOns,आपके ट्राइ-ऑन
@@ -2180,7 +2173,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,टेक्स्ट कॉपी करें
 Feature.Build.Action.Create,ऐड क्रिएट करें
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2211,10 +2203,6 @@ Feature.Build.Action.Playtest,प्लेटेस्ट
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,सबसे नया पब्लिश करें
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,रीस्टार्ट करें
-Feature.Build.Action.QueueSendNow,अभी भेजें
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,रीस्टोर करें
 Feature.Build.Action.Resume,
@@ -2228,14 +2216,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,लिंक शेयर करें
 Feature.Build.Action.ShowMore,और देखें
-Feature.Build.Action.StartCreating,बनाना शुरू करें
 Feature.Build.Action.Stats,आँकड़े
 Feature.Build.Action.Stop,रोकें
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,रेटिंग अपडेट करें
 Feature.Build.Action.UpdateWithChanges,बदलावों के साथ अपडेट करें
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,बूस्ट देखें
 Feature.Build.Action.ViewUsage,इस्तेमाल देखें
 Feature.Build.Analytics.Action.AddFunnelTracking,फ़नल ट्रैकिंग जोड़ें
 Feature.Build.Analytics.AnalyzeChatPrompt,पिछले {days} दिनों के लिए मेरे {analyzeName} की एनालिसिस करो. यह मेट्रिक क्यों ज़रूरी है और मैं इसे बेहतर कैसे बनाऊँ?
@@ -2245,9 +2231,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,हर दिन के ऐ
 Feature.Build.Analytics.AnalyzeName.PayerConversion,पेयर कन्वर्ज़न रेट
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,प्ले-थ्रू रेट
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,कुल प्लेटाइम
-Feature.Build.Analytics.CompactDurationMinutes,{minutes} मि.
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} मि. {seconds} से.
-Feature.Build.Analytics.CompactDurationSeconds,{seconds} से.
 Feature.Build.Analytics.Description.Arppu,"पेमेंट करने वाले हर यूज़र की औसत कमाई का मतलब है, कमाए गए कुल Robux को पेमेंट करने वाले प्लेयर्स की संख्या से विभाजित करना. इससे पता चलता है कि हर खरीदार औसतन कितना खर्च करता है."
 Feature.Build.Analytics.Description.D1Retention,पहले दिन के रिटेंशन से यह पता चलता है कि पहली बार खेलने वाले कितने प्लेयर्स अगले दिन वापस आते हैं. यह इस बात का शुरुआती संकेत है कि आपका एक्सपीरिएंस लोगों को कितना आकर्षित करता है.
 Feature.Build.Analytics.Description.DailyActiveUsers,"रोज़ के ऐक्टिव यूज़र्स उन अलग-अलग प्लेयर्स की संख्या दिखाता है, जिन्होंने हर दिन आपका एक्सपीरिएंस लॉन्च किया. इस पर नज़र रखकर देखें कि कितने लोग वापस आते हैं और इससे प्लेयर्स की संख्या बढ़ने या घटने का पता लगता है."
@@ -2362,21 +2345,18 @@ Feature.Build.Description.MakeAudienceAvail,"अपने एक्सपीर�
 Feature.Build.Description.ManageAppearance,यह मैनेज करें कि आपका गेम दूसरों को कैसा दिखता है.
 Feature.Build.Description.ManageDeveloperProduct,डेवलपर प्रॉडक्ट मैनेज करें.
 Feature.Build.Description.ManagedPricingAcknowledgement,'मैनेज की जा रही कीमतें' सुविधा के तहत हर क्षेत्र के लिए अपने-आप अलग-अलग कीमत सेट हो जाती है.
-Feature.Build.Description.ManagedPricingCurrentProducts,"सभी मौजूदा प्रॉडक्ट के लिए, 'मैनेज की जा रही कीमतें' फ़ीचर का इस्तेमाल करें."
+Feature.Build.Description.ManagedPricingCurrentProducts,"सभी मौजूदा प्रॉडक्ट्स के लिए, 'मैनेज की जा रही कीमतें' फ़ीचर का इस्तेमाल करें"
 Feature.Build.Description.ManagedPricingUnavailable,इस एक्सपीरिएंस के लिए 'मैनेज की जा रही कीमतें' सुविधा उपलब्ध नहीं है.
 Feature.Build.Description.NoEligibleManagedPricingProducts,अभी तक कोई भी प्रॉडक्ट इसका इस्तेमाल नहीं कर सकता
 Feature.Build.Description.NoMonetizationDeveloperProducts,"डेवलपर प्रॉडक्ट ऐसे आइटम होते हैं, जिन्हें प्लेयर्स आपके गेम में बार-बार खरीद सकते हैं"
-Feature.Build.Description.NoMonetizationPasses,पास (pass) से लोगों को आपके गेम में खास फ़ायदे मिलते हैं.
+Feature.Build.Description.NoMonetizationPasses,"पास से, आपके पास विकल्प होता है कि आप प्लेयर्स को अपने गेम में एक बार अनलॉक करने की सुविधा दे सकें"
 Feature.Build.Description.NoMonetizationProducts,"उस आइटम के बारे में बताएँ, जिसे बेचकर आपको Robux कमाना शुरू करना है."
-Feature.Build.Description.NoMonetizationSubscriptions,सब्सक्रिप्शन से लोगों को हर महीने आपके गेम में खास फ़ायदे मिलते हैं.
-Feature.Build.Description.PlayAfterPublish,यह चुनें कि आपका गेम पब्लिश होने के बाद इसे कौन-कौन खेल सकता है.
+Feature.Build.Description.NoMonetizationSubscriptions,"गेम में सब्सक्रिप्शन के ज़रिए, आपके यूज़र्स को हर महीने के शुल्क पर फ़ायदे बार-बार मिलते हैं"
+Feature.Build.Description.PlayAfterPublish,यह चुनें कि इस एक्सपीरिएंस के पब्लिश होने के बाद इसे कौन-कौन खेल सकता है.
 Feature.Build.Description.PlaytestLatest,"आपके द्वारा अपना सबसे नया वर्ज़न प्ले-टेस्ट किया जा रहा है. जब आपका गेम लोगों के खेलने के लिए तैयार हो जाए, तो उसे पब्लिश करें."
 Feature.Build.Description.PlaytestLocked,"अपना पहला गेम क्रिएट करने के बाद, प्लेटेस्टिंग शुरू की जा सकती है."
 Feature.Build.Description.PlaytesterAccess,फ़्रेंड्स को अर्ली टेस्टर के रूप में इनवाइट करें या अपने गेम की ऑडियंस सेटिंग बदलकर ज़्यादा लोगों को अपना गेम खेलने दें.
 Feature.Build.Description.PricingRules,कीमत तय करने के नियम सेट करें
-Feature.Build.Description.PromoSheetBody2,यह कुछ नया बनाने का मौसम है। हमने आपके अकाउंट में अतिरिक्त उपयोग जोड़ दिया है। इसके खत्म होने से पहले Build में कुछ मज़ेदार बनाएं।
-Feature.Build.Description.PromoUsageTooltipBody,छुट्टियों के लिए अतिरिक्त उपयोग। {date} को खत्म होने से पहले इसका इस्तेमाल करें।
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,छुट्टियों के लिए अतिरिक्त उपयोग। इसे खत्म होने से पहले इस्तेमाल करें।
 Feature.Build.Description.PromoteGameFree,बस एक टैप में अपने गेम को ज़्यादा प्लेयर्स की नज़रों में लाएँ.
 Feature.Build.Description.PromoteGamePaid,"अपना गेम लाखों प्लेयर्स की नज़रों में लाने के लिए, एक ऐड क्रिएट करें."
 Feature.Build.Description.PromoteGameWithAdCampaign,"{durationDays} दिन का ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
@@ -2385,10 +2365,9 @@ Feature.Build.Description.RatingAgreement,पब्लिश करने का
 Feature.Build.Description.RequiredRobuxForAdvanced,"एडवांस्ड मॉडल के साथ क्रिएट करते रहने के लिए, आपके पास कम-से-कम {ROBUX} Robux होने चाहिए. आपके पास फिर से डिफ़ॉल्ट पर स्विच करने का विकल्प भी है या फिर अपने फ़्री इस्तेमाल की लिमिट के रीसेट होने का इंतज़ार करें."
 Feature.Build.Description.RequiredRobuxForDefault,"क्रिएट करते रहने के लिए, आपके पास कम-से-कम {ROBUX} Robux होने चाहिए या फिर अपने फ़्री इस्तेमाल की लिमिट के रीसेट होने का इंतज़ार करें."
 Feature.Build.Description.RestoreLatest,यह वर्ज़न आपका सबसे हाल में पब्लिश किया गया वर्ज़न बन जाएगा.
-Feature.Build.Description.RestoreVersionConfirmation,आपका गेम {CREATED_DATE} से वापस {VERSION} पर चला जाएगा. आप कभी भी किसी भी अन्य वर्ज़न पर वापस जा सकते हैं.
 Feature.Build.Description.RevertToVersion,"अगर आपको यह बदलाव वापस लेना है, तो आपका गेम वापस {VERSION} पर चला जाएगा."
 Feature.Build.Description.ShareLatest,शेयर करें कि आपके सबसे नए वर्ज़न में क्या बदला है.
-Feature.Build.Description.ShopButton,अपने गेम में 'खरीदें' बटन दिखाएँ.
+Feature.Build.Description.ShopButton,अपने गेम में 'खरीदें' बटन दिखाएँ
 Feature.Build.Description.ShortAdCampaign,यह जानने का तेज़ तरीका कि लोग आपके गेम के बारे में क्या सोचते हैं.
 Feature.Build.Description.StopBuild,"'बिल्ड' अभी भी काम कर रहा है. इसे अभी रोकने पर, आपको अपनी रिक्वेस्ट फिर से भेजनी होगी."
 Feature.Build.Description.SuggestedRatingContent,"आपके गेम पब्लिश करने पर, ज़रूरत होने पर हम आपके गेम के लिए एक रेटिंग सुझाएँगे. आपके पास रेटिंग से जुड़े सवालों के जवाब खुद से भी देने का विकल्प होगा."
@@ -2424,14 +2403,11 @@ Feature.Build.Header.AllVersions,सभी वर्ज़न
 Feature.Build.Header.Answers,जवाब
 Feature.Build.Header.ContentMaturity,कॉन्टेंट मैच्योरिटी
 Feature.Build.Header.CustomAnswer,कस्टम जवाब
-Feature.Build.Header.GameConfiguration,बिक्री
+Feature.Build.Header.GameConfiguration,बिक्री और ऐड्स
 Feature.Build.Header.GameDetails,गेम की जानकारी
-Feature.Build.Header.MoreSettings,ज़्यादा सेटिंग्स
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,पिछले ऐड्स
 Feature.Build.Header.UpdateDetails,जानकारी अपडेट करें
-Feature.Build.Heading.PromoSheetTitle,आपको छुट्टियों का बोनस मिला है!
-Feature.Build.Heading.PromoUsageTooltipTitle,छुट्टियों का बूस्ट
 Feature.Build.Label.Access,ऐक्सेस
 Feature.Build.Label.AdClicks,ऐड पर क्लिक्स
 Feature.Build.Label.AdViews,ऐड पर व्यूज़
@@ -2496,7 +2472,6 @@ Feature.Build.Label.InternalSpec,इंटरनल स्पेसिफ़ि�
 Feature.Build.Label.InternalTesting,इंटरनल टेस्टिंग
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,सीमित
-Feature.Build.Label.Listening,सुना जा रहा है...
 Feature.Build.Label.Live,पब्लिश किया गया
 Feature.Build.Label.Loading,लोड किया जा रहा है...
 Feature.Build.Label.ManagedPricing,मैनेज की जा रही कीमतें
@@ -2523,12 +2498,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,कीमत के विकल्प
 Feature.Build.Label.Private,प्राइवेट
-Feature.Build.Label.PromoEndsDate,{date} को समाप्त
 Feature.Build.Label.Public,पब्लिक
 Feature.Build.Label.PubliclyUnavailable,सभी के लिए उपलब्ध नहीं है
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,{count} प्रॉम्प्ट लाइन में हैं
-Feature.Build.Label.QueuePaused,रोका गया
 Feature.Build.Label.Ready,तैयार
 Feature.Build.Label.RegionalPricing,इलाके के हिसाब से कीमत
 Feature.Build.Label.ResetsDaily,रोज़ाना रीसेट होता है
@@ -2541,7 +2513,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,गेम्स सर्च करें
 Feature.Build.Label.SearchTasks,टास्क सर्च करें
 Feature.Build.Label.SelectOption,कोई विकल्प चुनें
-Feature.Build.Label.SharedWithMe,आपके साथ शेयर किए गए
+Feature.Build.Label.SharedWithMe,मेरे साथ शेयर किए गए
 Feature.Build.Label.ShopButton,'शॉप' बटन
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,साउंड
@@ -2688,7 +2660,6 @@ Feature.Build.Message.FilesTrunatedSingular,हमने 1 फ़ाइल ज�
 Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
-Feature.Build.Message.FtuxHintSend,"ज़्यादा जानकारी जोड़ें या जब आप तैयार हों, तो उसे भेजें."
 Feature.Build.Message.GameNotCreated,आपका गेम क्रिएट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.GamePublishFailed,आपका गेम पब्लिश नहीं किया जा सका. फिर से कोशिश करें.
 Feature.Build.Message.GameShared,गेम शेयर किया गया
@@ -2706,7 +2677,6 @@ Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {A
 Feature.Build.Message.LinkCopied,लिंक को क्लिपबोर्ड पर कॉपी किया गया.
 Feature.Build.Message.LoadingVersions,वर्ज़न हिस्ट्री लोड हो रही है...
 Feature.Build.Message.MakeGamesByChatting,"हो सकता है कि आपका अगला पसंदीदा गेम वही हो, जिसे आप खुद बनाएँ."
-Feature.Build.Message.MakeTheGame,"वह गेम बनाएँ, जिसे खेलने की इच्छा हमेशा से आपको थी."
 Feature.Build.Message.MaxFiles,ज़्यादा-से-ज़्यादा {limit} फ़ाइलें जोड़ी जा सकती हैं. और फ़ाइलें जोड़ने के लिए कोई एक फ़ाइल हटाएँ.
 Feature.Build.Message.MaxImages,ज़्यादा-से-ज़्यादा {limit} इमेज जोड़ी जा सकती हैं. और इमेज जोड़ने के लिए कोई एक इमेज हटाएँ.
 Feature.Build.Message.NoAssetsFound,अभी तक यहाँ कोई ऐसेट नहीं है.
@@ -2726,7 +2696,7 @@ Feature.Build.Message.PublishExpandAudience,अपनी ऑडियंस ब�
 Feature.Build.Message.PublishNotReverted,आपका पब्लिश रिवर्ट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.PublishPromotionUpsell,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास {promotionCount} फ़्री ऐड्स हैं, जिनकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
 Feature.Build.Message.PublishPromotionUpsellSingular,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास 1 फ़्री ऐड है, जिसकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
-Feature.Build.Message.PublishedSuggestedRatingComing,"गेम पब्लिश हो गया. अगर आपकी रेटिंग में कोई बदलाव करना ज़रूरी हो, तो हम आपको बताएँगे."
+Feature.Build.Message.PublishedSuggestedRatingComing,"गेम पब्लिश हो गया. हम जल्द ही एक रेटिंग का सुझाव देंगे, जिसे आपको रिव्यू करना होगा."
 Feature.Build.Message.QuestionnaireNeeded,"इस गेम को बिल्ड के बाहर एडिट किया गया था. पब्लिश करने के लिए, कॉन्टेंट क्वेश्चनेयर पूरा करें."
 Feature.Build.Message.ReadyToPlay,आपका गेम Roblox पर खेलने के लिए तैयार है!
 Feature.Build.Message.ResetHours,{HOURS} घंटे में रीसेट होगा
@@ -2751,7 +2721,6 @@ Feature.Build.Message.TryAgain,फिर से कोशिश करें.
 Feature.Build.Message.TurnToPortrait,"अपने गेम पर काम जारी रखने के लिए, अपने डिवाइस को पोर्ट्रेट मोड पर रखें."
 Feature.Build.Message.UpdateSettingsToPlaytest,"इस गेम को खेलने के लिए, अपने गेम की प्रीव्यू सेटिंग को अपडेट करें."
 Feature.Build.Message.VersionHistoryLoad,वर्ज़न हिस्ट्री लोड नहीं हो सकी.
-Feature.Build.Message.Welcome,'बिल्ड' में आपका स्वागत है
 Feature.Build.Message.WhatToCreate,आपको आज क्या क्रिएट करना है?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES} मिनट {REM_SECONDS} सेकंड तक काम किया
 Feature.Build.Message.WorkedSeconds,{SECONDS} सेकंड तक काम किया
@@ -2802,7 +2771,7 @@ Feature.Build.Title.InsufficientRobuxForModel,आपके पास पर्�
 Feature.Build.Title.ManagedPricingAcknowledgement,'मैनेज की जा रही कीमतें' फ़ीचर चालू करना है?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,आपने कोई डेवलपर प्रॉडक्ट क्रिएट नहीं किया है
-Feature.Build.Title.NoMonetizationPasses,आपने कोई पास (pass) क्रिएट नहीं किया है
+Feature.Build.Title.NoMonetizationPasses,आपने कोई पास क्रिएट नहीं किया है
 Feature.Build.Title.NoMonetizationProducts,अपने गेम में कमाना शुरू करें
 Feature.Build.Title.NoMonetizationSubscriptions,आपने कोई सब्सक्रिप्शन क्रिएट नहीं किया है
 Feature.Build.Title.NoRobuxForUsage,बिल्ड के इस्तेमाल के लिए कोई Robux नहीं बचा
@@ -2817,14 +2786,11 @@ Feature.Build.Title.PromoteGameFreePlural,आपको {promotionCount} फ़�
 Feature.Build.Title.PromoteGameFreeSingular,आपको एक फ़्री ऐड मिला है
 Feature.Build.Title.PromoteGamePaid,और प्लेयर्स इंतज़ार कर रहे हैं
 Feature.Build.Title.PushNotifications,पुश नोटिफ़िकेशंस
-Feature.Build.Title.QueueTasks,टास्क
-Feature.Build.Title.QueueTasksPaused,टास्क (रोके गए)
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} को रिस्टोर करना है?
 Feature.Build.Title.RevertLastChange,पिछला बदलाव वापस लेना है?
 Feature.Build.Title.StopBuild,इस रिक्वेस्ट को रोकना है?
 Feature.Build.Title.Subscription,
 Feature.Build.Title.SuggestedRating,सुझाई गई रेटिंग : {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,टास्क
 Feature.Build.Title.TurnActivity,ऐक्टिविटी
 Feature.Build.Title.UseYourAdCredits,अपने ऐड क्रेडिट इस्तेमाल करें
 Feature.Build.Title.VersionHistory,वर्ज़न हिस्ट्री
@@ -3159,7 +3125,7 @@ Feature.Catalog.Label.ReportItem,आइटम की रिपोर्ट क�
 Feature.Catalog.Label.ResaleFeePolicy,रीसेल शुल्क से जुड़ी पॉलिसी
 Feature.Catalog.Label.Resellable,रीसेल करने लायक
 Feature.Catalog.Label.RobuxFee, {feePercentage}% शुल्क के बाद:
-Feature.Catalog.Label.Sale,
+Feature.Catalog.Label.Sale,बिक्री
 Feature.Catalog.Label.SalePrice,बिक्री की कीमत :
 Feature.Catalog.Label.SaveAsCharacter,कैरेक्टर के तौर पर सेव करें
 Feature.Catalog.Label.SaveOptions,सेव करने के विकल्प
@@ -3699,6 +3665,7 @@ Feature.Friends.Label.ConnectedOneYear,1 साल से दोस्त है
 Feature.Friends.Label.ConnectionRequest,फ़्रेंड रिक्वेस्ट
 Feature.Friends.Label.ContactsCaption,"Roblox पर आप और आपके फ़्रेंड्स एक-दूसरे को खोज सकें, इसके लिए Roblox नियमित रूप से आपके कॉन्टैक्ट्स को सिंक करेगा. साथ ही, उन यूज़र्स को स्टोर करेगा, जिनसे आप मैच करते हैं. इस सेटिंग को किसी भी समय अकाउंट सेटिंग में बदला जा सकता है."
 Feature.Friends.Label.FewestInteractions,सबसे कम इंटरैक्शन
+Feature.Friends.Label.FindFriendsHintBody,"उन फ़्रेंड्स से जुड़ें, जिनसे आप पहले से जानते हैं या नए फ़्रेंड्स खोजें"
 Feature.Friends.Label.Followed,फ़ॉलो किया गया
 Feature.Friends.Label.Follower,फ़ॉलोअर
 Feature.Friends.Label.Followers,फ़ॉलोअर्स
@@ -4140,7 +4107,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,जानकारी दिखाएँ
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,वीडियो ट्रिम करें
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4178,6 +4144,7 @@ Feature.Moments.Description.NoMusicResults,कोई म्यूज़िक �
 Feature.Moments.Description.NonInfiniteScrollEndBody,हमने आपकी फ़ीड को रोक दिया है. आपको तय करना है कि आपको देखना जारी रखना है या नहीं.
 Feature.Moments.Description.NothingHereYet,अभी तक यहाँ कुछ भी नहीं है...
 Feature.Moments.Description.PublishMoment,अपने Moment के बारे में बताएँ
+Feature.Moments.Description.StayFriendly,चलो दोस्ताना माहौल बनाए रखते हैं
 Feature.Moments.Description.TimeLimitReachedBody,"लिमिट, उम्र के आधार पर तय होती हैं. Moments कल देखें."
 Feature.Moments.Description.TooManyUploads,आपने आज बहुत सारे वीडियो अपलोड कर दिए हैं. कल फिर से कोशिश करें.
 Feature.Moments.Disclaimer.EveryoneMoments,Moments में मौजूद हर कोई पब्लिश की गई चीज़ें देख सकता है
@@ -4251,11 +4218,6 @@ Feature.Moments.Label.MomentsOffTitle,Moments बंद है
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,अभी तक कोई कमेंट नहीं है
 Feature.Moments.Label.NonInfiniteScrollEndTitle,देखने के लिए और भी कई Moments हैं
-Feature.Moments.Label.NotInterested.Boring,बोरिंग
-Feature.Moments.Label.NotInterested.Irrelevant,दिलचस्प नहीं है
-Feature.Moments.Label.NotInterested.Misleading,भ्रामक
-Feature.Moments.Label.NotInterested.Offensive,आपत्तिजनक
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment डिलीट किया गया
@@ -4308,7 +4270,6 @@ Feature.Moments.Label.VoicePlaceholder,"वह टेक्स्ट टाइ�
 Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेशन टाइम आउट हो गया.
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
-Feature.Moments.Placeholder.NotInterested.TellUsMore,अपना मैसेज यहाँ टाइप करें
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,नज़दीक
@@ -4346,10 +4307,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,क्या गड़बड़
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,क्या आपको ‘Moment’ क्रिएशन छोड़ना है?
 Feature.Moments.Title.MomentRemoved,Moment हटा दिया गया
-Feature.Moments.Title.NotInterested,आपकी दिलचस्पी क्यों नहीं है?
-Feature.Moments.Title.NotInterested.TellUsMore,हमें इसकी वजह के बारे में और बताएँ
 Feature.Moments.Title.ReportPost,पोस्ट की रिपोर्ट करें
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} को अनफ़ॉलो करना है?
+Feature.Moments.Tooltip.Creation,एक्सपीरिएंस में मौजूद हर कोई आपके मोमेंट देख सकता है.
 Feature.Moments.Tooltip.PostInsightsBody,"व्यूज़, देखने में बिताया गया समय और यह देखें कि आपकी ऑडियंस को Moment कैसा लगा."
 Feature.Moments.Tooltip.PostInsightsTitle,आपके Moment की जानकारी यहाँ है
 Feature.Moments.Tooltip.ShareFirstMomentBody,अपने कैप्चर्स से एक Moment क्रिएट करें
@@ -4443,7 +4403,7 @@ Feature.Parents.Message.ConflictingPendingConsent,"आपने पहले ह
 Feature.Parents.Message.EmailIneligible,"यह ईमेल योग्य नहीं है. Roblox पर पेरेंट की परमिशन की रिक्वेस्ट करने के लिए, कोई दूसरा ईमेल इस्तेमाल करें."
 Feature.Parents.Message.InvalidEmail,ईमेल पता अमान्य है
 Feature.Parents.Message.RequestCreatedEmailNotSent,"Roblox अकाउंट लिंक करने के बाद, आपके पेरेंट को यह रिक्वेस्ट पेरेंटल कंट्रोल्स में दिखेगी."
-Feature.Parents.Message.SomethingWentWrong,
+Feature.Parents.Message.SomethingWentWrong,कोई गड़बड़ी हुई
 Feature.Parents.Message.TooManyAttemptAskParent,"बहुत सारी कोशिशें की गईं. अगर आपने पहले ही परमिशन की रिक्वेस्ट की है, तो अपने पेरेंट से कहें कि वे अपना ईमेल चेक करें."
 Feature.Parents.Message.TooManyAttempts,इससे ज़्यादा बार कोशिश नहीं कर सकते. बाद में फिर से कोशिश करें.
 Feature.Parents.Title.EnterParentEmailV2,पेरेंट का ईमेल डालें
@@ -4457,7 +4417,6 @@ Feature.PlayerSearchResults.Label.ThisIsYou,यह आप हैं
 Feature.PlayerSearchResults.Label.You,आप
 Feature.PlayerSearchResults.Label.YouAreFollowing,आप इन्हें फ़ॉलो कर रहे/रही हैं
 Feature.PlayerSearchResults.Label.YouAreFriends,आप फ़्रेंड्स हैं
-Feature.PrivateServers.Action.AddAndInvite,जोड़ें और इनवाइट करें
 Feature.PrivateServers.Action.CreatePrivateServer,प्राइवेट सर्वर क्रिएट करें
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus सब्सक्रिप्शन के साथ फ़्री
 Feature.PrivateServers.Action.Generate,जेनरेट करें
@@ -4628,7 +4587,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,हाइलाइट मोड का इस्तेमाल करके रिपोर्ट करें
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,गड़बड़ी: मैक्सिमम 5 सर्कल
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"पूरे एक्सपीरिएंस की रिपोर्ट करने के लिए ""जारी रखें"" चुनें."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"पूरे एक्सपीरिएंस की रिपोर्ट करने के लिए ""अगला"" चुनें."
 Feature.ReportAbuse.Label.CantSelectTitle,कुछ भी हाइलाइट नहीं कर पा रहे?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"धमकाना, उत्पीड़न, भेदभाव"
 Feature.ReportAbuse.Label.CategoryContent,"अनुचित कॉन्टेंट - प्लेस, फ़ोटो, मॉडल"
@@ -4751,6 +4710,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,मुफ़्त में Robux भेजें
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Roblox Plus के साथ {discountPercentage}% की छूट पाएँ
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,"गेम में मिलने वाले आइटम, अवतार, वगैरह पर {discountPercent}% की छूट"
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,{periodIndex}{periodType} के बाद इन आइटम पर {discountPercent}% की छूट
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"""जारी रखें"" पर क्लिक करने का मतलब है कि आप {linkStart}Roblox सब्सक्रिप्शन की शर्तों{linkEnd} से सहमत हैं."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"""इसे फ़्री में आज़माएँ"" पर क्लिक करने का मतलब है कि आप {linkStart}Roblox के सब्सक्रिप्शन की शर्तों{linkEnd} से सहमत हैं. आपका फ़्री ट्रायल 1 महीने में खत्म हो जाएगा और आपसे हर महीने शुल्क अपने आप ले लिया जाएगा. सब्सक्रिप्शन को कभी भी कैंसिल किया जा सकता है."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"""इसे फ़्री में आज़माएँ"" पर क्लिक करने का मतलब है कि आप {linkStart}Roblox के सब्सक्रिप्शन की शर्तों{linkEnd} से सहमत हैं. आपका फ़्री ट्रायल {trialDuration} {trialPeriodLabel} में खत्म हो जाएगा और आपसे हर {billingPeriodLabel} में अपने-आप शुल्क ले लिया जाएगा. सब्सक्रिप्शन को कभी भी कैंसिल किया जा सकता है."
@@ -4840,7 +4800,7 @@ Feature.SettingsHub.Label.ChooseOne,
 Feature.SettingsHub.Label.Connected,कनेक्ट हो चुका है
 Feature.SettingsHub.Label.DefaultInviteMessage,क्या आपको {DisplayName} को अपने साथ शामिल करने के लिए इनवाइट करना है?
 Feature.SettingsHub.Label.Disconnected,डिसकनेक्ट हो गया है
-Feature.SettingsHub.Label.DontLeaveButton,
+Feature.SettingsHub.Label.DontLeaveButton,न छोड़ें
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,"फ़्रेंड्स लिस्ट को लोड नहीं किया जा सकता. बाद में, फिर से कोशिश करें."
 Feature.SettingsHub.Label.GameInviteError,"एक्सपीरिएंस का इनवाइट नहीं भेजा जा सका. थोड़ी देर बाद, फिर से कोशिश करें."
 Feature.SettingsHub.Label.Hide,
@@ -4997,6 +4957,7 @@ Feature.SocialShare.Label.Copied,कॉपी किया गया
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,"ऐसे लोगों से शेयर करने के लिए लिंक कॉपी करें, जिनसे आप परिचित हैं"
 Feature.SocialShare.Label.ShareServerLink,इनवाइट का लिंक शेयर करें
 Feature.SocialShare.ShareWithPeopleYouKnow,"ऐसे लोगों से शेयर करें, जिनसे आप परिचित हैं"
+Feature.SocialTab.Label.AddFriendHintBody,फ़्रेंड्स Roblox को मज़ेदार बनाते हैं!
 Feature.SocialTab.Label.CreateAndExploreGroups,कम्यूनिटी बनाएँ और एक्सप्लोर करें
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5166,7 +5127,7 @@ Feature.Toast.VoteError.NotSaved,वोट सेव नहीं किया �
 Feature.Toast.VoteError.PlayGame,इसे रेटिंग देने से पहले आपका इस एक्सपीरिएंस पर जाना ज़रूरी है.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,"हमारे कम्यूनिटी स्टैंडर्ड का बार-बार उल्लंघन करने की वजह से, अभी आपके पास अपनी उम्र वेरिफ़ाई करने की सुविधा नहीं है. प्रतिबंध हटने के बाद फिर से कोशिश करें."
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,उम्र के वेरिफ़िकेशन की सुविधा सस्पेंड कर दी गई है
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,वॉइस
 Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,"आपको यह गेम खेलने से बैन कर दिया गया है, क्योंकि आपने बार-बार नियम तोड़े हैं या उनका गंभीर उल्लंघन किया है."
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,"आपके पास यह गेम खेलने की अनुमति नहीं है, क्योंकि आपके बिहेवियर से नियम टूटे हैं."
@@ -5201,9 +5162,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 �
 Feature.UniversalShareSheet.Response.SharedMessage,मैसेज भेजा गया
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,मैसेज भेजे गए
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} अन्य
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Label.Saves,सेव करने वाले यूज़र्स
 Feature.VIPServer.Message.TooManyFreeServersOnGame,आपको इस गेम पर और फ़्री प्राइवेट सर्वर नहीं मिल सकते.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,आपके पास ज़्यादा ऐक्टिव फ़्री प्राइवेट सर्वर नहीं हो सकते. पहले कुछ और सर्वर डीऐक्टिवेट करें.
 Feature.VerificationUpsell.Action.AddPhone,फ़ोन नंबर जोड़ें
@@ -5522,7 +5481,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,नया सर्वर जॉइन करें
 InGame.ConnectionError.Action.JoinTheLine,लाइन जॉइन करें
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,
+InGame.ConnectionError.Action.Restart,रीस्टार्ट करें
 InGame.ConnectionError.Action.ViewCollaborators,कोलैबरेटर्स देखें
 InGame.ConnectionError.AndroidAnticheatKick,Roblox को खोई हुई या करप्ट फ़ाइलों का पता चला है. इसे अनइंस्टॉल करें और किसी आधिकारिक ऐप स्टोर से Roblox को फिर से इंस्टॉल करें.
 InGame.ConnectionError.AndroidEmulatorKick,"हम बिना प्लेस एडिट ऐक्सेस वाले अकाउंट के एम्युलेटर्स को अनुमति नहीं देते. एम्युलेटर का इस्तेमाल नहीं करने पर, हमें बताने के लिए गड़बड़ी के इस कोड के साथ कस्टमर सपोर्ट से संपर्क करें."

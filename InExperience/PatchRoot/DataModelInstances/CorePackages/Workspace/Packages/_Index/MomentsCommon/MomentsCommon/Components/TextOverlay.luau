@@ -1,11 +1,11 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local TextService = game:GetService("TextService")
-local FFlagMomentsTextOverlayFixedContrast = SharedFlagsModule.FFlagMomentsTextOverlayFixedContrast
-local FFlagMomentsTextOverlayChipGrowAboveKeyboard = SharedFlagsModule.FFlagMomentsTextOverlayChipGrowAboveKeyboard
-local FFlagMomentsTextOverlayEdgeClipFix = SharedFlagsModule.FFlagMomentsTextOverlayEdgeClipFix
-local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayFixedContrastModule = require(MomentsCommon.Flags.FFlagMomentsTextOverlayFixedContrast)
+local FFlagMomentsTextOverlayChipGrowAboveKeyboardModule = require(MomentsCommon.Flags.FFlagMomentsTextOverlayChipGrowAboveKeyboard)
+local FFlagMomentsTextOverlayEdgeClipFixModule = require(MomentsCommon.Flags.FFlagMomentsTextOverlayEdgeClipFix)
+local FFlagMomentsTextOverlayV2RedesignModule = require(MomentsCommon.Flags.FFlagMomentsTextOverlayV2Redesign)
+local GetFFlagMomentsStickerButtonModule = require(MomentsCommon.Flags.GetFFlagMomentsStickerButton)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
@@ -27,15 +27,15 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: SharedFlagsModule (copy), FFlagMomentsTextOverlayFixedContrast (copy), FoundationModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), UseStateFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseCallbackFunction (copy), config (copy), config1 (copy), FFlagMomentsTextOverlayEdgeClipFix (copy), TextService (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboard (copy), InsertNewlineAtCursorModule (copy), View (copy), _Color3 (copy), TextOverlaySelectionControlsModule (copy)
-	local OverlayEdit = SharedFlagsModule.FFlagMomentsStickerButton and p1.overlayEdit or p1.textOverlayEdit
-	local Contrast = if FFlagMomentsTextOverlayFixedContrast then FoundationModule.Hooks.useTokens().DarkMode.System.Contrast else nil
+	-- upvalues: GetFFlagMomentsStickerButtonModule (copy), FFlagMomentsTextOverlayFixedContrastModule (copy), FoundationModule (copy), FFlagMomentsTextOverlayV2RedesignModule (copy), UseStateFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseCallbackFunction (copy), config (copy), config1 (copy), FFlagMomentsTextOverlayEdgeClipFixModule (copy), TextService (copy), FFlagMomentsTextOverlayChipGrowAboveKeyboardModule (copy), InsertNewlineAtCursorModule (copy), View (copy), _Color3 (copy), TextOverlaySelectionControlsModule (copy)
+	local OverlayEdit = GetFFlagMomentsStickerButtonModule() and p1.overlayEdit or p1.textOverlayEdit
+	local Contrast = if FFlagMomentsTextOverlayFixedContrastModule then FoundationModule.Hooks.useTokens().DarkMode.System.Contrast else nil
 	local v1 = nil
 	local Callback = nil
 	local UsePreferredInputResult = nil
 	local GroupTransparency = nil
 	
-	if FFlagMomentsTextOverlayV2Redesign then
+	if FFlagMomentsTextOverlayV2RedesignModule then
 		v1, Callback = UseStateFunction(false)
 		UsePreferredInputResult = ResponsiveModule.usePreferredInput()
 		GroupTransparency = ReactModule.useBinding(0)
@@ -90,17 +90,17 @@ return function(p1)
 		UseCallbackResult1, UseCallbackResult2
 	})
 	local Size = p1.size
-	local UISizeConstraint = if FFlagMomentsTextOverlayV2Redesign and p1.editable == true then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(300, 1e999) }) else nil
-	local Entry = if FFlagMomentsTextOverlayV2Redesign then config[OverlayEdit.textOverlayStyle.font] else nil
+	local UISizeConstraint = if FFlagMomentsTextOverlayV2RedesignModule and p1.editable == true then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(300, 1e999) }) else nil
+	local Entry = if FFlagMomentsTextOverlayV2RedesignModule then config[OverlayEdit.textOverlayStyle.font] else nil
 	local Ceiled: number = if Entry then math.ceil(OverlayEdit.textOverlayStyle.fontSize * Entry) else 0
 	local NoSize = if p1.fitToContent == nil then p1.size == nil else p1.fitToContent
 	local Ceiled1 = 0
 	local Offset1 = 0
 	
-	if FFlagMomentsTextOverlayV2Redesign and NoSize then
+	if FFlagMomentsTextOverlayV2RedesignModule and NoSize then
 		Ceiled1 = math.ceil(OverlayEdit.textOverlayStyle.fontSize * (config1[OverlayEdit.textOverlayStyle.font] or 0.03))
 		
-		if FFlagMomentsTextOverlayEdgeClipFix then
+		if FFlagMomentsTextOverlayEdgeClipFixModule then
 			Offset1 = math.ceil(TextService:GetTextSize(" ", OverlayEdit.textOverlayStyle.fontSize, OverlayEdit.textOverlayStyle.font, Vector2.new(1000000, 1000000)).X)
 		end
 		local TextSize = TextService:GetTextSize(OverlayEdit.text, OverlayEdit.textOverlayStyle.fontSize, OverlayEdit.textOverlayStyle.font, Vector2.new(276 - Ceiled1 - Offset1 * 2, 1000000))
@@ -113,7 +113,7 @@ return function(p1)
 		PaddingTop = if Entry then UDim.new(0, Ceiled) else nil,
 		PaddingRight = if Offset > 0 then UDim.new(0, Offset) else nil
 	}) else nil
-	local IsUsePreferredInputResultMatch: boolean = FFlagMomentsTextOverlayV2Redesign and (FFlagMomentsTextOverlayChipGrowAboveKeyboard and (p1.editable == true and UsePreferredInputResult == ResponsiveModule.Input.Touch))
+	local IsUsePreferredInputResultMatch: boolean = FFlagMomentsTextOverlayV2RedesignModule and (FFlagMomentsTextOverlayChipGrowAboveKeyboardModule and (p1.editable == true and UsePreferredInputResult == ResponsiveModule.Input.Touch))
 	local UseCallbackResult3 = UseCallbackFunction(function(TextBox)
 		-- upvalues: InsertNewlineAtCursorModule (upval)
 		local Text = TextBox.Text
@@ -133,7 +133,7 @@ return function(p1)
 		ClipsDescendants = true,
 		Font = OverlayEdit.textOverlayStyle.font,
 		Interactable = p1.editable == true,
-		MultiLine = FFlagMomentsTextOverlayV2Redesign and p1.editable == true,
+		MultiLine = FFlagMomentsTextOverlayV2RedesignModule and p1.editable == true,
 		ManualFocusRelease = if IsUsePreferredInputResultMatch then true else nil,
 		ShouldEmitReturnEvents = if IsUsePreferredInputResultMatch then true else nil,
 		[ReactModule.Event.ReturnPressedFromOnScreenKeyboard] = if IsUsePreferredInputResultMatch then UseCallbackResult3 else nil,
@@ -172,7 +172,7 @@ return function(p1)
 	}
 	local _Vector2 = Vector2.new(300, 1e999)
 	
-	if FFlagMomentsTextOverlayV2Redesign and p1.selected == true then
+	if FFlagMomentsTextOverlayV2RedesignModule and p1.selected == true then
 		local NoV21: boolean = UsePreferredInputResult == ResponsiveModule.Input.Pointer and not v1
 		local config3 = {
 			tag = "auto-xy padding-medium radius-medium bg-contrast",
@@ -184,7 +184,7 @@ return function(p1)
 			}
 		}
 		
-		if FFlagMomentsTextOverlayFixedContrast then
+		if FFlagMomentsTextOverlayFixedContrastModule then
 			config3.backgroundStyle = Contrast
 			config3.tag = "auto-xy padding-medium radius-medium"
 		end
@@ -223,7 +223,7 @@ return function(p1)
 				visible = NoV21
 			})
 		})
-	elseif FFlagMomentsTextOverlayV2Redesign then
+	elseif FFlagMomentsTextOverlayV2RedesignModule then
 		local config4 = {
 			tag = "auto-xy padding-medium radius-medium bg-contrast",
 			GroupTransparency = GroupTransparency,
@@ -234,7 +234,7 @@ return function(p1)
 			}
 		}
 		
-		if FFlagMomentsTextOverlayFixedContrast then
+		if FFlagMomentsTextOverlayFixedContrastModule then
 			config4.backgroundStyle = Contrast
 			config4.tag = "auto-xy padding-medium radius-medium"
 		end
@@ -249,7 +249,7 @@ return function(p1)
 		config2.tag = "position-center-center anchor-center-center auto-xy padding-medium radius-medium bg-contrast"
 		config2.sizeConstraint = { MaxSize = _Vector2 }
 		
-		if FFlagMomentsTextOverlayFixedContrast then
+		if FFlagMomentsTextOverlayFixedContrastModule then
 			config2.backgroundStyle = Contrast
 			config2.tag = "position-center-center anchor-center-center auto-xy padding-medium radius-medium"
 		end

@@ -46,6 +46,7 @@ local GetFFlagVoiceUserAgency3Module = require(RobloxGui.Modules.Flags.GetFFlagV
 local EnableSendCameraAccessAnalytics = game:DefineFastFlag("EnableSendCameraAccessAnalytics", false)
 local EnableExperienceNotificationPrompts2 = game:DefineFastFlag("EnableExperienceNotificationPrompts2", false)
 local EnableCancelSubscriptionAppEngineFeature = game:GetEngineFeature("EnableCancelSubscriptionApp")
+local EnableCancelSubscriptionAppLua = game:DefineFastFlag("EnableCancelSubscriptionAppLua", false)
 local AudioFocusManagementEngineFeature = game:GetEngineFeature("AudioFocusManagement")
 local EnableExperienceGenericChallengeRenderingOnLoadingScript = game:DefineFastFlag("EnableExperienceGenericChallengeRenderingOnLoadingScript", false)
 local EnableRobloxCommerceEngineFeature = game:GetEngineFeature("EnableRobloxCommerce")
@@ -158,17 +159,17 @@ if FFlagLuaAppEnableInExperienceDataModelStreamStarter then
 end
 if game:GetEngineFeature("ProtocolLaunchPrivateChannelUpdateCheckEngineFeature") then
 	local ChannelUpdatePrompt = Modules.ChannelUpdatePrompt
-	local Success1, Result1 = pcall(require, ChannelUpdatePrompt)
-	local v1 = nil
+	local Success, Result = pcall(require, ChannelUpdatePrompt)
+	local Result1 = nil
 	
-	if Success1 then
-		v1 = Result1
+	if Success then
+		Result1 = Result
 	else
-		warn("Failure to Start CoreScript module " .. ChannelUpdatePrompt.Name .. ".\n" .. Result1)
-		v1 = nil
+		warn("Failure to Start CoreScript module " .. ChannelUpdatePrompt.Name .. ".\n" .. Result)
+		Result1 = nil
 	end
-	if v1 then
-		v1.init()
+	if Result1 then
+		Result1.init()
 	end
 end
 if not IsViewer and GetFFlagChromeCentralizedConfigurationFunction() then
@@ -180,10 +181,10 @@ if not IsViewer then
 	coroutine.wrap(safeRequire)(Modules.TopBar)
 end
 if FFlagUseUIOverlayForCloudPlay and not IsViewer then
-	local v2 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceCloudPlay)
+	local v1 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceCloudPlay)
 	
-	if v2 then
-		v2.mountCloudPlayUIOverlay()
+	if v1 then
+		v1.mountCloudPlayUIOverlay()
 	end
 end
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
@@ -195,16 +196,16 @@ if require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableWhatsNew then
 	coroutine.wrap(safeRequire)(Modules.InGameWhatsNew)
 end
 if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppNavMyStatsTab then
-	local v3 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
-	local v4 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperience)
-	local HasBuildMode = v4 and (v3 and v3:hasBuildMode())
+	local v2 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
+	local v3 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperience)
+	local HasBuildMode = v3 and (v2 and v2:hasBuildMode())
 	
-	if v4 then
-		v4.mountCreatorAgentResumeToastReceiver(HasBuildMode == true)
+	if v3 then
+		v3.mountCreatorAgentResumeToastReceiver(HasBuildMode == true)
 	end
-	if v4 and HasBuildMode and not IsViewer then
+	if v3 and (HasBuildMode and not IsViewer) then
 		game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
-		v4.mountChatSheet(if require(CorePackages.Workspace.Packages.SharedFlags).FFlagBuildExperienceInGameCaptureToChat then {
+		v3.mountChatSheet(if require(CorePackages.Workspace.Packages.SharedFlags).FFlagBuildExperienceInGameCaptureToChat then {
 			takeCapture = function(p1)
 				-- upvalues: RobloxGui (copy)
 				require(RobloxGui.Modules.Captures.CapturesApp).takeCapture(p1)
@@ -213,10 +214,10 @@ if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppNavMyStatsTab th
 	end
 end
 if FFlagTopBarRefactor then
-	local v5 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceOverlay)
+	local v4 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceOverlay)
 	
-	if v5 then
-		v5.createOverlay()
+	if v4 then
+		v4.createOverlay()
 	end
 end
 if game:GetEngineFeature("LuobuModerationStatus") then
@@ -270,27 +271,27 @@ coroutine.wrap(safeRequire)(RobloxGui.Modules.PlayerList.PlayerListManager)
 
 if FFlagEdpGameLeavePromptsPassIsCoplaySession then
 	local CoplaySessionReporter = RobloxGui.Modules.PlayerList.CoplaySessionReporter
-	local Success2, Result2 = pcall(require, CoplaySessionReporter)
-	local v6 = nil
+	local Success1, Result2 = pcall(require, CoplaySessionReporter)
+	local v5 = nil
 	
-	if Success2 then
-		v6 = Result2
+	if Success1 then
+		v5 = Result2
 	else
 		warn("Failure to Start CoreScript module " .. CoplaySessionReporter.Name .. ".\n" .. Result2)
-		v6 = nil
+		v5 = nil
 	end
-	if v6 then
+	if v5 then
 		task.spawn(function()
-			-- upvalues: v6 (copy)
-			v6.getDefault().start()
+			-- upvalues: v5 (copy)
+			v5.getDefault().start()
 		end)
 	end
 end
-local Success, Result = pcall(function()
+local Success2, Result3 = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserRoactBubbleChatBeta")
 end)
 
-if game:GetEngineFeature("EnableBubbleChatFromChatService") or Success and Result then
+if game:GetEngineFeature("EnableBubbleChatFromChatService") or Success2 and Result3 then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/PlayerBillboards", RobloxGui)
 end
 coroutine.wrap(function()
@@ -332,17 +333,17 @@ ScriptContext:AddCoreScriptLocal("CoreScripts/FriendPlayerPrompt", RobloxGui)
 
 if EnablePromptAgeCheckListener then
 	local PromptAgeCheckHandler = Modules.PromptAgeCheckHandler
-	local Success3, Result3 = pcall(require, PromptAgeCheckHandler)
-	local Result4 = nil
+	local Success3, Result4 = pcall(require, PromptAgeCheckHandler)
+	local v6 = nil
 	
 	if Success3 then
-		Result4 = Result3
+		v6 = Result4
 	else
-		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result3)
-		Result4 = nil
+		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result4)
+		v6 = nil
 	end
-	if Result4 then
-		Result4.init()
+	if v6 then
+		v6.init()
 	end
 end
 ScriptContext:AddCoreScriptLocal("CoreScripts/AvatarContextMenu", RobloxGui)
@@ -570,7 +571,7 @@ end
 if AudioFocusManagementEngineFeature then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/ExperienceAudioFocusBinder", RobloxGui)
 end
-if EnableCancelSubscriptionAppEngineFeature then
+if EnableCancelSubscriptionAppEngineFeature and EnableCancelSubscriptionAppLua then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/CancelSubscriptionApp", RobloxGui)
 end
 if EnableRobloxCommerceEngineFeature then

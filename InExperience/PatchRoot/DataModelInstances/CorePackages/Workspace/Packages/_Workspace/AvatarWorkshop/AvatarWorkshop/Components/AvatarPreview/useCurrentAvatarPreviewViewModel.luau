@@ -2,7 +2,6 @@
 local Parent = AvatarWorkshop.Parent
 local LocalizationModule = require(Parent.Localization)
 local SignalsReactModule = require(Parent.SignalsReact)
-local FFlagAvatarWorkshopBuildPageModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopBuildPage)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
 local _ = require(script.Parent.CurrentAvatarPreviewView)
 local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
@@ -11,9 +10,9 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
 return function(p1)
-	-- upvalues: UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), FFlagAvatarWorkshopBuildPageModule (copy), UseLocalizationFunction (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), UseLocalizationFunction (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetAvatarStateStoreModule)
-	local UseSignalStateResult1 = UseSignalStateFunction(if FFlagAvatarWorkshopBuildPageModule then UseSignalStateResult.getPreviewedAvatarState else UseSignalStateResult.getAvatarState)
+	local UseSignalStateResult1 = UseSignalStateFunction(UseSignalStateResult.getAvatarState)
 	local UseSignalStateResult2 = UseSignalStateFunction(UseSignalStateResult.getLoadCurrentAvatarFailed)
 	local UseLocalizationResult = UseLocalizationFunction({
 		loadAvatarError = "Feature.Avatar.Message.FailedToLoadAvatar",

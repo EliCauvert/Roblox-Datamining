@@ -8,6 +8,7 @@ local Sheet = FoundationModule.Sheet
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local FFlagShareSheetDesktopReadinessModule = require(ShareSheet.Flags.FFlagShareSheetDesktopReadiness)
+local FFlagShareSheetOmitsEmptyActionsModule = require(ShareSheet.Flags.FFlagShareSheetOmitsEmptyActions)
 local FIntShareSheetPeoplePickerEnabledSnapPointHundredthsPercent = require(ShareSheet.ShareSheetConstants).FIntShareSheetPeoplePickerEnabledSnapPointHundredthsPercent
 local PeoplePickerModule = require(ShareSheet.Components.PeoplePicker)
 local ShareSheetActionRowModule = require(script.Parent.ShareSheetActionRow)
@@ -33,11 +34,11 @@ local function setPeoplePickerContentScrollingFrameRef(p1)
 end
 
 return function(p1)
-	-- upvalues: FFlagShareSheetDesktopReadinessModule (copy), UseMeasuredRowsModule (copy), FIntShareSheetPeoplePickerEnabledSnapPointHundredthsPercent (copy), ReactModule (copy), ShareSheetTelemetryModule (copy), Sheet (copy), DialogSize (copy), PeoplePickerModule (copy), Text (copy), setPeoplePickerContentScrollingFrameRef (copy), setDefaultContentScrollingFrameRef (copy), View (copy), ShareSheetSocialRowModule (copy), Divider (copy), ShareSheetActionRowModule (copy), ShareSendRowModule (copy)
+	-- upvalues: FFlagShareSheetOmitsEmptyActionsModule (copy), FFlagShareSheetDesktopReadinessModule (copy), UseMeasuredRowsModule (copy), FIntShareSheetPeoplePickerEnabledSnapPointHundredthsPercent (copy), ReactModule (copy), ShareSheetTelemetryModule (copy), Sheet (copy), DialogSize (copy), PeoplePickerModule (copy), Text (copy), setPeoplePickerContentScrollingFrameRef (copy), setDefaultContentScrollingFrameRef (copy), View (copy), ShareSheetSocialRowModule (copy), Divider (copy), ShareSheetActionRowModule (copy), ShareSendRowModule (copy)
 	local HasNextEntry: boolean = next(p1.selectedConversationIds) ~= nil or p1.isSending == true
 	local PeoplePicker = p1.peoplePicker
 	local IsPeoplePickerDisplayed = p1.isPeoplePickerDisplayed
-	local HasNextEntry1: boolean = HasNextEntry or not IsPeoplePickerDisplayed
+	local HasNextEntry1 = if FFlagShareSheetOmitsEmptyActionsModule then HasNextEntry or not IsPeoplePickerDisplayed else nil
 	local UseMeasuredRowsModuleResult = if FFlagShareSheetDesktopReadinessModule then UseMeasuredRowsModule() else nil
 	local NoHasNextEntry = if FFlagShareSheetDesktopReadinessModule then UseMeasuredRowsModuleResult.isLayoutReady and (not IsPeoplePickerDisplayed and not HasNextEntry) else nil
 	local SnapPoints = nil
@@ -116,7 +117,7 @@ return function(p1)
 				}) else nil
 			})
 		}),
-		Actions = if if FFlagShareSheetDesktopReadinessModule then HasNextEntry else HasNextEntry1 then ReactModule.createElement(Sheet.Actions, nil, {
+		Actions = if if FFlagShareSheetDesktopReadinessModule then HasNextEntry else not FFlagShareSheetOmitsEmptyActionsModule or HasNextEntry1 then ReactModule.createElement(Sheet.Actions, nil, {
 			Footer = if HasNextEntry then ReactModule.createElement(ShareSendRowModule, {
 				isLoading = p1.isSending,
 				label = p1.sendLabel,

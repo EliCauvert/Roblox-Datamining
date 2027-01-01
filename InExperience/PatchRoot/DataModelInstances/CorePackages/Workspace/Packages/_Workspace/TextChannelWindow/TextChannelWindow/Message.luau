@@ -3,7 +3,6 @@ local _ = require(script.Parent.PlayerRoles.IdentityRoleTypes)
 local HttpService = game:GetService("HttpService")
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 local GetTextAndTranslationModule = require(script.Parent.getTextAndTranslation)
-local FFlagExpChatTCWDisplayColorModule = require(script.Parent.Flags.FFlagExpChatTCWDisplayColor)
 local FFlagExpChatTCWMessageListModule = require(script.Parent.Flags.FFlagExpChatTCWMessageList)
 local FFlagExpChatMessageListFinishIntervals = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatMessageListFinishIntervals
 local GetPlayerRolesModule = require(script.Parent.PlayerRoles.getPlayerRoles)
@@ -17,7 +16,7 @@ local function _(Text: string): boolean
 end
 
 local function createUserMessage(UserMessage)
-	-- upvalues: FFlagExpChatTCWDisplayColorModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy)
+	-- upvalues: FFlagExpChatTextChannelWindowPlayerRoles (copy)
 	return {
 		messageType = "user",
 		messageId = UserMessage.messageId,
@@ -32,7 +31,6 @@ local function createUserMessage(UserMessage)
 		translation = UserMessage.translation,
 		textChatMessageInstance = UserMessage.textChatMessageInstance,
 		presetId = UserMessage.presetId,
-		displayColor = if FFlagExpChatTCWDisplayColorModule then UserMessage.displayColor else nil,
 		roles = if FFlagExpChatTextChannelWindowPlayerRoles then UserMessage.roles else nil
 	}
 end
@@ -90,7 +88,7 @@ return {
 	end,
 	createUserMessage = createUserMessage,
 	createUserMessageFromTextChatMessage = function(TextChatMessageInstance, p1)
-		-- upvalues: GetTextAndTranslationModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), GetPlayerRolesModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule (copy), PlayerRolesStressTestModule (copy), FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule (copy), createUserMessage (copy), FFlagExpChatTCWDisplayColorModule (copy)
+		-- upvalues: GetTextAndTranslationModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), GetPlayerRolesModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule (copy), PlayerRolesStressTestModule (copy), FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule (copy), createUserMessage (copy)
 		local TextSource = TextChatMessageInstance.TextSource
 		local TextAndTranslationModule, TextAndTranslationModule2 = GetTextAndTranslationModule(TextChatMessageInstance)
 		local Roles = nil
@@ -121,7 +119,6 @@ return {
 			isOutgoing = IsTextMatch,
 			textChatMessageInstance = TextChatMessageInstance,
 			presetId = if game:GetEngineFeature("TextChatPresetsEnabled") then TextChatMessageInstance.PresetId else nil,
-			displayColor = if FFlagExpChatTCWDisplayColorModule then TextSource.DerivedDisplayColor else nil,
 			roles = Roles
 		}))
 	end

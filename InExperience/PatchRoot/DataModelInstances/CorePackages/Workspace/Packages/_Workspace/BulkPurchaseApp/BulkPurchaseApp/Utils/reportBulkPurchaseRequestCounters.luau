@@ -2,6 +2,7 @@
 local LoggingProtocolModule = require(BulkPurchaseApp.Parent.LoggingProtocol)
 local BulkPurchaseCountersEnumModule = require(BulkPurchaseApp.Enums.BulkPurchaseCountersEnum)
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
+local FFlagAXMoreBulkPurchaseCountersModule = require(BulkPurchaseApp.Flags.FFlagAXMoreBulkPurchaseCounters)
 local config = {
 	[BulkPurchaseCountersEnumModule.BulkPurchaseRequestedCounter] = {
 		throttlingPercentage = 100,
@@ -70,12 +71,12 @@ local config = {
 }
 
 return function(p1, List)
-	-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), LoggingProtocolModule (copy), config (copy)
+	-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), LoggingProtocolModule (copy), config (copy)
 	local config1 = {
 		FFlagAXAddPlusUpsellToBulkPurchase = tostring(FFlagAXAddPlusUpsellToBulkPurchaseModule)
 	}
 	
-	if List then
+	if FFlagAXMoreBulkPurchaseCountersModule and List then
 		for i, value in List do
 			config1[i] = value
 		end

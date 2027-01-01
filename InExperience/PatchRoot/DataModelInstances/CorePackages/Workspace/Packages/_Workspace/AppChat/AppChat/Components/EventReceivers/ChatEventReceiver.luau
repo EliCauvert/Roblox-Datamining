@@ -32,6 +32,8 @@ else
 	local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 	local EnumScreensModule = require(AppChat.EnumScreens)
 	local GetNewMessagesFunction = require(AppChat.Components.ChatConversation.Messages).Thunks.getNewMessages
+	local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
+	local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 	local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 	local PaginateAndRefreshConversationsModule = require(AppChat.Conversations.Thunks.paginateAndRefreshConversations)
 	local FetchChatMetadataModule = require(AppChat.Conversations.Thunks.fetchChatMetadata)
@@ -49,10 +51,6 @@ else
 	local FFlagRemoveUnusedConnectionStateRoduxSlice = require(Parent.SharedFlags).FFlagRemoveUnusedConnectionStateRoduxSlice
 	local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
 	local GetAppLoadedStoreModule = require(AppChat.Stores.GetAppLoadedStore)
-	local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-	local UseGetConversationFromIdModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useGetConversationFromId) else nil
-	local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
-	local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 	local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 	
 	local function chunkAndLogString(Message: string)
@@ -70,7 +68,7 @@ else
 	local config = { handlesAppShellNotifications = true }
 	
 	function ChatEventReceiver(p1)
-		-- upvalues: UseEffectFunction (copy), AppChatRealtime (copy), UseSignalStateFunction (copy), GetAppLoadedStoreModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseCallbackFunction (copy), UseSelectorFunction (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsInExperienceModule (copy), UseDispatchFunction (copy), ChangedParticipantsModule (copy), FetchChatMetadataModule (copy), FetchLatestConversationDetailsModule (copy), GetAllFriendsAsyncModule (copy), GetNewMessagesFunction (copy), AppChatPerfTrackerModule (copy), ReceivedUserTypingModule (copy), PaginateAndRefreshConversationsModule (copy), RemovedConversationModule (copy), RenamedGroupConversationModule (copy), SetConnectionStateModule (copy), config (copy), UseRefFunction (copy), UseLocalizationFunction (copy), RoactNavigationModule (copy), EnumScreensModule (copy), FormFactor (copy), GetConversationStoreModule (copy), UseGetConversationFromIdModule (copy), FriendshipDestroyedModule (copy), ConversationModule (copy), FFlagRemoveUnusedConnectionStateRoduxSlice (copy), CommunicationChannelsTypesModule (copy), ConversationChannelsModule (copy), FriendConversationCreatedModule (copy), FFlagAppChatEnableReactions (copy), HandleMessageUpdatedModule (copy), UseMemoFunction (copy), GetFFlagDebugUnfilteredThreadsFunction (copy), chunkAndLogString (copy), SearchIntroducedConversationIdsModule (copy), MultiGetConversationDetailsModule (copy), AppChatNetworkingModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), UseChatTrustedConnectionsEventsModule (copy)
+		-- upvalues: UseEffectFunction (copy), AppChatRealtime (copy), UseSignalStateFunction (copy), GetAppLoadedStoreModule (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsInExperienceModule (copy), UseDispatchFunction (copy), ChangedParticipantsModule (copy), FetchChatMetadataModule (copy), FetchLatestConversationDetailsModule (copy), GetAllFriendsAsyncModule (copy), GetNewMessagesFunction (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), ReceivedUserTypingModule (copy), PaginateAndRefreshConversationsModule (copy), RemovedConversationModule (copy), RenamedGroupConversationModule (copy), SetConnectionStateModule (copy), config (copy), UseRefFunction (copy), UseLocalizationFunction (copy), RoactNavigationModule (copy), EnumScreensModule (copy), FormFactor (copy), FriendshipDestroyedModule (copy), ConversationModule (copy), FFlagRemoveUnusedConnectionStateRoduxSlice (copy), CommunicationChannelsTypesModule (copy), ConversationChannelsModule (copy), FriendConversationCreatedModule (copy), FFlagAppChatEnableReactions (copy), HandleMessageUpdatedModule (copy), UseMemoFunction (copy), GetFFlagDebugUnfilteredThreadsFunction (copy), chunkAndLogString (copy), MultiGetConversationDetailsModule (copy), AppChatNetworkingModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), UseChatTrustedConnectionsEventsModule (copy)
 		UseEffectFunction(function()
 			-- upvalues: AppChatRealtime (upval)
 			AppChatRealtime:info("ChatEventReceiver mounted")
@@ -81,76 +79,84 @@ else
 			end
 		end, {})
 		local UseSignalStateResult = UseSignalStateFunction(GetAppLoadedStoreModule(false).getAppLoaded)
-		local UseSelectorResult = nil
-		UseSelectorResult = if FFlagAppChatUseSignalsForConversationsModule then nil else UseSelectorFunction((UseCallbackFunction(function(p2)
+		local UseSelectorResult = UseSelectorFunction(UseCallbackFunction(function(p2)
 			return p2.ChatAppReducer.Conversations
-		end, {})))
-		local UseSelectorResult1 = UseSelectorFunction((UseCallbackFunction(function(p2)
+		end, {}))
+		local UseSelectorResult1 = UseSelectorFunction(UseCallbackFunction(function(p2)
 			return p2.FormFactor
-		end, {})))
-		local UseSelectorResult2 = UseSelectorFunction((UseCallbackFunction(function(p2)
+		end, {}))
+		local UseSelectorResult2 = UseSelectorFunction(UseCallbackFunction(function(p2)
 			return p2.Users
-		end, {})))
-		local IsEmpty = not FFlagAppChatUseSignalsForConversationsModule and CryoModule.isEmpty(UseSelectorResult)
+		end, {}))
+		local IsEmpty = CryoModule.isEmpty(UseSelectorResult)
 		local UseLocalUserIdResult = UseLocalUserIdFunction()
 		local UseIsChatEnabledModuleResult = UseIsChatEnabledModule()
 		local UseIsGroupChatEnabledModuleResult = UseIsGroupChatEnabledModule()
 		local UseIsInExperienceModuleResult = UseIsInExperienceModule()
 		local UseDispatchResult = UseDispatchFunction()
 		
-		local function v55(p2, p3, p4, p5)
+		local function v52(p2, p3, p4, p5)
 			-- upvalues: UseDispatchResult (copy), ChangedParticipantsModule (upval)
 			UseDispatchResult(ChangedParticipantsModule(p2, p3, p4, p5))
 		end
 		
-		local function v56()
+		local function v53()
 			-- upvalues: UseDispatchResult (copy), FetchChatMetadataModule (upval)
 			return UseDispatchResult(FetchChatMetadataModule())
 		end
 		
-		local function v57(p2)
+		local function v54(p2)
 			-- upvalues: UseDispatchResult (copy), FetchLatestConversationDetailsModule (upval)
 			return UseDispatchResult(FetchLatestConversationDetailsModule(p2))
 		end
 		
-		local function v58()
+		local function v55()
 			-- upvalues: UseDispatchResult (copy), GetAllFriendsAsyncModule (upval)
 			UseDispatchResult(GetAllFriendsAsyncModule())
 		end
 		
-		local function v59(p2, p3, p4)
+		local function v56(p2, p3, p4)
 			-- upvalues: UseDispatchResult (copy), GetNewMessagesFunction (upval)
 			return UseDispatchResult(GetNewMessagesFunction(p2, p3, p4))
 		end
 		
-		local function _(p2)
-			-- upvalues: AppChatPerfTrackerModule (upval)
-			local config = { conversationId = tostring(p2) }
-			AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
-			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+		local function restartMessageReceiveTracking(ChannelId)
+			-- upvalues: FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval)
+			if not FFlagAppChatPerfTrackingModule then return end
+			local config = { conversationId = tostring(ChannelId) }
+			
+			if FFlagAppChatMessageTTIMilestonesModule then
+				AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+				AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+				
+				return
+			else
+				AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveToRender, config)
+				AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveToRender, config)
+			end
 		end
 		
-		local function v61(p2, p3)
+		local function v58(p2, p3)
 			-- upvalues: UseDispatchResult (copy), ReceivedUserTypingModule (upval)
 			UseDispatchResult(ReceivedUserTypingModule(p2, p3))
 		end
 		
-		local function v62()
+		local function v59()
 			-- upvalues: UseDispatchResult (copy), PaginateAndRefreshConversationsModule (upval)
 			UseDispatchResult(PaginateAndRefreshConversationsModule())
 		end
 		
-		local function v63(p2)
+		local function v60(p2)
 			-- upvalues: UseDispatchResult (copy), RemovedConversationModule (upval)
 			UseDispatchResult(RemovedConversationModule(p2))
 		end
 		
-		local function v64(p2, p3, p4, p5)
+		local function v61(p2, p3, p4, p5)
 			-- upvalues: UseDispatchResult (copy), RenamedGroupConversationModule (upval)
 			UseDispatchResult(RenamedGroupConversationModule(p2, p3, p4, p5))
 		end
 		
-		local _ = function(p2)
+		local function _(p2)
 			-- upvalues: UseDispatchResult (copy), SetConnectionStateModule (upval)
 			UseDispatchResult(SetConnectionStateModule(p2))
 		end
@@ -182,9 +188,9 @@ else
 			end
 		end, { JoinResult.rnBypassActionSignal, NetworkErrorText })
 		UseEffectFunction(function()
-			-- upvalues: RobloxEventReceiver (copy), UseCallbackResult (copy), AppChatRealtime (upval), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), RoactNavigationModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (copy), AppChatPerfTrackerModule (upval), GetNewMessagesFunction (upval), ReceivedUserTypingModule (upval)
+			-- upvalues: RobloxEventReceiver (copy), UseCallbackResult (copy), AppChatRealtime (upval), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), RoactNavigationModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), IsEmpty (copy), FFlagAppChatPerfTrackingModule (upval), restartMessageReceiveTracking (copy), GetNewMessagesFunction (upval), ReceivedUserTypingModule (upval)
 			local ChatNotifications = RobloxEventReceiver:observeEvent("ChatNotifications", function(Player, p2, _)
-				-- upvalues: UseCallbackResult (upval), AppChatRealtime (upval), UseDispatchResult (upval), RemovedConversationModule (upval), JoinResult (upval), RoactNavigationModule (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), RemovedFromConversationToastTitle (upval), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (upval), AppChatPerfTrackerModule (upval), GetNewMessagesFunction (upval), ReceivedUserTypingModule (upval)
+				-- upvalues: UseCallbackResult (upval), AppChatRealtime (upval), UseDispatchResult (upval), RemovedConversationModule (upval), JoinResult (upval), RoactNavigationModule (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), RemovedFromConversationToastTitle (upval), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), IsEmpty (upval), FFlagAppChatPerfTrackingModule (upval), restartMessageReceiveTracking (upval), GetNewMessagesFunction (upval), ReceivedUserTypingModule (upval)
 				UseCallbackResult("ChatNotifications", Player.SequenceNumber)
 				local Type = Player.Type or p2
 				AppChatRealtime:info("Received chat notification: {}", Type)
@@ -237,10 +243,8 @@ else
 					end
 					if Type ~= "AddedToConversation" and Type ~= "NewConversation" then
 						if Type == "NewMessage" then
-							if JoinResult.activeConversationId and tostring(JoinResult.activeConversationId) == Text then
-								local config = { conversationId = tostring(Text) }
-								AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
-								AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+							if FFlagAppChatPerfTrackingModule and JoinResult.activeConversationId and tostring(JoinResult.activeConversationId) == Text then
+								restartMessageReceiveTracking(Text)
 							end
 							local _ = UseDispatchResult(GetNewMessagesFunction(Text, false, (tick())))
 							
@@ -254,7 +258,7 @@ else
 								UseDispatchResult(ReceivedUserTypingModule(Text, (tostring(Player.UserId))))
 							end
 						end
-					elseif if FFlagAppChatUseSignalsForConversationsModule then #GetConversationStoreModule(false).getConversations(false) == 0 else IsEmpty then
+					elseif IsEmpty then
 						AppChatRealtime:debug(`Received {Type} event while loading conversation data`)
 						
 						return
@@ -292,11 +296,10 @@ else
 				}))
 			end
 		end, { UseIsChatEnabledModuleResult })
-		local UseGetConversationFromIdModuleResult = nil
-		UseGetConversationFromIdModuleResult = if FFlagAppChatUseSignalsForConversationsModule then UseGetConversationFromIdModule(JoinResult.activeConversationId) elseif JoinResult.activeConversationId and UseSelectorResult then UseSelectorResult[JoinResult.activeConversationId] else nil
+		local UseSelectorResultEntry = if JoinResult.activeConversationId then UseSelectorResult[JoinResult.activeConversationId] else nil
 		UseEffectFunction(function()
-			-- upvalues: UseIsGroupChatEnabledModuleResult (copy), UseGetConversationFromIdModuleResult (ref), JoinResult (copy), AppChatRealtime (upval), RoactNavigationModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval)
-			if not UseIsGroupChatEnabledModuleResult and UseGetConversationFromIdModuleResult and JoinResult.rnBypassActionSignal and UseGetConversationFromIdModuleResult.type == "group" then
+			-- upvalues: UseIsGroupChatEnabledModuleResult (copy), UseSelectorResultEntry (copy), JoinResult (copy), AppChatRealtime (upval), RoactNavigationModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval)
+			if not UseIsGroupChatEnabledModuleResult and UseSelectorResultEntry and JoinResult.rnBypassActionSignal and UseSelectorResultEntry.type == "group" then
 				AppChatRealtime:debug("Group chats are disabled and we are navigated to a group chat. Navigating to ChatLanding")
 				JoinResult.rnBypassActionSignal:fire(RoactNavigationModule.Actions.navigate({
 					routeName = UseSelectorResult1 == FormFactor.WIDE and EnumScreensModule.EmptyConversation or EnumScreensModule.ChatLanding
@@ -304,12 +307,12 @@ else
 			end
 		end, {
 			UseIsGroupChatEnabledModuleResult,
-			UseGetConversationFromIdModuleResult
+			UseSelectorResultEntry
 		})
 		UseEffectFunction(function()
-			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), UseDispatchResult (copy), PaginateAndRefreshConversationsModule (upval), UseLocalUserIdResult (copy), FriendshipDestroyedModule (upval), UseGetConversationFromIdModuleResult (ref), ConversationModule (upval), CryoModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), JoinResult (copy), RoactNavigationModule (upval)
+			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), UseDispatchResult (copy), PaginateAndRefreshConversationsModule (upval), UseLocalUserIdResult (copy), FriendshipDestroyedModule (upval), UseSelectorResultEntry (copy), ConversationModule (upval), CryoModule (upval), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), JoinResult (copy), RoactNavigationModule (upval)
 			local FriendshipNotifications = RobloxEventReceiver:observeEvent("FriendshipNotifications", function(p2, _)
-				-- upvalues: AppChatRealtime (upval), UseDispatchResult (upval), PaginateAndRefreshConversationsModule (upval), UseLocalUserIdResult (upval), FriendshipDestroyedModule (upval), UseGetConversationFromIdModuleResult (upval), ConversationModule (upval), CryoModule (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), JoinResult (upval), RoactNavigationModule (upval)
+				-- upvalues: AppChatRealtime (upval), UseDispatchResult (upval), PaginateAndRefreshConversationsModule (upval), UseLocalUserIdResult (upval), FriendshipDestroyedModule (upval), UseSelectorResultEntry (upval), ConversationModule (upval), CryoModule (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), JoinResult (upval), RoactNavigationModule (upval)
 				local Type = p2.Type
 				AppChatRealtime:info("Received friendship notification: {}", Type)
 				
@@ -335,7 +338,7 @@ else
 						end
 						UseDispatchResult(FriendshipDestroyedModule({ userId1 = Text, userId2 = Text1 }))
 					end
-					if UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.source == "friends" and UseGetConversationFromIdModuleResult.conversationType == ConversationModule.Type.ONE_TO_ONE_CONVERSATION and CryoModule.List.findWhere(UseGetConversationFromIdModuleResult.participants, function(p3): boolean
+					if UseSelectorResultEntry and UseSelectorResultEntry.source == "friends" and UseSelectorResultEntry.conversationType == ConversationModule.Type.ONE_TO_ONE_CONVERSATION and CryoModule.List.findWhere(UseSelectorResultEntry.participants, function(p3): boolean
 						-- upvalues: v1 (ref)
 						return p3 == v1
 					end) then
@@ -353,8 +356,8 @@ else
 				end
 			end
 		end, {
-			UseDispatchResult, v62, UseLocalUserIdResult, UseSelectorResult1,
-			UseGetConversationFromIdModuleResult, JoinResult.rnBypassActionSignal
+			UseDispatchResult, v59, UseLocalUserIdResult, UseSelectorResult1,
+			UseSelectorResultEntry, JoinResult.rnBypassActionSignal
 		})
 		UseEffectFunction(function()
 			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), UseDispatchResult (copy), RemovedConversationModule (upval), FetchLatestConversationDetailsModule (upval), JoinResult (copy), RoactNavigationModule (upval), EnumScreensModule (upval)
@@ -401,7 +404,7 @@ else
 			UseDispatchResult,
 			JoinResult.activeConversationId,
 			JoinResult.rnBypassActionSignal,
-			v57
+			v54
 		})
 		local UseCallbackResult2 = UseCallbackFunction(function()
 			-- upvalues: UseSignalStateResult (copy), UseDispatchResult (copy), FetchChatMetadataModule (upval), AppChatRealtime (upval), PaginateAndRefreshConversationsModule (upval), GetAllFriendsAsyncModule (upval)
@@ -422,7 +425,7 @@ else
 					end
 				end)
 			end
-		end, { UseSignalStateResult, v62, v58, v56 })
+		end, { UseSignalStateResult, v59, v55, v53 })
 		UseEffectFunction(function()
 			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), FFlagRemoveUnusedConnectionStateRoduxSlice (upval), UseDispatchResult (copy), SetConnectionStateModule (upval), UseRefResult1 (copy), UseRefResult (copy), UseSignalStateResult (copy), UseCallbackResult2 (copy)
 			local SignalR = RobloxEventReceiver:observeEvent("signalR", function(Current, _, p2)
@@ -454,9 +457,9 @@ else
 			UseSignalStateResult
 		})
 		UseEffectFunction(function()
-			-- upvalues: RobloxEventReceiver (copy), CommunicationChannelsTypesModule (upval), AppChatRealtime (upval), UseCallbackResult (copy), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (copy), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (copy), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), AppChatPerfTrackerModule (upval), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (copy), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
+			-- upvalues: RobloxEventReceiver (copy), CommunicationChannelsTypesModule (upval), AppChatRealtime (upval), UseCallbackResult (copy), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (copy), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), IsEmpty (copy), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), FFlagAppChatPerfTrackingModule (upval), restartMessageReceiveTracking (copy), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (copy), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
 			local CommunicationChannels = RobloxEventReceiver:observeEvent("CommunicationChannels", function(p2, _)
-				-- upvalues: CommunicationChannelsTypesModule (upval), AppChatRealtime (upval), UseCallbackResult (upval), UseDispatchResult (upval), RemovedConversationModule (upval), JoinResult (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (upval), RemovedFromConversationToastTitle (upval), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (upval), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), AppChatPerfTrackerModule (upval), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (upval), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
+				-- upvalues: CommunicationChannelsTypesModule (upval), AppChatRealtime (upval), UseCallbackResult (upval), UseDispatchResult (upval), RemovedConversationModule (upval), JoinResult (upval), UseSelectorResult1 (upval), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (upval), RemovedFromConversationToastTitle (upval), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), IsEmpty (upval), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), FFlagAppChatPerfTrackingModule (upval), restartMessageReceiveTracking (upval), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (upval), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
 				if p2.ChannelVertical ~= "PlatformChat" then return end
 				if not table.find(CommunicationChannelsTypesModule.ChannelTypeAllowlist, p2.ChannelType) then return end
 				AppChatRealtime:info("Received channels notification: {}", p2.Type)
@@ -510,17 +513,20 @@ else
 					end
 					if p2.Type ~= "AddedToChannel" and p2.Type ~= "ChannelCreated" and p2.Type ~= "ChannelMarkedRead" and (p2.Type ~= "ChannelMetadataUpdated" or ChannelId == nil) and p2.Type ~= "ChannelUnarchived" then
 						if p2.Type == "MessageCreated" or p2.Type == "SystemMessageCreated" then
+							if not FFlagAppChatPerfTrackingModule then
+								local _ = UseDispatchResult(GetNewMessagesFunction(ChannelId, p2.Actor.Id == tostring(UseLocalUserIdResult), (tick())))
+								
+								return
+							end
 							local IsIdMatch = p2.Actor.Id == tostring(UseLocalUserIdResult)
 							
 							if not IsIdMatch and JoinResult.activeConversationId and tostring(JoinResult.activeConversationId) == ChannelId then
-								local config = { conversationId = tostring(ChannelId) }
-								AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
-								AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+								restartMessageReceiveTracking(ChannelId)
 							end
 							local _ = UseDispatchResult(GetNewMessagesFunction(ChannelId, IsIdMatch, (tick())))
 							
 							return
-						elseif FFlagAppChatEnableReactions and (not UseIsInExperienceModuleResult and p2.Type == "MessageUpdated") then
+						elseif FFlagAppChatEnableReactions and not UseIsInExperienceModuleResult and p2.Type == "MessageUpdated" then
 							HandleMessageUpdatedModule(p2)
 							
 							return
@@ -529,7 +535,7 @@ else
 								UseDispatchResult(ReceivedUserTypingModule(ChannelId, p2.Actor.Id))
 							end
 						end
-					elseif if FFlagAppChatUseSignalsForConversationsModule then #GetConversationStoreModule(false).getConversations(false) == 0 else IsEmpty then
+					elseif IsEmpty then
 						AppChatRealtime:debug("Received {} event while loading conversation data", p2.Type)
 						
 						return
@@ -573,21 +579,21 @@ else
 				end
 			end
 		end, {
-			UseLocalUserIdResult, RobloxEventReceiver, UseCallbackResult, v63,
+			UseLocalUserIdResult, RobloxEventReceiver, UseCallbackResult, v60,
 			JoinResult.activeConversationId, JoinResult.rnBypassActionSignal,
-			RemovedFromConversationToastTitle, v57, v64, v55, IsEmpty, v59, v61,
+			RemovedFromConversationToastTitle, v54, v61, v52, IsEmpty, v56, v58,
 			UseCallbackResult2, UseIsInExperienceModuleResult
 		})
 		local UseMemoResult = UseMemoFunction(function()
-			-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), UseSelectorResult (ref), CryoModule (upval)
-			return if FFlagAppChatUseSignalsForConversationsModule or not UseSelectorResult then {} else CryoModule.List.filterMap(CryoModule.Dictionary.values(UseSelectorResult), function(p2)
+			-- upvalues: UseSelectorResult (copy), CryoModule (upval)
+			return if UseSelectorResult then CryoModule.List.filterMap(CryoModule.Dictionary.values(UseSelectorResult), function(p2)
 				return if p2 and p2.id and p2.source ~= "friends" then p2.id else nil
-			end)
+			end) else {}
 		end, { UseSelectorResult })
 		UseEffectFunction(function()
-			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), GetFFlagDebugUnfilteredThreadsFunction (upval), chunkAndLogString (upval), CryoModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), SearchIntroducedConversationIdsModule (upval), UseMemoResult (copy), UseDispatchResult (copy), MultiGetConversationDetailsModule (upval), JoinResult (copy), AppChatNetworkingModule (upval), RefreshConversationUnfilteredThreadsDetailsModule (upval), UseIsInExperienceModuleResult (copy)
+			-- upvalues: RobloxEventReceiver (copy), AppChatRealtime (upval), GetFFlagDebugUnfilteredThreadsFunction (upval), chunkAndLogString (upval), CryoModule (upval), UseMemoResult (copy), UseDispatchResult (copy), MultiGetConversationDetailsModule (upval), JoinResult (copy), AppChatNetworkingModule (upval), RefreshConversationUnfilteredThreadsDetailsModule (upval), UseIsInExperienceModuleResult (copy)
 			local ChatModerationTypeEligibility = RobloxEventReceiver:observeEvent("ChatModerationTypeEligibility", function(p2, _)
-				-- upvalues: AppChatRealtime (upval), GetFFlagDebugUnfilteredThreadsFunction (upval), chunkAndLogString (upval), CryoModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), SearchIntroducedConversationIdsModule (upval), UseMemoResult (upval), UseDispatchResult (upval), MultiGetConversationDetailsModule (upval), JoinResult (upval), AppChatNetworkingModule (upval), RefreshConversationUnfilteredThreadsDetailsModule (upval), UseIsInExperienceModuleResult (upval)
+				-- upvalues: AppChatRealtime (upval), GetFFlagDebugUnfilteredThreadsFunction (upval), chunkAndLogString (upval), CryoModule (upval), UseMemoResult (upval), UseDispatchResult (upval), MultiGetConversationDetailsModule (upval), JoinResult (upval), AppChatNetworkingModule (upval), RefreshConversationUnfilteredThreadsDetailsModule (upval), UseIsInExperienceModuleResult (upval)
 				AppChatRealtime:debug("Received ChatModerationTypeEligibility notification")
 				local ChannelsInspected = p2.channels_inspected
 				
@@ -600,15 +606,9 @@ else
 					end
 					chunkAndLogString(`RTN CONVERSATIONS INSPECTED{v1}`)
 				end
-				local FilterResult = CryoModule.List.filter(ChannelsInspected, function(Value): boolean
-					-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), SearchIntroducedConversationIdsModule (upval), UseMemoResult (upval)
-					if FFlagAppChatUseSignalsForConversationsModule then
-						local Conversation = GetConversationStoreModule(false).getConversation(Value, false)
-						
-						return Conversation ~= nil and (Conversation.source ~= "friends" and not SearchIntroducedConversationIdsModule.has(Value))
-					else
-						return table.find(UseMemoResult, Value) ~= nil
-					end
+				local FilterResult = CryoModule.List.filter(ChannelsInspected, function(Value): number
+					-- upvalues: UseMemoResult (upval)
+					return table.find(UseMemoResult, Value)
 				end)
 				
 				if #FilterResult == 0 then

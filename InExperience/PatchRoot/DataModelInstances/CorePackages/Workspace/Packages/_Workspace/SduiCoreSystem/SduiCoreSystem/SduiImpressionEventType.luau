@@ -11,6 +11,5 @@
 	promptImpressions = "promptImpressions",
 	safetyResourceBannerImpressions = "safetyResourceBannerImpressions",
 	buyRobuxImpressions = "buyRobuxImpressions",
-	socialProofTextImpressions = "socialProofTextImpressions",
-	searchPageGameItemsImpressions = "searchPageGameItemsImpressions"
+	socialProofTextImpressions = "socialProofTextImpressions"
 }

@@ -183,10 +183,11 @@ return ReactModule.memo(function(Frame)
 	}, {
 		Policy = if RatingDisplay then Element1 else nil,
 		QueueDescription = if RatingDisplay then Element else nil,
-		RatingBadge = if RatingDisplay then ReactModule.createElement(RatingBadgeSlotModule, {
+		RatingBadge = if RatingDisplay then ReactModule.createElement(View, {
 			LayoutOrder = 5,
-			ratingDisplay = RatingDisplay,
-			backdropOverlay = Frame.backdropOverlay
+			tag = "col align-x-center size-full-0 auto-y"
+		}, {
+			Slot = ReactModule.createElement(RatingBadgeSlotModule, { variant = "Bare", ratingDisplay = RatingDisplay })
 		}) else nil,
 		Status = ReactModule.createElement(View, {
 			testId = "tilt-loading-screen-status",

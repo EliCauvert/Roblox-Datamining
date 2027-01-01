@@ -23,14 +23,14 @@ local UseMusicEditorControllerModule = require(MomentsCreation.Hooks.useMusicEdi
 local UseMusicInfoModule = require(MomentsCreation.Hooks.useMusicInfo)
 local DockedEditorContextModule = require(MomentsCreation.Contexts.DockedEditorContext)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
-local FFlagMomentsCreationMusicEditorRedesign = require(Parent.SharedFlags).FFlagMomentsCreationMusicEditorRedesign
+local FFlagMomentsCreationMusicEditorRedesignModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicEditorRedesign)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
 local SegmentSelectorWidth = require(MomentsCreation.Constants).AudioWaveform.SegmentSelectorWidth
 local _UDim2 = UDim2.new(0, 48, 1, 0)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseCreationFlowStringsModule (copy), UseToggleStateFunction (copy), ReactModule (copy), UseMusicInfoModule (copy), UseEffectFunction (copy), SignalsModule (copy), UseCallbackFunction (copy), UseMusicEditorControllerModule (copy), FFlagMomentsCreationMusicEditorRedesign (copy), UseContextFunction (copy), DockedEditorContextModule (copy), UseMemoFunction (copy), UseSignalBindingFunction (copy), View (copy), GradientBackdrop (copy), _UDim2 (copy), SegmentSelectorWidth (copy), WaveformModule (copy), Loading (copy), FoundationModule (copy), MusicPreviewItemModule (copy), EditorTopNavModule (copy), Button (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseCreationFlowStringsModule (copy), UseToggleStateFunction (copy), ReactModule (copy), UseMusicInfoModule (copy), UseEffectFunction (copy), SignalsModule (copy), UseCallbackFunction (copy), UseMusicEditorControllerModule (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseContextFunction (copy), DockedEditorContextModule (copy), UseMemoFunction (copy), UseSignalBindingFunction (copy), View (copy), GradientBackdrop (copy), _UDim2 (copy), SegmentSelectorWidth (copy), WaveformModule (copy), Loading (copy), FoundationModule (copy), MusicPreviewItemModule (copy), EditorTopNavModule (copy), Button (copy)
 	local Playback = p1.controller.preview.playback
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -82,7 +82,7 @@ return function(p1)
 	local UseMusicEditorControllerModuleResult = UseMusicEditorControllerModule(UseToggleStateResult.enabled, UseCallbackResult1, UseCallbackResult, p1.onStartTimeChanged, p1.musicEdit, Duration)
 	local OnAbsoluteSizeChanged = nil
 	
-	if FFlagMomentsCreationMusicEditorRedesign then
+	if FFlagMomentsCreationMusicEditorRedesignModule then
 		local UseContextResult = UseContextFunction(DockedEditorContextModule)
 		OnAbsoluteSizeChanged = UseCallbackFunction(function(Frame)
 			-- upvalues: UseContextResult (copy)
@@ -108,7 +108,7 @@ return function(p1)
 			return if Duration <= 0 then 0 else math.clamp(Playback.getPosition(p2) / Duration, 0, 1)
 		end)
 	end, { Playback })))
-	local SurfaceColor3 = if FFlagMomentsCreationMusicEditorRedesign then UseTokensResult.Color.Surface.Surface_0.Color3 else UseTokensResult.Color.Surface.Surface_100.Color3
+	local SurfaceColor3 = if FFlagMomentsCreationMusicEditorRedesignModule then UseTokensResult.Color.Surface.Surface_0.Color3 else UseTokensResult.Color.Surface.Surface_100.Color3
 	local Element = ReactModule.createElement(View, { LayoutOrder = 2, tag = "size-full-1600" }, {
 		Timeline = ReactModule.createElement(View, { tag = "size-full-full clip", ZIndex = 1 }, {
 			DragDetector = ReactModule.createElement("UIDragDetector", {
@@ -175,7 +175,7 @@ return function(p1)
 	local Element1 = ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		LayoutOrder = 3,
-		padding = if FFlagMomentsCreationMusicEditorRedesign then {
+		padding = if FFlagMomentsCreationMusicEditorRedesignModule then {
 			left = UDim.new(0, UseTokensResult.Padding.Large),
 			right = UDim.new(0, UseTokensResult.Padding.Large)
 		} else nil
@@ -187,7 +187,7 @@ return function(p1)
 		})
 	})
 	
-	return if FFlagMomentsCreationMusicEditorRedesign then ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, {
+	return if FFlagMomentsCreationMusicEditorRedesignModule then ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, {
 		TopNav = ReactModule.createElement(EditorTopNavModule, {
 			backTestId = "--moments-creation-view-musiceditor-back",
 			saveTestId = "--moments-creation-button-musiceditor-save",

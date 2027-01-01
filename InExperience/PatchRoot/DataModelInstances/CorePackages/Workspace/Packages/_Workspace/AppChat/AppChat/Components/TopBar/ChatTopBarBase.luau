@@ -2,6 +2,7 @@
 local Parent = AppChat.Parent
 local FFlagAppChatFoundationHeaderBarModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBar)
 local FFlagAppChatFoundationHeaderBarPageMarginInsetModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBarPageMarginInset)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateBackFuncModule = require(script.Parent.createBackFunc)
 local MakeRightAlignedCloseModule = require(script.Parent.makeRightAlignedClose)
@@ -18,7 +19,6 @@ local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAlignSideSheetWindowCloseRight = SharedFlagsModule.FFlagAlignSideSheetWindowCloseRight
 local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 local HeaderBar1 = FoundationModule.HeaderBar
-local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local AppHeaderBarModule = require(Parent.AppHeaderBar)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local ThemeBackgroundModule = require(Parent.ThemeBackground)
@@ -66,10 +66,12 @@ local function resolveSideRenderers(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AppChatPerfTrackerModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), resolveSideRenderers (copy), noOp (copy), CreateBackFuncModule (copy), AppNavBarModule (copy), VisibilityControl (copy), ThemeBackgroundModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), createFoundationTitle (copy), HeaderBar1 (copy), FFlagAppChatFoundationHeaderBarPageMarginInsetModule (copy), SpatialLayer (copy), FoundationModule (copy), HeaderBar (copy)
+	-- upvalues: ReactModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), resolveSideRenderers (copy), noOp (copy), CreateBackFuncModule (copy), AppNavBarModule (copy), VisibilityControl (copy), ThemeBackgroundModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), createFoundationTitle (copy), HeaderBar1 (copy), FFlagAppChatFoundationHeaderBarPageMarginInsetModule (copy), FoundationModule (copy), HeaderBar (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: AppChatPerfTrackerModule (upval)
-		AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
+		-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval)
+		if FFlagAppChatPerfTrackingModule then
+			AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
+		end
 	end, {})
 	local Navigation = p1.navigation
 	local UseSignalStateResult = UseSignalStateFunction((GetTopBarStoreModule(false).getScreenTopBar(p1.screenName)))
@@ -96,8 +98,8 @@ return function(p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
 	local RenderCenter = if p1.renderCenter then p1.renderCenter else nil
-	local ResolveSideRenderersResult2 = nil
 	local ResolveSideRenderersResult = nil
+	local ResolveSideRenderersResult2 = nil
 	
 	if FFlagAlignSideSheetWindowCloseRight then
 		ResolveSideRenderersResult, ResolveSideRenderersResult2 = resolveSideRenderers(p1, {
@@ -178,8 +180,7 @@ return function(p1)
 	local ResolveSideRenderersResultResult = if ResolveSideRenderersResult2 then ResolveSideRenderersResult2() else nil
 	local NoIsInExperienceScreenProps: boolean = UseThemeBackgroundResult == nil and (FFlagAppIaScrollAway and not IsInExperienceScreenProps)
 	local Element = ReactModule.createElement(HeaderBar1.Root, {
-		hasBackground = NoIsInExperienceScreenProps and not FFlagAppChatFoundationHeaderBarPageMarginInsetModule,
-		spatialLayer = SpatialLayer.Base
+		hasBackground = NoIsInExperienceScreenProps and not FFlagAppChatFoundationHeaderBarPageMarginInsetModule
 	}, {
 		Leading = if CallbackResult or FoundationTitle1 then ReactModule.createElement(HeaderBar1.Leading, nil, { leftContent = CallbackResult, title = FoundationTitle1 }) else nil,
 		Content = if RenderCenterResult then ReactModule.createElement(HeaderBar1.Content, nil, { centerContent = RenderCenterResult }) else nil,

@@ -1,16 +1,9 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
-local Parent = ExpChat.Parent
+﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
 local List = require(Parent.llama).List
-local Dictionary = require(Parent.llama).Dictionary
-local FFlagExpChatLoadEmojiListOnFirstUseModule = require(ExpChat.Flags.FFlagExpChatLoadEmojiListOnFirstUse)
-local EmojiListModule = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else require(Parent.EmojiList)
-local KeysResult = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else Dictionary.keys(EmojiListModule)
+local KeysResult = require(Parent.llama).Dictionary.keys((require(Parent.EmojiList)))
 
 return function(p1)
-	-- upvalues: FFlagExpChatLoadEmojiListOnFirstUseModule (copy), KeysResult (ref), Dictionary (copy), Parent (copy), List (copy)
-	if FFlagExpChatLoadEmojiListOnFirstUseModule and not KeysResult then
-		KeysResult = Dictionary.keys(require(Parent.EmojiList))
-	end
+	-- upvalues: KeysResult (copy), List (copy)
 	if p1.trie.setKeys then
 		p1.trie:setKeys(KeysResult)
 	else

@@ -1,11 +1,11 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local FFlagAppChatBindingFacePileUserTileParityModule = require(AppChat.Flags.FFlagAppChatBindingFacePileUserTileParity)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
@@ -65,13 +65,13 @@ local _ = function(p3, p4)
 	}
 end
 
-local function getHeadshotImage(UserId, HasSecondary, p3)
+local function getHeadshotImage(UserId, HasSecondary, FFlagAppChatUseProfileFrameThumbnailModule)
 	-- upvalues: GetStandardSizeAvatarHeadShotRbxthumbFunction (copy)
-	return if HasSecondary and UserId ~= 0 then GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(UserId), p3) else ""
+	return if HasSecondary and UserId ~= 0 then GetStandardSizeAvatarHeadShotRbxthumbFunction(tostring(UserId), FFlagAppChatUseProfileFrameThumbnailModule) else ""
 end
 
 return function(p3)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getParticipantIds (copy), GetResult (copy), PresenceType (copy), SignalsReactModule (copy), FFlagAppChatBindingFacePileUserTileParityModule (copy), UseCumulativeBackgroundFunction (copy), Image (copy), getHeadshotImage (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy), View (copy), Avatar (copy), AvatarSize (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getParticipantIds (copy), GetResult (copy), PresenceType (copy), SignalsReactModule (copy), FFlagAppChatBindingFacePileUserTileParityModule (copy), UseCumulativeBackgroundFunction (copy), Image (copy), getHeadshotImage (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy), View (copy), Avatar (copy), AvatarSize (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Shift300 = UseTokensResult.Color.Shift.Shift_300
 	local UseResult = ReactModule.useCallback(function(p4, p5): number
@@ -169,8 +169,8 @@ return function(p3)
 					testId = "conversation-face-pile-primary--image",
 					backgroundStyle = Shift300,
 					Image = JoinBindingsResult:map(function(p6)
-						-- upvalues: getHeadshotImage (upval), GetFFlagProfileFrameThumbnailEnabledFunction (upval)
-						return getHeadshotImage(p6.userId, not p6.hasSecondary, GetFFlagProfileFrameThumbnailEnabledFunction())
+						-- upvalues: getHeadshotImage (upval), FFlagAppChatUseProfileFrameThumbnailModule (upval)
+						return getHeadshotImage(p6.userId, not p6.hasSecondary, FFlagAppChatUseProfileFrameThumbnailModule)
 					end)
 				})
 			}),
@@ -214,7 +214,7 @@ return function(p3)
 			Primary = ReactModule.createElement(Avatar, {
 				testId = "conversation-face-pile-primary",
 				backgroundStyle = Shift300,
-				includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction(),
+				includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule,
 				size = AvatarSize.Medium,
 				userId = UseSignalBindingResult,
 				Visible = MapResult

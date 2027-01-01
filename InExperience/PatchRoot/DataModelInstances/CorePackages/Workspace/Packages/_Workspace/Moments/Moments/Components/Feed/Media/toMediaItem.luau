@@ -1,18 +1,20 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local HttpService = game:GetService("HttpService")
 local FoundationModule = require(Parent.Foundation)
-local _ = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
+local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
 local TutilsModule = require(Parent.tutils)
 local _ = require(Moments.Components.Feed.FeedTypes)
-local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRenderAvatarPostsInFeed
-local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
+local FFlagMomentsRenderAvatarPostsInFeed = require(Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
+local FFlagMomentsDeferAvatarPostsHydration = require(Parent.SharedFlags).FFlagMomentsDeferAvatarPostsHydration
+local FFlagMomentsServeEDPVideos = require(Parent.SharedFlags).FFlagMomentsServeEDPVideos
+local FFlagMomentsTTSFeedPlaybackModule = require(Moments.Flags.FFlagMomentsTTSFeedPlayback)
+local FFlagMomentsTTSPendingPreviewPlaybackModule = require(Moments.Flags.FFlagMomentsTTSPendingPreviewPlayback)
+local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFFlagMomentsRenderPostAssets)
 local DeriveMomentFromPostModule = require(Moments.Utils.deriveMomentFromPost)
 local MomentsGetPostAssetStoreModule = require(Parent.DataHydration.MomentsGetPostAssetStore)
-local FFlagMomentsVideoPermissionContextFix = SharedFlagsModule.FFlagMomentsVideoPermissionContextFix
+local FFlagMomentsVideoPermissionContextFix = require(Parent.MomentsCommon).Flags.FFlagMomentsVideoPermissionContextFix
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
 local ThumbnailType = FoundationModule.Enums.ThumbnailType
 
@@ -45,11 +47,17 @@ local _ = function(p1, p2)
 end
 
 return function(p1, p2)
-	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsDeferAvatarPostsHydration (copy), SharedFlagsModule (copy), FFlagMomentsOptimisticProfilePending (copy), HttpService (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), getMediaContents (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy), TutilsModule (copy)
+	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsTTSFeedPlaybackModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsServeEDPVideos (copy), HttpService (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), getMediaContents (copy), FFlagMomentsTTSPendingPreviewPlaybackModule (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy), TutilsModule (copy)
 	local IsIncludeLocalTts: boolean = p2 ~= nil and p2.includeLocalTts == true
 	
 	if FFlagMomentsRenderAvatarPostsInFeed and p1.kind == "avatarMoment" then
 		local Moment = p1.moment
+		local Edits = Moment.metadata.edits
+		
+		if not FFlagMomentsTTSFeedPlaybackModule and Edits ~= nil and Edits.ttsAudios ~= nil then
+			Edits = table.clone(Edits)
+			Edits.ttsAudios = nil
+		end
 		local config = {
 			posterContent = nil,
 			isExternalBase = true,
@@ -57,7 +65,7 @@ return function(p1, p2)
 			sourceKey = `avatar-post:{Moment.momentId}`,
 			content = Content.none,
 			captureType = Enum.CaptureType.Screenshot,
-			edits = Moment.metadata.edits
+			edits = Edits
 		}
 		local Deferred = p1.deferred
 		
@@ -65,20 +73,25 @@ return function(p1, p2)
 			config.sourceKey = `avatar-post-pending:{Moment.momentId}`
 			
 			function config.resolve(p3)
-				-- upvalues: Deferred (copy), config (copy), Moment (copy)
+				-- upvalues: Deferred (copy), config (copy), Moment (copy), FFlagMomentsTTSFeedPlaybackModule (upval)
 				Deferred.startLoading()
 				local LoadResult = Deferred.getLoadResult(p3)
 				
 				if LoadResult == nil or LoadResult.item == nil then
 					return config
-				else
-					local Copy = table.clone(config)
-					Copy.sourceKey = `avatar-post:{Moment.momentId}`
-					Copy.resolve = nil
-					Copy.edits = LoadResult.item.moment.metadata.edits
-					
-					return Copy
 				end
+				local Copy = table.clone(config)
+				Copy.sourceKey = `avatar-post:{Moment.momentId}`
+				Copy.resolve = nil
+				local Edits = LoadResult.item.moment.metadata.edits
+				
+				if not FFlagMomentsTTSFeedPlaybackModule and Edits ~= nil and Edits.ttsAudios ~= nil then
+					Edits = table.clone(Edits)
+					Edits.ttsAudios = nil
+				end
+				Copy.edits = Edits
+				
+				return Copy
 			end
 		end
 		return config
@@ -91,15 +104,21 @@ return function(p1, p2)
 		if Moment1 == nil or Moment1.metadata == nil then
 			return nil
 		end
-		if SharedFlagsModule.FFlagMomentsRenderPostAssets then
+		if GetFFlagMomentsRenderPostAssetsModule() then
 			local function createMediaItem(Moment, SourceKey)
-				-- upvalues: FFlagMomentsOptimisticProfilePending (upval), HttpService (upval), GetRbxThumbFunction (upval), ThumbnailType (upval), getMediaContents (upval), IsIncludeLocalTts (copy)
+				-- upvalues: FFlagMomentsOptimisticProfilePending (upval), FFlagMomentsServeEDPVideos (upval), HttpService (upval), GetRbxThumbFunction (upval), ThumbnailType (upval), FFlagMomentsTTSFeedPlaybackModule (upval), getMediaContents (upval), FFlagMomentsTTSPendingPreviewPlaybackModule (upval), IsIncludeLocalTts (copy)
 				local LocalContent = if FFlagMomentsOptimisticProfilePending then Moment.localContent else nil
 				local AssetId: number = Moment.assetId
-				local AssetAccessContext = if Moment.entityType == "edpVideo" then nil else Moment.metadata.assetAccessContext
+				local AssetAccessContext = if FFlagMomentsServeEDPVideos and Moment.entityType == "edpVideo" then nil else Moment.metadata.assetAccessContext
 				local v1 = if AssetAccessContext == nil or AssetAccessContext == "" then nil else HttpService:UrlEncode(AssetAccessContext)
 				local Content1 = if LocalContent == nil then if AssetId > 0 then Content.fromUri(if v1 == nil then GetRbxThumbFunction(ThumbnailType.Asset, AssetId) else `{GetRbxThumbFunction(ThumbnailType.Asset, AssetId)}&accessContext={v1}`) else nil else LocalContent
 				local Edits = Moment.metadata.edits
+				
+				if not FFlagMomentsTTSFeedPlaybackModule and Edits ~= nil and Edits.ttsAudios ~= nil then
+					local Copy = table.clone(Edits)
+					Copy.ttsAudios = nil
+					Edits = Copy
+				end
 				local MediaContents, MediaContents2 = getMediaContents(AssetId, Moment.metadata.captureType, v1)
 				local config = {
 					momentId = Moment.momentId,
@@ -112,7 +131,7 @@ return function(p1, p2)
 				}
 				local LocalTts = nil
 				
-				if IsIncludeLocalTts then
+				if FFlagMomentsTTSPendingPreviewPlaybackModule and FFlagMomentsTTSFeedPlaybackModule and IsIncludeLocalTts then
 					if LocalContent == nil or Edits == nil then
 						LocalTts = nil
 					else
@@ -158,10 +177,16 @@ return function(p1, p2)
 		else
 			local AssetId: number = Moment1.assetId
 			local LocalContent = if FFlagMomentsOptimisticProfilePending then Moment1.localContent else nil
-			local AssetAccessContext = if Moment1.entityType == "edpVideo" then nil else Moment1.metadata.assetAccessContext
+			local AssetAccessContext = if FFlagMomentsServeEDPVideos and Moment1.entityType == "edpVideo" then nil else Moment1.metadata.assetAccessContext
 			local v1 = if AssetAccessContext == nil or AssetAccessContext == "" then nil else HttpService:UrlEncode(AssetAccessContext)
 			local Content1 = if LocalContent == nil then if AssetId > 0 then Content.fromUri(if v1 == nil then GetRbxThumbFunction(ThumbnailType.Asset, AssetId) else `{GetRbxThumbFunction(ThumbnailType.Asset, AssetId)}&accessContext={v1}`) else nil else LocalContent
 			local Edits = Moment1.metadata.edits
+			
+			if not FFlagMomentsTTSFeedPlaybackModule and Edits ~= nil and Edits.ttsAudios ~= nil then
+				local Copy = table.clone(Edits)
+				Copy.ttsAudios = nil
+				Edits = Copy
+			end
 			local MediaContents, MediaContents2 = getMediaContents(AssetId, Moment1.metadata.captureType, v1)
 			local config1 = {
 				momentId = Moment1.momentId,
@@ -173,7 +198,7 @@ return function(p1, p2)
 			}
 			local LocalTts = nil
 			
-			if IsIncludeLocalTts then
+			if FFlagMomentsTTSPendingPreviewPlaybackModule and (FFlagMomentsTTSFeedPlaybackModule and IsIncludeLocalTts) then
 				if LocalContent == nil or Edits == nil then
 					LocalTts = nil
 				else

@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local MusicPickerModule = require(Parent.MusicPicker)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -15,12 +14,11 @@ local _ = require(MomentsCreation.Types.Music)
 local _ = require(Parent.MomentsTypes)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
-local FFlagMomentsCreationMusicPickerTabs = SharedFlagsModule.FFlagMomentsCreationMusicPickerTabs
-local FFlagMomentsAudioSaveButton = SharedFlagsModule.FFlagMomentsAudioSaveButton
+local FFlagMomentsCreationMusicPickerTabsModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicPickerTabs)
+local FFlagMomentsAudioSaveButton = MomentsCommonModule.Flags.FFlagMomentsAudioSaveButton
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
-local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local MusicPicker = MusicPickerModule.MusicPicker
 local MusicPickerContext = MusicPickerModule.MusicPickerContext
@@ -109,7 +107,7 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseDeviceInsetsFunction (copy), useStoreContent (copy), UseMemoFunction (copy), BuilderIconsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsAudioSaveButton (copy), ReactModule (copy), MusicEditorModule (copy), MusicPickerContext (copy), MusicPicker (copy), FFlagMomentsCreationMusicPickerTabs (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseDeviceInsetsFunction (copy), useStoreContent (copy), UseMemoFunction (copy), BuilderIconsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsAudioSaveButton (copy), ReactModule (copy), MusicEditorModule (copy), MusicPickerContext (copy), MusicPicker (copy), FFlagMomentsCreationMusicPickerTabsModule (copy)
 	local Controller = p1.controller
 	local Playback = Controller.preview.playback
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
@@ -169,7 +167,7 @@ return function(p1)
 		Controller.discardActiveTool()
 	end, { Controller, Playback })
 	local UseCallbackResult1 = UseCallbackFunction(function(AssetId)
-		-- upvalues: Controller (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), MakeCreationEventFieldsModule (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
+		-- upvalues: Controller (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), MakeCreationEventFieldsModule (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval)
 		local ActiveSession = Controller.getActiveSession(false)
 		
 		if ActiveSession ~= nil then
@@ -182,8 +180,7 @@ return function(p1)
 		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
 			config[i] = value
 		end
-		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
-		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields(CreationEditSessionId) do
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
 			config[i1] = value1
 		end
 		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, config)
@@ -298,7 +295,7 @@ return function(p1)
 			source = "moments",
 			titleText = UseCreationFlowStringsModuleResult.EditingCtaMusic,
 			searchPlaceholder = UseCreationFlowStringsModuleResult.GeneralSearchPlaceholder,
-			showTabs = FFlagMomentsCreationMusicPickerTabs and FFlagMomentsAudioSaveButton,
+			showTabs = FFlagMomentsCreationMusicPickerTabsModule and FFlagMomentsAudioSaveButton,
 			tabs = UseMemoResult1,
 			searchContent = UseStoreContentResult,
 			onQueryChanged = UseCallbackResult7,

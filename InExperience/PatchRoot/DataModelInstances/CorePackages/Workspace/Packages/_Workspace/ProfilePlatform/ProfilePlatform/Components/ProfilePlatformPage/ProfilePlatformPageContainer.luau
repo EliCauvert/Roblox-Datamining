@@ -42,15 +42,17 @@ local SocialProfilePeekViewLayer = game:DefineFastString("SocialProfilePeekViewL
 local SocialProfilePeekViewSecondaryLayer = game:DefineFastString("SocialProfilePeekViewSecondaryLayer", "Social.ProfilePeekView.Secondary")
 local SocialSelfProfileViewLayer = game:DefineFastString("SocialSelfProfileViewLayer", "Social.SelfProfileView")
 local IXPService = game:GetService("IXPService")
+local EnableSocialProfilePeekViewExposureEvents = game:DefineFastFlag("EnableSocialProfilePeekViewExposureEvents", false)
 local ProfilePlatformEnableRefreshSignal = game:DefineFastFlag("ProfilePlatformEnableRefreshSignal", false)
-local SessionService = game:GetService("SessionService")
-local SessionType = require(Parent.RobloxAppSessionization).SessionType
+local ProfilePlatformEnableSessionization = game:DefineFastFlag("ProfilePlatformEnableSessionization", false)
+local SessionService = if ProfilePlatformEnableSessionization then game:GetService("SessionService") else nil
+local SessionType = if ProfilePlatformEnableSessionization then require(Parent.RobloxAppSessionization).SessionType else nil
 local AvatarModelPrefetch = require(Parent.EditProfileBackground).AvatarModelPrefetch
 local ProfilePlatformPageModule = require(script.Parent.ProfilePlatformPage)
 local GetProfilePlatformModule = require(ProfilePlatform.Networking.getProfilePlatform)
 
 return function()
-	-- upvalues: ReactModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), FFlagAXEnableProfileTab (copy), UseIsMeTabModule (copy), UseLocalUserIdFunction (copy), UseDispatchFunction (copy), FFlagProfilePlatformTrustedConnectionsMVP (copy), NavigationModule (copy), UseProfileJsonModule (copy), UseAvailableComponentsModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), SocialStopwatchModule (copy), EventNamesModule (copy), LoadingStages (copy), GetProfilePlatformModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), FFlagProfilePlatformEnableVRModule (copy), GetDeepValueModule (copy), EnumsModule (copy), GetFriendStatusFromProfileResponseModule (copy), GetIsTrustedConnectionsStatusFromProfileResponseModule (copy), CheckQrSessionModule (copy), RobloxAppEnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), LoadingStagesExtensionModule (copy), UseEffectOnMountFunction (copy), AvatarModelPrefetch (copy), ProfilePlatformEnableRefreshSignal (copy), UseSignalStateFunction (copy), ProfileRefreshSignal (copy), IXPService (copy), SocialProfilePeekViewLayer (copy), SocialProfilePeekViewSecondaryLayer (copy), SocialSelfProfileViewLayer (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), SessionService (copy), SessionType (copy), FFlagProfilePlatformEnableMomentsModule (copy), CryoModule (copy), ParseComponentsFromJsonModule (copy), ProfilePlatformEventReceiverModule (copy), ProfilePlatformPageModule (copy)
+	-- upvalues: ReactModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), FFlagAXEnableProfileTab (copy), UseIsMeTabModule (copy), UseLocalUserIdFunction (copy), UseDispatchFunction (copy), FFlagProfilePlatformTrustedConnectionsMVP (copy), NavigationModule (copy), UseProfileJsonModule (copy), UseAvailableComponentsModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), SocialStopwatchModule (copy), EventNamesModule (copy), LoadingStages (copy), GetProfilePlatformModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), FFlagProfilePlatformEnableVRModule (copy), GetDeepValueModule (copy), EnumsModule (copy), GetFriendStatusFromProfileResponseModule (copy), GetIsTrustedConnectionsStatusFromProfileResponseModule (copy), CheckQrSessionModule (copy), RobloxAppEnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), LoadingStagesExtensionModule (copy), UseEffectOnMountFunction (copy), AvatarModelPrefetch (copy), ProfilePlatformEnableRefreshSignal (copy), UseSignalStateFunction (copy), ProfileRefreshSignal (copy), EnableSocialProfilePeekViewExposureEvents (copy), IXPService (copy), SocialProfilePeekViewLayer (copy), SocialProfilePeekViewSecondaryLayer (copy), SocialSelfProfileViewLayer (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), ProfilePlatformEnableSessionization (copy), SessionService (copy), SessionType (copy), FFlagProfilePlatformEnableMomentsModule (copy), CryoModule (copy), ParseComponentsFromJsonModule (copy), ProfilePlatformEventReceiverModule (copy), ProfilePlatformPageModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(true)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
@@ -65,7 +67,7 @@ return function()
 	local UseActionsComponentRequestModuleResult = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModule() else nil
 	local UseRefResult = ReactModule.useRef(0)
 	
-	local function v60(ReloadCount)
+	local function v62(ReloadCount)
 		-- upvalues: SocialStopwatchModule (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), LoadingStages (upval), UseDispatchResult (copy), GetProfilePlatformModule (upval), ProfileId (copy), ProfileType (copy), UseAvailableComponentsModuleResult (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (upval), UseStateResult2 (copy), FFlagProfilePlatformEnableVRModule (upval), GetDeepValueModule (upval), EnumsModule (upval), FFlagProfilePlatformTrustedConnectionsMVP (upval), GetFriendStatusFromProfileResponseModule (upval), GetIsTrustedConnectionsStatusFromProfileResponseModule (upval), UseProfileWrapperContextModuleResult (copy), CheckQrSessionModule (upval), UseNavigationResult (copy), RobloxAppEnumsModule (upval), RefreshProfilePlatformActionInfoModule (upval), UseActionsComponentRequestModuleResult (copy), LoadingStagesExtensionModule (upval)
 		local GetResult = SocialStopwatchModule.Stopwatch.get(SocialStopwatchModule.Events.ProfileOpened)
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfileLoadingStage, {
@@ -169,24 +171,24 @@ return function()
 		local UseSignalStateResult = UseSignalStateFunction(ProfileRefreshSignal.getProfileRefreshSignal)
 		local UseRefResult1 = ReactModule.useRef(0)
 		ReactModule.useEffect(function()
-			-- upvalues: IsTextMatch (copy), UseSignalStateResult (copy), UseRefResult1 (copy), v60 (copy)
+			-- upvalues: IsTextMatch (copy), UseSignalStateResult (copy), UseRefResult1 (copy), v62 (copy)
 			if IsTextMatch and UseRefResult1.current < UseSignalStateResult then
 				UseRefResult1.current = UseSignalStateResult
-				v60()
+				v62()
 			end
-		end, { UseSignalStateResult, IsTextMatch, ProfileId, v60 })
+		end, { UseSignalStateResult, IsTextMatch, ProfileId, v62 })
 	end
 	if FFlagProfilePlatformEnableVRModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult (copy), v60 (copy)
+			-- upvalues: UseRefResult (copy), v62 (copy)
 			local NewCurrent = UseRefResult.current + 1
 			UseRefResult.current = NewCurrent
-			v60(NewCurrent)
+			v62(NewCurrent)
 		end, { UseAvailableComponentsModuleResult })
 	else
 		UseEffectOnMountFunction(function()
-			-- upvalues: v60 (copy)
-			v60()
+			-- upvalues: v62 (copy)
+			v62()
 		end)
 	end
 	ReactModule.useEffect(function()
@@ -197,16 +199,18 @@ return function()
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfileClosed)
 		end
 	end, {})
-	UseEffectOnMountFunction(function()
-		-- upvalues: IXPService (upval), SocialProfilePeekViewLayer (upval), SocialProfilePeekViewSecondaryLayer (upval), IsTextMatch (copy), SocialSelfProfileViewLayer (upval)
-		IXPService:LogFlagLinkedUserLayerExposure(SocialProfilePeekViewLayer)
-		IXPService:LogFlagLinkedUserLayerExposure(SocialProfilePeekViewSecondaryLayer)
-		
-		if IsTextMatch then
-			IXPService:LogFlagLinkedUserLayerExposure(SocialSelfProfileViewLayer)
-		end
-	end)
 	
+	if EnableSocialProfilePeekViewExposureEvents then
+		UseEffectOnMountFunction(function()
+			-- upvalues: IXPService (upval), SocialProfilePeekViewLayer (upval), SocialProfilePeekViewSecondaryLayer (upval), IsTextMatch (copy), SocialSelfProfileViewLayer (upval)
+			IXPService:LogFlagLinkedUserLayerExposure(SocialProfilePeekViewLayer)
+			IXPService:LogFlagLinkedUserLayerExposure(SocialProfilePeekViewSecondaryLayer)
+			
+			if IsTextMatch then
+				IXPService:LogFlagLinkedUserLayerExposure(SocialSelfProfileViewLayer)
+			end
+		end)
+	end
 	if FFlagJoinUserCTAsIxpEnabled then
 		UseEffectOnMountFunction(function()
 			-- upvalues: ProfileType (copy), EnumsModule (upval), IsTextMatch (copy), IXPServiceWrapper (upval), FStringJoinUserCTAsIxpLayer (upval)
@@ -215,28 +219,30 @@ return function()
 			end
 		end)
 	end
-	ReactModule.useEffect(function()
-		-- upvalues: SessionService (upval), SessionType (upval), UseProfileWrapperContextModuleResult (copy)
-		local Metadata = nil
-		
-		if SessionService:SessionExists(SessionType.StructuralIdentifier.ProfilePlatformPage) then
-			Metadata = SessionService:GetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId)
-		else
-			SessionService:SetSession(SessionType.StructuralIdentifier.Level2a, SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.StructuralIdentifier.ProfilePlatformPage)
-		end
-		SessionService:SetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId, UseProfileWrapperContextModuleResult.profileSessionId)
-		
-		return function()
-			-- upvalues: Metadata (ref), SessionService (upval), SessionType (upval)
-			if Metadata == nil then
-				SessionService:RemoveSession(SessionType.StructuralIdentifier.ProfilePlatformPage)
-				
-				return
+	if ProfilePlatformEnableSessionization then
+		ReactModule.useEffect(function()
+			-- upvalues: SessionService (upval), SessionType (upval), UseProfileWrapperContextModuleResult (copy)
+			local Metadata = nil
+			
+			if SessionService:SessionExists(SessionType.StructuralIdentifier.ProfilePlatformPage) then
+				Metadata = SessionService:GetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId)
 			else
-				SessionService:SetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId, Metadata)
+				SessionService:SetSession(SessionType.StructuralIdentifier.Level2a, SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.StructuralIdentifier.ProfilePlatformPage)
 			end
-		end
-	end, {})
+			SessionService:SetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId, UseProfileWrapperContextModuleResult.profileSessionId)
+			
+			return function()
+				-- upvalues: Metadata (ref), SessionService (upval), SessionType (upval)
+				if Metadata == nil then
+					SessionService:RemoveSession(SessionType.StructuralIdentifier.ProfilePlatformPage)
+					
+					return
+				else
+					SessionService:SetMetadata(SessionType.StructuralIdentifier.ProfilePlatformPage, SessionType.Metadata.ProfilePlatformPage.ProfileSessionId, Metadata)
+				end
+			end
+		end, {})
+	end
 	local Source = if FFlagProfilePlatformEnableMomentsModule then UseProfileWrapperContextModuleResult.sourceInfo.source else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), ParseComponentsFromJsonModule (upval), UseProfileJsonModuleResult (copy), ProfileType (copy), Source (copy), FFlagAXEnableProfileTab (upval), UseIsMeTabModuleResult (copy), ReactModule (upval), ProfilePlatformEventReceiverModule (upval)

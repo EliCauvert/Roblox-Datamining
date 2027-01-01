@@ -8,7 +8,6 @@ local Default = require(game:GetService("CorePackages").Workspace.Packages.Cross
 local InExperience = VoiceDebugSourceModule.InExperience
 local Party = VoiceDebugSourceModule.Party
 local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
-local VoiceDebugUserNamesModule = require(script.Parent.VoiceDebugUserNames)
 
 local function parseCodecFromSdp(Text: string)
 	if Text and Text ~= "" then
@@ -124,7 +123,7 @@ local VoiceDebugDataModule = {}
 VoiceDebugDataModule.__index = VoiceDebugDataModule
 VoiceDebugDataModule.PARTY_STATS_POLL_INTERVAL_SECONDS = 30
 
-function VoiceDebugDataModule.new(_players)
+function VoiceDebugDataModule.new()
 	-- upvalues: VoiceDebugDataModule (copy), SignalModule (copy), InExperience (copy)
 	local t = {}
 	setmetatable(t, VoiceDebugDataModule)
@@ -148,49 +147,8 @@ function VoiceDebugDataModule.new(_players)
 	t._partyPollGeneration = 0
 	t._prevPartySubscriptionBytesBySsrc = {}
 	t._prevBytesClock = nil
-	t._players = _players
-	t._userNames = nil
 	
 	return t
-end
-
-function VoiceDebugDataModule:_applyUserNames(Subscriptions)
-	-- upvalues: VoiceDebugUserNamesModule (copy)
-	if not self._userNames then
-		local function withNamesApplied(Subscriptions)
-			-- upvalues: self (copy)
-			local Buffer = table.create(#Subscriptions)
-			
-			for i, subscription in Subscriptions do
-				Buffer[i] = table.clone(subscription)
-			end
-			self:_applyUserNames(Buffer)
-			
-			return Buffer
-		end
-		
-		self._userNames = VoiceDebugUserNamesModule.new(function()
-			-- upvalues: self (copy), withNamesApplied (copy)
-			if self._subscriptionsData.subscriptions then
-				self._subscriptionsData = {
-					subscriptions = withNamesApplied(self._subscriptionsData.subscriptions)
-				}
-			end
-			if self._partySubscriptionsData.subscriptions then
-				self._partySubscriptionsData = {
-					subscriptions = withNamesApplied(self._partySubscriptionsData.subscriptions)
-				}
-			end
-			if self._isRunning then
-				self._statsUpdated:Fire(self:getCurrentData())
-			end
-		end, self._players)
-	end
-	local UserNames = self._userNames
-	
-	for _, subscription in Subscriptions do
-		subscription.userName = UserNames:get(subscription.userId)
-	end
 end
 
 function VoiceDebugDataModule:Signal()
@@ -303,7 +261,6 @@ function VoiceDebugDataModule:start()
 			self._statsData = VoiceChatService:lastVoiceChatStats()
 			self._connectivityData = VoiceChatService:lastVoiceChatConnectivity()
 			self._subscriptionsData = VoiceChatService:lastVoiceChatSubscriptions() or {}
-			self:_applyUserNames(self._subscriptionsData.subscriptions or {})
 			local LastVoiceChatRemoteOperationsResult = VoiceChatService:lastVoiceChatRemoteOperations() or {}
 			local Timestamp = os.time()
 			
@@ -352,7 +309,7 @@ function VoiceDebugDataModule:start()
 				StatsData1.incomingLossPercent = IncomingLossPercent
 				local OutgoingPackets: number = self._statsData.outgoingPackets
 				local OutgoingPacketsLost = self._statsData.outgoingPacketsLost
-				self._statsData.outgoingLossPercent = if type(OutgoingPackets) == "number" and (type(OutgoingPacketsLost) == "number" and OutgoingPackets > 0) then math.min(OutgoingPacketsLost / OutgoingPackets * 100, 100) else nil
+				self._statsData.outgoingLossPercent = if type(OutgoingPackets) == "number" and type(OutgoingPacketsLost) == "number" and OutgoingPackets > 0 then math.min(OutgoingPacketsLost / OutgoingPackets * 100, 100) else nil
 				local JitterBufferDelayMs: number = self._statsData.jitterBufferDelayMs
 				local JitterBufferEmittedCount: number = self._statsData.jitterBufferEmittedCount
 				self._statsData.jitterBufferDelayMs = if type(JitterBufferDelayMs) == "number" and type(JitterBufferEmittedCount) == "number" and JitterBufferEmittedCount > 0 then JitterBufferDelayMs * 1000 / JitterBufferEmittedCount else nil
@@ -478,7 +435,6 @@ function VoiceDebugDataModule:_startPartyPipeline()
 							self._partyStatsData = v4.stats or {}
 							self._partyConnectivityData = v4.connectivity or {}
 							self._partySubscriptionsData = v4.subscriptions or {}
-							self:_applyUserNames(self._partySubscriptionsData.subscriptions or {})
 							local RemoteOperations = v4.remoteOperations or {}
 							self._partyRemoteOperationsData = RemoteOperations.nativeNowSeconds and decorateRemoteOperationsPayload(RemoteOperations) or {}
 							self:_correctPartyJitterBufferDelay()

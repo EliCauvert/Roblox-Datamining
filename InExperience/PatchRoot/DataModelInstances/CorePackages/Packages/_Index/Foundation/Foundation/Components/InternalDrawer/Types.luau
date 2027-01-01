@@ -7,6 +7,5 @@ local _ = require(Foundation.Enums.InternalDrawerSide)
 local _ = require(Foundation.Enums.OnCloseCallbackReason)
 local _ = require(Foundation.Enums.ScrollBarVisibility)
 local _ = require(Foundation.Providers.Elevation.elevation)
-local _ = require(Foundation.Providers.Spatial.useTransientSlot)
 
 return {}

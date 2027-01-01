@@ -19,6 +19,8 @@ local PostInsightsStringsModule = require(script.Parent.postInsightsStrings)
 local GetCommentsSheetStoreModule = if SharedFlagsModule.FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local RecommendationSource = MomentsCommonModule.Analytics.RecommendationSource
+local GetFIntMomentsCoachmarkMaxImpressionsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkMaxImpressions
+local GetFIntMomentsCoachmarkAutoDismissSecondsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkAutoDismissSeconds
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 local function onImpression()
@@ -32,7 +34,7 @@ local function onDismissed()
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), PostInsightsStringsModule (copy), UseFeedOptionalFunction (copy), VerticalPagerModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), GetPostInsightsPageStoreModule (copy), GetCommentsSheetStoreModule (copy), RecommendationSource (copy), Players (copy), GetPostInsightsCoachmarkSessionStoreModule (copy), PostInsightsCoachmarkImpressionCacheModule (copy), SharedFlagsModule (copy), onImpression (copy), onDismissed (copy)
+	-- upvalues: UseLocalizationFunction (copy), PostInsightsStringsModule (copy), UseFeedOptionalFunction (copy), VerticalPagerModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), GetPostInsightsPageStoreModule (copy), GetCommentsSheetStoreModule (copy), RecommendationSource (copy), Players (copy), GetPostInsightsCoachmarkSessionStoreModule (copy), PostInsightsCoachmarkImpressionCacheModule (copy), GetFIntMomentsCoachmarkMaxImpressionsFunction (copy), GetFIntMomentsCoachmarkAutoDismissSecondsFunction (copy), onImpression (copy), onDismissed (copy)
 	local UseLocalizationResult = UseLocalizationFunction(PostInsightsStringsModule.TOOLTIP_KEYS)
 	local UseFeedOptionalResult = UseFeedOptionalFunction()
 	local UseVerticalPagerResult = VerticalPagerModule.useVerticalPager()
@@ -70,8 +72,8 @@ return function(p1)
 		title = UseLocalizationResult.title,
 		text = UseLocalizationResult.text,
 		impressionCache = PostInsightsCoachmarkImpressionCacheModule,
-		maxImpressions = SharedFlagsModule.FIntMomentsCoachmarkMaxImpressions,
-		autoDismissSeconds = SharedFlagsModule.FIntMomentsCoachmarkAutoDismissSeconds,
+		maxImpressions = GetFIntMomentsCoachmarkMaxImpressionsFunction(),
+		autoDismissSeconds = GetFIntMomentsCoachmarkAutoDismissSecondsFunction(),
 		isSessionHandled = PostInsightsCoachmarkSessionStoreModule.getIsHandled(false),
 		onSessionHandled = PostInsightsCoachmarkSessionStoreModule.markHandled,
 		onImpression = onImpression,

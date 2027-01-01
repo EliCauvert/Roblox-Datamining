@@ -1,5 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local UserInputService = game:GetService("UserInputService")
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
@@ -12,7 +12,7 @@ local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
 local ConstantsModule = require(script.Parent.Constants)
 local _ = require(script.Parent.Types)
 local PagerNavigationModule = require(script.Parent.pagerNavigation)
-local FFlagMomentsContextualMenuFocusNavigation = SharedFlagsModule.FFlagMomentsContextualMenuFocusNavigation
+local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local PREVIOUSEVENT = PagerNavigationModule.PREVIOUS_EVENT
 local NEXTEVENT = PagerNavigationModule.NEXT_EVENT
 local KEYBOARDKEYEVENTS = PagerNavigationModule.KEYBOARD_KEY_EVENTS
@@ -56,7 +56,7 @@ local function useHasBlockingOverlaySurface(Ancestor): boolean
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagMomentsContextualMenuFocusNavigation (copy), useHasBlockingOverlaySurface (copy), UseAutoFocusFunction (copy), UseLastInputModeFunction (copy), PagerNavigationModule (copy), PREVIOUSEVENT (copy), InputHandlersModule (copy), NEXTEVENT (copy), ReactFocusNavigationModule (copy), UserInputService (copy), ConstantsModule (copy), KEYBOARDKEYEVENTS (copy)
+	-- upvalues: ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useHasBlockingOverlaySurface (copy), UseAutoFocusFunction (copy), UseLastInputModeFunction (copy), PagerNavigationModule (copy), PREVIOUSEVENT (copy), InputHandlersModule (copy), NEXTEVENT (copy), ReactFocusNavigationModule (copy), UserInputService (copy), ConstantsModule (copy), KEYBOARDKEYEVENTS (copy)
 	local Active = p1.active
 	local KeyboardNavigation = p1.keyboardNavigation
 	local UseRefResult = ReactModule.useRef(p1.goNext)
@@ -65,10 +65,10 @@ return function(p1)
 	UseRefResult1.current = p1.goPrevious
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseDescendantHasFocusResult = UseDescendantHasFocusFunction(UseStateResult)
-	local UseHasBlockingOverlaySurfaceResult = if FFlagMomentsContextualMenuFocusNavigation then useHasBlockingOverlaySurface(UseStateResult) else false
+	local UseHasBlockingOverlaySurfaceResult = if FFlagMomentsContextualMenuFocusNavigationModule then useHasBlockingOverlaySurface(UseStateResult) else false
 	local UseAutoFocusResult = UseAutoFocusFunction({ UseStateResult }, 0.1)
 	local IsFocus = UseLastInputModeFunction() == "Focus"
-	local Inverted: boolean = Active and (UseStateResult ~= nil and (not UseDescendantHasFocusResult and (IsFocus and not (FFlagMomentsContextualMenuFocusNavigation and UseHasBlockingOverlaySurfaceResult))))
+	local Inverted: boolean = Active and (UseStateResult ~= nil and (not UseDescendantHasFocusResult and (IsFocus and not (FFlagMomentsContextualMenuFocusNavigationModule and UseHasBlockingOverlaySurfaceResult))))
 	ReactModule.useEffect(function()
 		-- upvalues: Inverted (copy), UseAutoFocusResult (copy)
 		local UseAutoFocusResultResult = if Inverted then UseAutoFocusResult() else nil
@@ -130,8 +130,8 @@ return function(p1)
 		end
 	end, { Active, UseDescendantHasFocusResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Active (copy), KeyboardNavigation (copy), FFlagMomentsContextualMenuFocusNavigation (upval), UseHasBlockingOverlaySurfaceResult (ref), UserInputService (upval), KEYBOARDKEYEVENTS (upval), PREVIOUSEVENT (upval), UseRefResult1 (copy), NEXTEVENT (upval), UseRefResult (copy)
-		if not Active or KeyboardNavigation ~= "global" or FFlagMomentsContextualMenuFocusNavigation and UseHasBlockingOverlaySurfaceResult then return end
+		-- upvalues: Active (copy), KeyboardNavigation (copy), FFlagMomentsContextualMenuFocusNavigationModule (upval), UseHasBlockingOverlaySurfaceResult (ref), UserInputService (upval), KEYBOARDKEYEVENTS (upval), PREVIOUSEVENT (upval), UseRefResult1 (copy), NEXTEVENT (upval), UseRefResult (copy)
+		if not Active or KeyboardNavigation ~= "global" or FFlagMomentsContextualMenuFocusNavigationModule and UseHasBlockingOverlaySurfaceResult then return end
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input, GameProcessed)
 			-- upvalues: KEYBOARDKEYEVENTS (upval), PREVIOUSEVENT (upval), UseRefResult1 (upval), NEXTEVENT (upval), UseRefResult (upval)
 			if GameProcessed then return end

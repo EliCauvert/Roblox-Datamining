@@ -13,9 +13,6 @@ return {
 		equippedAssetTypes = { Enum.AvatarAssetType.DynamicHead }
 	},
 	[Inventory.Body.Hair] = { placeholderIcon = IconName.HeadFemale },
-	[Inventory.Body.Build] = {
-		placeholderIcon = IconName.PersonStandingDualArrowsVertical
-	},
 	[Inventory.Body.Skin] = {
 		showsSkinColors = true,
 		placeholderIcon = IconName.PaintBucket

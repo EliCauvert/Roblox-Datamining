@@ -6,6 +6,5 @@ return {
 	ExperienceService = require(script.ExperienceServiceWrapper),
 	Flags = {
 		GetFFlagMoveLuaExpLaunchBegin = require(script.Flags.GetFFlagMoveLuaExpLaunchBegin)
-	},
-	["jest.config"] = script["jest.config"]
+	}
 }

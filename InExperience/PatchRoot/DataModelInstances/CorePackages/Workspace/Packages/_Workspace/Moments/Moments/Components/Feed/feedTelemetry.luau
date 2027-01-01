@@ -1,22 +1,22 @@
-﻿local FFlagMomentsCreatorFollowPreference = require(script:FindFirstAncestor("Moments").Parent.SharedFlags).FFlagMomentsCreatorFollowPreference
+﻿local FFlagMomentsCreatorFollowPreferenceModule = require(script:FindFirstAncestor("Moments").Flags.FFlagMomentsCreatorFollowPreference)
 local _ = require(script.Parent.FeedTypes)
 
 return {
 	createNoopTelemetry = function()
-		-- upvalues: FFlagMomentsCreatorFollowPreference (copy)
+		-- upvalues: FFlagMomentsCreatorFollowPreferenceModule (copy)
 		return {
 			logView = function(_, _) end,
 			logAction = function(_, _, _)
 				return nil
 			end,
-			logPreference = if FFlagMomentsCreatorFollowPreference then function(_, _) end else nil
+			logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(_, _) end else nil
 		}
 	end,
 	createRecordingTelemetry = function()
-		-- upvalues: FFlagMomentsCreatorFollowPreference (copy)
+		-- upvalues: FFlagMomentsCreatorFollowPreferenceModule (copy)
 		local Views = {}
 		local Actions = {}
-		local T = if FFlagMomentsCreatorFollowPreference then {} else nil
+		local T = if FFlagMomentsCreatorFollowPreferenceModule then {} else nil
 		
 		return {
 			views = Views,
@@ -36,7 +36,7 @@ return {
 				
 				return nil
 			end,
-			logPreference = if FFlagMomentsCreatorFollowPreference then function(PreferenceType, Attribution)
+			logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(PreferenceType, Attribution)
 				-- upvalues: T (copy)
 				table.insert(assert(T, "Expected preference records when preferences are enabled"), {
 					preferenceType = PreferenceType,

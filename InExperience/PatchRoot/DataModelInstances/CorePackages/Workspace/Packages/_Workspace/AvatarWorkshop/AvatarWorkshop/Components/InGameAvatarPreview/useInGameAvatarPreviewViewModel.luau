@@ -15,8 +15,6 @@ local _ = require(AvatarWorkshop.Stores.Creators.createExperienceAvatarSupportSt
 local GetExperienceAvatarSupportStoreModule = require(AvatarWorkshop.Stores.Getters.getExperienceAvatarSupportStore)
 local GetAppliedExperienceAvatarSupportModule = require(AvatarWorkshop.Utils.AvatarCompatibility.getAppliedExperienceAvatarSupport)
 local GetInExperienceAvatarSettingsModule = require(AvatarWorkshop.Utils.ExperienceAvatarSettings.getInExperienceAvatarSettings)
-local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
-local UseIsDialogPreviewActiveModule = require(AvatarWorkshop.Hooks.useIsDialogPreviewActive)
 local _ = require(AvatarWorkshop.Components.AvatarPreview.useAvatarPreviewViewModel)
 local DataStatus = DataHydrationModule.DataStatus
 local UseSignalStateFunction = SignalsReactModule.useSignalState
@@ -27,9 +25,7 @@ local function readInExperienceAvatarSettings()
 end
 
 return function(Frame: Frame)
-	-- upvalues: FFlagAvatarWorkshopGamepadSupportModule (copy), UseIsDialogPreviewActiveModule (copy), ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), GetAppliedExperienceAvatarSupportModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy)
-	local UseIsDialogPreviewActiveModuleResult = if FFlagAvatarWorkshopGamepadSupportModule then UseIsDialogPreviewActiveModule() else false
-	local AvatarWorkshopPreviewGamepad = if FFlagAvatarWorkshopGamepadSupportModule and not UseIsDialogPreviewActiveModuleResult then "AvatarWorkshopPreviewGamepad" else nil
+	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), GetAppliedExperienceAvatarSupportModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy)
 	local UseStateResult = ReactModule.useState(readInExperienceAvatarSettings)
 	local UseSignalStateResult = UseSignalStateFunction(GetExperienceAvatarSupportStoreModule)
 	local Support = UseSignalStateResult.getSupport()
@@ -69,7 +65,6 @@ return function(Frame: Frame)
 		previewProps = if IsUseSignalStateResultMatch then {
 			avatarState = Frame.avatarState,
 			preBuildFilters = UseMemoResult3,
-			gamepadActionName = AvatarWorkshopPreviewGamepad,
 			followsCategory = if FFlagAvatarWorkshopPreviewCategoryFocusModule then true else nil,
 			pageData = if FFlagAvatarWorkshopPreviewCategoryFocusModule then Frame.pageData else nil,
 			allowsPanZoom = if FFlagAvatarWorkshopPreviewPanZoomModule then true else nil,

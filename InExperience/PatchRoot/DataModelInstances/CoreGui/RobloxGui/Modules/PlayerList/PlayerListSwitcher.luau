@@ -11,12 +11,13 @@ local CreateLayoutValuesModule = require(Parent.CreateLayoutValues)
 local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibility)
 local PlayerListInitialVisibleStateModule = require(Parent.PlayerListInitialVisibleState)
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
+local FFlagPlayerListKeepModalHiddenOnRemountModule = require(Parent.Flags.FFlagPlayerListKeepModalHiddenOnRemount)
 local PlatformLeaderboardContainer = PlayerListModule.Container.PlatformLeaderboardContainer
 local PlayerListSwitcher = RoactModule.PureComponent:extend("PlayerListSwitcher")
 
 function PlayerListSwitcher.didMount(p1)
-	-- upvalues: PlayerListInitialVisibleStateModule (copy)
-	if p1.props.isSmallTouchDevice then
+	-- upvalues: FFlagPlayerListKeepModalHiddenOnRemountModule (copy), PlayerListInitialVisibleStateModule (copy)
+	if FFlagPlayerListKeepModalHiddenOnRemountModule and p1.props.isSmallTouchDevice then
 		p1.props.setPlayerListVisible(false)
 		
 		return

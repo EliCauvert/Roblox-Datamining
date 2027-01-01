@@ -3,9 +3,7 @@ local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local DividerWithTextModule = require(AuthCommon.Components.DividerWithText)
-local FFlagEnableCrossDeviceMagicSignInModule = require(Parent.SharedFlags.FFlagEnableCrossDeviceMagicSignIn)
 local FFlagLandingPageConsoleButtonVariants = require(Parent.SharedFlags).FFlagLandingPageConsoleButtonVariants
-local SwitchAccountGuardContextModule = require(AuthCommon.Components.SwitchAccountGuardContext)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 local View = FoundationModule.View
@@ -17,60 +15,29 @@ local Image = FoundationModule.Image
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnableCrossDeviceMagicSignInModule (copy), ReactModule (copy), SwitchAccountGuardContextModule (copy), ThirdPartyUserService (copy), UseLocalizationFunction (copy), View (copy), Text (copy), Image (copy), FFlagLandingPageConsoleButtonVariants (copy), Button (copy), ButtonVariant (copy), InputSize (copy), DividerWithTextModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ThirdPartyUserService (copy), UseLocalizationFunction (copy), View (copy), Text (copy), Image (copy), FFlagLandingPageConsoleButtonVariants (copy), Button (copy), ButtonVariant (copy), InputSize (copy), DividerWithTextModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseContextResult = if FFlagEnableCrossDeviceMagicSignInModule then ReactModule.useContext(SwitchAccountGuardContextModule) else nil
-	local IsDisabled = p1.isDisabled or UseContextResult ~= nil and UseContextResult.isDisabled
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), FFlagEnableCrossDeviceMagicSignInModule (upval), ThirdPartyUserService (upval), UseContextResult (copy)
-		local function switchAccounts()
-			-- upvalues: p1 (upval), FFlagEnableCrossDeviceMagicSignInModule (upval), ThirdPartyUserService (upval)
-			if p1.onActivated then
-				p1.onActivated()
-			end
-			if FFlagEnableCrossDeviceMagicSignInModule and p1.thirdPartyUserService then
-				p1.thirdPartyUserService:ShowAccountPicker()
-				
-				return
-			end
-			if ThirdPartyUserService then
-				ThirdPartyUserService:ShowAccountPicker()
-			end
-		end
-		
-		if UseContextResult then
-			UseContextResult.requestSwitch(switchAccounts)
-			
-			return
-		end
+		-- upvalues: p1 (copy), ThirdPartyUserService (upval)
 		if p1.onActivated then
 			p1.onActivated()
-		end
-		if FFlagEnableCrossDeviceMagicSignInModule and p1.thirdPartyUserService then
-			p1.thirdPartyUserService:ShowAccountPicker()
-			
-			return
 		end
 		if ThirdPartyUserService then
 			ThirdPartyUserService:ShowAccountPicker()
 		end
-	end, {
-		p1.onActivated,
-		p1.thirdPartyUserService,
-		UseContextResult
-	})
+	end, { p1.onActivated })
 	local UseLocalizationResult = UseLocalizationFunction({
 		dividerText = p1.dividerTextKey,
 		labelText = p1.labelTextKey
 	})
 	local Selection = {
-		Selectable = not IsDisabled,
+		Selectable = not p1.isDisabled,
 		NextSelectionUp = p1.nextSelectionUp
 	}
 	
 	if p1.labelTextKey then
 		local Scale: number = UseTokensResult.Config.UI.Scale
-		local ContentInverseDefault: string = if IsDisabled then "content-inverse-default" else "content-emphasis"
+		local ContentInverseDefault: string = if p1.isDisabled then "content-inverse-default" else "content-emphasis"
 		
 		return ReactModule.createElement(View, {
 			tag = "auto-xy",
@@ -95,7 +62,7 @@ return function(p1)
 				padding = Vector2.new(13 * Scale, 0),
 				ref = p1.buttonRef,
 				selection = Selection,
-				isDisabled = IsDisabled,
+				isDisabled = p1.isDisabled,
 				onActivated = UseResult
 			}, {
 				Image = ReactModule.createElement(Image, {
@@ -133,7 +100,7 @@ return function(p1)
 	local v1 = nil
 	local v2 = nil
 	
-	if IsDisabled then
+	if p1.isDisabled then
 		v1 = "stroke-muted"
 		v2 = "content-inverse-default"
 	else
@@ -164,7 +131,7 @@ return function(p1)
 			tag = "row gap-medium align-y-center align-x-center radius-medium " .. v1,
 			ref = p1.buttonRef,
 			selection = Selection,
-			isDisabled = IsDisabled,
+			isDisabled = p1.isDisabled,
 			onActivated = UseResult
 		}, {
 			Image = ReactModule.createElement(Image, {

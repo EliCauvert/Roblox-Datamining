@@ -1,23 +1,20 @@
-﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
-local PlayerPermissionsModule = require(RobloxGui.Modules.PlayerPermissionsModule)
+local PlayerPermissionsModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.PlayerPermissionsModule)
 local SettingsServiceModule = require(game:GetService("CorePackages").Workspace.Packages.SettingsService)
 local ValueChangedSignal = SettingsServiceModule.ValueChangedSignal
 local AvailabilitySignal = SettingsServiceModule.AvailabilitySignal
 local SettingEnum = SettingsServiceModule.SettingEnum
-local FFlagDevConsoleLoadOnFirstUseModule = require(RobloxGui.Modules.Flags.FFlagDevConsoleLoadOnFirstUse)
-local DevConsoleMasterModule = if FFlagDevConsoleLoadOnFirstUseModule then nil else require(script.Parent.Parent.Parent.Parent.DevConsoleMaster)
-local DevConsoleLauncherModule = if FFlagDevConsoleLoadOnFirstUseModule then require(RobloxGui.Modules.DevConsole.DevConsoleLauncher) else nil
+local DevConsoleMasterModule = require(script.Parent.Parent.Parent.Parent.DevConsoleMaster)
 local LAYOUTORDER = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
 
 local function _()
-	-- upvalues: ValueChangedSignal (copy), FFlagDevConsoleLoadOnFirstUseModule (copy), DevConsoleLauncherModule (copy), DevConsoleMasterModule (copy)
+	-- upvalues: ValueChangedSignal (copy), DevConsoleMasterModule (copy)
 	local NewValueChangedSignal = ValueChangedSignal.new()
 	NewValueChangedSignal:connect(function()
-		-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval)
-		if if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule then
-			(if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule):SetVisibility(true)
+		-- upvalues: DevConsoleMasterModule (upval)
+		if DevConsoleMasterModule then
+			DevConsoleMasterModule:SetVisibility(true)
 			local SettingsHubModule = require(script.Parent.Parent.Parent.SettingsHub)
 			
 			if SettingsHubModule then
@@ -49,9 +46,9 @@ end
 
 local NewValueChangedSignal = ValueChangedSignal.new()
 NewValueChangedSignal:connect(function()
-	-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (copy), DevConsoleLauncherModule (copy), DevConsoleMasterModule (copy)
-	if if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule then
-		(if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule):SetVisibility(true)
+	-- upvalues: DevConsoleMasterModule (copy)
+	if DevConsoleMasterModule then
+		DevConsoleMasterModule:SetVisibility(true)
 		local SettingsHubModule = require(script.Parent.Parent.Parent.SettingsHub)
 		
 		if SettingsHubModule then

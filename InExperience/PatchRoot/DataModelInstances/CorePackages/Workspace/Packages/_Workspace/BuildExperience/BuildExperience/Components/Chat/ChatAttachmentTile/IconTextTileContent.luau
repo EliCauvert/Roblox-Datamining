@@ -1,15 +1,13 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local Icon = FoundationModule.Icon
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function IconTextTileContent(p1)
+return function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
 	local TestId = p1.testId or "IconTextTileContent"
 	local CaptionSmall = UseTokensFunction().Typography.CaptionSmall
@@ -44,5 +42,3 @@ local function IconTextTileContent(p1)
 		})
 	})
 end
-
-return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatAttachmentTile.IconTextTileContent else IconTextTileContent

@@ -14,6 +14,7 @@ local UseSocialCarouselAnalyticsModule = require(SocialCarousel.Analytics.useSoc
 local UseSocialCarouselLoadTimerModule = require(SocialCarousel.Analytics.useSocialCarouselLoadTimer)
 local _ = require(SocialCarousel.Analytics.AnalyticsTypes)
 local FriendCarouselRefreshThrottleInterval = game:DefineFastInt("FriendCarouselRefreshThrottleInterval", 3)
+local FFlagSocialCarouselShareQREnabled = require(Parent.SharedFlags).FFlagSocialCarouselShareQREnabled
 local FFlagMobileGameJoinCardVideo = require(Parent.SharedFlags).FFlagMobileGameJoinCardVideo
 local FFlagSocialCarouselBuildPresence = require(Parent.SharedFlags).FFlagSocialCarouselBuildPresence
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
@@ -21,7 +22,7 @@ local FFlagShowRequestsInCarouselForAllUsers = require(Parent.SharedFlags).FFlag
 local CarouselModule = require(SocialCarousel.Components.Carousel)
 
 return function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppEventIngestService (copy), UseSocialCarouselAnalyticsModule (copy), UseSocialCarouselLoadTimerModule (copy), ReactModule (copy), UseSocialCarouselListModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), UseFriendRequestPresencePollingModule (copy), FFlagSocialCarouselBuildPresence (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseSocialCarouselUnifiedLoggingModule (copy), UseThrottledCallbackFunction (copy), FriendCarouselRefreshThrottleInterval (copy), SocialCarouselContextModule (copy), FFlagMobileGameJoinCardVideo (copy), CarouselModule (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppEventIngestService (copy), UseSocialCarouselAnalyticsModule (copy), UseSocialCarouselLoadTimerModule (copy), ReactModule (copy), UseSocialCarouselListModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), UseFriendRequestPresencePollingModule (copy), FFlagSocialCarouselBuildPresence (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseSocialCarouselUnifiedLoggingModule (copy), UseThrottledCallbackFunction (copy), FriendCarouselRefreshThrottleInterval (copy), SocialCarouselContextModule (copy), FFlagSocialCarouselShareQREnabled (copy), FFlagMobileGameJoinCardVideo (copy), CarouselModule (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalytics)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local UseSocialCarouselLoadTimerModuleResult = UseSocialCarouselLoadTimerModule(UseSocialCarouselAnalyticsModule().reportLoadingEvent)
@@ -39,7 +40,7 @@ return function(p1)
 	local v2 = nil
 	
 	if FFlagSocialCarouselBuildPresence then
-		v1, v29 = ReactModule.useState(nil)
+		v1, v30 = ReactModule.useState(nil)
 	end
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseRefResult3 = if FFlagSocialCarouselInGameTitleMarquee then ReactModule.useRef(nil) else nil
@@ -84,7 +85,7 @@ return function(p1)
 			onSuccessfulRender = UseSocialCarouselLoadTimerModuleResult.onSuccessfulRender,
 			selectionOrderBase = p1.selectionOrderBase,
 			source = p1.source,
-			navigateToQRCodePage = p1.navigateToQRCodePage,
+			navigateToQRCodePage = if FFlagSocialCarouselShareQREnabled then p1.navigateToQRCodePage else nil,
 			isJoinCardVideoEnabled = if FFlagMobileGameJoinCardVideo then p1.isJoinCardVideoEnabled else nil,
 			videoPlaybackContext = if FFlagMobileGameJoinCardVideo then p1.videoPlaybackContext else nil
 		}

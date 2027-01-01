@@ -13,14 +13,14 @@ local GetDeepLinkStoreModule = require(Moments.Stores.GetDeepLinkStore)
 local _ = require(Moments.Stores.GetDeepLinkStore.createDeepLinkStore)
 local CreateMomentsStoreModule = require(Moments.Stores.GetMomentsStore.createMomentsStore)
 local GetImmersiveChromeStoreModule = require(Moments.Stores.GetImmersiveChromeStore)
-local MomentsFFlagMomentsEmojiSetsApiModule = require(Parent.DataHydration.MomentsFFlagMomentsEmojiSetsApi)
-local FFlagMomentsFixDeepLinkRefocusStaleNavigation = SharedFlagsModule.FFlagMomentsFixDeepLinkRefocusStaleNavigation
+local FFlagMomentsEmojiSetsApiModule = require(Moments.Flags.FFlagMomentsEmojiSetsApi)
+local FFlagMomentsFixDeepLinkRefocusStaleNavigationModule = require(Moments.Flags.FFlagMomentsFixDeepLinkRefocusStaleNavigation)
 local UseMomentsTabIsVisibleModule = require(Moments.Hooks.useMomentsTabIsVisible)
 local ConsumeEntrySourceModule = require(Moments.Utils.consumeEntrySource)
 local LogMomentsLayerExposureFunction = MomentsCommonModule.Utils.logMomentsLayerExposure
 local InnerNavigatorModule = require(Moments.Navigation.InnerNavigator)
 local MomentSearchProviderModule = require(Moments.Components.MomentSearch.MomentSearchProvider)
-local FFlagMomentsSearchInterface = SharedFlagsModule.FFlagMomentsSearchInterface
+local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local MomentsHostShellModule = require(Moments.Components.MomentsHostShell)
 local _ = require(Moments.MomentsHostContext)
 local UseResetTeleportingOnGameLeaveModule = require(Moments.Hooks.useResetTeleportingOnGameLeave)
@@ -313,7 +313,7 @@ local function SearchProviderLifecycle(p3)
 end
 
 local function MomentsTabEntry(Current)
-	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), SharedFlagsModule (copy), LogMomentsLayerExposureFunction (copy), MomentsFFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigation (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterface (copy), SearchProviderLifecycle (copy), InnerNavigatorModule (copy)
+	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), Moments (copy), LogMomentsLayerExposureFunction (copy), FFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterfaceModule (copy), SearchProviderLifecycle (copy), InnerNavigatorModule (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -342,7 +342,7 @@ local function MomentsTabEntry(Current)
 		UseRefResult2.current = true
 	end, { Key, MomentId, Current.navigation })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), ConsumeEntrySourceModule (upval), UseRefResult (copy), UseRefResult5 (copy), SharedFlagsModule (upval), LogMomentsLayerExposureFunction (upval), MomentsFFlagMomentsEmojiSetsApiModule (upval), MomentsGetMomentsReactionsStoreModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), MomentsSessionHeartbeats (upval), SessionManager (upval), FunnelEventNames (upval), FireFunnelAnalyticsEventFunction (upval)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), ConsumeEntrySourceModule (upval), UseRefResult (copy), UseRefResult5 (copy), Moments (upval), LogMomentsLayerExposureFunction (upval), FFlagMomentsEmojiSetsApiModule (upval), MomentsGetMomentsReactionsStoreModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), MomentsSessionHeartbeats (upval), SessionManager (upval), FunnelEventNames (upval), FireFunnelAnalyticsEventFunction (upval)
 		if UseRefResult1.current then return end
 		UseRefResult1.current = true
 		local Current = UseRefResult3.current
@@ -350,22 +350,22 @@ local function MomentsTabEntry(Current)
 		Current.resetSession()
 		Current.setSessionSource(ConsumeEntrySourceModuleResult)
 		
-		if SharedFlagsModule.FFlagMomentsCTAIxpEnabled then
-			LogMomentsLayerExposureFunction(SharedFlagsModule.FStringMomentsCTAIxpLayer)
+		if require(Moments.Flags.FFlagMomentsCTAIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsCTAIxpLayer))
 		end
-		if SharedFlagsModule.FFlagMomentsCreatorAttributionIxpEnabled then
-			LogMomentsLayerExposureFunction(SharedFlagsModule.FStringMomentsCreatorAttributionIxpLayer)
+		if require(Moments.Flags.FFlagMomentsCreatorAttributionIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsCreatorAttributionIxpLayer))
 		end
-		if SharedFlagsModule.FFlagMomentsFeedIxpEnabled then
-			LogMomentsLayerExposureFunction(SharedFlagsModule.FStringMomentsFeedIxpLayer)
+		if require(Moments.Flags.FFlagMomentsFeedIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsFeedIxpLayer))
 		end
-		if SharedFlagsModule.FFlagMomentsReactionsIxpEnabled then
-			LogMomentsLayerExposureFunction(SharedFlagsModule.FStringMomentsReactionsIxpLayer)
+		if require(Moments.Flags.FFlagMomentsReactionsIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsReactionsIxpLayer))
 		end
-		if SharedFlagsModule.FFlagMomentsSearchIxpEnabled then
-			LogMomentsLayerExposureFunction(SharedFlagsModule.FStringMomentsSearchIxpLayer)
+		if require(Moments.Flags.FFlagMomentsSearchIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsSearchIxpLayer))
 		end
-		if MomentsFFlagMomentsEmojiSetsApiModule then
+		if FFlagMomentsEmojiSetsApiModule then
 			local GetAndFetchEmojiSetsFunction: () -> () = MomentsGetMomentsReactionsStoreModule(false).getAndFetchEmojiSets
 			assert(GetAndFetchEmojiSetsFunction ~= nil, "expected getAndFetchEmojiSets when FFlagMomentsEmojiSetsApi is on")
 			GetAndFetchEmojiSetsFunction()
@@ -412,15 +412,15 @@ local function MomentsTabEntry(Current)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: Current (copy), UseResult (copy), UseResult2 (copy), UseResult1 (copy), RoactNavigationModule (upval), FFlagMomentsFixDeepLinkRefocusStaleNavigation (upval), UseRefResult (copy), getDeepLinkRequest (upval), UseRefResult4 (copy), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval)
+		-- upvalues: Current (copy), UseResult (copy), UseResult2 (copy), UseResult1 (copy), RoactNavigationModule (upval), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (copy), getDeepLinkRequest (upval), UseRefResult4 (copy), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval)
 		local Navigation = Current.navigation
 		
 		if Navigation and Navigation.addListener then
 			UseResult()
 			UseResult2()
 			local AddListenerResult = Navigation.addListener(RoactNavigationModule.Events.DidFocus, function()
-				-- upvalues: FFlagMomentsFixDeepLinkRefocusStaleNavigation (upval), UseRefResult (upval), Navigation (copy), getDeepLinkRequest (upval), UseRefResult4 (upval), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval), UseResult (upval), UseResult2 (upval)
-				local DeepLinkRequest = getDeepLinkRequest(if FFlagMomentsFixDeepLinkRefocusStaleNavigation then UseRefResult.current.navigation else Navigation)
+				-- upvalues: FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (upval), Navigation (copy), getDeepLinkRequest (upval), UseRefResult4 (upval), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval), UseResult (upval), UseResult2 (upval)
+				local DeepLinkRequest = getDeepLinkRequest(if FFlagMomentsFixDeepLinkRefocusStaleNavigationModule then UseRefResult.current.navigation else Navigation)
 				local IsCurrentMatch: boolean = DeepLinkRequest ~= nil and UseRefResult4.current == DeepLinkRequest.key
 				
 				if DeepLinkRequest ~= nil and not IsCurrentMatch then
@@ -498,7 +498,7 @@ local function MomentsTabEntry(Current)
 		openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then UseMemoResult.openAvatarLookTryOn else nil,
 		openMomentCommentReport = UseMemoResult.openMomentCommentReport,
 		openBlockUser = UseMemoResult.openBlockUser
-	}, if FFlagMomentsSearchInterface then ReactModule.createElement(SearchProviderLifecycle, { provider = Current.searchProvider }, {
+	}, if FFlagMomentsSearchInterfaceModule then ReactModule.createElement(SearchProviderLifecycle, { provider = Current.searchProvider }, {
 		Navigator = ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })
 	}) else ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })) else nil
 end

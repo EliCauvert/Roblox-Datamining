@@ -8,7 +8,6 @@ local PromptTypeModule = require(Parent.Enums.PromptType)
 local CapturePermissionsPromptV2Module = require(Parent.Components.CaptureService.CapturePermissionsPromptV2)
 local _ = require(Parent.Types)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
 local config = {
 	[PromptTypeModule.SaveCaptures] = require(Parent.Components.CaptureService.SaveCapturesPrompt),
 	[PromptTypeModule.ShareCapture] = require(Parent.Components.CaptureService.ShareCapturePrompt)
@@ -18,7 +17,7 @@ if game:GetEngineFeature("CaptureServiceGalleryPermissionPrompt") then
 	config[PromptTypeModule.CapturePermissions] = CapturePermissionsPromptV2Module
 end
 return function(_)
-	-- upvalues: UseSelectorFunction (copy), ConstantsModule (copy), config (copy), ReactModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), PromptConnectionsModule (copy)
+	-- upvalues: UseSelectorFunction (copy), ConstantsModule (copy), config (copy), ReactModule (copy), PromptConnectionsModule (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p1)
 		-- upvalues: ConstantsModule (upval)
 		return p1[ConstantsModule.RoduxKey].Prompts[1]
@@ -38,7 +37,7 @@ return function(_)
 		end
 	end
 	return ReactModule.createElement(ReactModule.Fragment, {}, {
-		PromptConnections = if FFlagCapturesInExpLoadUIOnFirstUseModule then nil else ReactModule.createElement(PromptConnectionsModule),
+		PromptConnections = ReactModule.createElement(PromptConnectionsModule),
 		Prompt = Element
 	})
 end

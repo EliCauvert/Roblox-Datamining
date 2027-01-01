@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("UserTile").Parent
+﻿local UserTile = script:FindFirstAncestor("UserTile")
+local Parent = UserTile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UserLibModule = require(Parent.UserLib)
@@ -10,11 +11,12 @@ local Icon = FoundationModule.Icon
 local Image = FoundationModule.Image
 local View = FoundationModule.View
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = UserLibModule.Utils.getStandardSizeAvatarHeadShotRbxthumb
+local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUserTileShowShimmerWhenLoading)
 
 return function(p1)
-	-- upvalues: GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Icon (copy), IconVariant (copy), IconSize (copy), UserPresence (copy)
+	-- upvalues: FFlagUserTileShowShimmerWhenLoadingModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Icon (copy), IconVariant (copy), IconSize (copy), UserPresence (copy)
 	local IsIncludeProfileFrame = p1.includeProfileFrame ~= false
-	local AvatarThumbnailUrl = if p1.avatarThumbnailUrl then p1.avatarThumbnailUrl else GetStandardSizeAvatarHeadShotRbxthumbFunction(p1.userId, IsIncludeProfileFrame)
+	local AvatarThumbnailUrl = if FFlagUserTileShowShimmerWhenLoadingModule and p1.avatarThumbnailUrl then p1.avatarThumbnailUrl else GetStandardSizeAvatarHeadShotRbxthumbFunction(p1.userId, IsIncludeProfileFrame)
 	local UseTokensResult = UseTokensFunction()
 	
 	return ReactModule.createElement(View, {

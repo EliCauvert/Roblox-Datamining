@@ -12,7 +12,6 @@ local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
 local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
-local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
 local SduiLoadTimer = SduiSharedUtilitiesModule.SduiLoadTimer
 local View = require(Parent.Foundation).View
 local LoggerModule = require(ServerTriggeredModals.Logger)
@@ -23,7 +22,6 @@ local FetchPromptsModule = require(ServerTriggeredModals.SduiV2.fetchPrompts)
 local PromptsEntryPointModule = require(ServerTriggeredModals.SduiV2.PromptsEntryPoint)
 local PromptStyleModule = require(ServerTriggeredModals.SduiV2.PromptStyle)
 local UsePromptEntriesModule = require(ServerTriggeredModals.SduiV2.usePromptEntries)
-local _ = require(ServerTriggeredModals.SduiV2.Types.PromptEntry)
 local UseModalSignalStoreModule = require(ServerTriggeredModals.SignalStores.useModalSignalStore)
 local FFlagPromptsActionEventLoggingModule = require(ServerTriggeredModals.Flags.FFlagPromptsActionEventLogging)
 local FFlagPlusUpsellSheetHomePromptModule = require(ServerTriggeredModals.Flags.FFlagPlusUpsellSheetHomePrompt)
@@ -38,7 +36,6 @@ local FFlagPromptsHandlerCoachmarkEnabled = SharedFlagsModule.FFlagPromptsHandle
 local FFlagEdpGameLeavePromptsHandlerEnabled = SharedFlagsModule.FFlagEdpGameLeavePromptsHandlerEnabled
 local FFlagEdpOpenPromptsHandlerEnabled = SharedFlagsModule.FFlagEdpOpenPromptsHandlerEnabled
 local FFlagNotificationStreamPromptsHandlerEnabled = SharedFlagsModule.FFlagNotificationStreamPromptsHandlerEnabled
-local FFlagNotificationStreamPromptsSessionCache = SharedFlagsModule.FFlagNotificationStreamPromptsSessionCache
 local FFlagSduiSystemBannerComponent = SharedFlagsModule.FFlagSduiSystemBannerComponent
 local FFlagSduiSurfaceBannerScrollAwaySticky = SharedFlagsModule.FFlagSduiSurfaceBannerScrollAwaySticky
 local FFlagSduiSurfaceBannerAlwaysMounted = SharedFlagsModule.FFlagSduiSurfaceBannerAlwaysMounted
@@ -51,10 +48,6 @@ local FIntPromptsHandlerSessionTimeoutMs = SharedFlagsModule.FIntPromptsHandlerS
 local FFlagChatPushUpsellPromptsEnabled = SharedFlagsModule.FFlagChatPushUpsellPromptsEnabled
 local Tbl = {}
 local CurrentUserIds = {}
-local T = if FFlagNotificationStreamPromptsSessionCache then {} else nil
-local T1 = if FFlagNotificationStreamPromptsSessionCache then {} else nil
-local T2 = if FFlagNotificationStreamPromptsSessionCache then {} else nil
-local T3 = if FFlagNotificationStreamPromptsSessionCache then {} else nil
 
 local function parsePromptStyles(Text: string)
 	local List = {}
@@ -81,81 +74,6 @@ local function _(ChatLandingOpen, Key): boolean
 	end
 end
 
-local _ = function(p1, p2): string
-	return `{p1}:{p2}`
-end
-
-local function encodeClientAttributes(List): string
-	if List == nil then
-		return ""
-	end
-	local List1 = {}
-	
-	for i, value in List do
-		table.insert(List1, `{i}={value}`)
-	end
-	table.sort(List1)
-	
-	return table.concat(List1, "&")
-end
-
-local function claimStreamRequest(ConfigKey, ClientAttributes)
-	-- upvalues: LocalUserIdStore (copy), encodeClientAttributes (copy), T (copy), GetSduiApiStoreFunction (copy)
-	local Text: string = `{LocalUserIdStore.getCurrentUserId(false)}:{ConfigKey}`
-	local EncodeClientAttributesResult = encodeClientAttributes(ClientAttributes)
-	local Entry = T[Text]
-	
-	if Entry == EncodeClientAttributesResult then
-		return false, false
-	end
-	local HasEntry = Entry ~= nil
-	
-	if HasEntry and GetSduiApiStoreFunction().isInFlight(ConfigKey) then
-		return false, false
-	else
-		T[Text] = EncodeClientAttributesResult
-		
-		return true, HasEntry
-	end
-end
-
-local _ = function(p1): boolean
-	-- upvalues: LocalUserIdStore (copy), T1 (copy)
-	local Text: string = `{LocalUserIdStore.getCurrentUserId(false)}:{p1}`
-	
-	if T1[Text] then
-		return false
-	else
-		T1[Text] = true
-		
-		return true
-	end
-end
-
-local _ = function(List, Title): boolean
-	for _, value in List do
-		if value.title == Title then
-			return true
-		end
-	end
-	return false
-end
-
-local function isPromptTitleInStore(ConfigKey, Title): boolean
-	-- upvalues: GetSduiApiStoreFunction (copy)
-	local DataResult = GetSduiApiStoreFunction().getData(ConfigKey).data(false)
-	
-	if not DataResult then
-		return false
-	end
-	for _, value in DataResult do
-		if value and value.title == Title then
-			return true
-		end
-	end
-	return false
-end
-
 local _ = function(ChatLandingOpen): boolean
 	-- upvalues: FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy), FFlagChatPushUpsellPromptsEnabled (copy), PromptsEntryPointModule (copy)
 	return if FFlagEdpGameLeavePromptsHandlerEnabled or FFlagEdpOpenPromptsHandlerEnabled then true else FFlagChatPushUpsellPromptsEnabled and ChatLandingOpen == PromptsEntryPointModule.ChatLandingOpen
@@ -167,10 +85,9 @@ local _ = function(HomepageLaunch)
 end
 
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: FFlagNotificationStreamPromptsHandlerEnabled (copy), PromptsEntryPointModule (copy), FFlagNotificationStreamPromptsSessionCache (copy), SharedFlagsModule (copy), UseDispatchFunction (copy), FFlagSduiDismissPromptAction (copy), UseStoreFunction (copy), UseModalSignalStoreModule (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), FFlagPushNotificationsUpsellPassClientAttributesToPrompts (copy), GetHomepagePromptsClientAttributesModule (copy), ReactModule (copy), GetEntryPointSurfaceConfigModule (copy), SignalsReactModule (copy), FFlagChatPushUpsellPromptsEnabled (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLoadTimer (copy), parsePromptStyles (copy), FIntPromptsHandlerSessionTimeoutMs (copy), FFlagPromptsHandlerFetchOncePerSession (copy), Tbl (copy), FetchPromptsModule (copy), claimStreamRequest (copy), LocalUserIdStore (copy), CurrentUserIds (copy), UsePromptEntriesModule (copy), PromptStyleModule (copy), LogPromptModalSkippedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagPromptsImpressionUsesTitle (copy), FFlagPlusUpsellSheetHomePromptModule (copy), PlusUpsellSheetPromptModule (copy), T2 (copy), T3 (copy), ReportPromptImpressionModule (copy), LoggerModule (copy), SendModalImpressionEventFunction (copy), T1 (copy), isPromptTitleInStore (copy), FFlagPromptsHandlerCoachmarkEnabled (copy), FFlagSduiSurfaceBannerScrollAwaySticky (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagSduiSurfaceBannerAlwaysMounted (copy), FFlagSduiSystemBannerComponent (copy), SurfaceBannerModule (copy), SduiFeatureEntryPoint (copy), FFlagPromptsActionEventLoggingModule (copy), FFlagHomepagePromptsPaddingFix (copy), View (copy), CoachmarkRendererModule (copy)
+	-- upvalues: FFlagNotificationStreamPromptsHandlerEnabled (copy), PromptsEntryPointModule (copy), SharedFlagsModule (copy), UseDispatchFunction (copy), FFlagSduiDismissPromptAction (copy), UseStoreFunction (copy), UseModalSignalStoreModule (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), FFlagPushNotificationsUpsellPassClientAttributesToPrompts (copy), GetHomepagePromptsClientAttributesModule (copy), ReactModule (copy), GetEntryPointSurfaceConfigModule (copy), SignalsReactModule (copy), FFlagChatPushUpsellPromptsEnabled (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLoadTimer (copy), parsePromptStyles (copy), FIntPromptsHandlerSessionTimeoutMs (copy), FFlagPromptsHandlerFetchOncePerSession (copy), Tbl (copy), FetchPromptsModule (copy), LocalUserIdStore (copy), CurrentUserIds (copy), UsePromptEntriesModule (copy), PromptStyleModule (copy), LogPromptModalSkippedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagPromptsImpressionUsesTitle (copy), FFlagPlusUpsellSheetHomePromptModule (copy), PlusUpsellSheetPromptModule (copy), ReportPromptImpressionModule (copy), LoggerModule (copy), SendModalImpressionEventFunction (copy), FFlagPromptsHandlerCoachmarkEnabled (copy), FFlagSduiSurfaceBannerScrollAwaySticky (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagSduiSurfaceBannerAlwaysMounted (copy), FFlagSduiSystemBannerComponent (copy), SurfaceBannerModule (copy), SduiFeatureEntryPoint (copy), FFlagPromptsActionEventLoggingModule (copy), FFlagHomepagePromptsPaddingFix (copy), View (copy), CoachmarkRendererModule (copy)
 	local EntryPoint = p1.entryPoint
 	local IsEntryPointMatch: boolean = FFlagNotificationStreamPromptsHandlerEnabled and EntryPoint == PromptsEntryPointModule.NotificationStreamOpen
-	local IsEntryPointMatch1: boolean = FFlagNotificationStreamPromptsSessionCache and EntryPoint == PromptsEntryPointModule.NotificationStreamOpen
 	local PromptStyle = p1.promptStyle
 	local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagHomePromptsHandlerRestrictPromptStyles and SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 	local UseDispatchResult = UseDispatchFunction()
@@ -226,21 +143,21 @@ local MemoResult = ReactModule.memo(function(p1)
 	
 	if FFlagPushNotificationsUpsellPassClientAttributesToPrompts then
 		ReactModule.useEffect(function()
-			-- upvalues: EntryPoint (copy), PromptsEntryPointModule (upval), FFlagEdpGameLeavePromptsHandlerEnabled (upval), FFlagEdpOpenPromptsHandlerEnabled (upval), p1 (copy), GetHomepagePromptsClientAttributesModule (upval), UseMemoResult1 (copy), FFlagPromptsHandlerFetchOncePerSession (upval), UseMemoResult2 (copy), Tbl (upval), UseRefResult (copy), FetchPromptsModule (upval), IsEntryPointMatch1 (copy), claimStreamRequest (upval), FFlagChatPushUpsellPromptsEnabled (upval), LocalUserIdStore (upval), CurrentUserIds (upval), IsEntryPointMatch (copy)
+			-- upvalues: EntryPoint (copy), PromptsEntryPointModule (upval), FFlagEdpGameLeavePromptsHandlerEnabled (upval), FFlagEdpOpenPromptsHandlerEnabled (upval), p1 (copy), GetHomepagePromptsClientAttributesModule (upval), UseMemoResult1 (copy), FFlagPromptsHandlerFetchOncePerSession (upval), UseMemoResult2 (copy), Tbl (upval), UseRefResult (copy), FetchPromptsModule (upval), FFlagChatPushUpsellPromptsEnabled (upval), LocalUserIdStore (upval), CurrentUserIds (upval), IsEntryPointMatch (copy)
 			local Inverted: boolean = EntryPoint == PromptsEntryPointModule.HomepageLaunch and not (if FFlagEdpGameLeavePromptsHandlerEnabled then p1.clientAttributes ~= nil else FFlagEdpOpenPromptsHandlerEnabled and p1.clientAttributes ~= nil)
 			local SessionClientAttribute = if Inverted then GetHomepagePromptsClientAttributesModule.sessionClientAttribute else nil
 			
 			if Inverted and UseMemoResult1 == nil and (not FFlagPromptsHandlerFetchOncePerSession or SessionClientAttribute == nil) then return end
 			if FFlagPromptsHandlerFetchOncePerSession and SessionClientAttribute ~= nil then
-				local ConfigKey = UseMemoResult2.configKey
+				local ConfigKey1 = UseMemoResult2.configKey
 				local UseMemoResultEntry = if UseMemoResult1 then UseMemoResult1[SessionClientAttribute] else nil
 				
 				if UseMemoResultEntry == nil then
-					if Tbl[ConfigKey] ~= nil then return end
+					if Tbl[ConfigKey1] ~= nil then return end
 					local DelayedThread = task.delay(math.max(0, UseRefResult.current - os.clock()), function()
-						-- upvalues: Tbl (upval), ConfigKey (copy), FetchPromptsModule (upval), UseMemoResult2 (upval)
-						if Tbl[ConfigKey] == nil then
-							Tbl[ConfigKey] = false
+						-- upvalues: Tbl (upval), ConfigKey1 (copy), FetchPromptsModule (upval), UseMemoResult2 (upval)
+						if Tbl[ConfigKey1] == nil then
+							Tbl[ConfigKey1] = false
 							FetchPromptsModule(UseMemoResult2, true)
 						end
 					end)
@@ -249,37 +166,30 @@ local MemoResult = ReactModule.memo(function(p1)
 						-- upvalues: DelayedThread (copy)
 						task.cancel(DelayedThread)
 					end
-				elseif Tbl[ConfigKey] == false then
-					Tbl[ConfigKey] = UseMemoResultEntry
+				elseif Tbl[ConfigKey1] == false then
+					Tbl[ConfigKey1] = UseMemoResultEntry
 					
 					return
 				else
-					if Tbl[ConfigKey] ~= UseMemoResultEntry then
-						Tbl[ConfigKey] = UseMemoResultEntry
+					if Tbl[ConfigKey1] ~= UseMemoResultEntry then
+						Tbl[ConfigKey1] = UseMemoResultEntry
 						FetchPromptsModule(UseMemoResult2, true)
 						
 						return
 					end
 					return
 				end
-			elseif IsEntryPointMatch1 then
-				local ClaimStreamRequestResult, ClaimStreamRequestResult2 = claimStreamRequest(UseMemoResult2.configKey, UseMemoResult2.clientAttributes)
-				
-				if ClaimStreamRequestResult then
-					FetchPromptsModule(UseMemoResult2, if ClaimStreamRequestResult2 then true else nil)
-				end
-				return
 			else
-				local ConfigKey1 = UseMemoResult2.configKey
+				local ConfigKey = UseMemoResult2.configKey
 				local Flag = nil
 				
 				if FFlagChatPushUpsellPromptsEnabled and EntryPoint == PromptsEntryPointModule.ChatLandingOpen then
 					local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 					
-					if CurrentUserIds[ConfigKey1] == CurrentUserId then
+					if CurrentUserIds[ConfigKey] == CurrentUserId then
 						Flag = false
 					else
-						CurrentUserIds[ConfigKey1] = CurrentUserId
+						CurrentUserIds[ConfigKey] = CurrentUserId
 						Flag = true
 					end
 				else
@@ -305,40 +215,31 @@ local MemoResult = ReactModule.memo(function(p1)
 		})
 	else
 		ReactModule.useEffect(function()
-			-- upvalues: IsEntryPointMatch1 (copy), claimStreamRequest (upval), UseMemoResult2 (copy), FetchPromptsModule (upval), EntryPoint (copy), FFlagChatPushUpsellPromptsEnabled (upval), PromptsEntryPointModule (upval), LocalUserIdStore (upval), CurrentUserIds (upval), FFlagEdpOpenPromptsHandlerEnabled (upval), IsEntryPointMatch (copy)
-			if IsEntryPointMatch1 then
-				local ClaimStreamRequestResult, ClaimStreamRequestResult2 = claimStreamRequest(UseMemoResult2.configKey, UseMemoResult2.clientAttributes)
+			-- upvalues: EntryPoint (copy), UseMemoResult2 (copy), FFlagChatPushUpsellPromptsEnabled (upval), PromptsEntryPointModule (upval), LocalUserIdStore (upval), CurrentUserIds (upval), FFlagEdpOpenPromptsHandlerEnabled (upval), IsEntryPointMatch (copy), FetchPromptsModule (upval)
+			local ConfigKey = UseMemoResult2.configKey
+			local Flag = nil
+			
+			if FFlagChatPushUpsellPromptsEnabled and EntryPoint == PromptsEntryPointModule.ChatLandingOpen then
+				local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 				
-				if ClaimStreamRequestResult then
-					FetchPromptsModule(UseMemoResult2, if ClaimStreamRequestResult2 then true else nil)
-				end
-				return
-			else
-				local ConfigKey = UseMemoResult2.configKey
-				local Flag = nil
-				
-				if FFlagChatPushUpsellPromptsEnabled and EntryPoint == PromptsEntryPointModule.ChatLandingOpen then
-					local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-					
-					if CurrentUserIds[ConfigKey] == CurrentUserId then
-						Flag = false
-					else
-						CurrentUserIds[ConfigKey] = CurrentUserId
-						Flag = true
-					end
+				if CurrentUserIds[ConfigKey] == CurrentUserId then
+					Flag = false
 				else
+					CurrentUserIds[ConfigKey] = CurrentUserId
 					Flag = true
 				end
-				if not Flag then return end
-				local IsEntryPointMatch2 = if FFlagEdpOpenPromptsHandlerEnabled then EntryPoint == PromptsEntryPointModule.ExperienceDetailsPageOpen else nil
+			else
+				Flag = true
+			end
+			if not Flag then return end
+			local IsEntryPointMatch1 = if FFlagEdpOpenPromptsHandlerEnabled then EntryPoint == PromptsEntryPointModule.ExperienceDetailsPageOpen else nil
+			
+			if IsEntryPointMatch or FFlagEdpOpenPromptsHandlerEnabled and IsEntryPointMatch1 then
+				FetchPromptsModule(UseMemoResult2, true)
 				
-				if IsEntryPointMatch or FFlagEdpOpenPromptsHandlerEnabled and IsEntryPointMatch2 then
-					FetchPromptsModule(UseMemoResult2, true)
-					
-					return
-				else
-					FetchPromptsModule(UseMemoResult2)
-				end
+				return
+			else
+				FetchPromptsModule(UseMemoResult2)
 			end
 		end, {
 			UseMemoResult2,
@@ -423,30 +324,7 @@ local MemoResult = ReactModule.memo(function(p1)
 	local Title = if UsePromptEntriesModuleResultEntry1 then if FFlagPromptsImpressionUsesTitle then UsePromptEntriesModuleResultEntry1.title else UsePromptEntriesModuleResultEntry1.robloxComponentType else nil
 	local IsPromptStyleMatch1 = PromptStyle == PromptStyleModule.InlineBanner
 	local UsePromptEntriesModuleResult2 = UsePromptEntriesModule(UseMemoResult.configKey, PromptStyleModule.InlineBanner)
-	local Text = if IsEntryPointMatch1 then `{LocalUserIdStore.getCurrentUserId(false)}:{UseMemoResult.configKey}` else nil
-	local Entry = if Text then T2[Text] else nil
-	local Flag = false
-	
-	if Text ~= nil then
-		Flag = true
-		
-		if T3[Text] ~= true then
-			Flag = false
-			
-			if Entry ~= nil then
-				local Flag1 = false
-				
-				for _, value1 in UsePromptEntriesModuleResult2 do
-					if value1.title == Entry then
-						Flag1 = true
-						break
-					end
-				end
-				Flag = not Flag1
-			end
-		end
-	end
-	local UsePromptEntriesModuleResultEntry2 = if IsPromptStyleMatch1 and not Flag then UsePromptEntriesModuleResult2[1] else nil
+	local UsePromptEntriesModuleResultEntry2 = if IsPromptStyleMatch1 then UsePromptEntriesModuleResult2[1] else nil
 	local Identifier1 = UsePromptEntriesModuleResultEntry2 and UsePromptEntriesModuleResultEntry2.identifier or nil
 	local Title1 = if UsePromptEntriesModuleResultEntry2 then if FFlagPromptsImpressionUsesTitle then UsePromptEntriesModuleResultEntry2.title else UsePromptEntriesModuleResultEntry2.robloxComponentType else nil
 	ReactModule.useEffect(function()
@@ -460,20 +338,8 @@ local MemoResult = ReactModule.memo(function(p1)
 		end
 	end, { Identifier, Title })
 	ReactModule.useEffect(function()
-		-- upvalues: Identifier1 (copy), Title1 (copy), IsEntryPointMatch1 (copy), LocalUserIdStore (upval), T1 (upval), ReportPromptImpressionModule (upval), LoggerModule (upval), SendModalImpressionEventFunction (upval)
+		-- upvalues: Identifier1 (copy), Title1 (copy), ReportPromptImpressionModule (upval), LoggerModule (upval), SendModalImpressionEventFunction (upval)
 		if Identifier1 and Title1 then
-			if IsEntryPointMatch1 then
-				local Text: string = `{LocalUserIdStore.getCurrentUserId(false)}:{Title1}`
-				local Flag = nil
-				
-				if T1[Text] then
-					Flag = false
-				else
-					T1[Text] = true
-					Flag = true
-				end
-				if not Flag then return end
-			end
 			ReportPromptImpressionModule(Title1, Identifier1):catch(function()
 				-- upvalues: LoggerModule (upval)
 				LoggerModule:warning("Failed to report prompt impression")
@@ -481,65 +347,22 @@ local MemoResult = ReactModule.memo(function(p1)
 			SendModalImpressionEventFunction(Identifier1, Title1)
 		end
 	end, { Identifier1, Title1 })
-	
-	if FFlagNotificationStreamPromptsSessionCache then
-		ReactModule.useEffect(function()
-			-- upvalues: Text (copy), T2 (upval), UsePromptEntriesModuleResult2 (copy), T3 (upval), UsePromptEntriesModuleResultEntry2 (copy)
-			if Text == nil then return end
-			local Entry = T2[Text]
-			
-			if Entry ~= nil then
-				local Flag = false
-				
-				for _, value in UsePromptEntriesModuleResult2 do
-					if value.title == Entry then
-						Flag = true
-						break
-					end
-				end
-				if not Flag then
-					T3[Text] = true
-					T2[Text] = nil
-				end
-			end
-			if UsePromptEntriesModuleResultEntry2 ~= nil and UsePromptEntriesModuleResultEntry2.title ~= nil then
-				T2[Text] = UsePromptEntriesModuleResultEntry2.title
-			end
-		end, {
-			UsePromptEntriesModuleResult2,
-			UsePromptEntriesModuleResultEntry2,
-			Text
-		})
-		ReactModule.useEffect(function()
-			-- upvalues: Text (copy), T2 (upval), isPromptTitleInStore (upval), UseMemoResult (copy), T3 (upval)
-			return function()
-				-- upvalues: Text (upval), T2 (upval), isPromptTitleInStore (upval), UseMemoResult (upval), T3 (upval)
-				if Text == nil then return end
-				local Entry = T2[Text]
-				
-				if Entry ~= nil and not isPromptTitleInStore(UseMemoResult.configKey, Entry) then
-					T3[Text] = true
-					T2[Text] = nil
-				end
-			end
-		end, { Text, UseMemoResult })
-	end
-	local Flag2 = false
+	local Flag = false
 	
 	if FFlagPromptsHandlerCoachmarkEnabled then
 		for _, value in UsePromptEntriesModule(UseMemoResult.configKey, PromptStyleModule.Coachmark) do
 			if value.config and value.identifier and value.title then
-				Flag2 = true
+				Flag = true
 				break
 			end
 		end
 	end
 	local ScrollAwayEnabled = FFlagSduiSurfaceBannerScrollAwaySticky and (FFlagAppIaScrollAway and AppNavBarModule.getScrollAwayEnabled())
 	local HasUsePromptEntriesModuleResultEntry = UsePromptEntriesModuleResultEntry1 ~= nil or FFlagSduiSurfaceBannerAlwaysMounted
-	local Frame = nil
+	local Element = nil
 	
 	if IsPromptStyleMatch then
-		Frame = if FFlagSduiSystemBannerComponent and (HasUsePromptEntriesModuleResultEntry and ScrollAwayEnabled) then ReactModule.createElement(SurfaceBannerModule, {
+		Element = if FFlagSduiSystemBannerComponent and HasUsePromptEntriesModuleResultEntry and ScrollAwayEnabled then ReactModule.createElement(SurfaceBannerModule, {
 			identifier = if UsePromptEntriesModuleResultEntry1 then UsePromptEntriesModuleResultEntry1.identifier else nil,
 			configKey = UseMemoResult.configKey,
 			appPage = UseMemoResult.appPage,
@@ -570,7 +393,7 @@ local MemoResult = ReactModule.memo(function(p1)
 			})
 		}) else p1.surfaceBannerContent
 	elseif IsPromptStyleMatch1 then
-		Frame = if UsePromptEntriesModuleResultEntry2 then ReactModule.createElement(SduiFeatureEntryPoint, {
+		Element = if UsePromptEntriesModuleResultEntry2 then ReactModule.createElement(SduiFeatureEntryPoint, {
 			shouldDisplayLoading = false,
 			shouldDisplayError = false,
 			configKey = UseMemoResult.configKey,
@@ -584,41 +407,34 @@ local MemoResult = ReactModule.memo(function(p1)
 	if (FFlagHomepagePromptsPaddingFix or IsEntryPointMatch) and IsPromptStyleMatch1 then
 		local HasUsePromptEntriesModuleResultEntry1 = UsePromptEntriesModuleResult1[1] ~= nil
 		
-		if Frame ~= nil then
+		if Element ~= nil then
 			local HasTopPadding: boolean = HasUsePromptEntriesModuleResultEntry1 and p1.topPadding ~= nil
 			local HasBottomPadding = p1.bottomPadding ~= nil
-			Frame = ReactModule.createElement(View, {
+			Element = ReactModule.createElement(View, {
 				Size = UDim2.new(1, 0, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				padding = {
 					top = if HasTopPadding then UDim.new(0, p1.topPadding) else nil,
 					bottom = if HasBottomPadding then UDim.new(0, p1.bottomPadding) else nil
 				}
-			}, { InlineBanner = Frame })
+			}, { InlineBanner = Element })
 		elseif HasUsePromptEntriesModuleResultEntry1 and p1.topPadding then
-			Frame = ReactModule.createElement("Frame", {
+			Element = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, p1.topPadding)
 			})
 		end
 	end
-	return if FFlagPromptsHandlerCoachmarkEnabled and Flag2 then ReactModule.createElement(ReactModule.Fragment, nil, {
-		Slot = Frame,
+	return if FFlagPromptsHandlerCoachmarkEnabled and Flag then ReactModule.createElement(ReactModule.Fragment, nil, {
+		Slot = Element,
 		Coachmarks = ReactModule.createElement(CoachmarkRendererModule, { surfaceConfig = UseMemoResult, hasShownKey = EntryPoint })
-	}) else Frame
+	}) else Element
 end)
 
 function MemoResult.resetFetchedSessionsForTests()
-	-- upvalues: Tbl (copy), CurrentUserIds (copy), FFlagNotificationStreamPromptsSessionCache (copy), T (copy), T1 (copy), T2 (copy), T3 (copy)
+	-- upvalues: Tbl (copy), CurrentUserIds (copy)
 	table.clear(Tbl)
 	table.clear(CurrentUserIds)
-	
-	if FFlagNotificationStreamPromptsSessionCache then
-		table.clear(T)
-		table.clear(T1)
-		table.clear(T2)
-		table.clear(T3)
-	end
 end
 
 return MemoResult

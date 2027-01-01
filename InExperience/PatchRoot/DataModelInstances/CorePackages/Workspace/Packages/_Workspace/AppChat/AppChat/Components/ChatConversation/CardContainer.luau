@@ -8,7 +8,6 @@ local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementCo
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationFromId)
 local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
-local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
 local Cards = require(Parent.SocialCards).Cards
 local UserTile = require(Parent.UserTile).UserTile
 local LayoutMode = require(Parent.UserTile).LayoutMode
@@ -16,7 +15,7 @@ local UserPresence = require(Parent.Foundation).Enums.UserPresence
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), UseChatPlacementContextFunction (copy), FFlagFriendsCallingClientGateDEV (copy), PartyStatesInChat (copy), UseGetConversationFromIdModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), FoundationModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), Cards (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), UseChatPlacementContextFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseGetConversationFromIdModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), FoundationModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), Cards (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local IsTextMatch = tostring(UseLocalUserIdResult) == p1.senderTargetId
 	local UseTokensResult = UseTokensFunction()
@@ -24,7 +23,7 @@ return function(p1)
 	local UseChatPlacementContextResult = UseChatPlacementContextFunction()
 	local UseMemoResult = nil
 	
-	if FFlagFriendsCallingClientGateDEV or PartyStatesInChat.FFlagPartyStatesInChat then
+	if FFlagFriendsCallingClientGateDEV then
 		local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(p1.conversationId)
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: GetOtherParticipantsModule (upval), UseGetConversationFromIdModuleResult (copy), UseLocalUserIdResult (copy)

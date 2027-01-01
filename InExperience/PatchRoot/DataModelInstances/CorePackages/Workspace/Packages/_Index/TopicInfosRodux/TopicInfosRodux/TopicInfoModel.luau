@@ -101,11 +101,11 @@ function TopicInfoModelModule:fromOmniAutocompleteApi()
 	return NewTopicInfoModel
 end
 
-function TopicInfoModelModule.makeSearchTopicKey(SearchUuid, TopicId): string
+function TopicInfoModelModule.makeTopSearchTopicKey(SearchUuid, TopicId): string
 	return `{SearchUuid}_{TopicId}`
 end
 
-function TopicInfoModelModule:fromSearchApi(SearchUuid)
+function TopicInfoModelModule:fromTopSearchApi(SearchUuid)
 	-- upvalues: TopicInfoModelModule (copy), DiscoveryTypesModule (copy)
 	local NewTopicInfoModel = TopicInfoModelModule.new()
 	NewTopicInfoModel.dataSource = DiscoveryTypesModule.DataSourceType.SearchApi
@@ -113,10 +113,20 @@ function TopicInfoModelModule:fromSearchApi(SearchUuid)
 	NewTopicInfoModel.treatmentType = self.treatmentType
 	NewTopicInfoModel.topicLayoutData = self.topicLayoutData or {}
 	NewTopicInfoModel.searchUuid = SearchUuid
-	NewTopicInfoModel.uniqueKey = TopicInfoModelModule.makeSearchTopicKey(NewTopicInfoModel.searchUuid, NewTopicInfoModel.topicId)
+	NewTopicInfoModel.uniqueKey = TopicInfoModelModule.makeTopSearchTopicKey(NewTopicInfoModel.searchUuid, NewTopicInfoModel.topicId)
 	NewTopicInfoModel.analyticsTypeId = NewTopicInfoModel.uniqueKey
 	
 	return NewTopicInfoModel
+end
+
+function TopicInfoModelModule.makeSearchTopicKey(p1, p2)
+	-- upvalues: TopicInfoModelModule (copy)
+	return TopicInfoModelModule.makeTopSearchTopicKey(p1, p2)
+end
+
+function TopicInfoModelModule.fromSearchApi(p1, SearchUuid)
+	-- upvalues: TopicInfoModelModule (copy)
+	return TopicInfoModelModule.fromTopSearchApi(p1, SearchUuid)
 end
 
 function TopicInfoModelModule:isOmni(): boolean

@@ -15,9 +15,11 @@ local UseLastInputFunction = ResponsiveModule.useLastInput
 local UseIsSpatialFunction = ResponsiveModule.useIsSpatial
 local UseSelectedOverlayButtonModule = require(script.Parent.useSelectedOverlayButton)
 local FFlagAXInventoryDurablesSupport = AvatarExperienceFlagsModule.FFlagAXInventoryDurablesSupport
+local FFlagAXFixBadgeStatusConfigOptions = AvatarExperienceFlagsModule.FFlagAXFixBadgeStatusConfigOptions
+local FFlagAXShowFaeUpsell = AvatarExperienceFlagsModule.FFlagAXShowFaeUpsell
 local FFlagAXMarketplaceItemCardIndicatorStack = AvatarExperienceFlagsModule.FFlagAXMarketplaceItemCardIndicatorStack
 
-local function v15(Badge)
+local function v17(Badge)
 	local List = { { type = "icon", icon = Badge.icon } }
 	
 	if Badge.text then
@@ -27,11 +29,11 @@ local function v15(Badge)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), UseSelectedOverlayButtonModule (copy), UseLastInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), ItemCardBadge (copy), v15 (copy), FFlagAXInventoryDurablesSupport (copy), ItemCardIcon (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), UseSelectedOverlayButtonModule (copy), UseLastInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), ItemCardBadge (copy), FFlagAXFixBadgeStatusConfigOptions (copy), FFlagAXShowFaeUpsell (copy), v17 (copy), FFlagAXInventoryDurablesSupport (copy), ItemCardIcon (copy), Button (copy), ButtonType (copy)
 	local UseTokensResult = UseTokensFunction()
-	local Height = nil
 	local IsVisible = nil
 	local BottomOffset = nil
+	local Height = nil
 	
 	if FFlagAXMarketplaceItemCardIndicatorStack then
 		local UseSelectedOverlayButtonModuleResult = UseSelectedOverlayButtonModule(p1.buttonText ~= nil)
@@ -66,7 +68,13 @@ return function(p1)
 			Size = UDim2.fromScale(0, 0),
 			AutomaticSize = Enum.AutomaticSize.XY
 		}, {
-			Badge = ReactModule.createElement(ItemCardBadge, { displayBorder = true, content = v15(p1.badge) })
+			Badge = ReactModule.createElement(ItemCardBadge, {
+				displayBorder = true,
+				content = if FFlagAXFixBadgeStatusConfigOptions or FFlagAXShowFaeUpsell then v17(p1.badge) else {
+					{ type = "icon", icon = p1.badge.icon },
+					{ type = "text", text = p1.badge.text }
+				}
+			})
 		}) else nil,
 		CatalogItemCardSelectedOverlayItemStatusIcon = if FFlagAXInventoryDurablesSupport and p1.itemStatusIcon and not p1.badge then ReactModule.createElement(View, {
 			tag = "padding-top-small padding-left-small",

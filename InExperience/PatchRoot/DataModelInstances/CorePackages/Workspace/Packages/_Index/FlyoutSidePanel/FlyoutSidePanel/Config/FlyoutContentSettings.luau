@@ -11,7 +11,6 @@ local CONTINUEPLAYINGURI = ConstantsModule.CONTINUE_PLAYING_URI
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFStringPlatformEventUrlFunction = SharedFlagsModule.GetFStringPlatformEventUrl
 local FlyoutMomentsPlaceURI = game:DefineFastString("FlyoutMomentsPlaceURI", "roblox://experiences/start?placeId=119524072047648")
-local FlyoutUserLibraryNewBadgeMaxOpens = game:DefineFastInt("FlyoutUserLibraryNewBadgeMaxOpens", 5)
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagEnableBlackbird = SharedFlagsModule.FFlagEnableBlackbird
 local FFlagEnableBlackbirdOnFlyoutMenu = SharedFlagsModule.FFlagEnableBlackbirdOnFlyoutMenu
@@ -20,7 +19,6 @@ local FFlagFlyoutSidePanelTradesEntryModule = require(script.Parent.Parent.Flags
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
 local FFlagEnableLuaCommunityList = SharedFlagsModule.FFlagEnableLuaCommunityList
 local FFlagFlyoutResolveItemContextOnActivationModule = require(FlyoutSidePanel.Flags.FFlagFlyoutResolveItemContextOnActivation)
-local FFlagFlyoutItemNewBadgeModule = require(FlyoutSidePanel.Flags.FFlagFlyoutItemNewBadge)
 local FFlagEnableChartsInFlyout = SharedFlagsModule.FFlagEnableChartsInFlyout
 local FFlagUserLibrary = SharedFlagsModule.FFlagUserLibrary
 local FFlagRenameMessagesToInbox = SharedFlagsModule.FFlagRenameMessagesToInbox
@@ -243,7 +241,6 @@ local ItemInfo = {
 		itemType = ItemType.UserLibrary,
 		textKey = ItemTextKey[ItemType.UserLibrary],
 		icon = BuilderIconsModule.Icon.Bookmark,
-		newBadge = if FFlagFlyoutItemNewBadgeModule then { maxOpens = FlyoutUserLibraryNewBadgeMaxOpens } else nil,
 		context = {
 			appPage = if FFlagUserLibrary then AppPage.UserLibrary else nil,
 			destinationType = DestinationType.AppPage

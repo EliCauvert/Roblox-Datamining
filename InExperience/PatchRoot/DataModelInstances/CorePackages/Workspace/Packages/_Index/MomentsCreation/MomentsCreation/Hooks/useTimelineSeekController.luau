@@ -10,39 +10,45 @@ local UseMemoFunction = ReactModule.useMemo
 local UseRefFunction = ReactModule.useRef
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local ComputeSeekFractionModule = require(MomentsCreation.Utils.computeSeekFraction)
+local FFlagMomentsTTSScrubberDragInOverlayModule = require(MomentsCreation.Flags.FFlagMomentsTTSScrubberDragInOverlay)
+local FFlagMomentsScrubberSeekOnReleaseModule = require(MomentsCreation.Flags.FFlagMomentsScrubberSeekOnRelease)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local UIDragDetectorFixEventPositionEnabledEngineFeature = game:GetEngineFeature("UIDragDetectorFixEventPositionEnabled")
 
 return function(p1, Callback, p2, p3)
-	-- upvalues: UseRefFunction (copy), UseMemoFunction (copy), SignalsModule (copy), UseDeviceInsetsFunction (copy), UseCallbackFunction (copy), ComputeSeekFractionModule (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), GuiService (copy), UseEffectFunction (copy)
+	-- upvalues: UseRefFunction (copy), FFlagMomentsTTSScrubberDragInOverlayModule (copy), FFlagMomentsScrubberSeekOnReleaseModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseDeviceInsetsFunction (copy), UseCallbackFunction (copy), ComputeSeekFractionModule (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), GuiService (copy), UseEffectFunction (copy)
 	local UseRefResult = UseRefFunction(nil)
 	local UseRefResult1 = UseRefFunction(nil)
-	local UseRefResult2 = UseRefFunction(nil)
+	local UseRefResult2 = if FFlagMomentsTTSScrubberDragInOverlayModule then UseRefFunction(nil) else nil
 	local UseRefResult3 = UseRefFunction(false)
 	local UseRefResult4 = UseRefFunction(false)
-	local UseRefResult5 = nil
+	local v1 = nil
+	local Get = nil
 	local SetFunction = nil
-	UseRefResult5 = UseRefFunction(nil)
-	local UseMemoResult = UseMemoFunction(function()
-		-- upvalues: SignalsModule (upval)
-		local Signal, Signal2 = SignalsModule.createSignal(nil)
-		
-		return { get = Signal, set = Signal2 }
-	end, {})
-	local Get = UseMemoResult.get
-	SetFunction = UseMemoResult.set
+	
+	if FFlagMomentsScrubberSeekOnReleaseModule then
+		v1 = UseRefFunction(nil)
+		local UseMemoResult = UseMemoFunction(function()
+			-- upvalues: SignalsModule (upval)
+			local Signal, Signal2 = SignalsModule.createSignal(nil)
+			
+			return { get = Signal, set = Signal2 }
+		end, {})
+		Get = UseMemoResult.get
+		SetFunction = UseMemoResult.set
+	end
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseCallbackResult = UseCallbackFunction(function(p4)
-		-- upvalues: UseRefResult (copy), ComputeSeekFractionModule (upval), p1 (copy), SetFunction (ref), UseRefResult5 (ref), Callback (copy)
+		-- upvalues: UseRefResult (copy), ComputeSeekFractionModule (upval), p1 (copy), FFlagMomentsScrubberSeekOnReleaseModule (upval), SetFunction (ref), v1 (ref), Callback (copy)
 		local Current = UseRefResult.current
 		
 		if not Current then return end
 		local SeekFractionModule = ComputeSeekFractionModule(p4, Current.AbsolutePosition.X, Current.AbsoluteSize.X)
 		local ScaledSeekFractionModule = SeekFractionModule * p1.getDuration(false)
 		
-		if SetFunction and UseRefResult5 then
+		if FFlagMomentsScrubberSeekOnReleaseModule and SetFunction and v1 then
 			SetFunction(SeekFractionModule)
-			UseRefResult5.current = ScaledSeekFractionModule
+			v1.current = ScaledSeekFractionModule
 			
 			return
 		end
@@ -93,13 +99,13 @@ return function(p1, Callback, p2, p3)
 		p3
 	})
 	local UseCallbackResult5 = UseCallbackFunction(function()
-		-- upvalues: UseRefResult3 (copy), UseRefResult5 (ref), SetFunction (ref), p1 (copy), Callback (copy), UseRefResult4 (copy)
+		-- upvalues: UseRefResult3 (copy), FFlagMomentsScrubberSeekOnReleaseModule (upval), v1 (ref), SetFunction (ref), p1 (copy), Callback (copy), UseRefResult4 (copy)
 		if not UseRefResult3.current then return end
 		UseRefResult3.current = false
 		
-		if UseRefResult5 and SetFunction then
-			local Current = UseRefResult5.current
-			UseRefResult5.current = nil
+		if FFlagMomentsScrubberSeekOnReleaseModule and v1 and SetFunction then
+			local Current = v1.current
+			v1.current = nil
 			
 			if Current ~= nil then
 				p1.seek(Current)
@@ -116,7 +122,7 @@ return function(p1, Callback, p2, p3)
 		UseRefResult4.current = false
 	end, { p1, Callback, SetFunction })
 	UseEffectFunction(function()
-		-- upvalues: p2 (copy), UseRefResult1 (copy), UseCallbackResult3 (copy), UseCallbackResult4 (copy), UseCallbackResult5 (copy), UseRefResult2 (copy)
+		-- upvalues: p2 (copy), UseRefResult1 (copy), UseCallbackResult3 (copy), UseCallbackResult4 (copy), UseCallbackResult5 (copy), FFlagMomentsTTSScrubberDragInOverlayModule (upval), UseRefResult2 (ref)
 		if not p2 then return end
 		local Current = UseRefResult1.current
 		
@@ -127,7 +133,7 @@ return function(p1, Callback, p2, p3)
 			Current.DragEnd:Connect(UseCallbackResult5)
 		}
 		
-		if UseRefResult2 then
+		if FFlagMomentsTTSScrubberDragInOverlayModule and UseRefResult2 then
 			local Current1 = UseRefResult2.current
 			
 			if Current1 ~= nil then

@@ -29,6 +29,7 @@ return ReactModule.memo(function(Frame: Frame)
 			OnPresentedFunction("NoIcon")
 		end
 	end, { HasIcon, OnPresentedFunction })
+	local IsCard = Frame.variant == "Card"
 	local IsHidden = Frame.hidden == true
 	local Fade = Frame.fade
 	
@@ -45,30 +46,25 @@ return ReactModule.memo(function(Frame: Frame)
 		end) else nil
 	end
 	
-	local Surface0 = UseTokensResult.Color.Surface.Surface_0
-	local BackdropOverlay = Frame.backdropOverlay
-	local SurfaceColor3 = Surface0.Color3
-	local BackdropOverlayColor3 = if BackdropOverlay then BackdropOverlay.Color3 else nil
-	
-	if BackdropOverlay and SurfaceColor3 and BackdropOverlayColor3 then
-		Surface0 = {
-			Color3 = SurfaceColor3:Lerp(BackdropOverlayColor3, 1 - (BackdropOverlay.Transparency or 0)),
-			Transparency = Surface0.Transparency
-		}
-	end
 	local Size850 = if Frame.compact then UseTokensResult.Size.Size_850 else UseTokensResult.Size.Size_1600
 	local _Vector2 = Vector2.new(UseTokensResult.Size.Size_1000 * 7, 1e999)
-	local CreateElementFunction = ReactModule.createElement
+	local CreateElementFunction2 = ReactModule.createElement
 	local config = {
 		testId = "rating-badge",
 		tag = {
-			["row align-y-center gap-medium auto-xy padding-large"] = true,
-			["radius-large bg-surface-0"] = not IsHidden
+			["row align-y-center gap-medium auto-xy"] = true,
+			["padding-large"] = IsCard,
+			["radius-large bg-surface-0"] = IsCard and not IsHidden
 		},
 		LayoutOrder = Frame.LayoutOrder,
 		AnchorPoint = Frame.AnchorPoint,
-		Position = Frame.Position,
-		backgroundStyle = if IsHidden then nil else (if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+		Position = Frame.Position
+	}
+	local None = nil
+	
+	if IsCard and not IsHidden then
+		local Surface0 = UseTokensResult.Color.Surface.Surface_0
+		None = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
 			-- upvalues: Surface0 (copy)
 			local Transparency = if Surface0 and Surface0.Transparency then Surface0.Transparency else 0
 			
@@ -76,14 +72,17 @@ return ReactModule.memo(function(Frame: Frame)
 				Color3 = if Surface0 then Surface0.Color3 else nil,
 				Transparency = Transparency + (1 - Transparency) * p1
 			}
-		end) else nil) or (if BackdropOverlay then Surface0 else nil),
-		ref = Frame.rootRef
-	}
+		end) else nil
+	else
+		None = nil
+	end
+	config.backgroundStyle = None
+	config.ref = Frame.rootRef
 	local t = {}
 	local Icon1 = nil
 	
 	if Icon then
-		local CreateElementFunction1 = ReactModule.createElement
+		local CreateElementFunction = ReactModule.createElement
 		local config1 = {
 			LayoutOrder = 1,
 			testId = "rating-badge-icon",
@@ -91,13 +90,13 @@ return ReactModule.memo(function(Frame: Frame)
 			ScaleType = Enum.ScaleType.Fit,
 			Size = UDim2.fromOffset(Size850 * Icon.aspectRatio, Size850)
 		}
-		local None = nil
+		local None1 = nil
 		
 		if IsHidden then
-			None = UseTokensResult.Color.None
+			None1 = UseTokensResult.Color.None
 		elseif Fade then
 			local v1 = nil
-			None = Fade:map(function(p1)
+			None1 = Fade:map(function(p1)
 				-- upvalues: v1 (copy)
 				local Transparency = if v1 and v1.Transparency then v1.Transparency else 0
 				
@@ -107,16 +106,16 @@ return ReactModule.memo(function(Frame: Frame)
 				}
 			end)
 		else
-			None = nil
+			None1 = nil
 		end
-		config1.imageStyle = None
+		config1.imageStyle = None1
 		config1.onLoaded = UseResult
-		Icon1 = CreateElementFunction1(Image, config1)
+		Icon1 = CreateElementFunction(Image, config1)
 	else
 		Icon1 = nil
 	end
 	t.Icon = Icon1
-	local CreateElementFunction2 = ReactModule.createElement
+	local CreateElementFunction1 = ReactModule.createElement
 	local config2 = { tag = "col auto-xy", LayoutOrder = 2 }
 	local Emphasis = UseTokensResult.Color.Content.Emphasis
 	local config3 = {
@@ -165,7 +164,7 @@ return ReactModule.memo(function(Frame: Frame)
 		Element = nil
 	end
 	config3.Description = Element
-	t.TextColumn = CreateElementFunction2(View, config2, config3)
+	t.TextColumn = CreateElementFunction1(View, config2, config3)
 	
-	return CreateElementFunction(View, config, t)
+	return CreateElementFunction2(View, config, t)
 end)

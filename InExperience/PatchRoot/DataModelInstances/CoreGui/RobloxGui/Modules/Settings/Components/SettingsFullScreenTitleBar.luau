@@ -16,8 +16,6 @@ local FullscreenTitleBar = UIBlox.App.Bar.FullscreenTitleBar
 local ExternalEventConnectionModule = require(InGameMenu.Utility.ExternalEventConnection)
 local GetDefaultQualityLevelFunction = require(CorePackages.Workspace.Packages.AppCommonLib).GetDefaultQualityLevel
 local RenderWithCoreScriptsStyleProviderModule = require(RobloxGui.Modules.Common.renderWithCoreScriptsStyleProvider)
-local WindowFullscreen = require(CorePackages.Workspace.Packages.AppCommonLib).WindowFullscreen
-local FFlagLuaAppWindowProtocolFullscreen = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaAppWindowProtocolFullscreen
 local GetFIntFullscreenTitleBarTriggerDelayMillisModule = require(InGameMenu.Flags.GetFIntFullscreenTitleBarTriggerDelayMillis)
 local SettingsFullScreenTitleBar = Roact.PureComponent:extend("SettingsFullScreenTitleBar")
 SettingsFullScreenTitleBar.validateProps = T.strictInterface({
@@ -73,14 +71,8 @@ function SettingsFullScreenTitleBar.unsetTriggered(p1)
 end
 
 function SettingsFullScreenTitleBar:toggleFullscreen()
-	-- upvalues: FFlagLuaAppWindowProtocolFullscreen (copy), WindowFullscreen (copy), GuiService (copy)
-	if FFlagLuaAppWindowProtocolFullscreen then
-		WindowFullscreen.requestMainWindowFullscreen(false, "TitleBar")
-		
-		return
-	else
-		GuiService:ToggleFullscreen()
-	end
+	-- upvalues: GuiService (copy)
+	GuiService:ToggleFullscreen()
 end
 
 function SettingsFullScreenTitleBar:leaveGame()

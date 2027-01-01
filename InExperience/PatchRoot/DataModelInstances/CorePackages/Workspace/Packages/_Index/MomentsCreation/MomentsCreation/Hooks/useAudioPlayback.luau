@@ -1,11 +1,11 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local RunService = game:GetService("RunService")
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local FadeVolumeModule = require(MomentsCreation.Audio.fadeVolume)
 local StartAudioOnLoadModule = require(MomentsCreation.Audio.startAudioOnLoad)
+local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
 local UseMemoFunction = ReactModule.useMemo
@@ -19,7 +19,7 @@ local function _(p1)
 end
 
 return function(p1, p2, p3)
-	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), SharedFlagsModule (copy), FadeVolumeModule (copy), RunService (copy)
+	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), RunService (copy)
 	local P3 = p3 or {}
 	local Autoplay = P3.autoplay ~= nil and P3.autoplay
 	local Looping = P3.looping ~= nil and P3.looping
@@ -149,8 +149,8 @@ return function(p1, p2, p3)
 		end
 	end, { UseToggleStateResult.enabled, UseMemoResult })
 	UseEffectFunction(function()
-		-- upvalues: SharedFlagsModule (upval), UseRefResult (copy), UseToggleStateResult1 (copy), UseToggleStateResult (copy)
-		if SharedFlagsModule.FFlagMomentsTTSAudioOverlay then return end
+		-- upvalues: GetFFlagMomentsTTSAudioOverlayModule (upval), UseRefResult (copy), UseToggleStateResult1 (copy), UseToggleStateResult (copy)
+		if GetFFlagMomentsTTSAudioOverlayModule then return end
 		local Current = UseRefResult.current
 		
 		if Current ~= nil then
@@ -161,8 +161,8 @@ return function(p1, p2, p3)
 		UseToggleStateResult.enabled
 	})
 	UseEffectFunction(function()
-		-- upvalues: SharedFlagsModule (upval), UseRefResult (copy), UseToggleStateResult1 (copy), UseToggleStateResult (copy), FadeVolumeModule (upval), DuckScalar (copy)
-		if not SharedFlagsModule.FFlagMomentsTTSAudioOverlay then return end
+		-- upvalues: GetFFlagMomentsTTSAudioOverlayModule (upval), UseRefResult (copy), UseToggleStateResult1 (copy), UseToggleStateResult (copy), FadeVolumeModule (upval), DuckScalar (copy)
+		if not GetFFlagMomentsTTSAudioOverlayModule then return end
 		local Current = UseRefResult.current
 		
 		if Current ~= nil then

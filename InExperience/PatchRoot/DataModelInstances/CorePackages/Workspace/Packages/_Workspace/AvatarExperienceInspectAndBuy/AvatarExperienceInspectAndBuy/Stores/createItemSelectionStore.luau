@@ -1,8 +1,6 @@
-﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
-local Parent = AvatarExperienceInspectAndBuy.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceInspectAndBuy").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.AXCommon)
-local _ = require(AvatarExperienceInspectAndBuy.Types)
 
 return function()
 	-- upvalues: SignalsModule (copy)

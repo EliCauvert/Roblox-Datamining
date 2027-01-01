@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local View = FoundationModule.View
@@ -9,9 +8,12 @@ local UseStateFunction = ReactModule.useState
 local UseMemoFunction = ReactModule.useMemo
 local UseCallbackFunction = ReactModule.useCallback
 local ResampleWaveformPeaksModule = require(MomentsCreation.Utils.resampleWaveformPeaks)
+local GetFIntMomentsTTSWaveformMinBarHeightPercentModule = require(MomentsCreation.Flags.GetFIntMomentsTTSWaveformMinBarHeightPercent)
+local GetFIntMomentsTTSWaveformMaxBarHeightPercentModule = require(MomentsCreation.Flags.GetFIntMomentsTTSWaveformMaxBarHeightPercent)
+local GetFFlagMomentsTTSStartTimePositioningModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSStartTimePositioning)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseMemoFunction (copy), SharedFlagsModule (copy), ResampleWaveformPeaksModule (copy), ReactModule (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseMemoFunction (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), GetFIntMomentsTTSWaveformMinBarHeightPercentModule (copy), GetFIntMomentsTTSWaveformMaxBarHeightPercentModule (copy), ResampleWaveformPeaksModule (copy), ReactModule (copy), View (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = UseStateFunction(0)
 	local UseCallbackResult = UseCallbackFunction(function(Frame)
@@ -23,14 +25,14 @@ return function(p1)
 		return if UseStateResult <= 0 then 0 else math.max(1, (math.floor((UseStateResult - 8) / 4)))
 	end, { UseStateResult })
 	local Samples = p1.samples
-	local Floored: number = if SharedFlagsModule.FFlagMomentsTTSStartTimePositioning and p1.audioDuration > 0 and p1.videoDuration > 0 then math.floor(#Samples * math.clamp((p1.videoDuration - (p1.startTime or 0)) / p1.audioDuration, 0, 1) + 0.5) else #Samples
+	local Floored: number = if GetFFlagMomentsTTSStartTimePositioningModule and p1.audioDuration > 0 and p1.videoDuration > 0 then math.floor(#Samples * math.clamp((p1.videoDuration - (p1.startTime or 0)) / p1.audioDuration, 0, 1) + 0.5) else #Samples
 	local UseMemoResult1 = UseMemoFunction(function()
-		-- upvalues: SharedFlagsModule (upval), Floored (ref), Samples (copy), ResampleWaveformPeaksModule (upval), UseMemoResult (copy), ReactModule (upval), UseTokensResult (copy)
+		-- upvalues: GetFIntMomentsTTSWaveformMinBarHeightPercentModule (upval), GetFIntMomentsTTSWaveformMaxBarHeightPercentModule (upval), Floored (ref), Samples (copy), ResampleWaveformPeaksModule (upval), UseMemoResult (copy), ReactModule (upval), UseTokensResult (copy)
 		local Frames = {}
-		local FIntMomentsTTSWaveformMinBarHeightPercentRatio = SharedFlagsModule.FIntMomentsTTSWaveformMinBarHeightPercent / 100
-		local FIntMomentsTTSWaveformMaxBarHeightPercentRatio = SharedFlagsModule.FIntMomentsTTSWaveformMaxBarHeightPercent / 100
+		local FIntMomentsTTSWaveformMinBarHeightPercentModuleRatio = GetFIntMomentsTTSWaveformMinBarHeightPercentModule() / 100
+		local FIntMomentsTTSWaveformMaxBarHeightPercentModuleRatio = GetFIntMomentsTTSWaveformMaxBarHeightPercentModule() / 100
 		local Samples1 = if #Samples <= Floored then Samples else table.move(Samples, 1, Floored, 1, {})
-		for LayoutOrder, value in ResampleWaveformPeaksModule(Samples1, UseMemoResult, FIntMomentsTTSWaveformMinBarHeightPercentRatio, FIntMomentsTTSWaveformMaxBarHeightPercentRatio) do
+		for LayoutOrder, value in ResampleWaveformPeaksModule(Samples1, UseMemoResult, FIntMomentsTTSWaveformMinBarHeightPercentModuleRatio, FIntMomentsTTSWaveformMaxBarHeightPercentModuleRatio) do
 			Frames["bar_" .. LayoutOrder] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 0.3,
 				BorderSizePixel = 0,
@@ -51,7 +53,7 @@ return function(p1)
 	local ClampedValue = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1)
 	local Thickness = 1
 	
-	if SharedFlagsModule.FFlagMomentsTTSStartTimePositioning then
+	if GetFFlagMomentsTTSStartTimePositioningModule then
 		XScale = math.clamp((p1.startTime or 0) / p1.videoDuration, 0, 1)
 		ClampedValue = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1 - XScale)
 		Thickness = 2
@@ -72,7 +74,7 @@ return function(p1)
 			Transparency = if p1.isSelected then 0 else 0.6,
 			Thickness = Thickness
 		}),
-		DragDetector = if SharedFlagsModule.FFlagMomentsTTSStartTimePositioning and p1.dragDetectorRef ~= nil then ReactModule.createElement("UIDragDetector", {
+		DragDetector = if GetFFlagMomentsTTSStartTimePositioningModule and p1.dragDetectorRef ~= nil then ReactModule.createElement("UIDragDetector", {
 			DragStyle = Enum.UIDragDetectorDragStyle.TranslateLine,
 			ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomScale,
 			ref = p1.dragDetectorRef

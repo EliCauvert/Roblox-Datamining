@@ -58,6 +58,7 @@ local FFlagEnableMobilePlayerListOnGamepad = PlayerListModule.Flags.FFlagEnableM
 local IsReskinConsoleMobileRouteFunction = PlayerListModule.Common.isReskinConsoleMobileRoute
 local FFlagPlatformLeaderboardPersistStoreOnRemount = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlatformLeaderboardPersistStoreOnRemount
 local FFlagPlayerListReskin = PlayerListModule.Flags.FFlagPlayerListReskin
+local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
 local FFlagPlayerListPersistVisibilityModule = require(Parent.Flags.FFlagPlayerListPersistVisibility)
 local PlayerListContainer = PlayerListModule.Container.PlayerListContainer
 local LeaderboardStoreInstanceManager = PlayerListModule.LeaderboardStoreInstanceManager
@@ -322,7 +323,8 @@ end
 local PreferredTransparencyPropertyChangedSignal = UserGameSettings:GetPropertyChangedSignal("PreferredTransparency")
 
 local function ReskinElement(p1)
-	-- upvalues: ReactModule (copy), UserGameSettings (copy), UseEventConnectionFunction (copy), PreferredTransparencyPropertyChangedSignal (copy), LeaderboardScrim (copy), FoundationModule (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), FoundationProvider (copy), ColorMode (copy)
+	-- upvalues: FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), UserGameSettings (copy), UseEventConnectionFunction (copy), PreferredTransparencyPropertyChangedSignal (copy), LeaderboardScrim (copy), FoundationModule (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), FoundationProvider (copy), ColorMode (copy)
+	assert(FFlagPlayerListContrastingTeamText, "ReskinElement is only supported when FFlagPlayerListContrastingTeamText is on")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(UserGameSettings.PreferredTransparency)
 	UseEventConnectionFunction(PreferredTransparencyPropertyChangedSignal, function()
 		-- upvalues: UseStateResult2 (copy), UserGameSettings (upval)
@@ -350,17 +352,20 @@ local function ReskinElement(p1)
 	})
 end
 
-local function createReskinElement(p1)
+local _ = function(p1)
 	-- upvalues: ReactModule (copy), ReskinElement (copy)
 	return ReactModule.createElement(ReskinElement, p1)
 end
 
 function PlayerListController:_setupReskin()
-	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), createReskinElement (copy), StarterGui (copy), LeaderboardStoreInstanceManager (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy)
-	local ReactModule = require(CorePackages.Packages.React)
+	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), UserGameSettings (copy), LeaderboardScrim (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), ReskinElement (copy), StarterGui (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy)
+	local ReactModule1 = require(CorePackages.Packages.React)
 	local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 	local ConstantsModule = require(RobloxGui.Modules.TopBar.Constants)
-	local Device = require(CorePackages.Packages.Foundation).Enums.Device
+	local FoundationModule = require(CorePackages.Packages.Foundation)
+	local FoundationProvider = FoundationModule.FoundationProvider
+	local ColorMode = FoundationModule.Enums.ColorMode
+	local Device = FoundationModule.Enums.Device
 	local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 	local ContextMenuControllerModule = require(Parent.ContextMenuController)
 	
@@ -483,7 +488,7 @@ function PlayerListController:_setupReskin()
 		return UDim2.new(0.5, 0, 0, TopBarHeight + math.max(MOBILEEDGEGAP, ConstantsModule.ApplyDisplayScale(MOBILEEDGEGAP)))
 	end
 	
-	local Binding, Binding2 = ReactModule.createBinding(computeMobilePosition())
+	local Binding, Binding2 = ReactModule1.createBinding(computeMobilePosition())
 	
 	local function resolveContainerProps()
 		-- upvalues: IsSmallTouchScreen (ref), Binding (copy), ConstantsModule (copy), TopBarHeight (copy)
@@ -504,6 +509,28 @@ function PlayerListController:_setupReskin()
 				Size = UDim2.fromOffset(0, 0)
 			}
 		end
+	end
+	
+	local function buildReskinElement()
+		-- upvalues: ReactModule1 (copy), FoundationProvider (copy), ColorMode (copy), Console (ref), UserGameSettings (upval), LeaderboardScrim (upval), IsSmallTouchScreen (ref), FoundationModule (copy), resolveContainerProps (copy), PlayerListContainer (upval), LeaderboardStoreInstanceManager (upval), ConstantsModule (copy), PlayerListPanel (upval), Result1 (copy), PlayerContextualMenuView (upval)
+		return ReactModule1.createElement(FoundationProvider, {
+			colorMode = ColorMode.Dark,
+			device = Console,
+			preferences = {
+				preferredTransparency = UserGameSettings.PreferredTransparency
+			}
+		}, {
+			Scrim = ReactModule1.createElement(LeaderboardScrim, { isSmallTouchDevice = IsSmallTouchScreen }),
+			Container = ReactModule1.createElement(FoundationModule.View, resolveContainerProps(), {
+				ReskinContainer = ReactModule1.createElement(PlayerListContainer, {
+					leaderboardStore = LeaderboardStoreInstanceManager.getLeaderboardStoreInstance,
+					TopBarConstants = ConstantsModule
+				}, {
+					PlayerListPanel = ReactModule1.createElement(PlayerListPanel, { isSmallTouchDevice = IsSmallTouchScreen, title = Result1 })
+				})
+			}),
+			ContextMenu = ReactModule1.createElement(PlayerContextualMenuView, { isSmallTouchDevice = IsSmallTouchScreen })
+		})
 	end
 	
 	local function setupPlayerInfoRequests()
@@ -610,7 +637,7 @@ function PlayerListController:_setupReskin()
 	end
 	
 	local function mountReskin()
-		-- upvalues: PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsSmallTouchScreen (ref), CoreGui (upval), ReactRobloxModule (copy), createReskinElement (upval), Console (ref), Result1 (copy), ConstantsModule (copy), resolveContainerProps (copy), self (copy), Binding2 (copy), computeMobilePosition (copy), setupPlayerInfoRequests (copy)
+		-- upvalues: PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsSmallTouchScreen (ref), CoreGui (upval), ReactRobloxModule (copy), FFlagPlayerListContrastingTeamText (upval), Console (ref), Result1 (copy), ConstantsModule (copy), resolveContainerProps (copy), ReactModule (upval), ReskinElement (upval), buildReskinElement (copy), self (copy), Binding2 (copy), computeMobilePosition (copy), setupPlayerInfoRequests (copy)
 		PlayerListVisibilityStore.setShouldPersistVisibility(FFlagPlayerListPersistVisibilityModule and not IsSmallTouchScreen)
 		local PlayerListReskin = Instance.new("ScreenGui")
 		PlayerListReskin.Name = "PlayerListReskin"
@@ -621,13 +648,13 @@ function PlayerListController:_setupReskin()
 		PlayerListReskin.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		PlayerListReskin.Parent = CoreGui
 		local Root = ReactRobloxModule.createRoot(PlayerListReskin)
-		Root:render(createReskinElement({
+		Root:render(if FFlagPlayerListContrastingTeamText then ReactModule.createElement(ReskinElement, {
 			isSmallTouchDevice = IsSmallTouchScreen,
 			foundationDevice = Console,
 			leaderboardTitle = Result1,
 			TopBarConstants = ConstantsModule,
 			resolveContainerProps = resolveContainerProps
-		}))
+		}) else buildReskinElement())
 		self._reskinRoot = Root
 		self._reskinScreenGui = PlayerListReskin
 		

@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
@@ -13,9 +12,9 @@ local _ = require(Moments.Components.Feed.FeedTypes)
 local MakeRecommendationAttributionModule = require(Moments.Analytics.makeRecommendationAttribution)
 local MakeCommentCountFieldsModule = require(Moments.Analytics.makeCommentCountFields)
 local _ = require(Moments.Analytics.RecommendationContentType)
-local FFlagMomentsCommentsCountAnalytics = SharedFlagsModule.FFlagMomentsCommentsCountAnalytics
-local FFlagMomentsEndDwellWhenAppHidden = SharedFlagsModule.FFlagMomentsEndDwellWhenAppHidden
-local FFlagMomentsCommentLevelEvents = SharedFlagsModule.FFlagMomentsCommentLevelEvents
+local FFlagMomentsCommentsCountAnalyticsModule = require(Moments.Flags.FFlagMomentsCommentsCountAnalytics)
+local FFlagMomentsEndDwellWhenAppHiddenModule = require(Moments.Flags.FFlagMomentsEndDwellWhenAppHidden)
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 local GetCommentsSheetStoreModule = require(script.Parent.Sheet.getCommentsSheetStore)
 local CreateCommentsRecommendationSessionModule = require(script.Parent.createCommentsRecommendationSession)
 local CreateCommentsAnalyticsSessionModule = require(script.Parent.createCommentsAnalyticsSession)
@@ -23,8 +22,8 @@ local UseCommentCapabilitiesModule = require(script.Parent.useCommentCapabilitie
 local _ = require(script.Parent.Sheet.createCommentsSheetStore)
 local FFlagMomentsCommentDeepLinks = require(Parent.SharedFlags).FFlagMomentsCommentDeepLinks
 local GetDeepLinkStoreModule = if FFlagMomentsCommentDeepLinks then require(Moments.Stores.GetDeepLinkStore) else nil
-local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEvents then require(Moments.Analytics.emitFeedCommentImpression) else nil
-local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEvents then require(Moments.Analytics.emitFeedCommentAction) else nil
+local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentImpression) else nil
+local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentAction) else nil
 
 local function logCommentImpressionWithoutFeedType(p1)
 	-- upvalues: EmitFeedCommentImpressionModule (copy)
@@ -37,7 +36,7 @@ local function logCommentActionWithoutFeedType(p1)
 end
 
 return function(p1, Callback, p2)
-	-- upvalues: UseFeedOptionalFunction (copy), UseRoactServiceFunction (copy), AppAppLifecycleObserverService (copy), GetCommentsSheetStoreModule (copy), ReactModule (copy), SignalsModule (copy), FFlagMomentsEndDwellWhenAppHidden (copy), Parent (copy), UseCommentCapabilitiesModule (copy), MakeRecommendationAttributionModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentLevelEvents (copy), logCommentImpressionWithoutFeedType (copy), logCommentActionWithoutFeedType (copy), CreateCommentsRecommendationSessionModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentsCountAnalytics (copy), MakeCommentCountFieldsModule (copy), CreateCommentsAnalyticsSessionModule (copy), FFlagMomentsCommentDeepLinks (copy), GetDeepLinkStoreModule (copy)
+	-- upvalues: UseFeedOptionalFunction (copy), UseRoactServiceFunction (copy), AppAppLifecycleObserverService (copy), GetCommentsSheetStoreModule (copy), ReactModule (copy), SignalsModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), UseCommentCapabilitiesModule (copy), MakeRecommendationAttributionModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentLevelEventsModule (copy), logCommentImpressionWithoutFeedType (copy), logCommentActionWithoutFeedType (copy), CreateCommentsRecommendationSessionModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), MakeCommentCountFieldsModule (copy), CreateCommentsAnalyticsSessionModule (copy), FFlagMomentsCommentDeepLinks (copy), GetDeepLinkStoreModule (copy)
 	local UseFeedOptionalResult = UseFeedOptionalFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppAppLifecycleObserverService)
 	local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
@@ -68,12 +67,12 @@ return function(p1, Callback, p2)
 			OnUnhideConnection:Disconnect()
 		end
 	end, { UseRoactServiceResult, UseMemoResult })
-	local GetIsAway = if FFlagMomentsEndDwellWhenAppHidden then require(Parent.AppAttention.GetAppAttentionStore)(false).getIsAway else nil
+	local GetIsAway = if FFlagMomentsEndDwellWhenAppHiddenModule then require(Parent.AppAttention.GetAppAttentionStore)(false).getIsAway else nil
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult (copy), FFlagMomentsEndDwellWhenAppHidden (upval), GetIsAway (copy), CommentsSheetStoreModule (copy), UseRefResult (copy), UseRefResult1 (copy), IsPlaybackActive (copy)
+		-- upvalues: SignalsModule (upval), UseMemoResult (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), GetIsAway (copy), CommentsSheetStoreModule (copy), UseRefResult (copy), UseRefResult1 (copy), IsPlaybackActive (copy)
 		return SignalsModule.createEffect(function(p3)
-			-- upvalues: UseMemoResult (upval), FFlagMomentsEndDwellWhenAppHidden (upval), GetIsAway (upval), CommentsSheetStoreModule (upval), UseRefResult (upval), UseRefResult1 (upval), IsPlaybackActive (upval)
-			local GetResult = (not FFlagMomentsEndDwellWhenAppHidden or not GetIsAway(p3)) and UseMemoResult.get(p3)
+			-- upvalues: UseMemoResult (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), GetIsAway (upval), CommentsSheetStoreModule (upval), UseRefResult (upval), UseRefResult1 (upval), IsPlaybackActive (upval)
+			local GetResult = (not FFlagMomentsEndDwellWhenAppHiddenModule or not GetIsAway(p3)) and UseMemoResult.get(p3)
 			local IsOpen = CommentsSheetStoreModule.getIsOpen(p3)
 			local OpenSessionId = CommentsSheetStoreModule.getOpenSessionId(p3)
 			local FeedItemId = CommentsSheetStoreModule.getFeedItemId(false) or ""
@@ -123,7 +122,7 @@ return function(p1, Callback, p2)
 	end, {})
 	local CanRead = UseCommentCapabilitiesModule().canRead
 	local UseResult = ReactModule.useCallback(function(p3)
-		-- upvalues: p1 (copy), CanRead (copy), MakeRecommendationAttributionModule (upval), p2 (copy), UseFeedOptionalResult (copy), MomentsCommonModule (upval), FFlagMomentsCommentLevelEvents (upval), logCommentImpressionWithoutFeedType (upval), logCommentActionWithoutFeedType (upval), CreateCommentsRecommendationSessionModule (upval), Callback (copy), MomentsGetMomentsCommentsStoreModule (upval), FFlagMomentsCommentsCountAnalytics (upval), MakeCommentCountFieldsModule (upval), CreateCommentsAnalyticsSessionModule (upval), UseRefResult (copy), UseRefResult1 (copy), CommentsSheetStoreModule (copy), FFlagMomentsCommentDeepLinks (upval)
+		-- upvalues: p1 (copy), CanRead (copy), MakeRecommendationAttributionModule (upval), p2 (copy), UseFeedOptionalResult (copy), MomentsCommonModule (upval), FFlagMomentsCommentLevelEventsModule (upval), logCommentImpressionWithoutFeedType (upval), logCommentActionWithoutFeedType (upval), CreateCommentsRecommendationSessionModule (upval), Callback (copy), MomentsGetMomentsCommentsStoreModule (upval), FFlagMomentsCommentsCountAnalyticsModule (upval), MakeCommentCountFieldsModule (upval), CreateCommentsAnalyticsSessionModule (upval), UseRefResult (copy), UseRefResult1 (copy), CommentsSheetStoreModule (copy), FFlagMomentsCommentDeepLinks (upval)
 		local FeedItemId = if p1 == nil then nil else p1.feedItemId
 		
 		if FeedItemId == nil or FeedItemId == "" or not CanRead then return end
@@ -132,7 +131,7 @@ return function(p1, Callback, p2)
 		local IsRecommendationSourceMatch: boolean = UseFeedOptionalResult ~= nil and (UseFeedOptionalResult.recommendationSource == MomentsCommonModule.Analytics.RecommendationSource.Profile or UseFeedOptionalResult.recommendationSource == MomentsCommonModule.Analytics.RecommendationSource.MyMoments)
 		
 		if UseFeedOptionalResult ~= nil and RecommendationAttributionModule ~= nil then
-			Current = CreateCommentsRecommendationSessionModule(UseFeedOptionalResult.logAction, RecommendationAttributionModule, Callback(false), nil, if FFlagMomentsCommentLevelEvents then {
+			Current = CreateCommentsRecommendationSessionModule(UseFeedOptionalResult.logAction, RecommendationAttributionModule, Callback(false), nil, if FFlagMomentsCommentLevelEventsModule then {
 				sourceSurface = if IsRecommendationSourceMatch then "profile" else "watch_tab",
 				logImpression = UseFeedOptionalResult.logCommentImpression or logCommentImpressionWithoutFeedType,
 				logAction = UseFeedOptionalResult.logCommentAction or logCommentActionWithoutFeedType
@@ -143,7 +142,7 @@ return function(p1, Callback, p2)
 		local CommentsAnalyticsSessionModule = CreateCommentsAnalyticsSessionModule(FeedItemId, if IsRecommendationSourceMatch then "profile" else "watch_tab", function(): boolean
 			-- upvalues: MomentsGetMomentsCommentsStoreModuleResult (copy), OwnerGeneration (copy)
 			return MomentsGetMomentsCommentsStoreModuleResult.getOwnerGeneration(false) == OwnerGeneration
-		end, nil, nil, nil, if FFlagMomentsCommentsCountAnalytics then function()
+		end, nil, nil, nil, if FFlagMomentsCommentsCountAnalyticsModule then function()
 			-- upvalues: MakeCommentCountFieldsModule (upval), MomentsGetMomentsCommentsStoreModuleResult (copy), FeedItemId (copy)
 			return MakeCommentCountFieldsModule(MomentsGetMomentsCommentsStoreModuleResult.getCachedMomentComments(FeedItemId).data(false))
 		end else nil)

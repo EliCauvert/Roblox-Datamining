@@ -63,10 +63,7 @@ return (require(CorePackages.Packages.Rodux).createReducer({ promptInfo = {}, qu
 	[require(Parent.Actions.OpenValidationErrorModal).name] = function(p1, p2)
 		-- upvalues: CryoModule (copy)
 		return CryoModule.Dictionary.join(p1, {
-			promptInfo = CryoModule.Dictionary.join(p1.promptInfo, {
-				errorMessage = p2.errorMessage,
-				isTimeout = p2.isTimeout or CryoModule.None
-			})
+			promptInfo = CryoModule.Dictionary.join(p1.promptInfo, { errorMessage = p2.errorMessage })
 		})
 	end,
 	[require(Parent.Actions.SetPromptVisibility).name] = function(p1, p2)

@@ -4,7 +4,7 @@ local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseEventCallbackFunction = require(Parent.ReactUtils).useEventCallback
-local FIntMomentsCommentMaxLength = require(Parent.SharedFlags).FIntMomentsCommentMaxLength
+local FIntMomentsCommentMaxLengthModule = require(Moments.Flags.FIntMomentsCommentMaxLength)
 local GetCommentCollectionStoreModule = require(Moments.Components.Comments.GetCommentCollectionStore)
 local GetCommentsListCoordinatorModule = require(Moments.Components.Comments.List.getCommentsListCoordinator)
 local _ = require(script.Parent.CommentsComposerView)
@@ -46,7 +46,7 @@ local _ = function(p1): boolean
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), config (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), config1 (copy), NormalizeCommentTextModule (copy), FIntMomentsCommentMaxLength (copy), TruncateToMaxLengthModule (copy), UseEventCallbackFunction (copy)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), config (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), config1 (copy), NormalizeCommentTextModule (copy), FIntMomentsCommentMaxLengthModule (copy), TruncateToMaxLengthModule (copy), UseEventCallbackFunction (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding("")
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -90,8 +90,8 @@ return function(p1)
 		isSubmitEnabled = Inverted,
 		errorMessage = if RateLimited == nil then nil else UseLocalizationResult[RateLimited],
 		onTextChanged = ReactModule.useCallback(function(p2)
-			-- upvalues: UseResult (copy), FIntMomentsCommentMaxLength (upval), TruncateToMaxLengthModule (upval), UseStateResult2_1 (copy)
-			UseResult(if FIntMomentsCommentMaxLength > 0 then TruncateToMaxLengthModule(p2, FIntMomentsCommentMaxLength) else p2)
+			-- upvalues: UseResult (copy), FIntMomentsCommentMaxLengthModule (upval), TruncateToMaxLengthModule (upval), UseStateResult2_1 (copy)
+			UseResult(if FIntMomentsCommentMaxLengthModule > 0 then TruncateToMaxLengthModule(p2, FIntMomentsCommentMaxLengthModule) else p2)
 			UseStateResult2_1(nil)
 		end, { UseResult }),
 		onSubmit = UseEventCallbackFunction(function()

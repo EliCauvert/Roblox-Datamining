@@ -15,8 +15,6 @@ local UseStateFunction = ReactModule.useState
 local RemoveUserDialogLayoutModule = require(script.Parent.RemoveUserDialogLayout)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagAppChatShowRemovedGroupMemberNameModule = require(AppChat.Flags.FFlagAppChatShowRemovedGroupMemberName)
-local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
-local UseConversationSelectorModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useConversationSelector) else nil
 local config = {
 	participantId = nil,
 	titleKey = "Feature.Chat.Action.RemoveUser",
@@ -29,12 +27,8 @@ local config = {
 	failureBodyKey = if GetFFlagIsSquadEnabledFunction() then "Feature.Chat.Message.FailedToRemoveUser.V2" else "Feature.Chat.Message.FailedToRemoveUser"
 }
 
-local function selectConversationTitle(p1)
-	return if p1 then p1.title else nil
-end
-
 function RemoveUserDialogContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), FFlagAppChatShowRemovedGroupMemberNameModule (copy), UseProfileNameModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseConversationSelectorModule (copy), selectConversationTitle (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), UseLocalizationFunction (copy), ReactModule (copy), RemoveUserDialogLayoutModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), FFlagAppChatShowRemovedGroupMemberNameModule (copy), UseProfileNameModule (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), UseLocalizationFunction (copy), ReactModule (copy), RemoveUserDialogLayoutModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(true)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(false)
@@ -46,13 +40,7 @@ function RemoveUserDialogContainer(p1)
 	end, { UseDispatchResult })
 	local CombinedName = if FFlagAppChatShowRemovedGroupMemberNameModule then UseProfileNameModule(JoinResult.participantId).combinedName else nil
 	local Config = if CombinedName == nil then nil else { names = { combinedName = CombinedName } }
-	local Config1 = if FFlagAppChatUseSignalsForConversationsModule then {
-		conversationTitle = UseConversationSelectorModule(JoinResult.conversationId, selectConversationTitle),
-		targetUser = UseSelectorFunction(function(p2)
-			-- upvalues: JoinResult (copy), PopulateUserWithStateModule (upval), Config (copy)
-			return PopulateUserWithStateModule(p2, p2.Users[JoinResult.participantId], Config)
-		end)
-	} else UseSelectorFunction(function(p2)
+	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: JoinResult (copy), PopulateUserWithStateModule (upval), Config (copy)
 		return {
 			conversationTitle = (p2.ChatAppReducer.Conversations[JoinResult.conversationId] or { title = nil }).title,
@@ -65,17 +53,17 @@ function RemoveUserDialogContainer(p1)
 		failureButtonText = "Feature.Chat.Action.Confirm",
 		titleText = JoinResult.titleKey,
 		bodyText = {
-			if FFlagAppChatShowRemovedGroupMemberNameModule and Config1.targetUser.displayName == "" then "Feature.Squads.Description.RemoveFromChat" else JoinResult.messageKey,
-			USERNAME = Config1.targetUser.displayName
+			if FFlagAppChatShowRemovedGroupMemberNameModule and UseSelectorResult.targetUser.displayName == "" then "Feature.Squads.Description.RemoveFromChat" else JoinResult.messageKey,
+			USERNAME = UseSelectorResult.targetUser.displayName
 		},
 		cancelText = JoinResult.cancelTitleKey,
 		confirmText = JoinResult.confirmationTitleKey,
 		failureBodyText = {
 			JoinResult.failureBodyKey,
-			USERNAME = Config1.targetUser.displayName,
-			CONVERSATION_TITLE = Config1.conversationTitle
+			USERNAME = UseSelectorResult.targetUser.displayName,
+			CONVERSATION_TITLE = UseSelectorResult.conversationTitle
 		}
-	}), Config1, {
+	}), UseSelectorResult, {
 		onActivated = UseCallbackFunction(function(): boolean
 			-- upvalues: UseStateResult2_1 (copy), UseStateResult2 (copy), JoinResult (copy), UseCallbackResult (copy), UseStateResult2_2 (copy)
 			UseStateResult2_1(true)

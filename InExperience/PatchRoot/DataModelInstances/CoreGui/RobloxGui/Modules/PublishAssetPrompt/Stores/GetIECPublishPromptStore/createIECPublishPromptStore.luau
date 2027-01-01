@@ -19,10 +19,9 @@ return function()
 	local Signal11, Signal2_10 = SignalsModule.createSignal(nil)
 	local Signal12, Signal2_11 = SignalsModule.createSignal(nil)
 	local Signal13, Signal2_12 = SignalsModule.createSignal(nil)
-	local Signal14, Signal2_13 = SignalsModule.createSignal(nil)
 	
 	local function setPromptInfo(Removed)
-		-- upvalues: Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), Signal2_7 (copy), Signal2_8 (copy), Signal2_9 (copy), Signal2_10 (copy), Signal2_11 (copy), Signal2_12 (copy)
+		-- upvalues: Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), Signal2_7 (copy), Signal2_8 (copy), Signal2_9 (copy), Signal2_10 (copy), Signal2_11 (copy)
 		Signal2(Removed.promptType)
 		Signal2_1(Removed.guid)
 		Signal2_2(Removed.scopes)
@@ -34,8 +33,7 @@ return function()
 		Signal2_8(Removed.accessoryInstance)
 		Signal2_9(Removed.priceInRobux)
 		Signal2_10(Removed.errorMessage)
-		Signal2_11(Removed.isTimeout)
-		Signal2_12(Removed.promptVisible)
+		Signal2_11(Removed.promptVisible)
 	end
 	
 	local function _(p1)
@@ -64,9 +62,8 @@ return function()
 		getAccessoryInstance = Signal9,
 		getPriceInRobux = Signal10,
 		getErrorMessage = Signal11,
-		getIsTimeout = Signal12,
-		getPromptVisible = Signal13,
-		getResultModalType = Signal14,
+		getPromptVisible = Signal12,
+		getResultModalType = Signal13,
 		openPublishAssetPrompt = function(Accessory: Accessory, AssetType, Guid, Scopes)
 			-- upvalues: PromptTypeModule (upval), Signal (copy), List (copy), SignalsExperimentalModule (upval), setPromptInfo (copy)
 			if Accessory:IsA("Accessory") then
@@ -161,12 +158,12 @@ return function()
 			end
 		end,
 		closeOpenPrompt = function()
-			-- upvalues: SignalsExperimentalModule (upval), List (copy), setPromptInfo (copy), Signal2_13 (copy)
+			-- upvalues: SignalsExperimentalModule (upval), List (copy), setPromptInfo (copy), Signal2_12 (copy)
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: List (upval), setPromptInfo (upval), Signal2_13 (upval)
+				-- upvalues: List (upval), setPromptInfo (upval), Signal2_12 (upval)
 				if #List == 0 then
 					setPromptInfo({})
-					Signal2_13(nil)
+					Signal2_12(nil)
 					
 					return
 				else
@@ -175,23 +172,23 @@ return function()
 			end)
 		end,
 		reset = function()
-			-- upvalues: SignalsExperimentalModule (upval), List (copy), setPromptInfo (copy), Signal2_13 (copy)
+			-- upvalues: SignalsExperimentalModule (upval), List (copy), setPromptInfo (copy), Signal2_12 (copy)
 			SignalsExperimentalModule.batch(function()
-				-- upvalues: List (upval), setPromptInfo (upval), Signal2_13 (upval)
+				-- upvalues: List (upval), setPromptInfo (upval), Signal2_12 (upval)
 				table.clear(List)
 				setPromptInfo({})
-				Signal2_13(nil)
+				Signal2_12(nil)
 			end)
 		end,
 		openResultModal = function(p1)
-			-- upvalues: Signal2_13 (copy)
+			-- upvalues: Signal2_12 (copy)
 			if p1 ~= nil then
-				Signal2_13(p1)
+				Signal2_12(p1)
 			end
 		end,
 		closeResultModal = function()
-			-- upvalues: Signal2_13 (copy)
-			Signal2_13(nil)
+			-- upvalues: Signal2_12 (copy)
+			Signal2_12(nil)
 		end,
 		setHumanoidModel = function(p1)
 			-- upvalues: Signal2_7 (copy)
@@ -212,19 +209,15 @@ return function()
 			end
 		end,
 		setPromptVisibility = function(p1)
-			-- upvalues: Signal2_12 (copy)
+			-- upvalues: Signal2_11 (copy)
 			if p1 ~= nil then
-				Signal2_12(p1)
+				Signal2_11(p1)
 			end
 		end,
-		openValidationErrorModal = function(p1, p2)
-			-- upvalues: SignalsExperimentalModule (upval), Signal2_10 (copy), Signal2_11 (copy)
+		openValidationErrorModal = function(p1)
+			-- upvalues: Signal2_10 (copy)
 			if p1 ~= nil then
-				SignalsExperimentalModule.batch(function()
-					-- upvalues: Signal2_10 (upval), p1 (copy), Signal2_11 (upval), p2 (copy)
-					Signal2_10(p1)
-					Signal2_11(p2)
-				end)
+				Signal2_10(p1)
 			end
 		end
 	}

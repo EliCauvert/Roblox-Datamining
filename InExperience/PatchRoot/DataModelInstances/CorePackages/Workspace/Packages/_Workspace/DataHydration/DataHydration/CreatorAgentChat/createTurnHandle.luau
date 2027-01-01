@@ -7,10 +7,9 @@ local DecodeFundingErrorModule = require(script.Parent.decodeFundingError)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local FFlagBuildExperiencePromptFailureTelemetry = require(Parent.SharedFlags).FFlagBuildExperiencePromptFailureTelemetry
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
-local FFlagCreatorAgentChatUseSessionSyncModule = require(script.Parent.FFlagCreatorAgentChatUseSessionSync)
 
 return function(p1, RequestId, Cancel, p2, List)
-	-- upvalues: CreateSignalFunction (copy), TurnStateModule (copy), FFlagCreatorAgentChatUseSessionSyncModule (copy), FFlagDataHydrationAccountReset (copy), DecodeFundingErrorModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), AcpProtocolModule (copy), FFlagBuildExperienceLibrary (copy)
+	-- upvalues: CreateSignalFunction (copy), TurnStateModule (copy), FFlagDataHydrationAccountReset (copy), DecodeFundingErrorModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), AcpProtocolModule (copy), FFlagBuildExperienceLibrary (copy)
 	local Signal, Signal2 = CreateSignalFunction(p2 or TurnStateModule.createEmptyTurnState(p1, RequestId))
 	local ExtractTurnIdResult = nil
 	local t = {}
@@ -19,46 +18,27 @@ return function(p1, RequestId, Cancel, p2, List)
 	local t2 = {}
 	local v1 = nil
 	local v2 = nil
-	local v3 = nil
 	local Total = 0
-	local v4 = nil
-	local Flag = false
-	local Tbl = {}
+	local v3 = nil
 	
-	if FFlagCreatorAgentChatUseSessionSyncModule and p2 ~= nil and p2.toolCalls ~= nil then
-		for i, toolCall in p2.toolCalls do
-			if toolCall.status == "pending" then
-				Tbl[i] = true
-			end
-		end
-	end
-	local function noteProcessedSequenceNumber(SequenceId): boolean
-		-- upvalues: t2 (copy), v1 (ref), v2 (ref), v3 (ref), Total (ref)
-		if t2[SequenceId] == true then
+	local function noteProcessedSequenceNumber(Key): boolean
+		-- upvalues: t2 (copy), v1 (ref), v2 (ref), Total (ref)
+		if t2[Key] == true then
 			return false
 		end
-		t2[SequenceId] = true
+		t2[Key] = true
 		
 		if v1 == nil then
-			v1 = SequenceId
-			v2 = SequenceId
-			v3 = SequenceId
-		elseif v1 < SequenceId then
-			Total += SequenceId - v1 - 1
-			v1 = SequenceId
-		elseif SequenceId < v2 then
-			Total += v2 - SequenceId - 1
-			v2 = SequenceId
-			v3 = SequenceId
+			v1 = Key
+			v2 = Key
+		elseif v1 < Key then
+			Total += Key - v1 - 1
+			v1 = Key
+		elseif Key < v2 then
+			Total += v2 - Key - 1
+			v2 = Key
 		else
 			Total -= 1
-		end
-		if v3 ~= nil then
-			local Count: number = v3
-			while t2[Count + 1] == true do
-				Count += 1
-			end
-			v3 = Count
 		end
 		return true
 	end
@@ -68,45 +48,23 @@ return function(p1, RequestId, Cancel, p2, List)
 		return Total > 0
 	end
 	
-	local function updateWaitingOnClientState(Update)
-		-- upvalues: Flag (ref), Tbl (copy)
-		if Update.sessionUpdate == "state_change" then
-			if Update.state == "requires_action" then
-				Flag = true
-				
-				return
-			end
-			if Update.state == "running" then
-				Flag = false
-				
-				return
-			end
-			if Update.state == "idle" then
-				Flag = false
-				table.clear(Tbl)
-				
-				return
-			end
-		elseif Update.sessionUpdate == "tool_call_update" then
-			local ToolCallId = Update.toolCallId
-			
-			if typeof(ToolCallId) == "string" and ToolCallId ~= "" then
-				if Update.status == "pending" then
-					Tbl[ToolCallId] = true
-					
-					return
-				end
-				if Update.status == "completed" or Update.status == "failed" or Update.status == "cancelled" or Update.status == "in_progress" then
-					Tbl[ToolCallId] = nil
-				end
-			end
-		end
-	end
-	
 	if List ~= nil then
 		for _, value in List do
-			if typeof(value) == "number" then
-				noteProcessedSequenceNumber(value)
+			if typeof(value) == "number" and t2[value] ~= true then
+				t2[value] = true
+				
+				if v1 == nil then
+					v1 = value
+					v2 = value
+				elseif v1 < value then
+					Total += value - v1 - 1
+					v1 = value
+				elseif value < v2 then
+					Total += v2 - value - 1
+					v2 = value
+				else
+					Total -= 1
+				end
 			end
 		end
 	end
@@ -182,7 +140,7 @@ return function(p1, RequestId, Cancel, p2, List)
 		if p3.error then
 			local Error = p3.error
 			
-			local function v51(p4)
+			local function v44(p4)
 				-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
 				p4.error = tostring(Error.message or "JSON-RPC error")
 				p4.errorCode = tonumber(Error.code)
@@ -198,12 +156,12 @@ return function(p1, RequestId, Cancel, p2, List)
 			end
 			
 			Signal2(function(Tbl)
-				-- upvalues: v51 (copy)
+				-- upvalues: v44 (copy)
 				if Tbl.isDone then
 					return Tbl
 				else
 					local Copy = table.clone(Tbl)
-					v51(Copy)
+					v44(Copy)
 					
 					return Copy
 				end
@@ -228,7 +186,7 @@ return function(p1, RequestId, Cancel, p2, List)
 		local IsIdle: boolean = p3.sessionUpdate == "state_change" and p3.state == "idle"
 		
 		if IsIdle or Signal(false).status == "queued" then
-			local function v55(p4)
+			local function v48(p4)
 				-- upvalues: IsIdle (copy), p3 (copy)
 				if p4.status == "queued" then
 					p4.status = "streaming"
@@ -242,12 +200,12 @@ return function(p1, RequestId, Cancel, p2, List)
 			end
 			
 			Signal2(function(Tbl)
-				-- upvalues: v55 (copy)
+				-- upvalues: v48 (copy)
 				if Tbl.isDone then
 					return Tbl
 				else
 					local Copy = table.clone(Tbl)
-					v55(Copy)
+					v48(Copy)
 					
 					return Copy
 				end
@@ -258,7 +216,7 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	local function dispatchFrame(p3, p4, Enabled): boolean
-		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), v4 (ref), noteProcessedSequenceNumber (copy), ExtractTurnIdResult (ref), TurnStateModule (upval), FFlagCreatorAgentChatUseSessionSyncModule (upval), updateWaitingOnClientState (copy), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval)
+		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), v3 (ref), t2 (copy), v1 (ref), v2 (ref), Total (ref), ExtractTurnIdResult (ref), TurnStateModule (upval), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval)
 		if Signal(false).isDone then
 			return false
 		end
@@ -278,24 +236,42 @@ return function(p1, RequestId, Cancel, p2, List)
 						local SequenceNumber = if p4 == nil then nil else p4.sequenceNumber
 						SequenceId1 = if typeof(SequenceNumber) == "number" then SequenceNumber else nil
 					end
-					if FFlagDataHydrationAccountReset and SequenceId1 ~= nil and v4 ~= nil and SequenceId1 <= v4 then
+					if FFlagDataHydrationAccountReset and SequenceId1 ~= nil and v3 ~= nil and SequenceId1 <= v3 then
 						return false
 					end
-					local NoSequenceId = SequenceId1 == nil or noteProcessedSequenceNumber(SequenceId1)
+					local Flag = true
 					
-					if FFlagDataHydrationAccountReset and not NoSequenceId then
+					if SequenceId1 ~= nil then
+						if t2[SequenceId1] == true then
+							Flag = false
+						else
+							t2[SequenceId1] = true
+							
+							if v1 == nil then
+								v1 = SequenceId1
+								v2 = SequenceId1
+							elseif v1 < SequenceId1 then
+								Total += SequenceId1 - v1 - 1
+								v1 = SequenceId1
+							elseif SequenceId1 < v2 then
+								Total += v2 - SequenceId1 - 1
+								v2 = SequenceId1
+							else
+								Total -= 1
+							end
+							Flag = true
+						end
+					end
+					if FFlagDataHydrationAccountReset and not Flag then
 						return false
 					end
 					if ExtractTurnIdResult == nil then
 						ExtractTurnIdResult = TurnStateModule.extractTurnId(Update)
 					end
-					if FFlagCreatorAgentChatUseSessionSyncModule then
-						updateWaitingOnClientState(Update)
-					end
 					local IsIdle: boolean = Update.sessionUpdate == "state_change" and Update.state == "idle"
 					
 					if IsIdle or Signal(false).status == "queued" then
-						local function v64(p5)
+						local function v57(p5)
 							-- upvalues: IsIdle (copy), Update (copy)
 							if p5.status == "queued" then
 								p5.status = "streaming"
@@ -309,20 +285,20 @@ return function(p1, RequestId, Cancel, p2, List)
 						end
 						
 						Signal2(function(Tbl)
-							-- upvalues: v64 (copy)
+							-- upvalues: v57 (copy)
 							if Tbl.isDone then
 								return Tbl
 							else
 								local Copy = table.clone(Tbl)
-								v64(Copy)
+								v57(Copy)
 								
 								return Copy
 							end
 						end)
 					end
-					HasError = NoSequenceId
+					HasError = Flag
 					
-					if FFlagBuildExperiencePromptFailureTelemetry and NoSequenceId then
+					if FFlagBuildExperiencePromptFailureTelemetry and Flag then
 						fireUpdateHandlers(Update, SequenceId1)
 					end
 				end
@@ -338,7 +314,7 @@ return function(p1, RequestId, Cancel, p2, List)
 			if Response.error then
 				local Error = Response.error
 				
-				local function v67(p5)
+				local function v60(p5)
 					-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
 					p5.error = tostring(Error.message or "JSON-RPC error")
 					p5.errorCode = tonumber(Error.code)
@@ -354,12 +330,12 @@ return function(p1, RequestId, Cancel, p2, List)
 				end
 				
 				Signal2(function(Tbl)
-					-- upvalues: v67 (copy)
+					-- upvalues: v60 (copy)
 					if Tbl.isDone then
 						return Tbl
 					else
 						local Copy = table.clone(Tbl)
-						v67(Copy)
+						v60(Copy)
 						
 						return Copy
 					end
@@ -372,7 +348,7 @@ return function(p1, RequestId, Cancel, p2, List)
 	
 	local function fail(p3, ErrorCode, RequestFailure, FundingReason, FundingDetails)
 		-- upvalues: FFlagDataHydrationAccountReset (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
-		local function v68(p4)
+		local function v61(p4)
 			-- upvalues: p3 (copy), ErrorCode (copy), FFlagDataHydrationAccountReset (upval), FundingReason (copy), FundingDetails (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), RequestFailure (copy)
 			p4.error = p3
 			p4.errorCode = ErrorCode
@@ -389,12 +365,12 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 		
 		Signal2(function(Tbl)
-			-- upvalues: v68 (copy)
+			-- upvalues: v61 (copy)
 			if Tbl.isDone then
 				return Tbl
 			else
 				local Copy = table.clone(Tbl)
-				v68(Copy)
+				v61(Copy)
 				
 				return Copy
 			end
@@ -403,19 +379,19 @@ return function(p1, RequestId, Cancel, p2, List)
 	
 	local function markCancelled()
 		-- upvalues: Signal2 (copy)
-		local function v69(p3)
+		local function v62(p3)
 			p3.status = "cancelled"
 			p3.stopReason = "cancelled"
 			p3.isDone = true
 		end
 		
 		Signal2(function(Tbl)
-			-- upvalues: v69 (copy)
+			-- upvalues: v62 (copy)
 			if Tbl.isDone then
 				return Tbl
 			else
 				local Copy = table.clone(Tbl)
-				v69(Copy)
+				v62(Copy)
 				
 				return Copy
 			end
@@ -446,28 +422,37 @@ return function(p1, RequestId, Cancel, p2, List)
 			-- upvalues: v1 (ref)
 			return v1
 		end,
-		getContiguousProcessedSequenceNumber = if FFlagCreatorAgentChatUseSessionSyncModule then function()
-			-- upvalues: v3 (ref)
-			return v3
-		end else nil,
 		hasSequenceGap = hasSequenceGap,
-		isWaitingOnClient = if FFlagCreatorAgentChatUseSessionSyncModule then function()
-			-- upvalues: Flag (ref), Tbl (copy)
-			return Flag or next(Tbl) ~= nil
-		end else nil,
-		clearWaitingOnClient = if FFlagCreatorAgentChatUseSessionSyncModule then function()
-			-- upvalues: Flag (ref), Tbl (copy)
-			Flag = false
-			table.clear(Tbl)
-		end else nil,
-		noteProcessedSequenceNumber = function(p3)
-			-- upvalues: noteProcessedSequenceNumber (copy)
-			noteProcessedSequenceNumber(p3)
+		noteProcessedSequenceNumber = function(Key)
+			-- upvalues: t2 (copy), v1 (ref), v2 (ref), Total (ref)
+			if t2[Key] == true then return end
+			t2[Key] = true
+			
+			if v1 == nil then
+				v1 = Key
+				v2 = Key
+				
+				return
+			end
+			if v1 < Key then
+				Total += Key - v1 - 1
+				v1 = Key
+				
+				return
+			end
+			if Key < v2 then
+				Total += v2 - Key - 1
+				v2 = Key
+				
+				return
+			else
+				Total -= 1
+			end
 		end,
 		setHistoryBoundary = if FFlagDataHydrationAccountReset then function(p3)
-			-- upvalues: v4 (ref)
-			if v4 == nil then
-				v4 = p3
+			-- upvalues: v3 (ref)
+			if v3 == nil then
+				v3 = p3
 			end
 		end else nil,
 		cancel = Cancel,

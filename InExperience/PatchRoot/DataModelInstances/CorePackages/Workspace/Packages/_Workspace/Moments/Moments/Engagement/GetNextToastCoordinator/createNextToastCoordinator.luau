@@ -1,9 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local _ = require(Parent.HttpClient)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local _ = require(Parent.MomentsTypes)
 local SignalsModule = require(Parent.Signals)
-local FFlagMomentsEngagementToastAnalytics = require(Parent.SharedFlags).FFlagMomentsEngagementToastAnalytics
+local FFlagMomentsEngagementToastAnalyticsModule = require(Moments.Flags.FFlagMomentsEngagementToastAnalytics)
 local list = { "comments", "reactionMilestone", "likes", "rollup" }
 local Signal = SignalsModule.createSignal(false)
 
@@ -93,7 +94,7 @@ local function observeRequest(PostNextToastResult, Callback: (any) -> ())
 end
 
 return function(p1)
-	-- upvalues: defaultSchedule (copy), SignalsModule (copy), list (copy), FFlagMomentsEngagementToastAnalytics (copy), observeRequest (copy), Signal (copy)
+	-- upvalues: defaultSchedule (copy), SignalsModule (copy), list (copy), FFlagMomentsEngagementToastAnalyticsModule (copy), observeRequest (copy), Signal (copy)
 	local Schedule = p1.schedule or defaultSchedule
 	local Signal1, Signal2 = SignalsModule.createSignal(nil)
 	local Trigger = nil
@@ -191,7 +192,7 @@ return function(p1)
 	end
 	
 	local function settle(p4, p5)
-		-- upvalues: FFlagMomentsEngagementToastAnalytics (upval), Trigger (ref), Signal2 (copy), Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Config (ref), Callback1 (ref)
+		-- upvalues: FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy), Callback (ref), Flag (ref), Schedule (copy), Flag1 (ref), Config (ref), Callback1 (ref)
 		if p5.status ~= "succeeded" or p5.result == nil then return end
 		local Result = p5.result
 		
@@ -251,7 +252,7 @@ return function(p1)
 				return
 			end
 		else
-			if FFlagMomentsEngagementToastAnalytics then
+			if FFlagMomentsEngagementToastAnalyticsModule then
 				Trigger = p4.trigger
 			end
 			Signal2(Result.toast)
@@ -297,10 +298,10 @@ return function(p1)
 			-- upvalues: Signal3 (copy), Computed2 (copy), v1 (ref), Flag1 (ref), Config (ref), Callback1 (ref)
 			local HasNextEntry = next(Signal3(p4)) ~= nil
 			local ComputedResult = Computed2(p4)
-			local NoV38: boolean = HasNextEntry and not v1
+			local NoV39: boolean = HasNextEntry and not v1
 			v1 = HasNextEntry
 			
-			if NoV38 then
+			if NoV39 then
 				if not Flag1 then
 					local Config1 = Config
 					Config = {
@@ -447,7 +448,7 @@ return function(p1)
 		setForegrounded = setForegrounded,
 		registerKinds = registerKinds,
 		toastClosed = function()
-			-- upvalues: Signal1 (copy), Flag1 (ref), Config (ref), Callback1 (ref), FFlagMomentsEngagementToastAnalytics (upval), Trigger (ref), Signal2 (copy)
+			-- upvalues: Signal1 (copy), Flag1 (ref), Config (ref), Callback1 (ref), FFlagMomentsEngagementToastAnalyticsModule (upval), Trigger (ref), Signal2 (copy)
 			if Signal1(false) == nil then return end
 			if not Flag1 then
 				local Config1 = Config
@@ -457,7 +458,7 @@ return function(p1)
 				}
 				Callback1()
 			end
-			if FFlagMomentsEngagementToastAnalytics then
+			if FFlagMomentsEngagementToastAnalyticsModule then
 				Trigger = nil
 			end
 			Signal2(nil)

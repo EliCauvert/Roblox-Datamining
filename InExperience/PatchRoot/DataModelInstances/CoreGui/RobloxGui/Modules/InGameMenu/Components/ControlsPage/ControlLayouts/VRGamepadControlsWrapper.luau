@@ -10,11 +10,10 @@ local NewResult = require(CorePackages.Workspace.Packages.InExperienceLocales).L
 local ControlLayoutContainerModule = require(script.Parent.Parent.ControlLayoutContainer)
 local HelpReactView = HelpPageModule.HelpReactView
 local FFlagHelpPageMountVR = HelpPageModule.Flags.FFlagHelpPageMountVR
-local FFlagLazyHelpReactView = HelpPageModule.Flags.FFlagLazyHelpReactView
 local Utils = if FFlagHelpPageMountVR then require(Modules.Settings.Integrations).Utils else nil
 
 return if FFlagHelpPageMountVR then ReactModule.memo(function()
-	-- upvalues: ReactModule (copy), ControlLayoutContainerModule (copy), LocalizationProvider (copy), NewResult (copy), FoundationProvider (copy), FoundationModule (copy), Utils (ref), FFlagLazyHelpReactView (copy), HelpPageModule (copy), HelpReactView (copy)
+	-- upvalues: ReactModule (copy), ControlLayoutContainerModule (copy), LocalizationProvider (copy), NewResult (copy), FoundationProvider (copy), FoundationModule (copy), Utils (ref), HelpReactView (copy)
 	return ReactModule.createElement(ControlLayoutContainerModule, {
 		titleText = "CoreScripts.InGameMenu.Controls.VrControllerTitle"
 	}, {
@@ -22,9 +21,7 @@ return if FFlagHelpPageMountVR then ReactModule.memo(function()
 			FoundationProvider = ReactModule.createElement(FoundationProvider, {
 				colorMode = FoundationModule.Enums.ColorMode.Dark,
 				device = Utils.getDeviceType()
-			}, {
-				HelpReactView = ReactModule.createElement(if FFlagLazyHelpReactView then HelpPageModule.getHelpReactView() else HelpReactView)
-			})
+			}, { HelpReactView = ReactModule.createElement(HelpReactView) })
 		})
 	})
 end) else require(VRGamepadControls)

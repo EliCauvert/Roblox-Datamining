@@ -32,29 +32,11 @@ local FFlagUnifiedPurchaseFlowMarketplaceUIImprovements = require(Parent.Parent.
 local FFlagOffersOnlyAffordableLock = require(Parent.Parent.SharedFlags).FFlagOffersOnlyAffordableLock
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
-local FFlagVIPServerPurchaseShowRenewalTermsModule = require(Parent.Flags.FFlagVIPServerPurchaseShowRenewalTerms)
 local _ = require(Parent.ProductPurchase.PricingTypes)
 local BlackbirdUpsellBanner = require(Parent1.RobloxSubscriptionPurchaseApp).Components.BlackbirdUpsellBanner
 
-local function _(p1, p2): boolean
-	-- upvalues: UnifiedPurchaseModalTypeEnumModule (copy)
-	return p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.VIPServer and p1.isMonthlyPrice == true and (p2 or 0) > 0
-end
-
-local function useRenewalTermsText(p1, CtaText)
-	-- upvalues: UseLocalizationFunction (copy)
-	return UseLocalizationFunction({
-		renewalTerms = if p1 then {
-			"Feature.PrivateServers.Description.PurchaseRenewalTerms",
-			ctaText = CtaText,
-			linkStart = "",
-			linkEnd = ""
-		} else nil
-	}).renewalTerms
-end
-
 local function UnifiedProductPurchaseModal(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagVIPServerPurchaseShowRenewalTermsModule (copy), UrlBuilder (copy), UnifiedPurchaseModalTypeEnumModule (copy), ReactModule (copy), UseInitialButtonDisableDelayModule (copy), UseCartPricingModule (copy), FFlagOffersOnlyAffordableLock (copy), UseFocusNavigationRefsModule (copy), useRenewalTermsText (copy), Checkbox (copy), BuildCartPricingOfferCheckboxesModule (copy), View (copy), Text (copy), CartPricingProductDetailsModule (copy), Sheet (copy), UnifiedPurchaseModalHeaderModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), BlackbirdUpsellBanner (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), UrlBuilder (copy), UnifiedPurchaseModalTypeEnumModule (copy), ReactModule (copy), UseInitialButtonDisableDelayModule (copy), UseCartPricingModule (copy), FFlagOffersOnlyAffordableLock (copy), UseFocusNavigationRefsModule (copy), Checkbox (copy), BuildCartPricingOfferCheckboxesModule (copy), View (copy), Text (copy), CartPricingProductDetailsModule (copy), Sheet (copy), UnifiedPurchaseModalHeaderModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), PriceSummaryModule (copy), UnifiedProductDetailsModule (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), BlackbirdUpsellBanner (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		Buy = "IAPExperience.PurchasePrompt.Action.Buy",
 		Subscribe = "Feature.Subscription.Action.Subscribe",
@@ -69,7 +51,6 @@ local function UnifiedProductPurchaseModal(p1)
 		Free = if FFlagLuaAppsEnablePromptVIPServerPurchase then "Feature.Catalog.LabelFree" else nil,
 		FreeWithPlus = if FFlagLuaAppsEnablePromptVIPServerPurchase then "Feature.PrivateServers.Action.FreeWithBlackbird" else nil,
 		CreatePrivateServer = if FFlagLuaAppsEnablePromptVIPServerPurchase then "Feature.PrivateServers.Action.CreatePrivateServer" else nil,
-		Create = if FFlagVIPServerPurchaseShowRenewalTermsModule then "Feature.Chat.Action.Create" else nil,
 		SubscribeTermsAgreement = if FFlagEnableUnifiedPurchaseFlowForDevSubs then {
 			"Feature.Subscription.Footer.PurchasePromptLegalText",
 			SubscribeButtonTitle = "\"Subscribe\"",
@@ -143,11 +124,7 @@ local function UnifiedProductPurchaseModal(p1)
 		-- upvalues: UseStateResult2 (copy), p1 (copy)
 		UseStateResult2(p1.postPurchaseActions or {})
 	end, { p1.postPurchaseActions })
-	local ItemPrice = p1.product.itemPrice
-	local PriceInRobux = if ItemPrice then ItemPrice.priceInRobux else p1.product.itemRobuxCost
-	local v1: boolean = FFlagVIPServerPurchaseShowRenewalTermsModule and (p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.VIPServer and p1.isMonthlyPrice == true and (PriceInRobux or 0) > 0)
-	local Subscribe = if FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription then UseLocalizationResult.Subscribe elseif v1 then UseLocalizationResult.Create else UseLocalizationResult.Buy
-	local UseRenewalTermsTextResult = if FFlagVIPServerPurchaseShowRenewalTermsModule then useRenewalTermsText(v1, Subscribe) else nil
+	local Subscribe = if FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription then UseLocalizationResult.Subscribe else UseLocalizationResult.Buy
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), ReactModule (upval), Checkbox (upval), CountCartPricingOffers (copy), IsDisabled (copy), UseStateResult2 (copy)
 		local Elements = {}
@@ -189,12 +166,14 @@ local function UnifiedProductPurchaseModal(p1)
 		tag = "col gap-medium auto-y size-full-0 align-x-start align-y-start",
 		LayoutOrder = 2
 	}, Copy)
+	local ItemPrice = p1.product.itemPrice
+	local PriceInRobux = if ItemPrice then ItemPrice.priceInRobux else p1.product.itemRobuxCost
 	local FreeWithPlus = if FFlagLuaAppsEnablePromptVIPServerPurchase and PriceInRobux == 0 then if p1.isFreeWithRobloxPlus then UseLocalizationResult.FreeWithPlus elseif p1.isMonthlyPrice then UseLocalizationResult.Free else nil else nil
 	local IsPurchaseModalTypeMatch: boolean = FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.purchaseModalType == UnifiedPurchaseModalTypeEnumModule.DeveloperSubscription
-	local Element1 = if IsPurchaseModalTypeMatch or v1 then ReactModule.createElement(Text, {
+	local Element1 = if IsPurchaseModalTypeMatch then ReactModule.createElement(Text, {
 		LayoutOrder = 4,
 		tag = "wrap size-full-0 auto-y text-caption-small text-wrap text-align-x-left",
-		Text = string.gsub(string.gsub((if v1 then UseRenewalTermsTextResult else UseLocalizationResult.SubscribeTermsAgreement) or "", "<a.->(.-)</a>", "%1"), "<.->", "")
+		Text = string.gsub(string.gsub(UseLocalizationResult.SubscribeTermsAgreement or "", "<a.->(.-)</a>", "%1"), "<.->", "")
 	}) else nil
 	local Element2 = ReactModule.createElement(CartPricingProductDetailsModule, {
 		cartPricing = UseCartPricingModuleResult,

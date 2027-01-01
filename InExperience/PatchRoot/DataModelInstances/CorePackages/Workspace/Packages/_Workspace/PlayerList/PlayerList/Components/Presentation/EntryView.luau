@@ -10,12 +10,13 @@ local LeaderboardRowShellModule = require(Parent.Components.Presentation.Leaderb
 local PeopleCellModule = require(Parent.Components.Presentation.PeopleCell)
 local ResolveDisplayNameModule = require(Parent.Common.resolveDisplayName)
 local _ = require(Parent.Common.computeStatColumns)
+local FFlagPlayerListContrastingTeamTextModule = require(Parent.Flags.FFlagPlayerListContrastingTeamText)
 local TEAMLAYOUTMULTIPLIER = require(Parent.Common.Constants).TEAM_LAYOUT_MULTIPLIER
 local Signal = SignalsModule.createSignal({})
 local config = { Selectable = true }
 
 local function buildEntryViewElement(p1, p2, LayoutOrder, OnActivated, RowRef, Selection, p3)
-	-- upvalues: ReactModule (copy), PeopleCellModule (copy), ResolveDisplayNameModule (copy), StatCellModule (copy), LeaderboardRowShellModule (copy)
+	-- upvalues: ReactModule (copy), PeopleCellModule (copy), ResolveDisplayNameModule (copy), StatCellModule (copy), FFlagPlayerListContrastingTeamTextModule (copy), LeaderboardRowShellModule (copy)
 	local RowHeight = p1.rowHeight
 	local StatColumns = p1.statColumns or {}
 	local config = {
@@ -34,8 +35,8 @@ local function buildEntryViewElement(p1, p2, LayoutOrder, OnActivated, RowRef, S
 			statWidth = p1.statWidth,
 			rowHeight = RowHeight,
 			layoutOrder = i + 1,
-			fontStyle = p3.Typography.BodySmall,
-			textStyle = p3.Color.Content.Default
+			fontStyle = if FFlagPlayerListContrastingTeamTextModule then p3.Typography.BodySmall else nil,
+			textStyle = if FFlagPlayerListContrastingTeamTextModule then p3.Color.Content.Default else nil
 		})
 	end
 	return ReactModule.createElement(LeaderboardRowShellModule, {
@@ -71,7 +72,7 @@ local function useEntryViewCore(p4)
 end
 
 return ReactModule.memo(function(p4)
-	-- upvalues: useEntryViewCore (copy), UseTokensFunction (copy), ReactModule (copy), buildEntryViewElement (copy), config (copy)
+	-- upvalues: useEntryViewCore (copy), FFlagPlayerListContrastingTeamTextModule (copy), UseTokensFunction (copy), ReactModule (copy), buildEntryViewElement (copy), config (copy)
 	local UseEntryViewCoreResult, UseEntryViewCoreResult2, UseEntryViewCoreResult3, UseEntryViewCoreResult4 = useEntryViewCore(p4)
 	local RowRefForwardFunction = p4.rowRefForward
 	
@@ -87,5 +88,5 @@ return ReactModule.memo(function(p4)
 			end
 			RowRefForwardFunction.current = Current
 		end
-	end, { UseEntryViewCoreResult, RowRefForwardFunction }), config, (UseTokensFunction()))
+	end, { UseEntryViewCoreResult, RowRefForwardFunction }), config, if FFlagPlayerListContrastingTeamTextModule then UseTokensFunction() else nil)
 end)

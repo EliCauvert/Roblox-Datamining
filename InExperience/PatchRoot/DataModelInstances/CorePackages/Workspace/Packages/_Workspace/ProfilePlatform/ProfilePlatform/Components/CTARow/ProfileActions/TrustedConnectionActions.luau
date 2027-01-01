@@ -12,6 +12,7 @@ local _ = require(ProfilePlatform.Components.CTARow.Types)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local ProfileTypes = EnumsModule.ProfileTypes
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
+local FFlagProfileTFCardUseQrScanContext = SharedFlagsModule.FFlagProfileTFCardUseQrScanContext
 local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
 
 return {
@@ -39,12 +40,12 @@ return {
 		}
 	end,
 	[EnumsModule.ProfileActions.AddTrustedConnection] = if FFlagProfilePlatformAddTC then function(p1)
-		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), RefreshProfilePlatformActionInfoModule (copy), AppPage (copy)
+		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), RefreshProfilePlatformActionInfoModule (copy), FFlagProfileTFCardUseQrScanContext (copy), AppPage (copy)
 		return {
 			text = p1.localized[EnumsModule.ProfileActions.AddTrustedConnection],
 			onActivated = {
 				[ProfileTypes.User] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), Sources (upval), RefreshProfilePlatformActionInfoModule (upval), EnumsModule (upval), AppPage (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), Sources (upval), RefreshProfilePlatformActionInfoModule (upval), FFlagProfileTFCardUseQrScanContext (upval), EnumsModule (upval), AppPage (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.ContextualMenuButtonAddTrustedConnection, { buttonSurface = p1.buttonSurface })
 					local Props = {
 						userId = p1.profileId,
@@ -55,7 +56,7 @@ return {
 						end
 					}
 					
-					if p1.profileWrapperContext.sourceInfo.source == EnumsModule.Sources.QrCode then
+					if FFlagProfileTFCardUseQrScanContext and p1.profileWrapperContext.sourceInfo.source == EnumsModule.Sources.QrCode then
 						Props.sentFromQrCode = true
 					end
 					p1.navigation.push(AppPage.TrustedContactsModal, { props = Props })
@@ -64,12 +65,12 @@ return {
 		}
 	end else nil,
 	[EnumsModule.ProfileActions.AddTrustedConnectionViaLink] = if FFlagProfilePlatformAddTC then function(p1)
-		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), RefreshProfilePlatformActionInfoModule (copy), AppPage (copy)
+		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), RefreshProfilePlatformActionInfoModule (copy), FFlagProfileTFCardUseQrScanContext (copy), AppPage (copy)
 		return {
 			text = p1.localized[EnumsModule.ProfileActions.AddTrustedConnection],
 			onActivated = {
 				[ProfileTypes.User] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), Sources (upval), RefreshProfilePlatformActionInfoModule (upval), EnumsModule (upval), AppPage (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), Sources (upval), RefreshProfilePlatformActionInfoModule (upval), FFlagProfileTFCardUseQrScanContext (upval), EnumsModule (upval), AppPage (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.ContextualMenuButtonAddTrustedConnection, {
 						buttonSurface = p1.buttonSurface,
 						modalVariantOverride = Sources.ShareLinkSender
@@ -84,7 +85,7 @@ return {
 						end
 					}
 					
-					if p1.profileWrapperContext.sourceInfo.source == EnumsModule.Sources.QrCode then
+					if FFlagProfileTFCardUseQrScanContext and p1.profileWrapperContext.sourceInfo.source == EnumsModule.Sources.QrCode then
 						Props.sentFromQrCode = true
 					end
 					p1.navigation.push(AppPage.TrustedContactsModal, { props = Props })

@@ -6,7 +6,6 @@ local FoundationModule = require(Parent.Foundation)
 local AuthSignupModule = require(Parent.AuthSignup)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
-local FFlagSignUpBirthdayPickerFoundationStyle = require(Parent.SharedFlags).FFlagSignUpBirthdayPickerFoundationStyle
 local AccountUpgradeDialogActionsModule = require(AccountUpgrade.SuccessModal.AccountUpgradeDialogActions)
 local BirthdayPicker = AuthSignupModule.Components.BirthdayPicker
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
@@ -25,7 +24,7 @@ local EventMap = {
 }
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), StateLayerAffordance (copy), Text (copy), IconButton (copy), IconName (copy), InputSize (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), FFlagSignUpBirthdayPickerFoundationStyle (copy), ButtonVariant (copy), ReactRobloxModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), StateLayerAffordance (copy), Text (copy), IconButton (copy), IconName (copy), InputSize (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), ButtonVariant (copy), ReactRobloxModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local Large = UseTokensResult.Radius.Large
@@ -137,7 +136,7 @@ return function(p1)
 				buttons = {
 					{
 						text = p1.confirmText,
-						variant = if FFlagSignUpBirthdayPickerFoundationStyle then if p1.isConfirmEnabled then ButtonVariant.Emphasis else ButtonVariant.Standard else ButtonVariant.Emphasis,
+						variant = ButtonVariant.Emphasis,
 						onActivated = p1.onConfirmActivated,
 						isDisabled = not p1.isConfirmEnabled
 					}

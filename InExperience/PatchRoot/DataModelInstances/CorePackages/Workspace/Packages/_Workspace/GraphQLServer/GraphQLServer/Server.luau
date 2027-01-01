@@ -17,7 +17,6 @@ local AddMockResolversModule = require(script.Parent.schemaUtils.addMockResolver
 local GetFFlagUserProfilesDataLoaderEnabledFunction = require(Parent.SharedFlags).getFFlagUserProfilesDataLoaderEnabled
 local ServerModule = {}
 ServerModule.__index = ServerModule
-local _ = require(script.Parent.ServerTypes)
 
 function ServerModule.new(p1)
 	-- upvalues: GraphQLModule (copy), TypeDefs (copy), Resolvers (copy), AddMockResolversModule (copy), BuildRootValueModule (copy), BuildTypeResolverModule (copy), BuildFieldResolverModule (copy), Fetch (copy), GetFFlagUserProfilesDataLoaderEnabledFunction (copy), Object (copy), DataLoaders (copy), ServerModule (copy)
@@ -26,7 +25,7 @@ function ServerModule.new(p1)
 	local v2 = nil
 	
 	if not p1.typeDefs then
-		v1, v19 = pcall(function()
+		v1, v18 = pcall(function()
 			return require(script.Parent.compiled_schema)
 		end)
 	end

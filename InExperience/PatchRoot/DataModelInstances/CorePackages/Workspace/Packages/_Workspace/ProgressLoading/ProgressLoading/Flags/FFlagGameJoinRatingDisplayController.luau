@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("GameJoinRatingDisplayController2", false)
+﻿return game:DefineFastFlag("GameJoinRatingDisplayController", false)

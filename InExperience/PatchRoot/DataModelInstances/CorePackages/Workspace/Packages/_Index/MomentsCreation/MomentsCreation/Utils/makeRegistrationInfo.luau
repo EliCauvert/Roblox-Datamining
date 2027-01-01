@@ -1,9 +1,9 @@
 ﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(Parent.MomentsTypes)
+local GetFFlagMomentsStickerButtonFunction = require(Parent.MomentsCommon).Flags.GetFFlagMomentsStickerButton
 
 return function(p1, p2, p3)
-	-- upvalues: SharedFlagsModule (copy)
+	-- upvalues: GetFFlagMomentsStickerButtonFunction (copy)
 	local Edits = p2.edits
 	local List = {}
 	local AssetTotalDuration = nil
@@ -30,7 +30,7 @@ return function(p1, p2, p3)
 			TrimStartTime = Edits.music.startTime
 		})
 	end
-	if SharedFlagsModule.FFlagMomentsStickerButton and Edits and Edits.stickerOverlays then
+	if GetFFlagMomentsStickerButtonFunction() and Edits and Edits.stickerOverlays then
 		for _, stickerOverlay in Edits.stickerOverlays do
 			if stickerOverlay.stickerURI then
 				table.insert(List, {

@@ -25,8 +25,6 @@ local SduiErrors = SduiCoreSystemModule.SduiErrors
 local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
 local SduiCollectionItemModule = require(ServerDrivenUi.Content.Collections.SduiCollectionItem)
 local GetImpressionsTagModule = require(ServerDrivenUi.Analytics.getImpressionsTag)
-local UseHomeImpressionsSeenRecordModule = require(ServerDrivenUi.Analytics.useHomeImpressionsSeenRecord)
-local FFlagLuaAppHomeImpressionsKeepSeenInPage = require(Parent.SharedFlags).FFlagLuaAppHomeImpressionsKeepSeenInPage
 local UseCollectionAnalyticsContextFunction = require(Parent.SduiSharedContent).useCollectionAnalyticsContext
 local UseScrollTelemetryCallbackModule = require(ServerDrivenUi.Analytics.useScrollTelemetryCallback)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -40,7 +38,7 @@ local FFlagSduiOptionSelectorRowSkipLoadingImpressions = SharedFlagsModule.FFlag
 local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), t (copy), UseTokensFunction (copy), ReactModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiComponentType (copy), UseCollectionAnalyticsContextFunction (copy), FFlagLuaAppHomeImpressionsKeepSeenInPage (copy), UseHomeImpressionsSeenRecordModule (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), UseScrollTelemetryCallbackModule (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), FFlagSduiOptionSelectorAnchorTag (copy), VariableItemWidthCarousel (copy), FFlagSduiOptionSelectorHeaderComponent (copy), FFlagSduiOptionSelectorRowSkipLoadingImpressions (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScrollDetector (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), t (copy), UseTokensFunction (copy), ReactModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiComponentType (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), UseScrollTelemetryCallbackModule (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), FFlagSduiOptionSelectorAnchorTag (copy), VariableItemWidthCarousel (copy), FFlagSduiOptionSelectorHeaderComponent (copy), FFlagSduiOptionSelectorRowSkipLoadingImpressions (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScrollDetector (copy)
 	local SduiContext = p1.sduiContext
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or SduiContext.appCompositionEnabled)
 	local Items = p1.items or t
@@ -57,12 +55,6 @@ return ReactModule.memo(function(p1)
 	local SideMargin = if p1.sideMargin == nil then if FFlagLuaAppCompositionAlways1 then 0 else UseSignalStateResult.sideMargin else p1.sideMargin
 	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or t) or (SduiBuilder.getComponentType(p1.componentConfig, SduiContext) or SduiComponentType.VariableItemWidthCarousel), CountItems, CountItems, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
 	local UseRefResult = ReactModule.useRef({})
-	local KeepsSeenInPageRecord = nil
-	local GetSeenItemId = nil
-	
-	if FFlagLuaAppHomeImpressionsKeepSeenInPage then
-		KeepsSeenInPageRecord, GetSeenItemId = UseHomeImpressionsSeenRecordModule(SduiContext, p1.items, UseRefResult.current)
-	end
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
@@ -196,8 +188,6 @@ return ReactModule.memo(function(p1)
 				scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
 				sendImpressions = UseResult1,
 				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp,
-				keepsSeenInPageRecord = KeepsSeenInPageRecord,
-				getSeenItemId = GetSeenItemId,
 				respectClipAncestors = if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil
 			})
 		}),

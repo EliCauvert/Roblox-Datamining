@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -11,7 +10,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ConstantsModule = require(MomentsCreation.Constants)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local UseTextFontRowStateModule = require(MomentsCreation.Components.TextOverlay.useTextFontRowState)
-local FFlagMomentsTextOverlayColorPickerIcon = SharedFlagsModule.FFlagMomentsTextOverlayColorPickerIcon
+local FFlagMomentsTextOverlayColorPickerIconModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayColorPickerIcon)
 local list = {
 	{ label = "Builder", font = Enum.Font.BuilderSansMedium },
 	{ label = "Source Sans", font = Enum.Font.SourceSans },
@@ -31,7 +30,7 @@ local list = {
 local config = { Transparency = 0, Color3 = Color3.fromRGB(32, 34, 39) }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseTextFontRowStateModule (copy), list (copy), ReactModule (copy), View (copy), FFlagMomentsTextOverlayColorPickerIcon (copy), Text (copy), config (copy), ConstantsModule (copy), FoundationModule (copy), IconButton (copy), BuilderIconsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseTextFontRowStateModule (copy), list (copy), ReactModule (copy), View (copy), FFlagMomentsTextOverlayColorPickerIconModule (copy), Text (copy), config (copy), ConstantsModule (copy), FoundationModule (copy), IconButton (copy), BuilderIconsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseTextFontRowStateModuleResult = UseTextFontRowStateModule(Frame.controller)
 	local Elements = {}
@@ -44,7 +43,7 @@ return function(Frame)
 			padding = {
 				left = UDim.new(0, UseTokensResult.Padding.Medium),
 				right = UDim.new(0, UseTokensResult.Padding.Medium),
-				top = if FFlagMomentsTextOverlayColorPickerIcon and value.font == Enum.Font.LuckiestGuy then UDim.new(0, UseTokensResult.Size.Size_100) else nil
+				top = if FFlagMomentsTextOverlayColorPickerIconModule and value.font == Enum.Font.LuckiestGuy then UDim.new(0, UseTokensResult.Size.Size_100) else nil
 			},
 			backgroundStyle = if v1 then UseTokensResult.Inverse.Surface.Surface_0 else UseTokensResult.Color.ActionStandard.Background,
 			onActivated = function()

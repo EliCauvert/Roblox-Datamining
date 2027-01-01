@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -10,9 +9,9 @@ local SnapMathModule = require(script.Parent.snapMath)
 local UsePagerControllerModule = require(script.Parent.usePagerController)
 local UsePagerInputNavigationModule = require(script.Parent.usePagerInputNavigation)
 local UseTouchScrollEnabledModule = require(Moments.Hooks.useTouchScrollEnabled)
-local FFlagMomentsFeedSwipeSensitivityConfig = SharedFlagsModule.FFlagMomentsFeedSwipeSensitivityConfig
-local FIntMomentsFeedSnapSensitivityMilli = SharedFlagsModule.FIntMomentsFeedSnapSensitivityMilli
-local FIntMomentsFeedAnimationSpeed = SharedFlagsModule.FIntMomentsFeedAnimationSpeed
+local FFlagMomentsFeedSwipeSensitivityConfigModule = require(Moments.Flags.FFlagMomentsFeedSwipeSensitivityConfig)
+local FIntMomentsFeedSnapSensitivityMilliModule = require(Moments.Flags.FIntMomentsFeedSnapSensitivityMilli)
+local FIntMomentsFeedAnimationSpeedModule = require(Moments.Flags.FIntMomentsFeedAnimationSpeed)
 local VerticalPagerContextModule = require(script.Parent.VerticalPagerContext)
 local VerticalPagerContext = VerticalPagerContextModule.VerticalPagerContext
 local PagerItemContext = VerticalPagerContextModule.PagerItemContext
@@ -55,7 +54,7 @@ local MemoResult = ReactModule.memo(function(p1)
 end)
 
 return function(Frame: Frame)
-	-- upvalues: ConstantsModule (copy), FFlagMomentsFeedSwipeSensitivityConfig (copy), FIntMomentsFeedSnapSensitivityMilli (copy), FIntMomentsFeedAnimationSpeed (copy), ReactModule (copy), UseTouchScrollEnabledModule (copy), UsePagerControllerModule (copy), UsePagerInputNavigationModule (copy), SignalsReactModule (copy), SnapMathModule (copy), MemoResult (copy), VerticalPagerContext (copy)
+	-- upvalues: ConstantsModule (copy), FFlagMomentsFeedSwipeSensitivityConfigModule (copy), FIntMomentsFeedSnapSensitivityMilliModule (copy), FIntMomentsFeedAnimationSpeedModule (copy), ReactModule (copy), UseTouchScrollEnabledModule (copy), UsePagerControllerModule (copy), UsePagerInputNavigationModule (copy), SignalsReactModule (copy), SnapMathModule (copy), MemoResult (copy), VerticalPagerContext (copy)
 	local Store = Frame.store
 	local RenderItem = Frame.renderItem
 	local KeyExtractorFunction = Frame.keyExtractor
@@ -64,9 +63,9 @@ return function(Frame: Frame)
 	local DEFAULTSNAPSENSITIVITY = ConstantsModule.DEFAULT_SNAP_SENSITIVITY
 	local DEFAULTANIMATIONSPEED = ConstantsModule.DEFAULT_ANIMATION_SPEED
 	
-	if FFlagMomentsFeedSwipeSensitivityConfig then
-		DEFAULTSNAPSENSITIVITY = FIntMomentsFeedSnapSensitivityMilli / 1000
-		DEFAULTANIMATIONSPEED = FIntMomentsFeedAnimationSpeed
+	if FFlagMomentsFeedSwipeSensitivityConfigModule then
+		DEFAULTSNAPSENSITIVITY = FIntMomentsFeedSnapSensitivityMilliModule / 1000
+		DEFAULTANIMATIONSPEED = FIntMomentsFeedAnimationSpeedModule
 	end
 	local SnapSensitivity = Tuning.snapSensitivity or DEFAULTSNAPSENSITIVITY
 	local AnimationSpeed = Tuning.animationSpeed or DEFAULTANIMATIONSPEED

@@ -1,29 +1,29 @@
 ﻿local CreateMomentsSessionHeartbeatModule = require(script.Parent.createMomentsSessionHeartbeat)
-local FIntMomentsUsageMinCreditedGapSec = require(script:FindFirstAncestor("MomentsCommon").Parent.SharedFlags).FIntMomentsUsageMinCreditedGapSec
+local FIntMomentsUsageMinCreditedGapSecModule = require(script:FindFirstAncestor("MomentsCommon").Flags.FIntMomentsUsageMinCreditedGapSec)
 
-return function(p1, Callback1, Callback2, p2, p3)
-	-- upvalues: FIntMomentsUsageMinCreditedGapSec (copy), CreateMomentsSessionHeartbeatModule (copy)
-	local Callback = p3 or os.clock
+return function(p1, Callback2, Callback, p2, p3)
+	-- upvalues: FIntMomentsUsageMinCreditedGapSecModule (copy), CreateMomentsSessionHeartbeatModule (copy)
+	local Callback1 = p3 or os.clock
 	local v1 = nil
 	
 	local function _()
-		-- upvalues: v1 (ref), Callback (copy), Callback1 (copy)
-		v1 = Callback()
-		Callback1()
+		-- upvalues: v1 (ref), Callback1 (copy), Callback2 (copy)
+		v1 = Callback1()
+		Callback2()
 	end
 	
 	local _ = function()
-		-- upvalues: v1 (ref), Callback (copy), FIntMomentsUsageMinCreditedGapSec (upval), Callback1 (copy)
-		if v1 == nil or FIntMomentsUsageMinCreditedGapSec <= Callback() - v1 then
-			v1 = Callback()
-			Callback1()
+		-- upvalues: v1 (ref), Callback1 (copy), FIntMomentsUsageMinCreditedGapSecModule (upval), Callback2 (copy)
+		if v1 == nil or FIntMomentsUsageMinCreditedGapSecModule <= Callback1() - v1 then
+			v1 = Callback1()
+			Callback2()
 		end
 	end
 	
 	local MomentsSessionHeartbeatModule = CreateMomentsSessionHeartbeatModule(p1, function(_)
-		-- upvalues: v1 (ref), Callback (copy), Callback1 (copy)
-		v1 = Callback()
-		Callback1()
+		-- upvalues: v1 (ref), Callback1 (copy), Callback2 (copy)
+		v1 = Callback1()
+		Callback2()
 	end, p2)
 	local TabFocused = false
 	local Foregrounded = true
@@ -32,7 +32,7 @@ return function(p1, Callback1, Callback2, p2, p3)
 	local v3 = false
 	
 	local function reconcile()
-		-- upvalues: TabFocused (ref), Foregrounded (ref), Suspended (ref), v3 (ref), v2 (ref), MomentsSessionHeartbeatModule (copy), v1 (ref), Callback (copy), FIntMomentsUsageMinCreditedGapSec (upval), Callback1 (copy), Callback2 (copy)
+		-- upvalues: TabFocused (ref), Foregrounded (ref), Suspended (ref), v3 (ref), v2 (ref), MomentsSessionHeartbeatModule (copy), v1 (ref), Callback1 (copy), FIntMomentsUsageMinCreditedGapSecModule (upval), Callback2 (copy), Callback (copy)
 		local Foregrounded1 = TabFocused and Foregrounded
 		local NoSuspended: boolean = Foregrounded1 and not Suspended
 		local IsNotNoSuspendedMatch = NoSuspended ~= v3
@@ -46,13 +46,13 @@ return function(p1, Callback1, Callback2, p2, p3)
 			else
 				MomentsSessionHeartbeatModule.stop()
 			end
-			if v1 == nil or FIntMomentsUsageMinCreditedGapSec <= Callback() - v1 then
-				v1 = Callback()
-				Callback1()
+			if v1 == nil or FIntMomentsUsageMinCreditedGapSecModule <= Callback1() - v1 then
+				v1 = Callback1()
+				Callback2()
 			end
 		end
-		if IsNotForegroundedMatch and Callback2 ~= nil then
-			Callback2(Foregrounded1)
+		if IsNotForegroundedMatch and Callback ~= nil then
+			Callback(Foregrounded1)
 		end
 	end
 	

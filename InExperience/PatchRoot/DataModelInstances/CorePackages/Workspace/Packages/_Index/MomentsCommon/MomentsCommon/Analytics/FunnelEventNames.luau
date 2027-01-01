@@ -109,8 +109,7 @@ return {
 	CreationIntentSource = {
 		Captures = "Captures",
 		CapturesCarousel = "CapturesCarousel",
-		TopBar = "TopBar",
-		Avatar = "avatar"
+		TopBar = "TopBar"
 	},
 	AppNavigationSteps = AppNavigationSteps,
 	CreationFlowSteps = CreationFlowSteps,

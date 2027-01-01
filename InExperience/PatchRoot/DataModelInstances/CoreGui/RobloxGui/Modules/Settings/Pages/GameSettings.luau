@@ -20,8 +20,6 @@ local SafetyService = game:GetService("SafetyService")
 local ExperienceStateCaptureService = if game:GetEngineFeature("CaptureModeEnabled") then game:GetService("ExperienceStateCaptureService") else nil
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local NewResult = nil
-local WindowFullscreen = require(CorePackages.Workspace.Packages.AppCommonLib).WindowFullscreen
-local FFlagLuaAppWindowProtocolFullscreen = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaAppWindowProtocolFullscreen
 NewResult = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 local GetCamMicPermissionsModule = require(RobloxGui.Modules.Settings.getCamMicPermissions)
 local IsCamEnabledForUserAndPlaceModule = require(RobloxGui.Modules.Settings.isCamEnabledForUserAndPlace)
@@ -38,7 +36,6 @@ local GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction = SharedFlag
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
 local GetFFlagSelfViewCameraSettingsFunction = SharedFlagsModule.GetFFlagSelfViewCameraSettings
 local GetFFlagAlwaysShowVRToggleModule = require(RobloxGui.Modules.Flags.GetFFlagAlwaysShowVRToggle)
-local FFlagDevConsoleLoadOnFirstUseModule = require(RobloxGui.Modules.Flags.FFlagDevConsoleLoadOnFirstUse)
 local GetFIntDebounceDisconnectButtonDelayModule = require(RobloxGui.Modules.Flags.GetFIntDebounceDisconnectButtonDelay)
 local GetFIntDebounceAIRephraseSettingDelayModule = require(RobloxGui.Modules.Flags.GetFIntDebounceAIRephraseSettingDelay)
 local GetFIntDebounceChatSummariesSettingDelayModule = require(RobloxGui.Modules.Flags.GetFIntDebounceChatSummariesSettingDelay)
@@ -71,20 +68,18 @@ local VoiceConnectSelectorDebounce = game:DefineFastFlag("VoiceConnectSelectorDe
 local FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule = require(RobloxGui.Modules.Settings.Flags.FFlagVoiceVolumeControlsEnableVoiceChatVolumeSlider)
 local FFlagFriendsCallingCallVolumeSliderModule = require(RobloxGui.Modules.Settings.Flags.FFlagFriendsCallingCallVolumeSlider)
 local FriendsCallingService = nil
-local Callback1 = nil
-local FFlagFriendsCallingDebugTraceLuaModule = false
 local Callback = nil
+local FFlagFriendsCallingDebugTraceLuaModule = false
+local Callback1 = nil
 local FriendsCallingTelemetryEventModule = nil
 local FriendsCallingTelemetryEventTypeModule = nil
 local FriendsCallingTelemetrySurfaceModule = nil
-local FFlagFriendsCallingCallVolumeSliderFollowsEngineModule = false
 
 if FFlagFriendsCallingCallVolumeSliderModule then
 	FriendsCallingService = game:GetService("FriendsCallingService")
-	Callback1 = require(CorePackages.Workspace.Packages.FriendsCalling.GetFriendsCallingStore)
+	Callback = require(CorePackages.Workspace.Packages.FriendsCalling.GetFriendsCallingStore)
 	FFlagFriendsCallingDebugTraceLuaModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
-	FFlagFriendsCallingCallVolumeSliderFollowsEngineModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallVolumeSliderFollowsEngine)
-	Callback = require(CorePackages.Workspace.Packages.FriendsCalling.logFriendsCallingTelemetry)
+	Callback1 = require(CorePackages.Workspace.Packages.FriendsCalling.logFriendsCallingTelemetry)
 	FriendsCallingTelemetryEventModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetryEvent)
 	FriendsCallingTelemetryEventTypeModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetryEventType)
 	FriendsCallingTelemetrySurfaceModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetrySurface)
@@ -174,8 +169,6 @@ local RUUserScalePreferenceAPIEngineFeature = game:GetEngineFeature("RUUserScale
 local FFlagUIScaleEngineOptions = SharedFlagsModule.FFlagUIScaleEngineOptions
 local UIScaleOptions = require(CorePackages.Workspace.Packages.Responsive).UIScaleOptions
 local FramerateCapIOSOptions = game:DefineFastFlag("FramerateCapIOSOptions", false)
-local FramerateCapDeviceMaxOptions = game:DefineFastFlag("FramerateCapDeviceMaxOptions", false)
-local SystemInfoProtocol = if FramerateCapDeviceMaxOptions then require(CorePackages.Workspace.Packages.SystemInfoProtocol).SystemInfoProtocol else nil
 local UtilityModule = require(RobloxGui.Modules.Settings.Utility)
 local CoreUtilityModule = require(RobloxGui.Modules.CoreUtility)
 local PlayerPermissionsModule = require(RobloxGui.Modules.PlayerPermissionsModule)
@@ -228,8 +221,6 @@ local ExperienceLanguageSwitcherInitializerModule = require(RobloxGui.Modules.Se
 local PlayerChoiceTranslationSettingInitializerModule = require(RobloxGui.Modules.Settings.Pages.GameSettingsRowInitializers.PlayerChoiceTranslationSettingInitializer)
 local UpdateVisibilitySettingsCopy = game:DefineFastFlag("UpdateVisibilitySettingsCopy", false)
 local ExpChatDebounceRephraseIndexSelection = game:DefineFastFlag("ExpChatDebounceRephraseIndexSelection", false)
-local FramerateCapLowOptions = game:DefineFastFlag("FramerateCapLowOptions", false)
-local FramerateCapAndroidLimit = game:DefineFastFlag("FramerateCapAndroidLimit", false)
 local EraseFPSFromDefaultSetting = game:DefineFastFlag("EraseFPSFromDefaultSetting", false)
 
 local function reportSettingsChangeForAnalytics(Name, Floored, Name1, p1)
@@ -339,7 +330,7 @@ local function getFirstValueChangerFrame(NewPage)
 end
 
 return ((function()
-	-- upvalues: IGMEnableGFXReset (copy), GfxResetModule (copy), RobloxGui (copy), GetFFlagLazyInitiateExperienceLanguageSwitcherModule (copy), VRService (copy), GameSettings (copy), UtilityModule (copy), SETTINGSMENULAYOUTORDER (copy), FFlagLuaAppWindowProtocolFullscreen (copy), FFlagAddFromUserToIndexChangedModule (copy), reportSettingsForAnalytics (copy), WindowFullscreen (copy), GetFFlagFixCyclicFullscreenIndexEventModule (copy), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (copy), reportSettingsChangeForAnalytics (copy), GuiService (copy), RbxAnalyticsService (copy), ConstantsModule (copy), GameBasicSettingsFramerateCapEngineFeature (copy), SystemInfoProtocol (copy), Platform (copy), FramerateCapIOSOptions (copy), FramerateCapAndroidLimit (copy), FramerateCapLowOptions (copy), EraseFPSFromDefaultSetting (copy), RobloxTranslatorModule (copy), FramerateCapDeviceMaxOptions (copy), UserSettingsResult (copy), InGameGraphicsFollowsSavedQuality (copy), SavedQualityFollowerModule (copy), RomarkStartWithGraphicQualityLevelFastInt (copy), config (copy), UpdateVisibilitySettingsCopy (copy), FFlagUpdatePeopleNamesSettingCopyModule (copy), config6 (copy), UserGameSettings (copy), NewResult (ref), UIScaleOptions (copy), UserInputService (copy), CreateFunction (copy), ThemeModule (copy), CenterShiftLockOverride (copy), MicroProfilerReadOnlyInformationLabel (copy), TouchEnabled (copy), IsPlatformMatch1 (copy), IsPlatformMatch (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), LocalPlayer (copy), CoreUtilityModule (copy), config3 (copy), GetFFlagAlwaysShowVRToggleModule (copy), GetAppFeaturePoliciesFunction (copy), config5 (copy), FeatureSettingsHubTouchMovementModeClassicThumbstick (copy), config2 (copy), config1 (copy), Url (copy), HttpService (copy), FeedbackEntryPointImprovedStrictnessCheck (copy), SafetyService (copy), ExperienceStateCaptureService (ref), FeedbackEntryPointButtonSizeAdjustment2 (copy), CoreScriptsFeedbackEntryPointButtonText (copy), DisableFeedbackSoothsayerCheck (copy), NewResult1 (copy), Players (copy), FeatureSettingsHubLanguageSelectionUnavailable (copy), RunService (copy), GetFFlagChatTranslationWaitForIXPModule (copy), IXPServiceWrapper (copy), GetFFlagChatTranslationNewDefaultsModule (copy), FFlagRenameVolumeToMainVolumeModule (copy), GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction (copy), Default3 (copy), FriendsCallingService (ref), Callback1 (ref), SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (ref), FFlagFriendsCallingDebugTraceLuaModule (ref), Callback (ref), FriendsCallingTelemetrySurfaceModule (ref), FriendsCallingTelemetryEventModule (ref), FriendsCallingTelemetryEventTypeModule (ref), VoiceVolumeControlsDisableInteractionWhenNoMasterVolume (copy), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (copy), CorePackages (copy), ContextActionService (copy), FFlagDevConsoleLoadOnFirstUseModule (copy), FixDeveloperConsoleButtonSizeAndPositioning (copy), PlayerPermissionsModule (copy), UserFreecamGuiDestabilization (copy), UserShowGuiHideToggles (copy), SoundService (copy), GetFIntVoiceChatDeviceChangeDebounceDelayModule (copy), Default2 (copy), GetFFlagEnableCrossExpVoiceFunction (copy), GetFIntDebounceAIRephraseSettingDelayModule (copy), TextChatService (copy), ExpChatDebounceRephraseIndexSelection (copy), ThrottleFunctionCallModule (copy), GetFIntDebounceChatSummariesSettingDelayModule (copy), FeatureSettingsHubVideoVideoCamera (copy), GetFFlagVoiceChatUILoggingModule (copy), VideoCaptureService (copy), FeatureSettingsHubVideoSystemDefault (copy), RUUserScalePreferenceAPIEngineFeature (copy), FFlagUIScaleEngineOptions (copy), DifferentiateVoiceSelectorSystemAndUser (copy), config7 (copy), VoiceSelectorAvailableAfterFae (copy), FFlagAddFromUserToIndexChangedModule1 (copy), GetFIntDebounceDisconnectButtonDelayModule (copy), FFlagVoiceRewarmTelemetry (copy), ConstantsModule1 (copy), VoiceSelectorIgnoreFailedStateDisconnect (copy), VoiceConnectSelectorDebounce (copy), DebounceModule (copy), VoiceChatSelectorReconnectFocus2AEGIS2 (copy), DebounceVoiceSelectorIndexChange (copy), DeferProgrammaticChange (copy), HideVoiceChatSelectorForFaeAEGIS2 (copy), IsVoiceFocusedFunction (copy), ObserveIsVoiceFocusedFunction (copy), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (copy), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), VoiceVolumeControlsEligibility (copy), GetFFlagEnableUniveralVoiceToastsModule (copy), config4 (copy), GetFFlagSelfViewCameraSettingsFunction (copy), IsCamEnabledForUserAndPlaceModule (copy), GetCamMicPermissionsModule (copy), Default (copy), CameraDevicePermissionGrantedSignalModule (copy), IsEnabled (copy), FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry (copy), HasPartyVoiceVolume (copy), FFlagFriendsCallingCallVolumeSliderModule (copy), ShowAntiHarassmentSettings (copy), GetFFlagEnablePlayerNamesEnabledSettingModule (copy), PlayerChoiceTranslationSettingInitializerModule (copy), CachedPolicyServiceModule (copy), Inverted1 (copy), FFlagBadgeVisibilitySettingEnabled (copy), FFlagEnableModerateChatRemoteEvent (copy), FFlagAIRephraseSettingEnabled (copy), FFlagChatSummariesSettingEnabled (copy), FFlagExpChatDictation (copy), AccountSectionInitializerModule (ref), RenderSettingsDividerModule (copy), RenderSettingsHeaderModule (copy), GetHasGuiHidingPermissionModule (copy), RenderMoreSettingsBannerModule (ref), Migration (copy), BuilderIconsModule (copy), EnableTFFeedbackModeEntryCheck (copy), GetFFlagEnableLocalesForExperienceLanguageSwitcherModule (copy), ExperienceLanguageSwitcherInitializerModule (copy), getLastValueChangerFrame (copy), FFlagIEMTabFocusNav (copy), getFirstValueChangerFrame (copy), GetFFlagChatTranslationSettingEnabledModule (copy), GetFFlagChatTranslationHoldoutEnabledModule (copy), GetFStringChatTranslationLayerNameModule (copy), TextChatServiceSettingsSavedEngineFeature (copy), GetFFlagChatTranslationForceSettingModule (copy), ChatTranslationOptionsWithChatLanguageSwitcherInitializerModule (copy)
+	-- upvalues: IGMEnableGFXReset (copy), GfxResetModule (copy), RobloxGui (copy), GetFFlagLazyInitiateExperienceLanguageSwitcherModule (copy), VRService (copy), GameSettings (copy), UtilityModule (copy), SETTINGSMENULAYOUTORDER (copy), GuiService (copy), GetFFlagFixCyclicFullscreenIndexEventModule (copy), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (copy), reportSettingsChangeForAnalytics (copy), reportSettingsForAnalytics (copy), RbxAnalyticsService (copy), ConstantsModule (copy), GameBasicSettingsFramerateCapEngineFeature (copy), FramerateCapIOSOptions (copy), Platform (copy), EraseFPSFromDefaultSetting (copy), RobloxTranslatorModule (copy), InGameGraphicsFollowsSavedQuality (copy), SavedQualityFollowerModule (copy), RomarkStartWithGraphicQualityLevelFastInt (copy), config (copy), UpdateVisibilitySettingsCopy (copy), FFlagUpdatePeopleNamesSettingCopyModule (copy), config6 (copy), UserGameSettings (copy), NewResult (ref), UIScaleOptions (copy), UserInputService (copy), CreateFunction (copy), ThemeModule (copy), CenterShiftLockOverride (copy), MicroProfilerReadOnlyInformationLabel (copy), TouchEnabled (copy), IsPlatformMatch1 (copy), IsPlatformMatch (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), LocalPlayer (copy), CoreUtilityModule (copy), config3 (copy), GetFFlagAlwaysShowVRToggleModule (copy), GetAppFeaturePoliciesFunction (copy), config5 (copy), FeatureSettingsHubTouchMovementModeClassicThumbstick (copy), config2 (copy), config1 (copy), Url (copy), HttpService (copy), FeedbackEntryPointImprovedStrictnessCheck (copy), SafetyService (copy), ExperienceStateCaptureService (ref), FeedbackEntryPointButtonSizeAdjustment2 (copy), CoreScriptsFeedbackEntryPointButtonText (copy), DisableFeedbackSoothsayerCheck (copy), NewResult1 (copy), Players (copy), FeatureSettingsHubLanguageSelectionUnavailable (copy), RunService (copy), GetFFlagChatTranslationWaitForIXPModule (copy), IXPServiceWrapper (copy), GetFFlagChatTranslationNewDefaultsModule (copy), FFlagRenameVolumeToMainVolumeModule (copy), GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction (copy), Default3 (copy), FriendsCallingService (ref), Callback (ref), SignalsModule (copy), FFlagFriendsCallingDebugTraceLuaModule (ref), Callback1 (ref), FriendsCallingTelemetrySurfaceModule (ref), FriendsCallingTelemetryEventModule (ref), FriendsCallingTelemetryEventTypeModule (ref), VoiceVolumeControlsDisableInteractionWhenNoMasterVolume (copy), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (copy), CorePackages (copy), ContextActionService (copy), FixDeveloperConsoleButtonSizeAndPositioning (copy), PlayerPermissionsModule (copy), UserFreecamGuiDestabilization (copy), UserShowGuiHideToggles (copy), SoundService (copy), GetFIntVoiceChatDeviceChangeDebounceDelayModule (copy), Default2 (copy), GetFFlagEnableCrossExpVoiceFunction (copy), GetFIntDebounceAIRephraseSettingDelayModule (copy), TextChatService (copy), ExpChatDebounceRephraseIndexSelection (copy), ThrottleFunctionCallModule (copy), GetFIntDebounceChatSummariesSettingDelayModule (copy), FeatureSettingsHubVideoVideoCamera (copy), GetFFlagVoiceChatUILoggingModule (copy), VideoCaptureService (copy), FeatureSettingsHubVideoSystemDefault (copy), RUUserScalePreferenceAPIEngineFeature (copy), FFlagUIScaleEngineOptions (copy), DifferentiateVoiceSelectorSystemAndUser (copy), config7 (copy), VoiceSelectorAvailableAfterFae (copy), FFlagAddFromUserToIndexChangedModule1 (copy), GetFIntDebounceDisconnectButtonDelayModule (copy), FFlagVoiceRewarmTelemetry (copy), ConstantsModule1 (copy), VoiceSelectorIgnoreFailedStateDisconnect (copy), VoiceConnectSelectorDebounce (copy), DebounceModule (copy), VoiceChatSelectorReconnectFocus2AEGIS2 (copy), DebounceVoiceSelectorIndexChange (copy), DeferProgrammaticChange (copy), HideVoiceChatSelectorForFaeAEGIS2 (copy), IsVoiceFocusedFunction (copy), ObserveIsVoiceFocusedFunction (copy), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (copy), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), VoiceVolumeControlsEligibility (copy), GetFFlagEnableUniveralVoiceToastsModule (copy), config4 (copy), GetFFlagSelfViewCameraSettingsFunction (copy), IsCamEnabledForUserAndPlaceModule (copy), GetCamMicPermissionsModule (copy), Default (copy), CameraDevicePermissionGrantedSignalModule (copy), IsEnabled (copy), FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry (copy), HasPartyVoiceVolume (copy), FFlagFriendsCallingCallVolumeSliderModule (copy), ShowAntiHarassmentSettings (copy), GetFFlagEnablePlayerNamesEnabledSettingModule (copy), PlayerChoiceTranslationSettingInitializerModule (copy), CachedPolicyServiceModule (copy), Inverted1 (copy), FFlagBadgeVisibilitySettingEnabled (copy), FFlagEnableModerateChatRemoteEvent (copy), FFlagAIRephraseSettingEnabled (copy), FFlagChatSummariesSettingEnabled (copy), FFlagExpChatDictation (copy), AccountSectionInitializerModule (ref), RenderSettingsDividerModule (copy), RenderSettingsHeaderModule (copy), GetHasGuiHidingPermissionModule (copy), RenderMoreSettingsBannerModule (ref), Migration (copy), BuilderIconsModule (copy), EnableTFFeedbackModeEntryCheck (copy), GetFFlagEnableLocalesForExperienceLanguageSwitcherModule (copy), ExperienceLanguageSwitcherInitializerModule (copy), getLastValueChangerFrame (copy), FFlagIEMTabFocusNav (copy), getFirstValueChangerFrame (copy), GetFFlagChatTranslationSettingEnabledModule (copy), GetFFlagChatTranslationHoldoutEnabledModule (copy), GetFStringChatTranslationLayerNameModule (copy), TextChatServiceSettingsSavedEngineFeature (copy), GetFFlagChatTranslationForceSettingModule (copy), ChatTranslationOptionsWithChatLanguageSwitcherInitializerModule (copy)
 	if IGMEnableGFXReset then
 		GfxResetModule.RunGfxReset()
 	end
@@ -379,25 +370,17 @@ return ((function()
 		end
 	end
 	local function createGraphicsOptions()
-		-- upvalues: GameSettings (upval), NewPage (copy), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), t (copy), FFlagLuaAppWindowProtocolFullscreen (upval), FFlagAddFromUserToIndexChangedModule (upval), reportSettingsForAnalytics (upval), WindowFullscreen (upval), GetFFlagFixCyclicFullscreenIndexEventModule (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), GuiService (upval), RbxAnalyticsService (upval), ConstantsModule (upval), GameBasicSettingsFramerateCapEngineFeature (upval), SystemInfoProtocol (upval), Platform (upval), FramerateCapIOSOptions (upval), VRService (upval), FramerateCapAndroidLimit (upval), FramerateCapLowOptions (upval), EraseFPSFromDefaultSetting (upval), RobloxTranslatorModule (upval), FramerateCapDeviceMaxOptions (upval), UserSettingsResult (upval), InGameGraphicsFollowsSavedQuality (upval), SavedQualityFollowerModule (upval), IGMEnableGFXReset (upval), GfxResetModule (upval), RomarkStartWithGraphicQualityLevelFastInt (upval), config (upval)
+		-- upvalues: GameSettings (upval), NewPage (copy), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), t (copy), GuiService (upval), GetFFlagFixCyclicFullscreenIndexEventModule (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval), RbxAnalyticsService (upval), ConstantsModule (upval), GameBasicSettingsFramerateCapEngineFeature (upval), VRService (upval), FramerateCapIOSOptions (upval), Platform (upval), EraseFPSFromDefaultSetting (upval), RobloxTranslatorModule (upval), InGameGraphicsFollowsSavedQuality (upval), SavedQualityFollowerModule (upval), IGMEnableGFXReset (upval), GfxResetModule (upval), RomarkStartWithGraphicQualityLevelFastInt (upval), config (upval)
 		NewPage.FullscreenFrame, NewPage.FullscreenLabel, NewPage.FullscreenEnabler = UtilityModule:AddNewRow(NewPage, "Fullscreen", "Selector", { "On", "Off" }, if GameSettings:InFullScreen() then 1 else 2)
 		NewPage.FullscreenFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.FullScreenFrame
 		t[NewPage.FullscreenFrame] = true
-		
-		if FFlagLuaAppWindowProtocolFullscreen and FFlagAddFromUserToIndexChangedModule then
-			NewPage.FullscreenEnabler.IndexChanged:connect(function(p1, p2)
-				-- upvalues: reportSettingsForAnalytics (upval), WindowFullscreen (upval), GetFFlagFixCyclicFullscreenIndexEventModule (upval), NewPage (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval)
-				if not p2 then
-					task.delay(0, reportSettingsForAnalytics)
-					
-					return
-				end
-				local IsMainWindowFullscreen = WindowFullscreen.isMainWindowFullscreen()
-				local Flag: boolean = IsMainWindowFullscreen
-				
-				if p1 == 1 and not IsMainWindowFullscreen then
-					Flag = true
-					WindowFullscreen.requestMainWindowFullscreen(true, "InGameMenu")
+		NewPage.FullscreenEnabler.IndexChanged:connect(function(p1)
+			-- upvalues: GameSettings (upval), GuiService (upval), GetFFlagFixCyclicFullscreenIndexEventModule (upval), NewPage (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
+			local InFullScreenResult = GameSettings:InFullScreen()
+			
+			if p1 == 1 then
+				if not GameSettings:InFullScreen() then
+					GuiService:ToggleFullscreen()
 					
 					if GetFFlagFixCyclicFullscreenIndexEventModule() then
 						if NewPage.FullscreenEnabler.GetSelectedIndex() ~= 1 then
@@ -406,60 +389,26 @@ return ((function()
 					else
 						NewPage.FullscreenEnabler:SetSelectionIndex(1)
 					end
-				elseif p1 == 2 and IsMainWindowFullscreen then
-					Flag = false
-					WindowFullscreen.requestMainWindowFullscreen(false, "InGameMenu")
-					
-					if GetFFlagFixCyclicFullscreenIndexEventModule() then
-						if NewPage.FullscreenEnabler.GetSelectedIndex() ~= 2 then
-							NewPage.FullscreenEnabler:SetSelectionIndex(2)
-						end
-					else
-						NewPage.FullscreenEnabler:SetSelectionIndex(2)
-					end
 				end
-				if GetFFlagEnableExplicitSettingsChangeAnalyticsModule() then
-					reportSettingsChangeForAnalytics("fullscreen_enabled", IsMainWindowFullscreen, Flag)
-				end
-				task.delay(0, reportSettingsForAnalytics)
-			end)
-		else
-			NewPage.FullscreenEnabler.IndexChanged:connect(function(p1)
-				-- upvalues: GameSettings (upval), GuiService (upval), GetFFlagFixCyclicFullscreenIndexEventModule (upval), NewPage (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-				local InFullScreenResult = GameSettings:InFullScreen()
+			elseif p1 == 2 and GameSettings:InFullScreen() then
+				GuiService:ToggleFullscreen()
 				
-				if p1 == 1 then
-					if not GameSettings:InFullScreen() then
-						GuiService:ToggleFullscreen()
-						
-						if GetFFlagFixCyclicFullscreenIndexEventModule() then
-							if NewPage.FullscreenEnabler.GetSelectedIndex() ~= 1 then
-								NewPage.FullscreenEnabler:SetSelectionIndex(1)
-							end
-						else
-							NewPage.FullscreenEnabler:SetSelectionIndex(1)
-						end
-					end
-				elseif p1 == 2 and GameSettings:InFullScreen() then
-					GuiService:ToggleFullscreen()
-					
-					if GetFFlagFixCyclicFullscreenIndexEventModule() then
-						if NewPage.FullscreenEnabler.GetSelectedIndex() ~= 2 then
-							NewPage.FullscreenEnabler:SetSelectionIndex(2)
-						end
-					else
+				if GetFFlagFixCyclicFullscreenIndexEventModule() then
+					if NewPage.FullscreenEnabler.GetSelectedIndex() ~= 2 then
 						NewPage.FullscreenEnabler:SetSelectionIndex(2)
 					end
+				else
+					NewPage.FullscreenEnabler:SetSelectionIndex(2)
 				end
-				spawn(function()
-					-- upvalues: GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), InFullScreenResult (copy), GameSettings (upval), reportSettingsForAnalytics (upval)
-					if GetFFlagEnableExplicitSettingsChangeAnalyticsModule() then
-						reportSettingsChangeForAnalytics("fullscreen_enabled", InFullScreenResult, GameSettings:InFullScreen())
-					end
-					reportSettingsForAnalytics()
-				end)
+			end
+			spawn(function()
+				-- upvalues: GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), InFullScreenResult (copy), GameSettings (upval), reportSettingsForAnalytics (upval)
+				if GetFFlagEnableExplicitSettingsChangeAnalyticsModule() then
+					reportSettingsChangeForAnalytics("fullscreen_enabled", InFullScreenResult, GameSettings:InFullScreen())
+				end
+				reportSettingsForAnalytics()
 			end)
-		end
+		end)
 		GameSettings.FullscreenChanged:connect(function(Enabled)
 			-- upvalues: NewPage (upval), RbxAnalyticsService (upval), ConstantsModule (upval)
 			if Enabled then
@@ -477,75 +426,31 @@ return ((function()
 		NewPage.GraphicsQualityFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.GraphicsQualityFrame
 		NewPage.GraphicsQualitySlider:SetMinStep(1)
 		
-		if GameBasicSettingsFramerateCapEngineFeature then
-			local v1: number? = nil
+		if GameBasicSettingsFramerateCapEngineFeature and not VRService.VREnabled then
+			local Copy = table.clone(if FramerateCapIOSOptions and Platform == Enum.Platform.IOS then ConstantsModule.FramerateCapsIOS else ConstantsModule.FramerateCaps)
+			local FeatureSettingsHubGameSettingsFramerateEntries = {
+				if EraseFPSFromDefaultSetting then RobloxTranslatorModule:FormatByKey("CoreScripts.InGameMenu.GameSettings.Default") else RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.FramerateCapDefaultEntry", { Frames = GameSettings:GetDefaultFramerateCap() })
+			}
 			
-			if SystemInfoProtocol and game:GetEngineFeature("SystemInfoMaxFramerate") then
-				local Success, Result = pcall(function()
-					-- upvalues: SystemInfoProtocol (upval)
-					return SystemInfoProtocol.default:getSystemInfo({ SystemInfoProtocol.InfoNames.MAX_FRAMERATE })
-				end)
-				local Number = if Success and Result then tonumber(Result.maxFramerate) else nil
-				
-				if Number and Number > 0 then
-					v1 = Number
-				end
+			for _, Frames in Copy do
+				table.insert(FeatureSettingsHubGameSettingsFramerateEntries, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.FramerateEntry", { Frames = Frames }))
 			end
-			local FramerateCaps = ConstantsModule.FramerateCaps
-			
-			if v1 == nil then
-				if FramerateCapIOSOptions and Platform == Enum.Platform.IOS then
-					FramerateCaps = ConstantsModule.FramerateCapsIOS
-				end
-			else
-				FramerateCaps = {}
-				
-				for _, framerateCap in ConstantsModule.FramerateCaps do
-					if framerateCap <= v1 then
-						table.insert(FramerateCaps, framerateCap)
+			table.insert(Copy, 1, -1)
+			task.defer(function()
+				-- upvalues: NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubGameSettingsFramerateEntries (copy), FramerateCapIOSOptions (upval), Copy (copy), GameSettings (upval), SETTINGSMENULAYOUTORDER (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
+				NewPage.FramerateCapFrame, NewPage.FramerateCapLabel, NewPage.FramerateCapMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.MaximumFramerate"), "DropDown", FeatureSettingsHubGameSettingsFramerateEntries, if FramerateCapIOSOptions then table.find(Copy, GameSettings.FramerateCap) or 1 else table.find(Copy, GameSettings.FramerateCap), nil, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.MaximumFramerate.Description"))
+				NewPage.FramerateCapFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.FramerateCap
+				NewPage.FramerateCapMode.IndexChanged:Connect(function(p1)
+					-- upvalues: GameSettings (upval), Copy (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
+					local FramerateCap = GameSettings.FramerateCap
+					GameSettings.FramerateCap = Copy[p1]
+					
+					if GetFFlagEnableExplicitSettingsChangeAnalyticsModule() then
+						reportSettingsChangeForAnalytics("framerate_cap", FramerateCap, GameSettings.FramerateCap)
 					end
-				end
-				if Platform == Enum.Platform.PS5 and #FramerateCaps < 2 then
-					FramerateCaps = {}
-				end
-			end
-			if not VRService.VREnabled and #FramerateCaps > 0 then
-				local List = if FramerateCapAndroidLimit and Platform == Enum.Platform.Android then { 60 } else table.clone(FramerateCaps)
-				
-				if FramerateCapLowOptions then
-					table.insert(List, 1, 30)
-					table.insert(List, 1, 20)
-				end
-				local FeatureSettingsHubGameSettingsFramerateEntries = {
-					if EraseFPSFromDefaultSetting then RobloxTranslatorModule:FormatByKey("CoreScripts.InGameMenu.GameSettings.Default") else RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.FramerateCapDefaultEntry", { Frames = GameSettings:GetDefaultFramerateCap() })
-				}
-				
-				for _, Frames in List do
-					table.insert(FeatureSettingsHubGameSettingsFramerateEntries, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.FramerateEntry", { Frames = Frames }))
-				end
-				table.insert(List, 1, -1)
-				task.defer(function()
-					-- upvalues: NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubGameSettingsFramerateEntries (copy), FramerateCapIOSOptions (upval), FramerateCapLowOptions (upval), FramerateCapAndroidLimit (upval), FramerateCapDeviceMaxOptions (upval), List (ref), GameSettings (upval), SETTINGSMENULAYOUTORDER (upval), Platform (upval), UserSettingsResult (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-					NewPage.FramerateCapFrame, NewPage.FramerateCapLabel, NewPage.FramerateCapMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.MaximumFramerate"), "DropDown", FeatureSettingsHubGameSettingsFramerateEntries, if FramerateCapIOSOptions or FramerateCapLowOptions or FramerateCapAndroidLimit or FramerateCapDeviceMaxOptions then table.find(List, GameSettings.FramerateCap) or 1 else table.find(List, GameSettings.FramerateCap), nil, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.GameSettings.MaximumFramerate.Description"))
-					NewPage.FramerateCapFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.FramerateCap
-					NewPage.FramerateCapMode.IndexChanged:Connect(function(p1)
-						-- upvalues: GameSettings (upval), List (upval), FramerateCapDeviceMaxOptions (upval), Platform (upval), UserSettingsResult (upval), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-						local FramerateCap = GameSettings.FramerateCap
-						GameSettings.FramerateCap = List[p1]
-						
-						if FramerateCapDeviceMaxOptions and Platform == Enum.Platform.PS5 and game:GetEngineFeature("GlobalBasicSettingsSaveStateReflection") then
-							task.spawn(function()
-								-- upvalues: UserSettingsResult (upval)
-								UserSettingsResult:SaveState()
-							end)
-						end
-						if GetFFlagEnableExplicitSettingsChangeAnalyticsModule() then
-							reportSettingsChangeForAnalytics("framerate_cap", FramerateCap, GameSettings.FramerateCap)
-						end
-						reportSettingsForAnalytics()
-					end)
+					reportSettingsForAnalytics()
 				end)
-			end
+			end)
 		end
 		settings().Rendering.EnableFRM = true
 		local NewSavedQualityFollower = if InGameGraphicsFollowsSavedQuality then SavedQualityFollowerModule.new(NewPage.GraphicsQualityEnabler, NewPage.GraphicsQualitySlider) else nil
@@ -847,23 +752,23 @@ return ((function()
 		end
 	end
 	
-	local v2 = nil
-	local Flag1 = false
+	local v1 = nil
+	local Flag2 = false
 	
 	local _ = function(p1): number
 		return if p1.savedHundredths == 0 then 1 else 2
 	end
 	
 	local function refreshUIScaleRows()
-		-- upvalues: UIScaleOptions (upval), GuiService (upval), NewPage (copy), v2 (ref), Flag1 (ref)
+		-- upvalues: UIScaleOptions (upval), GuiService (upval), NewPage (copy), v1 (ref), Flag2 (ref)
 		local GetResult = UIScaleOptions.get(GuiService)
 		
 		if not NewPage.UIScaleModeFrame or not GetResult then return end
-		if v2 and UIScaleOptions.equal(GetResult, v2) then return end
-		v2 = GetResult
+		if v1 and UIScaleOptions.equal(GetResult, v1) then return end
+		v1 = GetResult
 		local SelectedIndex: number = if GetResult.savedHundredths == 0 then 1 else 2
 		local SelectedIndex1 = GetResult.selectedIndex
-		Flag1 = true
+		Flag2 = true
 		NewPage.UIScaleFrame.Visible = SelectedIndex == 2
 		
 		if NewPage.UIScaleModeSelector:GetSelectedIndex() ~= SelectedIndex then
@@ -871,12 +776,12 @@ return ((function()
 		end
 		NewPage.UIScaleSlider:SetEnabledSteps(GetResult.enabled)
 		NewPage.UIScaleSlider:SetValue(SelectedIndex1)
-		Flag1 = false
+		Flag2 = false
 	end
 	
 	local function onUIScaleModeChanged(SelectedIndex)
-		-- upvalues: Flag1 (ref), NewPage (copy), UIScaleOptions (upval), GuiService (upval), reportSettingsChangeForAnalytics (upval), refreshUIScaleRows (copy)
-		if Flag1 or SelectedIndex ~= NewPage.UIScaleModeSelector:GetSelectedIndex() then return end
+		-- upvalues: Flag2 (ref), NewPage (copy), UIScaleOptions (upval), GuiService (upval), reportSettingsChangeForAnalytics (upval), refreshUIScaleRows (copy)
+		if Flag2 or SelectedIndex ~= NewPage.UIScaleModeSelector:GetSelectedIndex() then return end
 		local IsSelectedIndexMatch = SelectedIndex == 2
 		local GetResult = UIScaleOptions.get(GuiService)
 		local ValueForModeResult = if GetResult then UIScaleOptions.valueForMode(GetResult, IsSelectedIndexMatch) else nil
@@ -891,12 +796,12 @@ return ((function()
 	end
 	
 	local function onUIScaleSliderChanged(p1)
-		-- upvalues: Flag1 (ref), UIScaleOptions (upval), GuiService (upval), NewPage (copy), v2 (ref), reportSettingsChangeForAnalytics (upval), refreshUIScaleRows (copy)
-		if Flag1 then return end
+		-- upvalues: Flag2 (ref), UIScaleOptions (upval), GuiService (upval), NewPage (copy), v1 (ref), reportSettingsChangeForAnalytics (upval), refreshUIScaleRows (copy)
+		if Flag2 then return end
 		local GetResult = UIScaleOptions.get(GuiService)
 		
 		if not GetResult then return end
-		local ValueFromSliderResult = UIScaleOptions.valueFromSlider(p1, NewPage.UIScaleSlider:GetValue(), v2, GetResult)
+		local ValueFromSliderResult = UIScaleOptions.valueFromSlider(p1, NewPage.UIScaleSlider:GetValue(), v1, GetResult)
 		
 		if ValueFromSliderResult then
 			GuiService:SetUIScaleMultiplier(ValueFromSliderResult)
@@ -1569,7 +1474,7 @@ return ((function()
 		local t3 = {}
 		local t4 = {}
 		
-		local function v370(_) end
+		local function v355(_) end
 		
 		local _ = function(p1)
 			-- upvalues: NewPage (upval), RegisteredTouchMovementModes (ref)
@@ -1660,7 +1565,7 @@ return ((function()
 				end
 			end
 			
-			v370 = function(p1)
+			v355 = function(p1)
 				-- upvalues: LocalPlayer (upval), NewPage (upval), RegisteredTouchMovementModes (ref)
 				local IsDevTouchMovementModeMatch: boolean = if p1 then LocalPlayer.DevTouchMovementMode == Enum.DevTouchMovementMode.UserChoice else LocalPlayer.DevComputerMovementMode == Enum.DevComputerMovementMode.UserChoice
 				
@@ -1676,7 +1581,7 @@ return ((function()
 			end
 			
 			local function updateMovementModes()
-				-- upvalues: UserInputService (upval), PlayerScripts1 (copy), RegisteredTouchMovementModes (ref), t2 (ref), t3 (ref), t4 (ref), NewPage (upval), RobloxTranslatorModule (upval), ConstantsModule (upval), config5 (upval), FeatureSettingsHubTouchMovementModeClassicThumbstick (upval), GameSettings (upval), setMovementMode (copy), v370 (ref)
+				-- upvalues: UserInputService (upval), PlayerScripts1 (copy), RegisteredTouchMovementModes (ref), t2 (ref), t3 (ref), t4 (ref), NewPage (upval), RobloxTranslatorModule (upval), ConstantsModule (upval), config5 (upval), FeatureSettingsHubTouchMovementModeClassicThumbstick (upval), GameSettings (upval), setMovementMode (copy), v355 (ref)
 				local IsPreferredInputMatch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 				
 				if PlayerScripts1 then
@@ -1724,7 +1629,7 @@ return ((function()
 						setMovementMode(TouchMovementMode)
 						NewPage.MovementMode:SetSelectionIndex(t2[TouchMovementMode])
 					end
-					v370(IsPreferredInputMatch)
+					v355(IsPreferredInputMatch)
 					
 					return
 				elseif NewPage.MovementMode then
@@ -1803,7 +1708,7 @@ return ((function()
 			end
 		end
 		local function updateUserSettingsMenu(p1)
-			-- upvalues: LocalPlayer (upval), NewPage (upval), v370 (ref), RegisteredTouchMovementModes (ref)
+			-- upvalues: LocalPlayer (upval), NewPage (upval), v355 (ref), RegisteredTouchMovementModes (ref)
 			if p1 == "DevEnableMouseLock" then
 				local NoDevEnableMouseLock = not LocalPlayer.DevEnableMouseLock
 				
@@ -1827,8 +1732,8 @@ return ((function()
 					return
 				end
 				if p1 == "DevComputerMovementMode" then
-					if v370 ~= nil then
-						v370(false)
+					if v355 ~= nil then
+						v355(false)
 						
 						return
 					end
@@ -1846,8 +1751,8 @@ return ((function()
 						return
 					end
 				elseif p1 == "DevTouchMovementMode" then
-					if v370 ~= nil then
-						v370(true)
+					if v355 ~= nil then
+						v355(true)
 						
 						return
 					end
@@ -1944,16 +1849,16 @@ return ((function()
 			RequestInternalResult:Start(function(p1, p2)
 				-- upvalues: HttpService (upval), NewResult1 (upval), Text (copy), rolesCheckCallback (copy)
 				local Flag = false
-				local v3 = false
-				local v4 = nil
+				local v2 = false
+				local v3 = nil
 				
 				if p1 then
 					if p2.StatusCode == 401 then
-						v4 = "Roles Api Request: Unauthorized"
+						v3 = "Roles Api Request: Unauthorized"
 					elseif p2.StatusCode < 200 or p2.StatusCode >= 400 then
-						v4 = "Roles Api Status code: " .. p2.StatusCode
+						v3 = "Roles Api Status code: " .. p2.StatusCode
 					else
-						v3, v438 = pcall(function()
+						v2, v423 = pcall(function()
 							-- upvalues: HttpService (upval), p2 (copy), Flag (ref)
 							for _, role in pairs(HttpService:JSONDecode(p2.Body).roles) do
 								if role == "Soothsayer" then
@@ -1963,10 +1868,10 @@ return ((function()
 						end)
 					end
 				else
-					v4 = "Roles Api Request: Connection error"
+					v3 = "Roles Api Request: Connection error"
 				end
-				if not v3 then
-					NewResult1:warning("Feedback Mode initialization api call failed with url: " .. Text .. " and with error message: " .. v4)
+				if not v2 then
+					NewResult1:warning("Feedback Mode initialization api call failed with url: " .. Text .. " and with error message: " .. v3)
 				end
 				rolesCheckCallback(Flag)
 			end)
@@ -1975,14 +1880,14 @@ return ((function()
 	
 	local function createTranslationOptions()
 		-- upvalues: Players (upval), Url (upval), HttpService (upval), NewResult1 (upval), NewPage (copy), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval), LocalPlayer (upval), reportSettingsChangeForAnalytics (upval), RunService (upval)
+		local v2 = 1
 		local v3 = 1
-		local v4 = 1
 		local Flag = false
 		local LanguageCode = nil
 		local LocaleCode = nil
 		local LocaleId = Players.LocalPlayer.LocaleId
 		local LanguageCode1 = nil
-		local v5 = nil
+		local v4 = nil
 		local LanguageCodes = {}
 		local LanguageCodes1 = {}
 		local t = {}
@@ -1997,13 +1902,13 @@ return ((function()
 		local RequestInternalResult2 = HttpService:RequestInternal({ Method = "GET", Url = Text3 })
 		
 		local function userExperienceLanguageSettingsCallback(p1, Text: string)
-			-- upvalues: NewResult1 (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval), List (copy), t (copy), LanguageCode (ref), LanguageCodes (copy), v5 (ref), LanguageCodes1 (copy), v3 (ref), v4 (ref), LocalPlayer (upval), LocaleCode (ref), reportSettingsChangeForAnalytics (upval), Url (upval), HttpService (upval), Flag (ref), RunService (upval)
+			-- upvalues: NewResult1 (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval), List (copy), t (copy), LanguageCode (ref), LanguageCodes (copy), v4 (ref), LanguageCodes1 (copy), v2 (ref), v3 (ref), LocalPlayer (upval), LocaleCode (ref), reportSettingsChangeForAnalytics (upval), Url (upval), HttpService (upval), Flag (ref), RunService (upval)
 			if p1 then
 				local Enabled = false
 				table.insert(List, t[LanguageCode].languageName .. " (Original)")
 				
 				for i, languageCode in pairs(LanguageCodes) do
-					if languageCode == v5 then
+					if languageCode == v4 then
 						Enabled = true
 					end
 					if languageCode ~= LanguageCode then
@@ -2012,23 +1917,23 @@ return ((function()
 				end
 				if Enabled == true then
 					for i, value in pairs(List) do
-						if i ~= 1 and LanguageCodes1[value] == v5 then
+						if i ~= 1 and LanguageCodes1[value] == v4 then
+							v2 = i
 							v3 = i
-							v4 = i
 						end
 					end
 				end
-				NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", List, v3)
+				NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", List, v2)
 				NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 				
-				if v3 == 1 then
+				if v2 == 1 then
 					LocalPlayer:SetExperienceSettingsLocaleId(LocaleCode)
 				else
-					LocalPlayer:SetExperienceSettingsLocaleId(t[LanguageCodes1[List[v3]]].localeCode)
+					LocalPlayer:SetExperienceSettingsLocaleId(t[LanguageCodes1[List[v2]]].localeCode)
 				end
 				NewPage.LanguageSelectorMode.CurrentLanguage = NewPage.LanguageSelectorMode.DropDownFrame.DropDownFrameTextLabel.Text
 				NewPage.LanguageSelectorMode.IndexChanged:connect(function(p2)
-					-- upvalues: NewPage (upval), t (upval), LanguageCode (upval), LanguageCodes1 (upval), List (upval), reportSettingsChangeForAnalytics (upval), Url (upval), HttpService (upval), v4 (upval), LocalPlayer (upval), LocaleCode (upval), NewResult1 (upval), Flag (upval), RunService (upval)
+					-- upvalues: NewPage (upval), t (upval), LanguageCode (upval), LanguageCodes1 (upval), List (upval), reportSettingsChangeForAnalytics (upval), Url (upval), HttpService (upval), v3 (upval), LocalPlayer (upval), LocaleCode (upval), NewResult1 (upval), Flag (upval), RunService (upval)
 					NewPage.LanguageSelectorMode:SetInteractable(false)
 					local Id = if p2 == 1 then t[LanguageCode].id else t[LanguageCodes1[List[p2]]].id
 					local CurrentLanguage = NewPage.LanguageSelectorMode.CurrentLanguage
@@ -2049,9 +1954,9 @@ return ((function()
 					})
 					
 					local function callback(p3, Text)
-						-- upvalues: v4 (upval), p2 (copy), LocalPlayer (upval), LocaleCode (upval), LanguageCodes1 (upval), List (upval), t (upval), NewResult1 (upval), Flag (upval), NewPage (upval)
+						-- upvalues: v3 (upval), p2 (copy), LocalPlayer (upval), LocaleCode (upval), LanguageCodes1 (upval), List (upval), t (upval), NewResult1 (upval), Flag (upval), NewPage (upval)
 						if p3 then
-							v4 = p2
+							v3 = p2
 							
 							if p2 == 1 then
 								LocalPlayer:SetExperienceSettingsLocaleId(LocaleCode)
@@ -2061,13 +1966,13 @@ return ((function()
 						else
 							NewResult1:warning("Request to update user experience language status failed, keeping language toggle disabled for the remainder of the session. Error: " .. Text)
 							Flag = true
-							NewPage.LanguageSelectorMode:SetSelectionIndex(v4)
+							NewPage.LanguageSelectorMode:SetSelectionIndex(v3)
 						end
 						NewPage.LanguageSelectorMode:SetInteractable(true)
 					end
 					
 					if RunService:IsStudio() then
-						v4 = p2
+						v3 = p2
 						
 						if p2 == 1 then
 							LocalPlayer:SetExperienceSettingsLocaleId(LocaleCode)
@@ -2082,30 +1987,30 @@ return ((function()
 							RequestInternalResult:Start(function(p3, p4)
 								-- upvalues: NewResult1 (upval), Text (copy), callback (copy)
 								local Flag = false
-								local v6: string? = nil
+								local v5: string? = nil
 								
 								if p3 then
 									if p4.StatusCode == 401 then
-										v6 = "User Experience Language Settings Update Request: Unauthorized"
+										v5 = "User Experience Language Settings Update Request: Unauthorized"
 									elseif p4.StatusCode < 200 or p4.StatusCode >= 400 then
-										v6 = "User Experience Language Settings Update Request Status Code: " .. p4.StatusCode
+										v5 = "User Experience Language Settings Update Request Status Code: " .. p4.StatusCode
 									else
 										NewResult1:info("User Experience Language Settings Update Request succeeded with code: " .. p4.StatusCode)
 										Flag = true
 									end
 								else
-									v6 = "User Experience Language Settings Update Request: Connection error"
+									v5 = "User Experience Language Settings Update Request: Connection error"
 								end
 								if not Flag then
-									NewResult1:warning("GameSettings language selector toggle: Failed to update user experience language status from GameInternationalization API for " .. Text .. " with error message: " .. v6)
+									NewResult1:warning("GameSettings language selector toggle: Failed to update user experience language status from GameInternationalization API for " .. Text .. " with error message: " .. v5)
 								end
-								callback(Flag, v6)
+								callback(Flag, v5)
 							end)
 							
 							return
 						end
 						Flag = false
-						v4 = p2
+						v3 = p2
 						
 						if p2 == 1 then
 							LocalPlayer:SetExperienceSettingsLocaleId(LocaleCode)
@@ -2129,78 +2034,78 @@ return ((function()
 		end
 		
 		local function _(p2, p3)
-			-- upvalues: RequestInternalResult2 (copy), HttpService (upval), v5 (ref), LanguageCode1 (ref), LanguageCode (ref), LanguageCodes2 (copy), NewResult1 (upval), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+			-- upvalues: RequestInternalResult2 (copy), HttpService (upval), v4 (ref), LanguageCode1 (ref), LanguageCode (ref), LanguageCodes2 (copy), NewResult1 (upval), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
 			if p2 then
 				RequestInternalResult2:Start(function(p4, p5)
-					-- upvalues: HttpService (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
-					local v6 = false
-					local v7 = nil
+					-- upvalues: HttpService (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
+					local v5 = false
+					local v6 = nil
 					
 					if p4 then
 						if p5.StatusCode == 401 then
-							v7 = "User Experience Language Setting Request: Unauthorized"
+							v6 = "User Experience Language Setting Request: Unauthorized"
 						elseif p5.StatusCode < 200 or p5.StatusCode >= 400 then
-							v7 = "User Experience Language Setting Request Status code: " .. p5.StatusCode
+							v6 = "User Experience Language Setting Request Status code: " .. p5.StatusCode
 						else
-							v6, v473 = pcall(function()
-								-- upvalues: HttpService (upval), p5 (copy), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
+							v5, v458 = pcall(function()
+								-- upvalues: HttpService (upval), p5 (copy), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
 								local UserUniverseLocalizationSettingValue = HttpService:JSONDecode(p5.Body).userUniverseLocalizationSettingValue
 								
 								if UserUniverseLocalizationSettingValue == nil then
-									v5 = LanguageCode1
+									v4 = LanguageCode1
 									
 									return
 								end
 								if UserUniverseLocalizationSettingValue.settingType == "SourceOrTranslation" then
-									v5 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
+									v4 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
 								end
 								if UserUniverseLocalizationSettingValue.settingType == "LanguageFamily" then
 									if LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId] == nil then
-										v5 = LanguageCode1
+										v4 = LanguageCode1
 										
 										return
 									end
-									v5 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
+									v4 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
 								end
 							end)
 						end
 					else
-						v7 = "User Experience Language Setting Request: Connection error"
+						v6 = "User Experience Language Setting Request: Connection error"
 					end
-					if not v6 then
-						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v7)
+					if not v5 then
+						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v6)
 					end
-					userExperienceLanguageSettingsCallback(v6, v7)
+					userExperienceLanguageSettingsCallback(v5, v6)
 				end)
 				
 				return
 			end
-			local v6: string = p3
+			local v5: string = p3
 			
-			if v6 == nil then
-				v6 = "Execution path did not set earliest error to non-nil value."
+			if v5 == nil then
+				v5 = "Execution path did not set earliest error to non-nil value."
 			end
-			NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v6)
+			NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v5)
 			NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 			NewPage.LanguageSelectorMode:SetInteractable(false)
 			NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 		end
 		
 		local _ = function(p2, p3)
-			-- upvalues: RequestInternalResult1 (copy), HttpService (upval), LanguageCodes (copy), NewResult1 (upval), Text2 (copy), RequestInternalResult2 (copy), v5 (ref), LanguageCode1 (ref), LanguageCode (ref), LanguageCodes2 (copy), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+			-- upvalues: RequestInternalResult1 (copy), HttpService (upval), LanguageCodes (copy), NewResult1 (upval), Text2 (copy), RequestInternalResult2 (copy), v4 (ref), LanguageCode1 (ref), LanguageCode (ref), LanguageCodes2 (copy), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
 			if p2 then
 				RequestInternalResult1:Start(function(p4, p5)
-					-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), p3 (ref), p2 (copy), RequestInternalResult2 (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-					local v6 = false
-					local v7 = nil
+					-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), p3 (ref), p2 (copy), RequestInternalResult2 (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+					local v5 = false
+					local v6 = nil
 					
 					if p4 then
 						if p5.StatusCode == 401 then
-							v7 = "Experience Supported Language Request: Unauthorized"
+							v6 = "Experience Supported Language Request: Unauthorized"
 						elseif p5.StatusCode < 200 or p5.StatusCode >= 400 then
-							v7 = "Experience Supported Language Request Status code: " .. p5.StatusCode
+							v6 = "Experience Supported Language Request Status code: " .. p5.StatusCode
 						else
-							v6, v477 = pcall(function()
+							v5, v462 = pcall(function()
 								-- upvalues: HttpService (upval), p5 (copy), LanguageCodes (upval)
 								for i, entry in pairs(HttpService:JSONDecode(p5.Body).data) do
 									LanguageCodes[i] = entry.languageCode
@@ -2208,78 +2113,78 @@ return ((function()
 							end)
 						end
 					else
-						v7 = "Experience Supported Language Request: Connection error"
+						v6 = "Experience Supported Language Request: Connection error"
 					end
-					if not v6 then
-						NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v7)
+					if not v5 then
+						NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v6)
 					end
 					if p3 == nil then
-						p3 = v7
+						p3 = v6
 					end
-					local v8: string = p3
+					local v7: string = p3
 					
-					if v6 and p2 then
+					if v5 and p2 then
 						RequestInternalResult2:Start(function(p6, p7)
-							-- upvalues: HttpService (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
-							local v9 = false
-							local v10 = nil
+							-- upvalues: HttpService (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
+							local v8 = false
+							local v9 = nil
 							
 							if p6 then
 								if p7.StatusCode == 401 then
-									v10 = "User Experience Language Setting Request: Unauthorized"
+									v9 = "User Experience Language Setting Request: Unauthorized"
 								elseif p7.StatusCode < 200 or p7.StatusCode >= 400 then
-									v10 = "User Experience Language Setting Request Status code: " .. p7.StatusCode
+									v9 = "User Experience Language Setting Request Status code: " .. p7.StatusCode
 								else
-									v9, v473 = pcall(function()
-										-- upvalues: HttpService (upval), p7 (copy), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
+									v8, v458 = pcall(function()
+										-- upvalues: HttpService (upval), p7 (copy), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
 										local UserUniverseLocalizationSettingValue = HttpService:JSONDecode(p7.Body).userUniverseLocalizationSettingValue
 										
 										if UserUniverseLocalizationSettingValue == nil then
-											v5 = LanguageCode1
+											v4 = LanguageCode1
 											
 											return
 										end
 										if UserUniverseLocalizationSettingValue.settingType == "SourceOrTranslation" then
-											v5 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
+											v4 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
 										end
 										if UserUniverseLocalizationSettingValue.settingType == "LanguageFamily" then
 											if LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId] == nil then
-												v5 = LanguageCode1
+												v4 = LanguageCode1
 												
 												return
 											end
-											v5 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
+											v4 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
 										end
 									end)
 								end
 							else
-								v10 = "User Experience Language Setting Request: Connection error"
+								v9 = "User Experience Language Setting Request: Connection error"
 							end
-							if not v9 then
-								NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v10)
+							if not v8 then
+								NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v9)
 							end
-							userExperienceLanguageSettingsCallback(v9, v10)
+							userExperienceLanguageSettingsCallback(v8, v9)
 						end)
 						
 						return
 					end
-					local v9: string = v8
+					local v8: string = v7
 					
-					if v9 == nil then
-						v9 = "Execution path did not set earliest error to non-nil value."
+					if v8 == nil then
+						v8 = "Execution path did not set earliest error to non-nil value."
 					end
-					NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v9)
+					NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v8)
 					NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 					NewPage.LanguageSelectorMode:SetInteractable(false)
 					NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 				end)
 			else
-				local v10: string = p3
+				local v9: string = p3
 				
-				if v10 == nil then
-					v10 = "Execution path did not set earliest error to non-nil value."
+				if v9 == nil then
+					v9 = "Execution path did not set earliest error to non-nil value."
 				end
-				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v10)
+				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v9)
 				NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 				NewPage.LanguageSelectorMode:SetInteractable(false)
 				NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
@@ -2287,50 +2192,50 @@ return ((function()
 		end
 		
 		local _ = function(p4, p5)
-			-- upvalues: RequestInternalResult (copy), HttpService (upval), LanguageCode (ref), LocaleCode (ref), t (copy), NewResult1 (upval), Text1 (copy), RequestInternalResult1 (copy), LanguageCodes (copy), Text2 (copy), RequestInternalResult2 (copy), v5 (ref), LanguageCode1 (ref), LanguageCodes2 (copy), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+			-- upvalues: RequestInternalResult (copy), HttpService (upval), LanguageCode (ref), LocaleCode (ref), t (copy), NewResult1 (upval), Text1 (copy), RequestInternalResult1 (copy), LanguageCodes (copy), Text2 (copy), RequestInternalResult2 (copy), v4 (ref), LanguageCode1 (ref), LanguageCodes2 (copy), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
 			if p4 then
 				RequestInternalResult:Start(function(p6, p7)
-					-- upvalues: HttpService (upval), LanguageCode (upval), LocaleCode (upval), t (upval), NewResult1 (upval), Text1 (upval), p5 (ref), p4 (copy), RequestInternalResult1 (upval), LanguageCodes (upval), Text2 (upval), RequestInternalResult2 (upval), v5 (upval), LanguageCode1 (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-					local v6 = false
-					local v7 = nil
+					-- upvalues: HttpService (upval), LanguageCode (upval), LocaleCode (upval), t (upval), NewResult1 (upval), Text1 (upval), p5 (ref), p4 (copy), RequestInternalResult1 (upval), LanguageCodes (upval), Text2 (upval), RequestInternalResult2 (upval), v4 (upval), LanguageCode1 (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+					local v5 = false
+					local v6 = nil
 					
 					if p6 then
 						if p7.StatusCode == 401 then
-							v7 = "Experience Source Language Request: Unauthorized"
+							v6 = "Experience Source Language Request: Unauthorized"
 						elseif p7.StatusCode < 200 or p7.StatusCode >= 400 then
-							v7 = "Experience Source Language Status code: " .. p7.StatusCode
+							v6 = "Experience Source Language Status code: " .. p7.StatusCode
 						else
-							v6, v482 = pcall(function()
+							v5, v467 = pcall(function()
 								-- upvalues: HttpService (upval), p7 (copy), LanguageCode (upval), LocaleCode (upval), t (upval)
 								LanguageCode = HttpService:JSONDecode(p7.Body).languageCode
 								LocaleCode = t[LanguageCode].localeCode
 							end)
 						end
 					else
-						v7 = "Experience Source Language Request: Connection error"
+						v6 = "Experience Source Language Request: Connection error"
 					end
-					if not v6 then
-						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text1 .. " with error message: " .. v7)
+					if not v5 then
+						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text1 .. " with error message: " .. v6)
 					end
 					if p5 == nil then
-						p5 = v7
+						p5 = v6
 					end
-					local v8 = v6 and p4
-					local v9: string = p5
+					local v7 = v5 and p4
+					local v8: string = p5
 					
-					if v8 then
+					if v7 then
 						RequestInternalResult1:Start(function(p8, p9)
-							-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), v9 (ref), v8 (copy), RequestInternalResult2 (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-							local v10 = false
-							local v11 = nil
+							-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), v8 (ref), v7 (copy), RequestInternalResult2 (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+							local v9 = false
+							local v10 = nil
 							
 							if p8 then
 								if p9.StatusCode == 401 then
-									v11 = "Experience Supported Language Request: Unauthorized"
+									v10 = "Experience Supported Language Request: Unauthorized"
 								elseif p9.StatusCode < 200 or p9.StatusCode >= 400 then
-									v11 = "Experience Supported Language Request Status code: " .. p9.StatusCode
+									v10 = "Experience Supported Language Request Status code: " .. p9.StatusCode
 								else
-									v10, v477 = pcall(function()
+									v9, v462 = pcall(function()
 										-- upvalues: HttpService (upval), p9 (copy), LanguageCodes (upval)
 										for i, entry in pairs(HttpService:JSONDecode(p9.Body).data) do
 											LanguageCodes[i] = entry.languageCode
@@ -2338,90 +2243,90 @@ return ((function()
 									end)
 								end
 							else
-								v11 = "Experience Supported Language Request: Connection error"
+								v10 = "Experience Supported Language Request: Connection error"
 							end
-							if not v10 then
-								NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v11)
+							if not v9 then
+								NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v10)
 							end
-							if v9 == nil then
-								v9 = v11
+							if v8 == nil then
+								v8 = v10
 							end
-							local v12: string = v9
+							local v11: string = v8
 							
-							if v10 and v8 then
+							if v9 and v7 then
 								RequestInternalResult2:Start(function(p10, p11)
-									-- upvalues: HttpService (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
-									local v13 = false
-									local v14 = nil
+									-- upvalues: HttpService (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
+									local v12 = false
+									local v13 = nil
 									
 									if p10 then
 										if p11.StatusCode == 401 then
-											v14 = "User Experience Language Setting Request: Unauthorized"
+											v13 = "User Experience Language Setting Request: Unauthorized"
 										elseif p11.StatusCode < 200 or p11.StatusCode >= 400 then
-											v14 = "User Experience Language Setting Request Status code: " .. p11.StatusCode
+											v13 = "User Experience Language Setting Request Status code: " .. p11.StatusCode
 										else
-											v13, v473 = pcall(function()
-												-- upvalues: HttpService (upval), p11 (copy), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
+											v12, v458 = pcall(function()
+												-- upvalues: HttpService (upval), p11 (copy), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
 												local UserUniverseLocalizationSettingValue = HttpService:JSONDecode(p11.Body).userUniverseLocalizationSettingValue
 												
 												if UserUniverseLocalizationSettingValue == nil then
-													v5 = LanguageCode1
+													v4 = LanguageCode1
 													
 													return
 												end
 												if UserUniverseLocalizationSettingValue.settingType == "SourceOrTranslation" then
-													v5 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
+													v4 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
 												end
 												if UserUniverseLocalizationSettingValue.settingType == "LanguageFamily" then
 													if LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId] == nil then
-														v5 = LanguageCode1
+														v4 = LanguageCode1
 														
 														return
 													end
-													v5 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
+													v4 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
 												end
 											end)
 										end
 									else
-										v14 = "User Experience Language Setting Request: Connection error"
+										v13 = "User Experience Language Setting Request: Connection error"
 									end
-									if not v13 then
-										NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v14)
+									if not v12 then
+										NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v13)
 									end
-									userExperienceLanguageSettingsCallback(v13, v14)
+									userExperienceLanguageSettingsCallback(v12, v13)
 								end)
 								
 								return
 							end
-							local v13: string = v12
+							local v12: string = v11
 							
-							if v13 == nil then
-								v13 = "Execution path did not set earliest error to non-nil value."
+							if v12 == nil then
+								v12 = "Execution path did not set earliest error to non-nil value."
 							end
-							NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v13)
+							NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v12)
 							NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 							NewPage.LanguageSelectorMode:SetInteractable(false)
 							NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 						end)
 					else
-						local v14: string = v9
+						local v13: string = v8
 						
-						if v14 == nil then
-							v14 = "Execution path did not set earliest error to non-nil value."
+						if v13 == nil then
+							v13 = "Execution path did not set earliest error to non-nil value."
 						end
-						NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v14)
+						NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v13)
 						NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 						NewPage.LanguageSelectorMode:SetInteractable(false)
 						NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 					end
 				end)
 			else
-				local v10: string = p5
+				local v9: string = p5
 				
-				if v10 == nil then
-					v10 = "Execution path did not set earliest error to non-nil value."
+				if v9 == nil then
+					v9 = "Execution path did not set earliest error to non-nil value."
 				end
-				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v10)
+				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v9)
 				NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 				NewPage.LanguageSelectorMode:SetInteractable(false)
 				NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
@@ -2429,17 +2334,17 @@ return ((function()
 		end
 		
 		HttpService:RequestInternal({ Method = "GET", Url = Text }):Start(function(p6, p7)
-			-- upvalues: HttpService (upval), t (copy), LanguageCodes2 (copy), LanguageCodes1 (copy), LocaleId (copy), LanguageCode1 (ref), NewResult1 (upval), Text (copy), RequestInternalResult (copy), LanguageCode (ref), LocaleCode (ref), Text1 (copy), RequestInternalResult1 (copy), LanguageCodes (copy), Text2 (copy), RequestInternalResult2 (copy), v5 (ref), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-			local v6 = false
-			local v7 = nil
+			-- upvalues: HttpService (upval), t (copy), LanguageCodes2 (copy), LanguageCodes1 (copy), LocaleId (copy), LanguageCode1 (ref), NewResult1 (upval), Text (copy), RequestInternalResult (copy), LanguageCode (ref), LocaleCode (ref), Text1 (copy), RequestInternalResult1 (copy), LanguageCodes (copy), Text2 (copy), RequestInternalResult2 (copy), v4 (ref), Text3 (copy), userExperienceLanguageSettingsCallback (copy), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+			local v5 = false
+			local v6 = nil
 			
 			if p6 then
 				if p7.StatusCode == 401 then
-					v7 = "Locale Code to Language Code Mapping Request: Unauthorized"
+					v6 = "Locale Code to Language Code Mapping Request: Unauthorized"
 				elseif p7.StatusCode < 200 or p7.StatusCode >= 400 then
-					v7 = "Locale Code to Language Code Mapping Request Status code: " .. p7.StatusCode
+					v6 = "Locale Code to Language Code Mapping Request Status code: " .. p7.StatusCode
 				else
-					v6, v487 = pcall(function()
+					v5, v472 = pcall(function()
 						-- upvalues: HttpService (upval), p7 (copy), t (upval), LanguageCodes2 (upval), LanguageCodes1 (upval), LocaleId (upval), LanguageCode1 (upval)
 						for _, entry in pairs(HttpService:JSONDecode(p7.Body).data) do
 							local LanguageCode = entry.locale.language.languageCode
@@ -2460,56 +2365,56 @@ return ((function()
 					end)
 				end
 			else
-				v7 = "Locale Code to Language Code Mapping Request: Connection error"
+				v6 = "Locale Code to Language Code Mapping Request: Connection error"
 			end
-			if not v6 then
-				NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text .. " with error message: " .. v7)
+			if not v5 then
+				NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text .. " with error message: " .. v6)
 			end
-			local v8: string = v7
+			local v7: string = v6
 			
-			if v6 then
+			if v5 then
 				RequestInternalResult:Start(function(p8, p9)
-					-- upvalues: HttpService (upval), LanguageCode (upval), LocaleCode (upval), t (upval), NewResult1 (upval), Text1 (upval), v8 (ref), v6 (copy), RequestInternalResult1 (upval), LanguageCodes (upval), Text2 (upval), RequestInternalResult2 (upval), v5 (upval), LanguageCode1 (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-					local v9 = false
-					local v10 = nil
+					-- upvalues: HttpService (upval), LanguageCode (upval), LocaleCode (upval), t (upval), NewResult1 (upval), Text1 (upval), v7 (ref), v5 (copy), RequestInternalResult1 (upval), LanguageCodes (upval), Text2 (upval), RequestInternalResult2 (upval), v4 (upval), LanguageCode1 (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+					local v8 = false
+					local v9 = nil
 					
 					if p8 then
 						if p9.StatusCode == 401 then
-							v10 = "Experience Source Language Request: Unauthorized"
+							v9 = "Experience Source Language Request: Unauthorized"
 						elseif p9.StatusCode < 200 or p9.StatusCode >= 400 then
-							v10 = "Experience Source Language Status code: " .. p9.StatusCode
+							v9 = "Experience Source Language Status code: " .. p9.StatusCode
 						else
-							v9, v482 = pcall(function()
+							v8, v467 = pcall(function()
 								-- upvalues: HttpService (upval), p9 (copy), LanguageCode (upval), LocaleCode (upval), t (upval)
 								LanguageCode = HttpService:JSONDecode(p9.Body).languageCode
 								LocaleCode = t[LanguageCode].localeCode
 							end)
 						end
 					else
-						v10 = "Experience Source Language Request: Connection error"
+						v9 = "Experience Source Language Request: Connection error"
 					end
-					if not v9 then
-						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text1 .. " with error message: " .. v10)
+					if not v8 then
+						NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text1 .. " with error message: " .. v9)
 					end
-					if v8 == nil then
-						v8 = v10
+					if v7 == nil then
+						v7 = v9
 					end
-					local v11 = v9 and v6
-					local v12: string = v8
+					local v10 = v8 and v5
+					local v11: string = v7
 					
-					if v11 then
+					if v10 then
 						RequestInternalResult1:Start(function(p10, p11)
-							-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), v12 (ref), v11 (copy), RequestInternalResult2 (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
-							local v13 = false
-							local v14 = nil
+							-- upvalues: HttpService (upval), LanguageCodes (upval), NewResult1 (upval), Text2 (upval), v11 (ref), v10 (copy), RequestInternalResult2 (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval), NewPage (upval), UtilityModule (upval), RobloxTranslatorModule (upval), FeatureSettingsHubLanguageSelectionUnavailable (upval), SETTINGSMENULAYOUTORDER (upval)
+							local v12 = false
+							local v13 = nil
 							
 							if p10 then
 								if p11.StatusCode == 401 then
-									v14 = "Experience Supported Language Request: Unauthorized"
+									v13 = "Experience Supported Language Request: Unauthorized"
 								elseif p11.StatusCode < 200 or p11.StatusCode >= 400 then
-									v14 = "Experience Supported Language Request Status code: " .. p11.StatusCode
+									v13 = "Experience Supported Language Request Status code: " .. p11.StatusCode
 								else
-									v13, v477 = pcall(function()
+									v12, v462 = pcall(function()
 										-- upvalues: HttpService (upval), p11 (copy), LanguageCodes (upval)
 										for i, entry in pairs(HttpService:JSONDecode(p11.Body).data) do
 											LanguageCodes[i] = entry.languageCode
@@ -2517,90 +2422,90 @@ return ((function()
 									end)
 								end
 							else
-								v14 = "Experience Supported Language Request: Connection error"
+								v13 = "Experience Supported Language Request: Connection error"
 							end
-							if not v13 then
-								NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v14)
+							if not v12 then
+								NewResult1:warning("GameSettings language selector initialization: Failed to get response from Localization API for " .. Text2 .. " with error message: " .. v13)
 							end
-							if v12 == nil then
-								v12 = v14
+							if v11 == nil then
+								v11 = v13
 							end
-							local v15: string = v12
+							local v14: string = v11
 							
-							if v13 and v11 then
+							if v12 and v10 then
 								RequestInternalResult2:Start(function(p12, p13)
-									-- upvalues: HttpService (upval), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
-									local v16 = false
-									local v17 = nil
+									-- upvalues: HttpService (upval), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval), NewResult1 (upval), Text3 (upval), userExperienceLanguageSettingsCallback (upval)
+									local v15 = false
+									local v16 = nil
 									
 									if p12 then
 										if p13.StatusCode == 401 then
-											v17 = "User Experience Language Setting Request: Unauthorized"
+											v16 = "User Experience Language Setting Request: Unauthorized"
 										elseif p13.StatusCode < 200 or p13.StatusCode >= 400 then
-											v17 = "User Experience Language Setting Request Status code: " .. p13.StatusCode
+											v16 = "User Experience Language Setting Request Status code: " .. p13.StatusCode
 										else
-											v16, v473 = pcall(function()
-												-- upvalues: HttpService (upval), p13 (copy), v5 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
+											v15, v458 = pcall(function()
+												-- upvalues: HttpService (upval), p13 (copy), v4 (upval), LanguageCode1 (upval), LanguageCode (upval), LanguageCodes2 (upval)
 												local UserUniverseLocalizationSettingValue = HttpService:JSONDecode(p13.Body).userUniverseLocalizationSettingValue
 												
 												if UserUniverseLocalizationSettingValue == nil then
-													v5 = LanguageCode1
+													v4 = LanguageCode1
 													
 													return
 												end
 												if UserUniverseLocalizationSettingValue.settingType == "SourceOrTranslation" then
-													v5 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
+													v4 = if UserUniverseLocalizationSettingValue.settingTargetId == 1 then LanguageCode else LanguageCode1
 												end
 												if UserUniverseLocalizationSettingValue.settingType == "LanguageFamily" then
 													if LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId] == nil then
-														v5 = LanguageCode1
+														v4 = LanguageCode1
 														
 														return
 													end
-													v5 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
+													v4 = LanguageCodes2[UserUniverseLocalizationSettingValue.settingTargetId]
 												end
 											end)
 										end
 									else
-										v17 = "User Experience Language Setting Request: Connection error"
+										v16 = "User Experience Language Setting Request: Connection error"
 									end
-									if not v16 then
-										NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v17)
+									if not v15 then
+										NewResult1:warning("GameSettings language selector initialization: Failed to get response from GameInternationalization API for " .. Text3 .. " with error message: " .. v16)
 									end
-									userExperienceLanguageSettingsCallback(v16, v17)
+									userExperienceLanguageSettingsCallback(v15, v16)
 								end)
 								
 								return
 							end
-							local v16: string = v15
+							local v15: string = v14
 							
-							if v16 == nil then
-								v16 = "Execution path did not set earliest error to non-nil value."
+							if v15 == nil then
+								v15 = "Execution path did not set earliest error to non-nil value."
 							end
-							NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v16)
+							NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v15)
 							NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 							NewPage.LanguageSelectorMode:SetInteractable(false)
 							NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 						end)
 					else
-						local v17: string = v12
+						local v16: string = v11
 						
-						if v17 == nil then
-							v17 = "Execution path did not set earliest error to non-nil value."
+						if v16 == nil then
+							v16 = "Execution path did not set earliest error to non-nil value."
 						end
-						NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v17)
+						NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v16)
 						NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 						NewPage.LanguageSelectorMode:SetInteractable(false)
 						NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
 					end
 				end)
 			else
-				local v13: string = v8
+				local v12: string = v7
 				
-				if v13 == nil then
-					v13 = "Execution path did not set earliest error to non-nil value."
+				if v12 == nil then
+					v12 = "Execution path did not set earliest error to non-nil value."
 				end
-				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v13)
+				NewResult1:warning("GameSettings language selector initialization failed to get all required information; defaulting to player locale and disabling language selection toggle. Earliest error message: " .. v12)
 				NewPage.LanguageSelectorFrame, NewPage.LanguageSelectorLabel, NewPage.LanguageSelectorMode = UtilityModule:AddNewRow(NewPage, RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.LanguageSelection.SettingLabel"), "DropDown", { FeatureSettingsHubLanguageSelectionUnavailable }, 1)
 				NewPage.LanguageSelectorMode:SetInteractable(false)
 				NewPage.LanguageSelectorFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.LanguageSelectorFrame
@@ -2696,82 +2601,42 @@ return ((function()
 	end
 	
 	local function createCallVolumeOptions()
-		-- upvalues: FriendsCallingService (upval), Callback1 (upval), NewPage (copy), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), SignalsModule (upval), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), Callback (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-		if FriendsCallingService == nil or Callback1 == nil then return end
-		local CallbackResult = Callback1(false)
-		local Floored = 10
-		NewPage.CallVolumeFrame, _, NewPage.CallVolumeSlider = UtilityModule:AddNewRow(NewPage, "Call Volume", "Slider", 10, Floored)
-		NewPage.CallVolumeFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.CallVolumeFrame
-		NewPage.CallVolumeFrame.Visible = false
-		local CallId = nil
-		
-		local function _(p8: number): number
-			return (math.clamp(math.floor(p8 * 10 + 0.5), 0, 10))
-		end
-		
-		local _ = function(Value)
-			-- upvalues: Floored (ref), NewPage (upval)
-			if Value ~= Floored then
-				Floored = Value
-				NewPage.CallVolumeSlider:SetValue(Value)
+		-- upvalues: FriendsCallingService (upval), Callback (upval), NewPage (copy), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), SignalsModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), Callback1 (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
+		if FriendsCallingService ~= nil and Callback ~= nil then
+			local CallbackResult = Callback(false)
+			local Floored = 10
+			NewPage.CallVolumeFrame, _, NewPage.CallVolumeSlider = UtilityModule:AddNewRow(NewPage, "Call Volume", "Slider", 10, Floored)
+			NewPage.CallVolumeFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.CallVolumeFrame
+			NewPage.CallVolumeFrame.Visible = false
+			local CallId = nil
+			NewPage.CallVolumeDisposeEffect = SignalsModule.createEffect(function(p8)
+				-- upvalues: CallbackResult (copy), NewPage (upval), CallId (ref), Floored (ref)
+				local Call = CallbackResult.getCall(p8)
+				local Call1 = if Call and Call.phase == Enum.FriendsCallingPhase.Active then Call else nil
+				NewPage.CallVolumeFrame.Visible = Call1 ~= nil
 				
-				return
-			end
-		end
-		
-		NewPage.CallVolumeDisposeEffect = SignalsModule.createEffect(function(p8)
-			-- upvalues: CallbackResult (copy), NewPage (upval), CallId (ref), Floored (ref)
-			local Call = CallbackResult.getCall(p8)
-			local Call1 = if Call and Call.phase == Enum.FriendsCallingPhase.Active then Call else nil
-			NewPage.CallVolumeFrame.Visible = Call1 ~= nil
-			
-			if Call1 and Call1.callId ~= CallId then
-				CallId = Call1.callId
-				Floored = math.floor(Call1.volume * 10 + 0.5)
-				NewPage.CallVolumeSlider:SetValue(Floored)
-			end
-		end)
-		
-		if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then
-			NewPage.CallVolumeFollowEngineDisposeEffect = SignalsModule.createEffect(function(p8)
-				-- upvalues: CallbackResult (copy), Floored (ref), NewPage (upval)
-				local ActiveCallVolume: number = CallbackResult.getActiveCallVolume(p8)
-				
-				if ActiveCallVolume ~= nil then
-					local ClampedValue = math.clamp(math.floor(ActiveCallVolume * 10 + 0.5), 0, 10)
-					
-					if ClampedValue == Floored then return end
-					Floored = ClampedValue
-					NewPage.CallVolumeSlider:SetValue(ClampedValue)
+				if Call1 and Call1.callId ~= CallId then
+					CallId = Call1.callId
+					Floored = math.floor(Call1.volume * 10 + 0.5)
+					NewPage.CallVolumeSlider:SetValue(Floored)
 				end
 			end)
-		end
-		NewPage.CallVolumeSlider.ValueChanged:connect(function(New: number)
-			-- upvalues: Floored (ref), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (upval), CallbackResult (copy), NewPage (upval), FriendsCallingService (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), Callback (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (ref), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-			if New == Floored then return end
-			local Old: number = Floored
-			Floored = New
-			
-			if not FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then
+			NewPage.CallVolumeSlider.ValueChanged:connect(function(New: number)
+				-- upvalues: Floored (ref), FriendsCallingService (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), Callback1 (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (ref), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
+				if New == Floored then return end
+				local Old: number = Floored
+				Floored = New
 				FriendsCallingService:SetVolume(New / 10)
-			elseif not CallbackResult.setVolume(New / 10) then
-				local ActiveCallVolume: number = CallbackResult.getActiveCallVolume(false)
 				
-				if ActiveCallVolume ~= nil then
-					local ClampedValue = math.clamp(math.floor(ActiveCallVolume * 10 + 0.5), 0, 10)
-					
-					if ClampedValue == Floored then return end
-					Floored = ClampedValue
-					NewPage.CallVolumeSlider:SetValue(ClampedValue)
+				if FFlagFriendsCallingDebugTraceLuaModule and Callback1 ~= nil then
+					Callback1(FriendsCallingTelemetrySurfaceModule.GameSettings, FriendsCallingTelemetryEventModule.UserSetVolumeSlider, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { new = New, old = Old })
 				end
-				return
-			end
-			if FFlagFriendsCallingDebugTraceLuaModule and Callback ~= nil then
-				Callback(FriendsCallingTelemetrySurfaceModule.GameSettings, FriendsCallingTelemetryEventModule.UserSetVolumeSlider, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { new = New, old = Old })
-			end
-			reportSettingsChangeForAnalytics("call_volume", Old, New)
-			reportSettingsForAnalytics()
-		end)
+				reportSettingsChangeForAnalytics("call_volume", Old, New)
+				reportSettingsForAnalytics()
+			end)
+			
+			return
+		end
 	end
 	
 	local function createVoiceChatVolumeOptions()
@@ -2846,15 +2711,15 @@ return ((function()
 	
 	local function createCameraInvertedOptions()
 		-- upvalues: GameSettings (upval), NewPage (copy), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), t (copy), GetFFlagEnableExplicitSettingsChangeAnalyticsModule (upval), reportSettingsChangeForAnalytics (upval), reportSettingsForAnalytics (upval)
-		local v9 = 1
+		local v8 = 1
 		
 		if pcall(function()
-			-- upvalues: GameSettings (upval), v9 (ref)
+			-- upvalues: GameSettings (upval), v8 (ref)
 			if GameSettings.CameraYInverted == true then
-				v9 = 2
+				v8 = 2
 			end
 		end) ~= false then
-			NewPage.CameraInvertedFrame, _, NewPage.CameraInvertedSelector = UtilityModule:AddNewRow(NewPage, "Camera Inverted", "Selector", { "Off", "On" }, v9)
+			NewPage.CameraInvertedFrame, _, NewPage.CameraInvertedSelector = UtilityModule:AddNewRow(NewPage, "Camera Inverted", "Selector", { "Off", "On" }, v8)
 			NewPage.CameraInvertedFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.CameraInvertedFrame
 			t[NewPage.CameraInvertedFrame] = true
 			NewPage.CameraInvertedSelector.IndexChanged:connect(function(p8)
@@ -2912,9 +2777,9 @@ return ((function()
 		end
 		
 		local _ = function(p8: number): number
-			local v9: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
+			local v8: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
 			
-			return if v9 <= 0.2 then 0.2 else v9
+			return if v8 <= 0.2 then 0.2 else v8
 		end
 		
 		local MouseSensitivity: number = GameSettings.MouseSensitivity
@@ -3022,9 +2887,9 @@ return ((function()
 		end
 		
 		local _ = function(p8: number): number
-			local v9: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
+			local v8: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
 			
-			return if v9 <= 0.2 then 0.2 else v9
+			return if v8 <= 0.2 then 0.2 else v8
 		end
 		
 		local GamepadCameraSensitivity: number = GameSettings.GamepadCameraSensitivity
@@ -3033,8 +2898,8 @@ return ((function()
 		NewPage.GamepadSensitivityFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.GamepadSensitivityFrame
 		NewPage.GamepadSensitivitySlider.ValueChanged:connect(function(p8: number)
 			-- upvalues: setCameraSensitivity (upval)
-			local v9: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
-			setCameraSensitivity(if v9 <= 0.2 then 0.2 else v9)
+			local v8: number = p8 <= 5 and 0.16 * p8 + 0.2 or 0.6 * p8 - 2
+			setCameraSensitivity(if v8 <= 0.2 then 0.2 else v8)
 		end)
 	end
 	
@@ -3043,7 +2908,7 @@ return ((function()
 		local AdjustButton, AdjustButton2, AdjustButton3 = UtilityModule:MakeStyledButton("AdjustButton", "Adjust", UDim2.new(0, 300, 1, -20), function()
 			-- upvalues: RobloxGui (upval), CorePackages (upval), ContextActionService (upval)
 			local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
-			local v9 = require(RobloxGui.Modules.Settings.Components.OverscanWrapper)((require(RobloxGui.Modules.Shell.Components.Overscan10ft.Overscan)))
+			local v8 = require(RobloxGui.Modules.Settings.Components.OverscanWrapper)((require(RobloxGui.Modules.Shell.Components.Overscan10ft.Overscan)))
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local MountResult = nil
 			local config = {
@@ -3060,7 +2925,7 @@ return ((function()
 			}
 			SettingsHubModule:SetVisibility(false, true)
 			ContextActionService:BindCoreAction("RbxStopOverscanMovement", function() end, false, Enum.UserInputType.Gamepad1, Enum.UserInputType.Gamepad2, Enum.UserInputType.Gamepad3, Enum.UserInputType.Gamepad4)
-			MountResult = RoactModule.mount(RoactModule.createElement(v9, config), RobloxGui, (tostring(v9)))
+			MountResult = RoactModule.mount(RoactModule.createElement(v8, config), RobloxGui, (tostring(v8)))
 		end, NewPage)
 		AdjustButton2.Font = ThemeModule.font(Enum.Font.SourceSans)
 		AdjustButton.Position = UDim2.new(1, -400, 0, 12)
@@ -3080,16 +2945,15 @@ return ((function()
 	end
 	
 	local function createDeveloperConsoleOption()
-		-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), reportSettingsChangeForAnalytics (upval), FixDeveloperConsoleButtonSizeAndPositioning (upval), UtilityModule (upval), NewPage (copy), ThemeModule (upval), SETTINGSMENULAYOUTORDER (upval), RunService (upval), PlayerPermissionsModule (upval), Players (upval)
+		-- upvalues: reportSettingsChangeForAnalytics (upval), FixDeveloperConsoleButtonSizeAndPositioning (upval), UtilityModule (upval), NewPage (copy), ThemeModule (upval), SETTINGSMENULAYOUTORDER (upval), RunService (upval), PlayerPermissionsModule (upval), Players (upval)
 		local function makeDevConsoleOption()
-			-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), reportSettingsChangeForAnalytics (upval), FixDeveloperConsoleButtonSizeAndPositioning (upval), UtilityModule (upval), NewPage (upval), ThemeModule (upval), SETTINGSMENULAYOUTORDER (upval)
+			-- upvalues: reportSettingsChangeForAnalytics (upval), FixDeveloperConsoleButtonSizeAndPositioning (upval), UtilityModule (upval), NewPage (upval), ThemeModule (upval), SETTINGSMENULAYOUTORDER (upval)
 			local function onOpenDevConsole()
-				-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), reportSettingsChangeForAnalytics (upval)
-				local DevConsoleMasterModule = if FFlagDevConsoleLoadOnFirstUseModule then nil else require(script.Parent.Parent.Parent.DevConsoleMaster)
-				local DevConsoleLauncherModule = if FFlagDevConsoleLoadOnFirstUseModule then require(script.Parent.Parent.Parent.DevConsole.DevConsoleLauncher) else nil
+				-- upvalues: reportSettingsChangeForAnalytics (upval)
+				local DevConsoleMasterModule = require(script.Parent.Parent.Parent.DevConsoleMaster)
 				
-				if if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule then
-					(if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule else DevConsoleMasterModule):SetVisibility(true)
+				if DevConsoleMasterModule then
+					DevConsoleMasterModule:SetVisibility(true)
 					local SettingsHubModule = require(script.Parent.Parent.SettingsHub)
 					
 					if SettingsHubModule then
@@ -3250,17 +3114,17 @@ return ((function()
 			Guid = NewPageEntry > 0 and NewPageEntry2[NewPageEntry] or nil
 		}
 		NewPage[Text .. "PrevDeviceName"] = NewPage[Text .. "DeviceInfo"].Name
-		local v9 = 0
+		local v8 = 0
 		local FIntVoiceChatDeviceChangeDebounceDelayModule = GetFIntVoiceChatDeviceChangeDebounceDelayModule()
 		NewPage[Text .. "DeviceSelector"].IndexChanged:connect(function(p8)
-			-- upvalues: NewPage (upval), Text (copy), v9 (ref), FIntVoiceChatDeviceChangeDebounceDelayModule (copy), Default2 (upval), SoundService (upval), NewResult1 (upval), GetFFlagEnableCrossExpVoiceFunction (upval), Default3 (upval), reportSettingsChangeForAnalytics (upval)
+			-- upvalues: NewPage (upval), Text (copy), v8 (ref), FIntVoiceChatDeviceChangeDebounceDelayModule (copy), Default2 (upval), SoundService (upval), NewResult1 (upval), GetFFlagEnableCrossExpVoiceFunction (upval), Default3 (upval), reportSettingsChangeForAnalytics (upval)
 			if NewPage[Text .. "DeviceInfo"].Name == NewPage[Text .. "DeviceNames"][p8] and NewPage[Text .. "DeviceInfo"].Guid == NewPage[Text .. "DeviceGuids"][p8] then return end
-			local v10 = v9 + 1
-			v9 = v10
+			local v9 = v8 + 1
+			v8 = v9
 			wait(FIntVoiceChatDeviceChangeDebounceDelayModule)
 			
-			if v10 == v9 then
-				v9 = 0
+			if v9 == v8 then
+				v8 = 0
 				NewPage[Text .. "DeviceInfo"] = {
 					Name = NewPage[Text .. "DeviceNames"][p8],
 					Guid = NewPage[Text .. "DeviceGuids"][p8]
@@ -3326,9 +3190,9 @@ return ((function()
 		end)
 		NewPage.ChatModerationSelector.IndexChanged:connect(function(p8)
 			-- upvalues: ChatModerationStore (copy), reportSettingsChangeForAnalytics (upval)
-			local v9 = p8 == 2
-			ChatModerationStore.setIsSettingEnabled(v9)
-			reportSettingsChangeForAnalytics("moderate_chat", not v9, v9)
+			local v8 = p8 == 2
+			ChatModerationStore.setIsSettingEnabled(v8)
+			reportSettingsChangeForAnalytics("moderate_chat", not v8, v8)
 		end)
 		ChatModerationStore.initialize()
 	end
@@ -3344,32 +3208,32 @@ return ((function()
 		local AIRephraseSettingStore = require(CorePackages.Workspace.Packages.ExpChat).Stores.GetUserChatSettingsStore.getAIRephraseSettingStore(false)
 		local FIntDebounceAIRephraseSettingDelayModule: number = GetFIntDebounceAIRephraseSettingDelayModule()
 		local IsFIntDebounceAIRephraseSettingDelayModuleAbove = FIntDebounceAIRephraseSettingDelayModule > 0
-		local v9: number = if AIRephraseSettingStore.getIsSettingEnabled(false) then 2 else 1
+		local v8: number = if AIRephraseSettingStore.getIsSettingEnabled(false) then 2 else 1
 		NewPage.AIRephraseDisposeEffect = SignalsModule.createEffect(function(p8)
-			-- upvalues: NewPage (upval), AIRephraseSettingStore (copy), v9 (ref)
+			-- upvalues: NewPage (upval), AIRephraseSettingStore (copy), v8 (ref)
 			NewPage.AIRephraseFrame.Visible = AIRephraseSettingStore.getIsSettingVisible(p8)
 			local SelectedIndex: number = if AIRephraseSettingStore.getIsSettingEnabled(p8) then 2 else 1
 			
 			if NewPage.AIRephraseSelector:GetSelectedIndex() ~= SelectedIndex then
-				v9 = SelectedIndex
+				v8 = SelectedIndex
 				NewPage.AIRephraseSelector:SetSelectionIndex(SelectedIndex)
 			end
 		end)
 		
-		local function v596(p8)
-			-- upvalues: v9 (ref), TextChatService (upval), AIRephraseSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-			if p8 ~= v9 then
-				local v10 = p8 == 2
+		local function v574(p8)
+			-- upvalues: v8 (ref), TextChatService (upval), AIRephraseSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+			if p8 ~= v8 then
+				local v9 = p8 == 2
 				task.spawn(function()
-					-- upvalues: TextChatService (upval), v10 (copy), AIRephraseSettingStore (upval), v9 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-					if TextChatService:OnUserChatSettingUpdateAsync("allowAIRephrase", if v10 then "Enabled" else "Disabled") then
-						AIRephraseSettingStore.setIsSettingEnabled(v10)
-						v9 = p8
-						reportSettingsChangeForAnalytics("ai_rephrase", not v10, v10)
+					-- upvalues: TextChatService (upval), v9 (copy), AIRephraseSettingStore (upval), v8 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+					if TextChatService:OnUserChatSettingUpdateAsync("allowAIRephrase", if v9 then "Enabled" else "Disabled") then
+						AIRephraseSettingStore.setIsSettingEnabled(v9)
+						v8 = p8
+						reportSettingsChangeForAnalytics("ai_rephrase", not v9, v9)
 						
 						return
 					else
-						NewPage.AIRephraseSelector:SetSelectionIndex(v9)
+						NewPage.AIRephraseSelector:SetSelectionIndex(v8)
 					end
 				end)
 				
@@ -3378,30 +3242,30 @@ return ((function()
 		end
 		
 		if not ExpChatDebounceRephraseIndexSelection then
-			NewPage.AIRephraseSelector.IndexChanged:connect(if IsFIntDebounceAIRephraseSettingDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceAIRephraseSettingDelayModule, v596) else v596)
+			NewPage.AIRephraseSelector.IndexChanged:connect(if IsFIntDebounceAIRephraseSettingDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceAIRephraseSettingDelayModule, v574) else v574)
 		elseif IsFIntDebounceAIRephraseSettingDelayModuleAbove then
 			local DelayedThread = nil
 			NewPage.AIRephraseSelector.IndexChanged:connect(function(p8)
-				-- upvalues: DelayedThread (ref), FIntDebounceAIRephraseSettingDelayModule (copy), v9 (ref), TextChatService (upval), AIRephraseSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+				-- upvalues: DelayedThread (ref), FIntDebounceAIRephraseSettingDelayModule (copy), v8 (ref), TextChatService (upval), AIRephraseSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
 				if DelayedThread then
 					task.cancel(DelayedThread)
 				end
 				DelayedThread = task.delay(FIntDebounceAIRephraseSettingDelayModule, function()
-					-- upvalues: DelayedThread (upval), p8 (copy), v9 (upval), TextChatService (upval), AIRephraseSettingStore (upval), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+					-- upvalues: DelayedThread (upval), p8 (copy), v8 (upval), TextChatService (upval), AIRephraseSettingStore (upval), reportSettingsChangeForAnalytics (upval), NewPage (upval)
 					DelayedThread = nil
 					
-					if p8 ~= v9 then
-						local v10 = p8 == 2
+					if p8 ~= v8 then
+						local v9 = p8 == 2
 						task.spawn(function()
-							-- upvalues: TextChatService (upval), v10 (copy), AIRephraseSettingStore (upval), v9 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-							if TextChatService:OnUserChatSettingUpdateAsync("allowAIRephrase", if v10 then "Enabled" else "Disabled") then
-								AIRephraseSettingStore.setIsSettingEnabled(v10)
-								v9 = p8
-								reportSettingsChangeForAnalytics("ai_rephrase", not v10, v10)
+							-- upvalues: TextChatService (upval), v9 (copy), AIRephraseSettingStore (upval), v8 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+							if TextChatService:OnUserChatSettingUpdateAsync("allowAIRephrase", if v9 then "Enabled" else "Disabled") then
+								AIRephraseSettingStore.setIsSettingEnabled(v9)
+								v8 = p8
+								reportSettingsChangeForAnalytics("ai_rephrase", not v9, v9)
 								
 								return
 							else
-								NewPage.AIRephraseSelector:SetSelectionIndex(v9)
+								NewPage.AIRephraseSelector:SetSelectionIndex(v8)
 							end
 						end)
 						
@@ -3410,7 +3274,7 @@ return ((function()
 				end)
 			end)
 		else
-			NewPage.AIRephraseSelector.IndexChanged:connect(v596)
+			NewPage.AIRephraseSelector.IndexChanged:connect(v574)
 		end
 	end
 	
@@ -3425,32 +3289,32 @@ return ((function()
 		local ChatSummariesSettingStore = require(CorePackages.Workspace.Packages.ExpChat).Stores.GetUserChatSettingsStore.getChatSummariesSettingStore(false)
 		local FIntDebounceChatSummariesSettingDelayModule: number = GetFIntDebounceChatSummariesSettingDelayModule()
 		local IsFIntDebounceChatSummariesSettingDelayModuleAbove = FIntDebounceChatSummariesSettingDelayModule > 0
-		local v9: number = if ChatSummariesSettingStore.getIsSettingEnabled(false) then 2 else 1
+		local v8: number = if ChatSummariesSettingStore.getIsSettingEnabled(false) then 2 else 1
 		NewPage.ChatSummariesDisposeEffect = SignalsModule.createEffect(function(p8)
-			-- upvalues: NewPage (upval), ChatSummariesSettingStore (copy), v9 (ref)
+			-- upvalues: NewPage (upval), ChatSummariesSettingStore (copy), v8 (ref)
 			NewPage.ChatSummariesFrame.Visible = ChatSummariesSettingStore.getIsSettingVisible(p8)
 			local SelectedIndex: number = if ChatSummariesSettingStore.getIsSettingEnabled(p8) then 2 else 1
 			
 			if NewPage.ChatSummariesSelector:GetSelectedIndex() ~= SelectedIndex then
-				v9 = SelectedIndex
+				v8 = SelectedIndex
 				NewPage.ChatSummariesSelector:SetSelectionIndex(SelectedIndex)
 			end
 		end)
 		
-		local function v605(p8)
-			-- upvalues: v9 (ref), TextChatService (upval), ChatSummariesSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-			if p8 ~= v9 then
-				local v10 = p8 == 2
+		local function v583(p8)
+			-- upvalues: v8 (ref), TextChatService (upval), ChatSummariesSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+			if p8 ~= v8 then
+				local v9 = p8 == 2
 				task.spawn(function()
-					-- upvalues: TextChatService (upval), v10 (copy), ChatSummariesSettingStore (upval), v9 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-					if TextChatService:OnUserChatSettingUpdateAsync("AllowThirdPartySummary", if v10 then "Enabled" else "Disabled") then
-						ChatSummariesSettingStore.setIsSettingEnabled(v10)
-						v9 = p8
-						reportSettingsChangeForAnalytics("chat_summaries", not v10, v10)
+					-- upvalues: TextChatService (upval), v9 (copy), ChatSummariesSettingStore (upval), v8 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+					if TextChatService:OnUserChatSettingUpdateAsync("AllowThirdPartySummary", if v9 then "Enabled" else "Disabled") then
+						ChatSummariesSettingStore.setIsSettingEnabled(v9)
+						v8 = p8
+						reportSettingsChangeForAnalytics("chat_summaries", not v9, v9)
 						
 						return
 					else
-						NewPage.ChatSummariesSelector:SetSelectionIndex(v9)
+						NewPage.ChatSummariesSelector:SetSelectionIndex(v8)
 					end
 				end)
 				
@@ -3461,26 +3325,26 @@ return ((function()
 		if IsFIntDebounceChatSummariesSettingDelayModuleAbove then
 			local DelayedThread = nil
 			NewPage.ChatSummariesSelector.IndexChanged:connect(function(p8)
-				-- upvalues: DelayedThread (ref), FIntDebounceChatSummariesSettingDelayModule (copy), v9 (ref), TextChatService (upval), ChatSummariesSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+				-- upvalues: DelayedThread (ref), FIntDebounceChatSummariesSettingDelayModule (copy), v8 (ref), TextChatService (upval), ChatSummariesSettingStore (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
 				if DelayedThread then
 					task.cancel(DelayedThread)
 				end
 				DelayedThread = task.delay(FIntDebounceChatSummariesSettingDelayModule, function()
-					-- upvalues: DelayedThread (upval), p8 (copy), v9 (upval), TextChatService (upval), ChatSummariesSettingStore (upval), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+					-- upvalues: DelayedThread (upval), p8 (copy), v8 (upval), TextChatService (upval), ChatSummariesSettingStore (upval), reportSettingsChangeForAnalytics (upval), NewPage (upval)
 					DelayedThread = nil
 					
-					if p8 ~= v9 then
-						local v10 = p8 == 2
+					if p8 ~= v8 then
+						local v9 = p8 == 2
 						task.spawn(function()
-							-- upvalues: TextChatService (upval), v10 (copy), ChatSummariesSettingStore (upval), v9 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
-							if TextChatService:OnUserChatSettingUpdateAsync("AllowThirdPartySummary", if v10 then "Enabled" else "Disabled") then
-								ChatSummariesSettingStore.setIsSettingEnabled(v10)
-								v9 = p8
-								reportSettingsChangeForAnalytics("chat_summaries", not v10, v10)
+							-- upvalues: TextChatService (upval), v9 (copy), ChatSummariesSettingStore (upval), v8 (upval), p8 (copy), reportSettingsChangeForAnalytics (upval), NewPage (upval)
+							if TextChatService:OnUserChatSettingUpdateAsync("AllowThirdPartySummary", if v9 then "Enabled" else "Disabled") then
+								ChatSummariesSettingStore.setIsSettingEnabled(v9)
+								v8 = p8
+								reportSettingsChangeForAnalytics("chat_summaries", not v9, v9)
 								
 								return
 							else
-								NewPage.ChatSummariesSelector:SetSelectionIndex(v9)
+								NewPage.ChatSummariesSelector:SetSelectionIndex(v8)
 							end
 						end)
 						
@@ -3489,7 +3353,7 @@ return ((function()
 				end)
 			end)
 		else
-			NewPage.ChatSummariesSelector.IndexChanged:connect(v605)
+			NewPage.ChatSummariesSelector.IndexChanged:connect(v583)
 		end
 	end
 	
@@ -3513,50 +3377,50 @@ return ((function()
 			end
 		end
 		
-		local v9 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingMode"
+		local v8 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingMode"
 		local Success, Result = pcall(function()
-			-- upvalues: NewResult (upval), v9 (copy)
-			return NewResult:Format(v9)
+			-- upvalues: NewResult (upval), v8 (copy)
+			return NewResult:Format(v8)
 		end)
-		local v10 = nil
+		local v9 = nil
 		
 		if Success then
-			v10 = Result
+			v9 = Result
 		else
 			NewResult1:debug("[GameSettings] createVoiceTypingModeSettingOptions missing translation for {}", "CoreScripts.InGameMenu.GameSettings.VoiceTypingMode")
-			v10 = "Voice typing mode"
+			v9 = "Voice typing mode"
 		end
-		local v11 = "Selector"
+		local v10 = "Selector"
 		local t = {}
-		local v12 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeStandard"
+		local v11 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeStandard"
 		local Success1, Result1 = pcall(function()
-			-- upvalues: NewResult (upval), v12 (copy)
-			return NewResult:Format(v12)
+			-- upvalues: NewResult (upval), v11 (copy)
+			return NewResult:Format(v11)
 		end)
-		local v13 = nil
+		local v12 = nil
 		
 		if Success1 then
-			v13 = Result1
+			v12 = Result1
 		else
 			NewResult1:debug("[GameSettings] createVoiceTypingModeSettingOptions missing translation for {}", "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeStandard")
-			v13 = "Manual Send"
+			v12 = "Manual Send"
 		end
-		local v14 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeContinuous"
+		local v13 = "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeContinuous"
 		local Success2, Result2 = pcall(function()
-			-- upvalues: NewResult (upval), v14 (copy)
-			return NewResult:Format(v14)
+			-- upvalues: NewResult (upval), v13 (copy)
+			return NewResult:Format(v13)
 		end)
-		local v15 = nil
+		local v14 = nil
 		
 		if Success2 then
-			v15 = Result2
+			v14 = Result2
 		else
 			NewResult1:debug("[GameSettings] createVoiceTypingModeSettingOptions missing translation for {}", "CoreScripts.InGameMenu.GameSettings.VoiceTypingModeContinuous")
-			v15 = "Auto Send"
+			v14 = "Auto Send"
 		end
-		t[1] = v13
-		t[2] = v15
-		NewPage.VoiceTypingModeFrame, _, NewPage.VoiceTypingModeSelector = UtilityModule:AddNewRow(NewPage, v10, v11, t, 1)
+		t[1] = v12
+		t[2] = v14
+		NewPage.VoiceTypingModeFrame, _, NewPage.VoiceTypingModeSelector = UtilityModule:AddNewRow(NewPage, v9, v10, t, 1)
 		NewPage.VoiceTypingModeFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.VoiceTypingModeFrame
 		local DictationModeSettingStore = require(CorePackages.Workspace.Packages.ExpChat).Stores.GetDictationModeSettingStore(false)
 		NewPage.VoiceTypingModeDisposeEffect = SignalsModule.createEffect(function(p8)
@@ -3757,13 +3621,13 @@ return ((function()
 		local CameraDevices = VideoCaptureService:GetCameraDevices()
 		local List = {}
 		local List1 = {}
-		local v9 = 1
+		local v8 = 1
 		table.insert(List, FeatureSettingsHubVideoSystemDefault)
 		table.insert(List1, "{DefaultDeviceGuid}")
 		
 		for i, cameraDevice in pairs(CameraDevices) do
 			if i == UserGameSettings.DefaultCameraID then
-				v9 = #List + 1
+				v8 = #List + 1
 			end
 			table.insert(List, cameraDevice)
 			table.insert(List1, i)
@@ -3777,7 +3641,7 @@ return ((function()
 		else
 			createCameraDeviceOptions()
 		end
-		NewPage.CameraDeviceSelector:SetSelectionIndex(v9)
+		NewPage.CameraDeviceSelector:SetSelectionIndex(v8)
 	end
 	
 	local DeviceListChangedConnection = nil
@@ -3922,8 +3786,8 @@ return ((function()
 		end
 	end
 	
-	local Flag2 = false
-	local Flag3 = not DifferentiateVoiceSelectorSystemAndUser and nil
+	local Flag3 = false
+	local Flag4 = not DifferentiateVoiceSelectorSystemAndUser and nil
 	
 	local _ = function(p8)
 		-- upvalues: NewPage (copy), Default2 (upval), config7 (upval)
@@ -3939,14 +3803,14 @@ return ((function()
 	end
 	
 	local function createVoiceChatSelector()
-		-- upvalues: VoiceSelectorAvailableAfterFae (upval), NewPage (copy), NewResult (upval), Default2 (upval), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), GetFIntDebounceDisconnectButtonDelayModule (upval), Flag3 (ref), FFlagVoiceRewarmTelemetry (upval), ConstantsModule1 (upval), VoiceSelectorIgnoreFailedStateDisconnect (upval), Flag2 (ref), ThrottleFunctionCallModule (upval), VoiceConnectSelectorDebounce (upval), DebounceModule (upval), VoiceChatSelectorReconnectFocus2AEGIS2 (upval), GuiService (upval), DebounceVoiceSelectorIndexChange (upval), DeferProgrammaticChange (upval)
+		-- upvalues: VoiceSelectorAvailableAfterFae (upval), NewPage (copy), NewResult (upval), Default2 (upval), UtilityModule (upval), SETTINGSMENULAYOUTORDER (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), GetFIntDebounceDisconnectButtonDelayModule (upval), Flag4 (ref), FFlagVoiceRewarmTelemetry (upval), ConstantsModule1 (upval), VoiceSelectorIgnoreFailedStateDisconnect (upval), Flag3 (ref), ThrottleFunctionCallModule (upval), VoiceConnectSelectorDebounce (upval), DebounceModule (upval), VoiceChatSelectorReconnectFocus2AEGIS2 (upval), GuiService (upval), DebounceVoiceSelectorIndexChange (upval), DeferProgrammaticChange (upval)
 		if VoiceSelectorAvailableAfterFae and NewPage.VoiceConnectDisconnectFrame and NewPage.VoiceConnectDisconnectSelector then return end
 		local FeatureGameDetailsLabelVoiceChat = NewResult:Format("Feature.GameDetails.Label.VoiceChat")
-		local v10: number = if Default2:VoiceChatEnded() then 1 else 2
+		local v9: number = if Default2:VoiceChatEnded() then 1 else 2
 		NewPage.VoiceConnectDisconnectFrame, _, NewPage.VoiceConnectDisconnectSelector = UtilityModule:AddNewRow(NewPage, FeatureGameDetailsLabelVoiceChat, "Selector", {
 			NewResult:Format("Feature.SettingsHub.Label.Disconnected"),
 			(NewResult:Format("Feature.SettingsHub.Label.Connected"))
-		}, v10)
+		}, v9)
 		NewPage.VoiceConnectDisconnectFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.VoiceConnectDisconnectSelector
 		local Service = Default2:getService()
 		
@@ -3999,16 +3863,16 @@ return ((function()
 				end
 			end)
 		end
-		local v11: number = v10
+		local v10: number = v9
 		local FIntDebounceDisconnectButtonDelayModule: number = GetFIntDebounceDisconnectButtonDelayModule()
 		local IsFIntDebounceDisconnectButtonDelayModuleAbove = FIntDebounceDisconnectButtonDelayModule > 0
 		
-		local function v680(p8)
-			-- upvalues: v11 (ref), DifferentiateVoiceSelectorSystemAndUser (upval), Flag3 (upval), FFlagVoiceRewarmTelemetry (upval), Default2 (upval), ConstantsModule1 (upval), VoiceSelectorIgnoreFailedStateDisconnect (upval), Flag2 (upval), NewPage (upval)
-			if p8 == v11 then return end
-			v11 = p8
+		local function v658(p8)
+			-- upvalues: v10 (ref), DifferentiateVoiceSelectorSystemAndUser (upval), Flag4 (upval), FFlagVoiceRewarmTelemetry (upval), Default2 (upval), ConstantsModule1 (upval), VoiceSelectorIgnoreFailedStateDisconnect (upval), Flag3 (upval), NewPage (upval)
+			if p8 == v10 then return end
+			v10 = p8
 			
-			if DifferentiateVoiceSelectorSystemAndUser and Flag3 then return end
+			if DifferentiateVoiceSelectorSystemAndUser and Flag4 then return end
 			if FFlagVoiceRewarmTelemetry then
 				local ConnectDisconnectButtonAnalyticsData, ConnectDisconnectButtonAnalyticsData2, ConnectDisconnectButtonAnalyticsData3, ConnectDisconnectButtonAnalyticsData4 = Default2:GetConnectDisconnectButtonAnalyticsData(p8 == 2)
 				Default2.Analytics:reportJoinVoiceButtonEventWithVoiceSessionId("clicked", ConnectDisconnectButtonAnalyticsData, ConnectDisconnectButtonAnalyticsData2, ConnectDisconnectButtonAnalyticsData3, ConnectDisconnectButtonAnalyticsData4, Default2.joinVoiceButtonContext)
@@ -4030,7 +3894,7 @@ return ((function()
 				Default2.pendingDisconnectReason = ConstantsModule1.VOICE_DISCONNECT_REASON.USER_DISCONNECT
 				Default2:Leave()
 			end
-			if Flag2 then
+			if Flag3 then
 				task.spawn(function()
 					-- upvalues: p8 (copy), NewPage (upval)
 					task.wait(0.5)
@@ -4043,11 +3907,11 @@ return ((function()
 		end
 		
 		if FFlagAddFromUserToIndexChangedModule1 then
-			local function v681(p8)
-				-- upvalues: Default2 (upval), Flag2 (upval), NewPage (upval)
+			local function v659(p8)
+				-- upvalues: Default2 (upval), Flag3 (upval), NewPage (upval)
 				Default2:UserToggleVoice(p8 == 2)
 				
-				if Flag2 and p8 ~= 1 then
+				if Flag3 and p8 ~= 1 then
 					task.delay(0.5, function()
 						-- upvalues: NewPage (upval)
 						NewPage.VoiceConnectDisconnectSelector:SetSelectionIndex(1)
@@ -4055,7 +3919,7 @@ return ((function()
 				end
 			end
 			
-			local DebounceModuleResult = if VoiceConnectSelectorDebounce and IsFIntDebounceDisconnectButtonDelayModuleAbove then DebounceModule(v681, FIntDebounceDisconnectButtonDelayModule) elseif IsFIntDebounceDisconnectButtonDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceDisconnectButtonDelayModule, v681) else v681
+			local DebounceModuleResult = if VoiceConnectSelectorDebounce and IsFIntDebounceDisconnectButtonDelayModuleAbove then DebounceModule(v659, FIntDebounceDisconnectButtonDelayModule) elseif IsFIntDebounceDisconnectButtonDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceDisconnectButtonDelayModule, v659) else v659
 			NewPage.VoiceConnectDisconnectSelector.IndexChanged:connect(function(p8, p9)
 				-- upvalues: DebounceModuleResult (ref)
 				if p9 then
@@ -4063,7 +3927,7 @@ return ((function()
 				end
 			end)
 		else
-			NewPage.VoiceConnectDisconnectSelector.IndexChanged:connect(if IsFIntDebounceDisconnectButtonDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceDisconnectButtonDelayModule, v680) else v680)
+			NewPage.VoiceConnectDisconnectSelector.IndexChanged:connect(if IsFIntDebounceDisconnectButtonDelayModuleAbove then ThrottleFunctionCallModule(FIntDebounceDisconnectButtonDelayModule, v658) else v658)
 		end
 		if VoiceChatSelectorReconnectFocus2AEGIS2 then
 			NewPage.VoiceConnectDisconnectFrame.SelectionChanged:Connect(function(_, SelectedCoreObject, p8)
@@ -4074,7 +3938,7 @@ return ((function()
 			end)
 		end
 		Default2:subscribe("OnStateChanged", function(_, VoiceChatState)
-			-- upvalues: FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag3 (upval), DebounceVoiceSelectorIndexChange (upval), DeferProgrammaticChange (upval)
+			-- upvalues: FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag4 (upval), DebounceVoiceSelectorIndexChange (upval), DeferProgrammaticChange (upval)
 			if FFlagAddFromUserToIndexChangedModule1 then
 				local VoiceConnectDisconnectSelector = NewPage.VoiceConnectDisconnectSelector
 				
@@ -4088,7 +3952,7 @@ return ((function()
 				return
 			else
 				if DifferentiateVoiceSelectorSystemAndUser then
-					Flag3 = true
+					Flag4 = true
 					
 					if DebounceVoiceSelectorIndexChange then
 						if VoiceChatState == Enum.VoiceChatState.Joined and NewPage.VoiceConnectDisconnectSelector:GetSelectedIndex() ~= 2 then
@@ -4108,22 +3972,22 @@ return ((function()
 				if DifferentiateVoiceSelectorSystemAndUser then
 					if DeferProgrammaticChange then
 						task.defer(function()
-							-- upvalues: Flag3 (upval)
-							Flag3 = false
+							-- upvalues: Flag4 (upval)
+							Flag4 = false
 						end)
 						
 						return
 					end
-					Flag3 = false
+					Flag4 = false
 				end
 			end
 		end)
 		Default2:subscribe("OnRequestMicPermissionRejected", function()
-			-- upvalues: Flag2 (upval), FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag3 (upval), DeferProgrammaticChange (upval)
+			-- upvalues: Flag3 (upval), FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag4 (upval), DeferProgrammaticChange (upval)
 			task.spawn(function()
-				-- upvalues: Flag2 (upval), FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag3 (upval), DeferProgrammaticChange (upval)
+				-- upvalues: Flag3 (upval), FFlagAddFromUserToIndexChangedModule1 (upval), NewPage (upval), Default2 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), Flag4 (upval), DeferProgrammaticChange (upval)
 				task.wait(0.5)
-				Flag2 = true
+				Flag3 = true
 				
 				if FFlagAddFromUserToIndexChangedModule1 then
 					local VoiceConnectDisconnectSelector = NewPage.VoiceConnectDisconnectSelector
@@ -4138,20 +4002,20 @@ return ((function()
 					return
 				else
 					if DifferentiateVoiceSelectorSystemAndUser then
-						Flag3 = true
+						Flag4 = true
 					end
 					NewPage.VoiceConnectDisconnectSelector:SetSelectionIndex(1)
 					
 					if DifferentiateVoiceSelectorSystemAndUser then
 						if DeferProgrammaticChange then
 							task.defer(function()
-								-- upvalues: Flag3 (upval)
-								Flag3 = false
+								-- upvalues: Flag4 (upval)
+								Flag4 = false
 							end)
 							
 							return
 						end
-						Flag3 = false
+						Flag4 = false
 					end
 				end
 			end)
@@ -4197,7 +4061,7 @@ return ((function()
 		}, if GameSettings.VRThirdPersonFollowCamEnabled then 2 else 1)
 		NewPage.VRThirdPersonFixedCamEnabledFrame.LayoutOrder = SETTINGSMENULAYOUTORDER.VRThirdPersonFixedCamEnabledFrame
 		
-		local function v701(VRComfortSetting)
+		local function v679(VRComfortSetting)
 			-- upvalues: NewPage (upval)
 			if VRComfortSetting == Enum.VRComfortSetting.Custom then
 				NewPage.VRVignetteEnabledSelector:SetZIndex(2)
@@ -4225,12 +4089,12 @@ return ((function()
 		end
 		
 		NewPage.VRComfortSettingSelector.IndexChanged:connect(function(p8)
-			-- upvalues: EnumItems (copy), GameSettings (upval), v701 (copy)
+			-- upvalues: EnumItems (copy), GameSettings (upval), v679 (copy)
 			local EnumItem = EnumItems[p8]
 			GameSettings.VRComfortSetting = EnumItem
-			v701(EnumItem)
+			v679(EnumItem)
 		end)
-		v701(GameSettings.VRComfortSetting)
+		v679(GameSettings.VRComfortSetting)
 		NewPage.VRVignetteEnabledSelector.IndexChanged:connect(function(p8)
 			-- upvalues: GameSettings (upval)
 			if GameSettings.VRComfortSetting == Enum.VRComfortSetting.Custom then
@@ -4325,7 +4189,7 @@ return ((function()
 	
 	if game:GetEngineFeature("VoiceChatSupported") then
 		spawn(function()
-			-- upvalues: HideVoiceChatSelectorForFaeAEGIS2 (upval), Default2 (upval), createVoiceChatSelector (copy), IsVoiceFocusedFunction (upval), NewPage (copy), ObserveIsVoiceFocusedFunction (upval), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval), VoiceSelectorAvailableAfterFae (upval), GetFFlagEnableUniveralVoiceToastsModule (upval), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), DeferProgrammaticChange (upval), Flag3 (ref), GetFFlagVoiceChatUILoggingModule (upval)
+			-- upvalues: HideVoiceChatSelectorForFaeAEGIS2 (upval), Default2 (upval), createVoiceChatSelector (copy), IsVoiceFocusedFunction (upval), NewPage (copy), ObserveIsVoiceFocusedFunction (upval), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval), VoiceSelectorAvailableAfterFae (upval), GetFFlagEnableUniveralVoiceToastsModule (upval), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), DeferProgrammaticChange (upval), Flag4 (ref), GetFFlagVoiceChatUILoggingModule (upval)
 			if (not HideVoiceChatSelectorForFaeAEGIS2 and Default2:EligibleForFaeUpsell() or Default2:IsSeamlessVoice()) and Default2:verifyUniverseAndPlaceCanUseVoice() then
 				createVoiceChatSelector()
 				
@@ -4346,7 +4210,7 @@ return ((function()
 				end)
 			end
 			Default2:asyncInit():andThen(function()
-				-- upvalues: Default2 (upval), NewPage (upval), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval), ObserveIsVoiceFocusedFunction (upval), VoiceSelectorAvailableAfterFae (upval), createVoiceChatSelector (upval), GetFFlagEnableUniveralVoiceToastsModule (upval), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), DeferProgrammaticChange (upval), Flag3 (upval)
+				-- upvalues: Default2 (upval), NewPage (upval), FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval), ObserveIsVoiceFocusedFunction (upval), VoiceSelectorAvailableAfterFae (upval), createVoiceChatSelector (upval), GetFFlagEnableUniveralVoiceToastsModule (upval), FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule (upval), FFlagAddFromUserToIndexChangedModule1 (upval), config7 (upval), DifferentiateVoiceSelectorSystemAndUser (upval), DeferProgrammaticChange (upval), Flag4 (upval)
 				VoiceChatService = Default2:getService()
 				
 				if Default2:VoiceChatAvailable() then
@@ -4361,8 +4225,8 @@ return ((function()
 							local Service = Default2:getService()
 							local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and p8 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
 							local UseNewAudioApi = VoiceChatService1 and VoiceChatService1.UseNewAudioApi
-							local v10 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
-							NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v10
+							local v9 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
+							NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v9
 						end)
 						
 						if not Success then
@@ -4370,15 +4234,15 @@ return ((function()
 						end
 					end
 					
-					local v10 = nil
+					local v9 = nil
 					local Success, Result = pcall(function()
-						-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v10 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
+						-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v9 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
 						local VoiceChatService1 = game:GetService("VoiceChatService")
 						local Service = Default2:getService()
-						local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v10 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
+						local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v9 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
 						local UseNewAudioApi = VoiceChatService1 and VoiceChatService1.UseNewAudioApi
-						local v11 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
-						NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v11
+						local v10 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
+						NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v10
 					end)
 					
 					if not Success then
@@ -4387,15 +4251,15 @@ return ((function()
 					if VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and GetFFlagEnableCrossExpVoiceFunction() and GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 						ObserveIsVoiceFocusedFunction(function()
 							-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval)
-							local v11 = nil
+							local v10 = nil
 							local Success, Result = pcall(function()
-								-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v11 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
+								-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v10 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
 								local VoiceChatService1 = game:GetService("VoiceChatService")
 								local Service = Default2:getService()
-								local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v11 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
+								local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v10 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
 								local UseNewAudioApi = VoiceChatService1 and VoiceChatService1.UseNewAudioApi
-								local v12 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
-								NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v12
+								local v11 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
+								NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v11
 							end)
 							
 							if not Success then
@@ -4412,8 +4276,8 @@ return ((function()
 								local Service = Default2:getService()
 								local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and p8 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
 								local UseNewAudioApi = VoiceChatService1 and VoiceChatService1.UseNewAudioApi
-								local v11 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
-								NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v11
+								local v10 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
+								NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v10
 							end)
 							
 							if not Success then
@@ -4426,15 +4290,15 @@ return ((function()
 						if Service then
 							Service.StateChanged:Connect(function()
 								-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval), NewResult1 (upval)
-								local v11 = nil
+								local v10 = nil
 								local Success, Result = pcall(function()
-									-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v11 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
+									-- upvalues: Default2 (upval), VoiceVolumeControlsFixSliderVisibilityOnEligibleGames (upval), v10 (copy), VoiceVolumeControlsSuppressInExperienceUiForPartyVoice (upval), GetFFlagEnableCrossExpVoiceFunction (upval), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (upval), IsVoiceFocusedFunction (upval), NewPage (upval), VoiceVolumeControlsEligibility (upval)
 									local VoiceChatService1 = game:GetService("VoiceChatService")
 									local Service = Default2:getService()
-									local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v11 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
+									local IsJoinedMatch = (VoiceVolumeControlsFixSliderVisibilityOnEligibleGames and v10 or Service and Service.VoiceChatState) == Enum.VoiceChatState.Joined
 									local UseNewAudioApi = VoiceChatService1 and VoiceChatService1.UseNewAudioApi
-									local v12 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
-									NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v12
+									local v11 = VoiceVolumeControlsSuppressInExperienceUiForPartyVoice and (GetFFlagEnableCrossExpVoiceFunction() and (GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() and IsVoiceFocusedFunction()))
+									NewPage.VoiceChatVolumeFrame.Visible = VoiceVolumeControlsEligibility.isVoiceChatVolumeSliderVisible(IsJoinedMatch, UseNewAudioApi) and not v11
 								end)
 								
 								if not Success then
@@ -4468,11 +4332,11 @@ return ((function()
 						return
 					end
 				elseif DifferentiateVoiceSelectorSystemAndUser and DeferProgrammaticChange then
-					Flag3 = true
+					Flag4 = true
 					NewPage.VoiceConnectDisconnectSelector:SetSelectionIndex(2)
 					task.defer(function()
-						-- upvalues: Flag3 (upval)
-						Flag3 = false
+						-- upvalues: Flag4 (upval)
+						Flag4 = false
 					end)
 					
 					return
@@ -4532,13 +4396,13 @@ return ((function()
 	end
 	
 	if GetFFlagSelfViewCameraSettingsFunction() and (not IsInExperienceUIVREnabled or not IsSpatialFunction()) then
-		local function v260(p8)
+		local function v248(p8)
 			-- upvalues: NewPage (copy)
 			NewPage.VideoOptionsEnabled = p8.hasCameraPermissions
 		end
 		
 		if IsCamEnabledForUserAndPlaceModule() then
-			GetCamMicPermissionsModule(v260, { Default.Permissions.CAMERA_ACCESS }, true)
+			GetCamMicPermissionsModule(v248, { Default.Permissions.CAMERA_ACCESS }, true)
 			
 			if Connection2 then
 				Connection2:disconnect()
@@ -4667,22 +4531,22 @@ return ((function()
 		createVoiceChatVolumeOptions()
 	end
 	if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry and FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule then
-		local Flag4 = false
+		local Flag1 = false
 		NewPage.Displayed.Event:Connect(function()
-			-- upvalues: Flag4 (ref), NewPage (copy), Default2 (upval)
-			Flag4 = true
+			-- upvalues: Flag1 (ref), NewPage (copy), Default2 (upval)
+			Flag1 = true
 			
 			if NewPage.VoiceChatVolumeFrame and NewPage.VoiceChatVolumeFrame.Visible then
 				Default2:RecordGameSettingsOpened()
 			end
 		end)
 		NewPage.Hidden.Event:Connect(function()
-			-- upvalues: Flag4 (ref)
-			Flag4 = false
+			-- upvalues: Flag1 (ref)
+			Flag1 = false
 		end)
 		NewPage.VoiceChatVolumeFrame:GetPropertyChangedSignal("Visible"):Connect(function()
-			-- upvalues: NewPage (copy), Flag4 (ref), Default2 (upval)
-			if NewPage.VoiceChatVolumeFrame.Visible and Flag4 then
+			-- upvalues: NewPage (copy), Flag1 (ref), Default2 (upval)
+			if NewPage.VoiceChatVolumeFrame.Visible and Flag1 then
 				Default2:RecordGameSettingsOpened()
 			end
 		end)

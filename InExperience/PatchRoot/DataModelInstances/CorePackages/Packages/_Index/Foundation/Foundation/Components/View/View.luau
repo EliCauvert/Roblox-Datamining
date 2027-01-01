@@ -19,20 +19,35 @@ local config = {
 local Flag = false
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), FlagsModule (copy), LoggerModule (copy), Flag (ref), WithGuiObjectPropsModule (copy), ReactModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), FlagsModule (copy), ReactModule (copy), Flag (ref), LoggerModule (copy), WithGuiObjectPropsModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult.tag, if WithDefaultsModuleResult.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
 	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
-	local IsTable: boolean = WithDefaultsModuleResult.GroupTransparency ~= nil and (type(WithDefaultsModuleResult.GroupTransparency) == "table" or WithDefaultsModuleResult.GroupTransparency > 0)
-	local CanvasGroup: string = if IsTable then "CanvasGroup" elseif HasOnStateChanged then "ImageButton" else "Frame"
+	local IsTable = nil
+	IsTable = if FlagsModule.FoundationViewMemoizationChanges then WithDefaultsModuleResult.GroupTransparency ~= nil and (type(WithDefaultsModuleResult.GroupTransparency) == "table" or WithDefaultsModuleResult.GroupTransparency > 0) else ReactModule.useMemo(function(): boolean
+		-- upvalues: WithDefaultsModuleResult (copy)
+		return WithDefaultsModuleResult.GroupTransparency ~= nil and (type(WithDefaultsModuleResult.GroupTransparency) == "table" or WithDefaultsModuleResult.GroupTransparency > 0)
+	end, { WithDefaultsModuleResult.GroupTransparency })
+	local CanvasGroup = nil
 	
-	if IsTable and HasOnStateChanged and not WithDefaultsModuleResult.isDisabled then
-		if FlagsModule.FoundationViewLoggerWarningOnce then
-			LoggerModule:warningOnce("Some state changes are not supported with GroupTransparency")
-		elseif not Flag then
+	if FlagsModule.FoundationViewMemoizationChanges then
+		CanvasGroup = if IsTable then "CanvasGroup" elseif HasOnStateChanged then "ImageButton" else "Frame"
+		
+		if IsTable and HasOnStateChanged and not WithDefaultsModuleResult.isDisabled and not Flag then
 			Flag = true
 			LoggerModule:warning("Some state changes are not supported with GroupTransparency")
 		end
+	else
+		CanvasGroup = ReactModule.useMemo(function(): string
+			-- upvalues: IsTable (ref), HasOnStateChanged (copy), WithDefaultsModuleResult (copy), LoggerModule (upval)
+			if not IsTable then
+				return if HasOnStateChanged then "ImageButton" else "Frame"
+			end
+			if HasOnStateChanged and not WithDefaultsModuleResult.isDisabled then
+				LoggerModule:warning("Some state changes are not supported with GroupTransparency")
+			end
+			return "CanvasGroup"
+		end, { IsTable, HasOnStateChanged })
 	end
 	local WithGuiObjectPropsModuleResult = WithGuiObjectPropsModule(WithDefaultsModuleResult, {
 		AutoButtonColor = CanvasGroup ~= "ImageButton" and nil,

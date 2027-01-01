@@ -1,13 +1,14 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local SignalsModule = require(Parent.Signals)
-local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
+local FFlagEnableArgus = require(Parent.SharedFlags).FFlagEnableArgus
+local GetFFlagMomentsFeedStartExpandedModule = require(Moments.Flags.GetFFlagMomentsFeedStartExpanded)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), SharedFlagsModule (copy), CreateComputedFunction (copy), FFlagEnableArgus (copy)
-	local Signal, Signal2 = CreateSignalFunction(not SharedFlagsModule.FFlagMomentsFeedStartExpanded)
+	-- upvalues: CreateSignalFunction (copy), GetFFlagMomentsFeedStartExpandedModule (copy), CreateComputedFunction (copy), FFlagEnableArgus (copy)
+	local Signal, Signal2 = CreateSignalFunction(not GetFFlagMomentsFeedStartExpandedModule())
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
 	local Signal3, Signal2_2 = CreateSignalFunction(false)
 	local Signal4, Signal2_3 = CreateSignalFunction(false)

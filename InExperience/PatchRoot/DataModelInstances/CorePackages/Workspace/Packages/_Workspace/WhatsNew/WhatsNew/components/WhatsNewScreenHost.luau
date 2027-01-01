@@ -4,11 +4,9 @@ local GetWhatsNewStoreModule = require(WhatsNew.store.GetWhatsNewStore)
 local EnsureWhatsNewStoreInitializedModule = require(WhatsNew.store.ensureWhatsNewStoreInitialized)
 local _ = require(WhatsNew.registry.ScopeActions)
 local WhatsNewTourtipModule = require(script.Parent.WhatsNewTourtip)
-local WhatsNewTourtipWithProvidersModule = require(script.Parent.WhatsNewTourtipWithProviders)
-local FFlagWhatsNewInGameDeferProvidersModule = require(WhatsNew.Flags.FFlagWhatsNewInGameDeferProviders)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetWhatsNewStoreModule (copy), ReactModule (copy), EnsureWhatsNewStoreInitializedModule (copy), FFlagWhatsNewInGameDeferProvidersModule (copy), WhatsNewTourtipWithProvidersModule (copy), WhatsNewTourtipModule (copy)
+	-- upvalues: GetWhatsNewStoreModule (copy), ReactModule (copy), EnsureWhatsNewStoreInitializedModule (copy), WhatsNewTourtipModule (copy)
 	local ScreenScopeId = p1.screenScopeId
 	local ScopeActions = p1.scopeActions
 	local IsIsEnabled = p1.isEnabled == true
@@ -42,6 +40,6 @@ return ReactModule.memo(function(p1)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Children = ReactModule.createElement(ReactModule.Fragment, nil, p1.children),
-		Tooltip = if FFlagWhatsNewInGameDeferProvidersModule and p1.renderTooltipProviders then ReactModule.createElement(WhatsNewTourtipWithProvidersModule, { renderProviders = p1.renderTooltipProviders }) else ReactModule.createElement(WhatsNewTourtipModule)
+		Tooltip = ReactModule.createElement(WhatsNewTourtipModule)
 	})
 end)

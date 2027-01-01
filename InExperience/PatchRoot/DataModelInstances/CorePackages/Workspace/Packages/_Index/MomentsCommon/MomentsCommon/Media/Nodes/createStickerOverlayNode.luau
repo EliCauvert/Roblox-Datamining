@@ -1,6 +1,5 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.MomentsTypes)
@@ -10,6 +9,7 @@ local OverlayDisplayModule = require(MomentsCommon.Components.OverlayDisplay)
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local OverlayScaleModule = require(MomentsCommon.Media.overlayScale)
+local GetFFlagMomentsStickerOverlayMediaRectModule = require(MomentsCommon.Flags.GetFFlagMomentsStickerOverlayMediaRect)
 local Signal = SignalsModule.createSignal(Enum.ScaleType.Crop)
 
 local function StickerOverlayLayer(p1)
@@ -49,7 +49,7 @@ end
 return {
 	kind = "sticker",
 	create = function(p1, _)
-		-- upvalues: SharedFlagsModule (copy), ReactModule (copy), LegacyStickerOverlayLayer (copy), StickerOverlayLayer (copy)
+		-- upvalues: GetFFlagMomentsStickerOverlayMediaRectModule (copy), ReactModule (copy), LegacyStickerOverlayLayer (copy), StickerOverlayLayer (copy)
 		local Overlay = p1.overlay
 		assert(Overlay ~= nil, "createStickerOverlayNode: spec.overlay (a StickerOverlayEdit) is required")
 		
@@ -63,8 +63,8 @@ return {
 			download = function() end,
 			zIndex = p1.zIndex or Overlay.zIndex,
 			render = function(p2)
-				-- upvalues: SharedFlagsModule (upval), ReactModule (upval), LegacyStickerOverlayLayer (upval), Overlay (copy), StickerOverlayLayer (upval)
-				return if SharedFlagsModule.FFlagMomentsStickerOverlayMediaRect then ReactModule.createElement(StickerOverlayLayer, {
+				-- upvalues: GetFFlagMomentsStickerOverlayMediaRectModule (upval), ReactModule (upval), LegacyStickerOverlayLayer (upval), Overlay (copy), StickerOverlayLayer (upval)
+				return if GetFFlagMomentsStickerOverlayMediaRectModule() then ReactModule.createElement(StickerOverlayLayer, {
 					overlay = Overlay,
 					getItemSize = p2.getItemSize,
 					getResolution = p2.getResolution,

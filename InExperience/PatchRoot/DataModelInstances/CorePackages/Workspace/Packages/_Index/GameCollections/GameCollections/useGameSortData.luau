@@ -13,6 +13,7 @@ local FetchStatusNamespace = FetchStatusRoduxModule.FetchStatusNamespace
 local TopicContentsReducer = require(Parent.TopicContentsRodux).TopicContentsReducer
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local ReportWarningFunction = require(Parent.DiscoveryAnalytics).Points.reportWarning
+local GetTopSearchResultsFetchNameFunction = require(Parent.DiscoveryUtils).getTopSearchResultsFetchName
 local MemoizeResult = require(Parent.AppCommonLib).memoize(function(p1)
 	local t = {}
 	
@@ -27,9 +28,9 @@ local MemoizeResult = require(Parent.AppCommonLib).memoize(function(p1)
 end)
 
 return function(p2, Home, p3)
-	-- upvalues: UseSelectorFunction (copy), TopicInfosReducer (copy), AppPage (copy), MemoizeResult (copy), GameSortGroups (copy), TopicContentsReducer (copy), TopicInfoModel (copy), RetrievalStatus (copy), ReportWarningFunction (copy), LoggingProtocolModule (copy), FetchStatusNamespace (copy), FetchStatusReducer (copy), TutilsModule (copy)
+	-- upvalues: UseSelectorFunction (copy), TopicInfosReducer (copy), AppPage (copy), MemoizeResult (copy), GameSortGroups (copy), TopicContentsReducer (copy), TopicInfoModel (copy), RetrievalStatus (copy), GetTopSearchResultsFetchNameFunction (copy), ReportWarningFunction (copy), LoggingProtocolModule (copy), FetchStatusNamespace (copy), FetchStatusReducer (copy), TutilsModule (copy)
 	return UseSelectorFunction(function(p4)
-		-- upvalues: TopicInfosReducer (upval), p2 (copy), Home (copy), AppPage (upval), MemoizeResult (upval), GameSortGroups (upval), p3 (copy), TopicContentsReducer (upval), TopicInfoModel (upval), RetrievalStatus (upval), ReportWarningFunction (upval), LoggingProtocolModule (upval), FetchStatusNamespace (upval), FetchStatusReducer (upval)
+		-- upvalues: TopicInfosReducer (upval), p2 (copy), Home (copy), AppPage (upval), MemoizeResult (upval), GameSortGroups (upval), p3 (copy), TopicContentsReducer (upval), TopicInfoModel (upval), RetrievalStatus (upval), GetTopSearchResultsFetchNameFunction (upval), ReportWarningFunction (upval), LoggingProtocolModule (upval), FetchStatusNamespace (upval), FetchStatusReducer (upval)
 		local Flag = false
 		local IsOmni = false
 		local SortIndex = nil
@@ -67,7 +68,8 @@ return function(p2, Home, p3)
 				if SearchesInGamesStatusEntry == "Removed" then
 					SearchesInGamesStatusEntry = RetrievalStatus.NotStarted
 				end
-				PersonalizationEntry2 = SearchesInGamesStatusEntry
+				local FetchingStatusEntry = p4.FetchingStatus[GetTopSearchResultsFetchNameFunction("blended", p3)]
+				PersonalizationEntry2 = SearchesInGamesStatusEntry or FetchingStatusEntry
 			else
 				ReportWarningFunction(LoggingProtocolModule.default, "useGameSortData_MissingSearchUuid", "searchUuid is nil when pageContext is SearchPage")
 				Flag = false

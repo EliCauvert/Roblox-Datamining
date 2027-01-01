@@ -73,7 +73,6 @@ return function(p1)
 	local List = {}
 	local List1 = {}
 	local t = {}
-	local SurfaceGuis = {}
 	
 	local function _(Key)
 		-- upvalues: t (copy), List1 (copy)
@@ -102,9 +101,6 @@ return function(p1)
 				t[NearestCharacterResult] = true
 				table.insert(List1, NearestCharacterResult)
 			end
-		end
-		if p1.collectSurfaceGuis and descendant:IsA("SurfaceGui") then
-			table.insert(SurfaceGuis, descendant)
 		end
 	end
 	local _ = function(p4): boolean
@@ -153,9 +149,5 @@ return function(p1)
 		end
 		Flag = false
 	end
-	return {
-		looseParts = LooseParts,
-		characters = Characters,
-		surfaceGuis = SurfaceGuis
-	}
+	return { looseParts = LooseParts, characters = Characters }
 end

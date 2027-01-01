@@ -12,10 +12,9 @@ local IconButton = FoundationModule.IconButton
 local View = FoundationModule.View
 local PersonButtonConfigsModule = require(PeopleReactView.Configs.PersonButtonConfigs)
 local UseGetPeopleServiceModule = require(PeopleReactView.Hooks.useGetPeopleService)
-local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), ReactModule (copy), SignalsReactModule (copy), IconName (copy), IconVariant (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), FFlagLuaAppAddTestIdsForArrow (copy), ButtonVariant (copy), InputSize (copy)
+	-- upvalues: UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), ReactModule (copy), SignalsReactModule (copy), IconName (copy), IconVariant (copy), View (copy), StateLayerAffordance (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy)
 	local FriendStatusStore = UseGetPeopleServiceModule("FriendStatusStore")
 	local Constants = UseGetPeopleServiceModule("Constants")
 	local PersonButtonConfigsModuleResult = PersonButtonConfigsModule(p1.person.UserId)
@@ -37,7 +36,6 @@ return ReactModule.memo(function(p1)
 		onStateChanged = p1.onStateChanged
 	}, {
 		ConnectButton = ReactModule.createElement(IconButton, {
-			testId = if FFlagLuaAppAddTestIdsForArrow then `--core-ui-people-tab-person-addFriend-{tostring(p0.person.UserId)}` else nil,
 			icon = ReactModule.useMemo(function()
 				-- upvalues: UseSignalStateResult (copy), IconName (upval), IconVariant (upval), UseSignalStateResult1 (copy)
 				return if UseSignalStateResult then {

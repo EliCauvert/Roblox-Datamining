@@ -3,6 +3,7 @@ local Parent = UserList.Parent
 local FoundationModule = require(Parent.Foundation)
 local EnumsModule = require(UserList.Common.Enums)
 local _ = require(UserList.Common.Types)
+local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 local FFlagUserListActionsV2 = require(Parent.SharedFlags).FFlagUserListActionsV2
 local FFlagUserListHideNotJoinableJoin = require(Parent.SharedFlags).FFlagUserListHideNotJoinableJoin
 local IconName = FoundationModule.Enums.IconName
@@ -29,7 +30,7 @@ local config = {
 	JoinExperience = { buttonType = ButtonTypes.Join }
 }
 
-local function v12() end
+local function v13() end
 
 local function _(List, p1): boolean
 	if not List then
@@ -49,7 +50,7 @@ local _ = function(p2, p3): boolean
 end
 
 return function(p2, p3, p4, p5, p6)
-	-- upvalues: config (copy), FFlagUserListHideNotJoinableJoin (copy), ButtonTypes (copy), Joinability (copy), v12 (copy), FFlagUserListActionsV2 (copy), IconName (copy)
+	-- upvalues: config (copy), FFlagUserListHideNotJoinableJoin (copy), ButtonTypes (copy), Joinability (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), v13 (copy), FFlagUserListActionsV2 (copy), IconName (copy)
 	if not p2 or not p2.buttons then
 		return { primaryCta = nil, secondaryCta = nil }
 	end
@@ -79,9 +80,9 @@ return function(p2, p3, p4, p5, p6)
 				local PrimaryCta = {
 					type = Entry.buttonType,
 					onActivated = if Callback then function()
-						-- upvalues: Callback (copy), p4 (copy), p6 (copy)
-						Callback(p4, p6)
-					end else v12,
+						-- upvalues: Callback (copy), p4 (copy), FFlagUserListCanonicalCtaAnalyticsModule (upval), p6 (copy)
+						Callback(p4, if FFlagUserListCanonicalCtaAnalyticsModule then p6 else nil)
+					end else v13,
 					isDisabled = if FFlagUserListActionsV2 then if Entry.isDisabled or button.disabledReason ~= nil then true else nil else Entry.isDisabled,
 					disabledReason = button.disabledReason,
 					variant = Entry.variant,
@@ -96,9 +97,9 @@ return function(p2, p3, p4, p5, p6)
 						type = ButtonTypes.Dismiss,
 						icon = IconName.X,
 						onActivated = if Callback1 then function()
-							-- upvalues: Callback1 (copy), p4 (copy), p6 (copy)
-							Callback1(p4, p6)
-						end else v12
+							-- upvalues: Callback1 (copy), p4 (copy), FFlagUserListCanonicalCtaAnalyticsModule (upval), p6 (copy)
+							Callback1(p4, if FFlagUserListCanonicalCtaAnalyticsModule then p6 else nil)
+						end else v13
 					}
 				end
 				return { primaryCta = PrimaryCta, secondaryCta = SecondaryCta }

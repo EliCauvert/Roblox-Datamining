@@ -1,7 +1,6 @@
 ﻿local CaptureService = game:GetService("CaptureService")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
@@ -10,10 +9,11 @@ local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCrea
 local NormalizeMomentMetadataModule = require(MomentsCreation.Utils.normalizeMomentMetadata)
 local CompleteMomentUploadModule = require(MomentsCreation.Upload.completeMomentUpload)
 local LoggerModule = require(MomentsCreation.Logger)
-local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayV2Redesign = require(Parent.MomentsCommon).Flags.FFlagMomentsTextOverlayV2Redesign
+local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
 local MomentsPostUploadFailureReasons = game:DefineFastFlag("MomentsPostUploadFailureReasons", false)
 local MakePostMetadataModule = require(MomentsCreation.Utils.makePostMetadata)
-local FFlagMomentsCreationSessionId = SharedFlagsModule.FFlagMomentsCreationSessionId
+local FFlagMomentsCreationSessionIdModule = require(MomentsCreation.Flags.FFlagMomentsCreationSessionId)
 local FFlagMomentsPostFeedbackListener = require(Parent.SharedFlags).FFlagMomentsPostFeedbackListener
 local EnumNameFunction = MakeCreationEventFieldsModule.enumName
 local v1 = game
@@ -43,7 +43,7 @@ local _ = function(Tbl)
 end
 
 return function(Capture, Tbl, FeedRegistrationInfo, Localizations, UploadStore, ToastStore, FeedStore, MyCreationsStore, CreationSessionId, p1, p2)
-	-- upvalues: CaptureService (copy), CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), LoggerModule (copy), CaptureServiceStartUploadCoreScriptBypassEngineFeature (copy), EnumNameFunction (copy), MomentsCommonModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), SharedFlagsModule (copy), MakePostMetadataModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsPostFeedbackListener (copy), CompleteMomentUploadModule (copy), FFlagMomentsCreationSessionId (copy), MomentsPostUploadFailureReasons (copy), MomentsCreation (copy)
+	-- upvalues: CaptureService (copy), CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), LoggerModule (copy), CaptureServiceStartUploadCoreScriptBypassEngineFeature (copy), EnumNameFunction (copy), MomentsCommonModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), MakePostMetadataModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsPostFeedbackListener (copy), CompleteMomentUploadModule (copy), FFlagMomentsCreationSessionIdModule (copy), MomentsPostUploadFailureReasons (copy), MomentsCreation (copy)
 	local P9 = p1 or CaptureService
 	local Tbl1 = nil
 	
@@ -85,8 +85,8 @@ return function(Capture, Tbl, FeedRegistrationInfo, Localizations, UploadStore, 
 	end
 	
 	task.spawn(function()
-		-- upvalues: SharedFlagsModule (upval), LoggerModule (upval), Capture (copy), EnumNameFunction (upval), MakePostMetadataModule (upval), FFlagMomentsTextOverlayV2Redesign (upval), Tbl2 (copy), NormalizeMomentMetadataModuleResult (ref), CreationSessionId (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), p2 (copy), FFlagMomentsPostFeedbackListener (upval), UploadStore (copy), CompleteMomentUploadModule (upval), ToastStore (copy), FeedStore (copy), MyCreationsStore (copy), Localizations (copy), FFlagMomentsCreationSessionId (upval), MomentsPostUploadFailureReasons (upval), MomentsCreation (upval), MomentsCommonModule (upval), CaptureServiceStartUploadCoreScriptBypassEngineFeature (upval), P9 (copy), FeedRegistrationInfo (copy)
-		if SharedFlagsModule.FFlagMomentsUseUploadPostAsync then
+		-- upvalues: GetFFlagMomentsUseUploadPostAsyncFunction (upval), LoggerModule (upval), Capture (copy), EnumNameFunction (upval), MakePostMetadataModule (upval), FFlagMomentsTextOverlayV2Redesign (upval), Tbl2 (copy), NormalizeMomentMetadataModuleResult (ref), CreationSessionId (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), p2 (copy), FFlagMomentsPostFeedbackListener (upval), UploadStore (copy), CompleteMomentUploadModule (upval), ToastStore (copy), FeedStore (copy), MyCreationsStore (copy), Localizations (copy), FFlagMomentsCreationSessionIdModule (upval), MomentsPostUploadFailureReasons (upval), MomentsCreation (upval), MomentsCommonModule (upval), CaptureServiceStartUploadCoreScriptBypassEngineFeature (upval), P9 (copy), FeedRegistrationInfo (copy)
+		if GetFFlagMomentsUseUploadPostAsyncFunction() then
 			LoggerModule:debug("event=path_selected path=post_upload localId={}", (string.gsub(string.gsub(EnumNameFunction(Capture.LocalId) or "nil", "\r", "\\r"), "\n", "\\n")))
 			local PostMetadataModule = MakePostMetadataModule(if FFlagMomentsTextOverlayV2Redesign then Tbl2 else NormalizeMomentMetadataModuleResult, Capture, CreationSessionId)
 			local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(Capture)
@@ -114,14 +114,14 @@ return function(Capture, Tbl, FeedRegistrationInfo, Localizations, UploadStore, 
 					myCreationsStore = MyCreationsStore,
 					localizations = Localizations,
 					onPostedToFeed = function()
-						-- upvalues: Result (copy), Capture (upval), EnumNameFunction (upval), FFlagMomentsCreationSessionId (upval), FireAnalyticsEventModule (upval), EventNames (upval), CreationSessionId (upval)
+						-- upvalues: Result (copy), Capture (upval), EnumNameFunction (upval), FFlagMomentsCreationSessionIdModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), CreationSessionId (upval)
 						local config = {
 							assetId = tostring(Result.assetId),
 							localId = tostring(Capture.LocalId),
 							captureType = EnumNameFunction(Capture.CaptureType)
 						}
 						
-						if FFlagMomentsCreationSessionId and Result.operationId ~= nil and Result.operationId ~= "" then
+						if FFlagMomentsCreationSessionIdModule and Result.operationId ~= nil and Result.operationId ~= "" then
 							config.correlationId = Result.operationId
 						end
 						config.creationSessionId = CreationSessionId

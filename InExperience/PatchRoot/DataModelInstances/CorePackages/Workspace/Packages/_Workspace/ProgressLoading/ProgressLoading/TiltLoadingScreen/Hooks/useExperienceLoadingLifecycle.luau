@@ -6,7 +6,6 @@ local ShouldHoldForExitModule = require(script.Parent.Parent.shouldHoldForExit)
 local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScreenMilestones
 local FFlagTiltLoadingScreenDismissOnLoaded = require(Parent.SharedFlags).FFlagTiltLoadingScreenDismissOnLoaded
 local FFlagLoadingScreenRatingBadge = require(Parent.SharedFlags).FFlagLoadingScreenRatingBadge
-local FIntTiltLoadingScreenEnterExitHoldMsModule = require(ProgressLoading.Flags.FIntTiltLoadingScreenEnterExitHoldMs)
 local Players = require(Parent.MockableProxyServices).Players
 local ReplicatedFirst = require(Parent.MockableProxyServices).ReplicatedFirst
 local Game = require(Parent.MockableProxyServices).game
@@ -26,7 +25,7 @@ local Milestone = ConstantsModule.Milestone
 local DismissSource = ConstantsModule.DismissSource
 
 return function(p1, p2, Current, Current1)
-	-- upvalues: FFlagLoadingScreenMilestones (copy), ReactModule (copy), FFlagLoadingScreenRatingBadge (copy), ReplicatedFirst (copy), MotionModule (copy), State (copy), Milestone (copy), State1 (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), UserGameSettings (copy), ANIMATION (copy), ShouldHoldForExitModule (copy), FIntTiltLoadingScreenEnterExitHoldMsModule (copy), Players (copy), DismissSource (copy), Game (copy), AbortReason (copy)
+	-- upvalues: FFlagLoadingScreenMilestones (copy), ReactModule (copy), FFlagLoadingScreenRatingBadge (copy), ReplicatedFirst (copy), MotionModule (copy), State (copy), Milestone (copy), State1 (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), UserGameSettings (copy), ANIMATION (copy), ShouldHoldForExitModule (copy), Players (copy), DismissSource (copy), Game (copy), AbortReason (copy)
 	local UseRefResult = if FFlagLoadingScreenMilestones then ReactModule.useRef(p2) else nil
 	local UseRefResult1 = if FFlagLoadingScreenRatingBadge then ReactModule.useRef(Current1) else nil
 	
@@ -52,7 +51,7 @@ return function(p1, p2, Current, Current1)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseRefResult (copy), FFlagLoadingScreenMilestones (upval), Milestone (upval), UseStateResult (copy), FFlagLoadingScreenRatingBadge (upval), UseStateResult2_1 (copy), UseRefResult3 (copy), State1 (upval), FFlagTiltLoadingScreenDismissOnLoaded (upval), ReplicatedFirst (upval), UseStateResult2 (copy), UseRefResult4 (copy), UserGameSettings (upval), ANIMATION (upval), UseRefResult1 (copy), UseRefResult5 (copy), ShouldHoldForExitModule (upval), FIntTiltLoadingScreenEnterExitHoldMsModule (upval), Players (upval), DismissSource (upval), Game (upval), AbortReason (upval)
+		-- upvalues: p1 (copy), UseRefResult (copy), FFlagLoadingScreenMilestones (upval), Milestone (upval), UseStateResult (copy), FFlagLoadingScreenRatingBadge (upval), UseStateResult2_1 (copy), UseRefResult3 (copy), State1 (upval), FFlagTiltLoadingScreenDismissOnLoaded (upval), ReplicatedFirst (upval), UseStateResult2 (copy), UseRefResult4 (copy), UserGameSettings (upval), ANIMATION (upval), UseRefResult1 (copy), UseRefResult5 (copy), ShouldHoldForExitModule (upval), Players (upval), DismissSource (upval), Game (upval), AbortReason (upval)
 		if not p1 then return end
 		local Current = if UseRefResult then UseRefResult.current else nil
 		
@@ -127,10 +126,10 @@ return function(p1, p2, Current, Current1)
 		end
 		
 		function UseRefResult5.current()
-			-- upvalues: Flag1 (ref), Flag (ref), ShouldHoldForExitModule (upval), UserGameSettings (upval), Flag2 (ref), Flag3 (ref), UseRefResult1 (upval), FFlagLoadingScreenRatingBadge (upval), UseStateResult (copy), startDismiss (copy), DelayedThread1 (ref), FIntTiltLoadingScreenEnterExitHoldMsModule (upval), FFlagLoadingScreenMilestones (upval), Current (copy), Milestone (upval)
+			-- upvalues: Flag1 (ref), Flag (ref), ShouldHoldForExitModule (upval), UserGameSettings (upval), Flag2 (ref), Flag3 (ref), UseRefResult1 (upval), FFlagLoadingScreenRatingBadge (upval), UseStateResult (copy), startDismiss (copy), DelayedThread1 (ref), ANIMATION (upval), FFlagLoadingScreenMilestones (upval), Current (copy), Milestone (upval)
 			if Flag1 or Flag then return end
 			if ShouldHoldForExitModule(UserGameSettings.ReducedMotion) then
-				DelayedThread1 = task.delay(FIntTiltLoadingScreenEnterExitHoldMsModule / 1000, function()
+				DelayedThread1 = task.delay(ANIMATION.enterExitHold, function()
 					-- upvalues: DelayedThread1 (upval), Flag1 (upval), Flag (upval), Flag2 (upval), FFlagLoadingScreenMilestones (upval), Current (upval), Milestone (upval), Flag3 (upval), UseRefResult1 (upval), FFlagLoadingScreenRatingBadge (upval), UseStateResult (upval), startDismiss (upval)
 					DelayedThread1 = nil
 					

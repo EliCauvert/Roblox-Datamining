@@ -7,6 +7,5 @@
 	Thunks = require(script.Thunks),
 	Requests = require(script.Requests),
 	Handlers = require(script.Handlers),
-	Stores = require(script.Stores),
-	["jest.config"] = script["jest.config"]
+	Stores = require(script.Stores)
 }

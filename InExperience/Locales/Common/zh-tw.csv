@@ -659,12 +659,11 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,您就快要獲得獎勵了�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,這是測試廣告。由於您的體驗不符合條件，因此不會顯示真實廣告。
 CoreScripts.Ads.Label.SkipAd,跳過廣告
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} 後即可跳過
-CoreScripts.Ads.Label.SkipToGameIn,正在載入遊戲 {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} 秒後跳到遊戲
 CoreScripts.Ads.Label.SponsoredAds,贊助
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,贊助體驗是由創作者支付。針對歐盟的使用者，可能會依據裝置類型、位置和人口統計資訊等一般資訊來向您顯示。針對歐盟外的使用者，廣告可能也會根據額外資訊向您顯示。
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,影片廣告會在此處播放
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,遊戲會在這個廣告結束後載入。請確認加入時的片段在廣告結束後才開始
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,在玩家模擬器中開啟或關閉此功能。
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,片頭廣告佔位
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,在玩家模擬器中切換廣告模擬
 CoreScripts.Ads.Label.Teleporting,正在傳送……
 CoreScripts.Ads.Label.WhyThisAd,為什麼是這個廣告？
 CoreScripts.AssetPreviewView.Action.ResetView,重設檢視
@@ -861,7 +860,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,為了保護�
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,無法提交回饋
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,允許創作者回覆
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,新增截圖
@@ -930,7 +928,7 @@ CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,關閉更多選項選單
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,開啟更多選項選單
 CoreScripts.InGameMenu.ControllerBar.Respawn,重生
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,重新生成角色
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,重生角色
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,飾品
 CoreScripts.InGameMenu.Controls.BackExitLabel,返回 / 結束
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -1036,7 +1034,7 @@ CoreScripts.InGameMenu.GameSettings.DeveloperConsole,開發者控制台
 CoreScripts.InGameMenu.GameSettings.DisplayHeader,顯示與圖像
 CoreScripts.InGameMenu.GameSettings.Friend,
 CoreScripts.InGameMenu.GameSettings.FullScreen,
-CoreScripts.InGameMenu.GameSettings.GiveFeedback,
+CoreScripts.InGameMenu.GameSettings.GiveFeedback,提供回饋
 CoreScripts.InGameMenu.GameSettings.GiveTranslationFeedback,提供翻譯回饋
 CoreScripts.InGameMenu.GameSettings.GraphicsTitle,圖像
 CoreScripts.InGameMenu.GameSettings.Haptics,觸覺
@@ -1054,7 +1052,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,唯讀檢視模式
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,這是根據你的角色權限，以創作者身分聊天的畫面。
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,停止或減少動態效果
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,減少動態效果
-CoreScripts.InGameMenu.GameSettings.RequestSent,
+CoreScripts.InGameMenu.GameSettings.RequestSent,請求已傳送
 CoreScripts.InGameMenu.GameSettings.RestartPending,準備重新開啟
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,任何人
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,無需淡出就能決定誰可以接近您
@@ -1120,7 +1118,7 @@ CoreScripts.InGameMenu.Prompt.VRFTUXLeaveGameBodyText,您是否確定要離開�
 CoreScripts.InGameMenu.QuickActions.MuteSelf,將自己靜音
 CoreScripts.InGameMenu.QuickActions.Report,
 CoreScripts.InGameMenu.QuickActions.Respawn,
-CoreScripts.InGameMenu.QuickActions.UnmuteSelf,將自己取消靜音
+CoreScripts.InGameMenu.QuickActions.UnmuteSelf,將自己解除靜音
 CoreScripts.InGameMenu.Report.AbuseBullying,霸凌
 CoreScripts.InGameMenu.Report.AbuseDating,約會
 CoreScripts.InGameMenu.Report.AbuseDetailsPlaceHolder,請自行描述不當的事項。
@@ -1174,7 +1172,7 @@ CoreScripts.InGameMenu.Report.WillReviewBody,我們的管理員將會進行審�
 CoreScripts.InGameMenu.RespawnCharacter,
 CoreScripts.InGameMenu.RespawnCharacterDialogBody,您的角色將會在生出點重生。
 CoreScripts.InGameMenu.RespawnCharacterDialogConfirm,
-CoreScripts.InGameMenu.RespawnCharacterDialogTitle,要重新生成角色嗎？
+CoreScripts.InGameMenu.RespawnCharacterDialogTitle,重生角色？
 CoreScripts.InGameMenu.SwitchServer.ConfirmBody,你即將離開此伺服器，並切換至另一個伺服器。
 CoreScripts.InGameMenu.SwitchServer.ConfirmHeader,你要離開了嗎？
 CoreScripts.InGameMenu.Traversal.HistoryDescription,加入先前造訪過的遊戲
@@ -1190,14 +1188,10 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,說明
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.Description.CreationError,發生錯誤，無法建立你的創作。已將報告傳送給這項體驗的開發者。
-CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,購買視窗已逾時。請再試一次。
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,我同意此體驗會將我的虛擬人偶道具送進審查過程並上傳到我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,我同意此體驗會將我的動作送進審查過程並上傳到我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerImage,我同意這項體驗提交我的圖片以供審查，並上傳至「我的創作」。圖片隱私權將設為「開放使用」。任何創作者或遊戲都能使用。
 CoreScripts.PublishAssetPrompt.DisclaimerModel,建立的道具會經過審核，如果您的道具因不符合社群標準而被拒絕，您不會收到退款。
-CoreScripts.PublishAssetPrompt.Heading.CreationError,
-CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,建立逾時
 CoreScripts.PublishAssetPrompt.InvalidDescription,無效說明
 CoreScripts.PublishAssetPrompt.InvalidName,無效名稱
 CoreScripts.PublishAssetPrompt.Name,名稱
@@ -1429,7 +1423,7 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendati
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,首頁推薦
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,入口網站廣告
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,平台廣告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,搜尋廣告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,贊助廣告
@@ -2109,7 +2103,6 @@ Feature.Avatar.Title.SelectSet,選擇組合
 Feature.Avatar.Title.SingleDeleteOutfit,要刪除「{outfitName}」嗎？
 Feature.Avatar.Title.TrendingItemWidget,熱門項目
 Feature.Avatar.Title.TrendingLooksWidget,熱門造型
-Feature.Avatar.Title.TrendingSearchWidget,本週氛圍
 Feature.Avatar.Title.UnsavedChanges,變更尚未儲存
 Feature.Avatar.Title.UpdateMakeupLook,要更新此造型嗎？
 Feature.Avatar.Title.YourTryOns,您的試穿
@@ -2197,7 +2190,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,購買
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,複製文字
 Feature.Build.Action.Create,建立廣告
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2228,10 +2220,6 @@ Feature.Build.Action.Playtest,試玩
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,發佈最新版本
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,重新啟動
-Feature.Build.Action.QueueSendNow,立即傳送
 Feature.Build.Action.Reject,拒絕
 Feature.Build.Action.Restore,復原
 Feature.Build.Action.Resume,恢復
@@ -2245,14 +2233,12 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,分享連結
 Feature.Build.Action.ShowMore,
-Feature.Build.Action.StartCreating,開始創作
 Feature.Build.Action.Stats,統計資料
 Feature.Build.Action.Stop,停止
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,更新分級
 Feature.Build.Action.UpdateWithChanges,更新變更
 Feature.Build.Action.View,
-Feature.Build.Action.ViewBoost,查看加成
 Feature.Build.Action.ViewUsage,查看使用量
 Feature.Build.Analytics.Action.AddFunnelTracking,新增漏斗追蹤
 Feature.Build.Analytics.AnalyzeChatPrompt,分析我過去 {days} 天的{analyzeName}。為何這項指標很重要，以及我該如何改善？
@@ -2262,9 +2248,6 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,遊戲完成率
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,總遊玩時間
-Feature.Build.Analytics.CompactDurationMinutes,{minutes} 分鐘
-Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} 分 {seconds} 秒
-Feature.Build.Analytics.CompactDurationSeconds,{seconds} 秒
 Feature.Build.Analytics.Description.Arppu,每位付費使用者平均收益是指賺取的 Robux 總金額除以付費玩家人數。此指標顯示每位買家平均消費金額。
 Feature.Build.Analytics.Description.D1Retention,第 1 天保留率計算有多少新玩家玩過後會再次遊玩。此指標是體驗的早期黏著度訊號。
 Feature.Build.Analytics.Description.DailyActiveUsers,每日活躍使用者是指每天啟動你體驗的不同玩家。追蹤此數值即可瞭解有多少使用者持續遊玩，並發現上升或下降的趨勢。
@@ -2379,21 +2362,18 @@ Feature.Build.Description.MakeAudienceAvail,發佈體驗，讓此受眾可以存
 Feature.Build.Description.ManageAppearance,管理遊戲向其他人顯示的方式。
 Feature.Build.Description.ManageDeveloperProduct,管理開發者產品。
 Feature.Build.Description.ManagedPricingAcknowledgement,管理定價功能會自動為每個地區設定不同的價格。
-Feature.Build.Description.ManagedPricingCurrentProducts,為所有現有產品啟用管理定價功能。
+Feature.Build.Description.ManagedPricingCurrentProducts,為所有現有產品啟用管理定價功能
 Feature.Build.Description.ManagedPricingUnavailable,此遊戲無法使用管理定價功能。
 Feature.Build.Description.NoEligibleManagedPricingProducts,目前尚無產品可以使用此功能
 Feature.Build.Description.NoMonetizationDeveloperProducts,開發者產品是遊戲中的物品，玩家可以購買的次數不限
-Feature.Build.Description.NoMonetizationPasses,通行證能提供玩家遊戲中的特殊福利。
+Feature.Build.Description.NoMonetizationPasses,玩家只要購買通行證一次，就能解鎖特定遊戲功能
 Feature.Build.Description.NoMonetizationProducts,描述你想要銷售的物品，以便開始賺取 Robux。
-Feature.Build.Description.NoMonetizationSubscriptions,訂閱可讓玩家每個月在你的遊戲中獲取福利。
-Feature.Build.Description.PlayAfterPublish,選擇發佈後可遊玩遊戲的對象。
+Feature.Build.Description.NoMonetizationSubscriptions,使用者可以支付月費獲得遊戲內訂閱，享受定期福利
+Feature.Build.Description.PlayAfterPublish,選擇發佈此體驗後可遊玩的對象。
 Feature.Build.Description.PlaytestLatest,你正在試玩最新版本。要開放給大家玩的時候即可發佈。
 Feature.Build.Description.PlaytestLocked,建立第一個遊戲後，即可開始進行遊戲測試。
 Feature.Build.Description.PlaytesterAccess,邀請好友成為搶先遊玩的測試員，或變更遊戲的受眾設定，讓更多人遊玩。
 Feature.Build.Description.PricingRules,設定定價規則
-Feature.Build.Description.PromoSheetBody2,創作佳節到來！我們已為你的帳號加贈使用額度，趁額度到期前，快到 Build 創作有趣的作品吧！
-Feature.Build.Description.PromoUsageTooltipBody,假期加碼使用額度，請在 {date} 到期前使用。
-Feature.Build.Description.PromoUsageTooltipBodyNoDate,佳節加贈使用額度，請在到期前使用。
 Feature.Build.Description.PromoteGameFree,輕觸一下，即可讓你的遊戲觸及更多玩家。
 Feature.Build.Description.PromoteGamePaid,建立廣告，讓你的遊戲觸及數百萬玩家。
 Feature.Build.Description.PromoteGameWithAdCampaign,投放為期 {durationDays} 天的廣告，提高遊戲曝光度。
@@ -2402,10 +2382,9 @@ Feature.Build.Description.RatingAgreement,發佈即表示您同意此內容分�
 Feature.Build.Description.RequiredRobuxForAdvanced,你至少需要 {ROBUX} Robux 才能使用進階模型繼續創作。你也可以切換回「預設」模式，或等待免費使用量重置。
 Feature.Build.Description.RequiredRobuxForDefault,你至少需要 {ROBUX} Robux 才能繼續創作，或等待免費使用量重置。
 Feature.Build.Description.RestoreLatest,此版本將成為你的最新發佈版本。
-Feature.Build.Description.RestoreVersionConfirmation,你的遊戲將還原至 {CREATED_DATE}的 {VERSION} 版本。你可以隨時切換回任何其他版本。
 Feature.Build.Description.RevertToVersion,如果你復原此變更，你的遊戲將回到 {VERSION}。
 Feature.Build.Description.ShareLatest,分享最新版本的變更內容。
-Feature.Build.Description.ShopButton,在遊戲中顯示購物按鈕。
+Feature.Build.Description.ShopButton,在遊戲中顯示購物按鈕
 Feature.Build.Description.ShortAdCampaign,快速瞭解大家對這款遊戲的看法。
 Feature.Build.Description.StopBuild,組建仍在運作中。如果現在停止，你必須再次傳送請求。
 Feature.Build.Description.SuggestedRatingContent,發佈遊戲時，如果遊戲需要分級，我們會提出分級建議。你也可以自行回答分級問題。
@@ -2441,14 +2420,11 @@ Feature.Build.Header.AllVersions,所有版本
 Feature.Build.Header.Answers,答案
 Feature.Build.Header.ContentMaturity,成年適宜內容
 Feature.Build.Header.CustomAnswer,自訂答案
-Feature.Build.Header.GameConfiguration,促銷
+Feature.Build.Header.GameConfiguration,銷售額和廣告
 Feature.Build.Header.GameDetails,遊戲詳情
-Feature.Build.Header.MoreSettings,更多設定
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,過往的廣告
 Feature.Build.Header.UpdateDetails,更新詳細資訊
-Feature.Build.Heading.PromoSheetTitle,你獲得了假日加成！
-Feature.Build.Heading.PromoUsageTooltipTitle,假日加成
 Feature.Build.Label.Access,存取權
 Feature.Build.Label.AdClicks,廣告點擊次數
 Feature.Build.Label.AdViews,廣告觀看次數
@@ -2513,7 +2489,6 @@ Feature.Build.Label.InternalSpec,內部規格
 Feature.Build.Label.InternalTesting,內部測試
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,受限
-Feature.Build.Label.Listening,正在聆聽...
 Feature.Build.Label.Live,已發佈
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,管理定價
@@ -2540,12 +2515,9 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,定價選項
 Feature.Build.Label.Private,私人
-Feature.Build.Label.PromoEndsDate,結束於 {date}
 Feature.Build.Label.Public,公開
 Feature.Build.Label.PubliclyUnavailable,尚未開放大眾遊玩
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,{count} 項已排入佇列
-Feature.Build.Label.QueuePaused,已暫停
 Feature.Build.Label.Ready,就緒
 Feature.Build.Label.RegionalPricing,區域定價
 Feature.Build.Label.ResetsDaily,每日重置
@@ -2558,7 +2530,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,搜尋遊戲
 Feature.Build.Label.SearchTasks,搜尋任務
 Feature.Build.Label.SelectOption,選擇一個選項
-Feature.Build.Label.SharedWithMe,已與你分享
+Feature.Build.Label.SharedWithMe,與我分享
 Feature.Build.Label.ShopButton,商店按鈕
 Feature.Build.Label.ShopUi,購物
 Feature.Build.Label.Sounds,音效
@@ -2705,7 +2677,6 @@ Feature.Build.Message.FilesTrunatedSingular,我們已新增 1 個檔案。請在
 Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
-Feature.Build.Message.FtuxHintSend,新增更多詳細資訊，或在準備好後再傳送。
 Feature.Build.Message.GameNotCreated,無法建立遊戲，請再試一次。
 Feature.Build.Message.GamePublishFailed,無法發佈遊戲，請再試一次。
 Feature.Build.Message.GameShared,已分享遊戲
@@ -2723,7 +2694,6 @@ Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux�
 Feature.Build.Message.LinkCopied,連結已複製到剪貼簿。
 Feature.Build.Message.LoadingVersions,正在載入版本紀錄...
 Feature.Build.Message.MakeGamesByChatting,下一款你愛玩的遊戲可能就是自己的創作。
-Feature.Build.Message.MakeTheGame,製作你會一直想玩的遊戲。
 Feature.Build.Message.MaxFiles,最多可新增 {limit} 個檔案。請移除一個檔案，即可繼續新增。
 Feature.Build.Message.MaxImages,最多可新增 {limit} 張圖片。請移除一張圖片，即可繼續新增。
 Feature.Build.Message.NoAssetsFound,這裡尚無素材。
@@ -2743,7 +2713,7 @@ Feature.Build.Message.PublishExpandAudience,發佈以擴大受眾
 Feature.Build.Message.PublishNotReverted,無法還原發佈的內容，請再試一次。
 Feature.Build.Message.PublishPromotionUpsell,恭喜你發佈遊戲！你有 {promotionCount} 次免費廣告機會，有助於提高遊戲曝光度。
 Feature.Build.Message.PublishPromotionUpsellSingular,恭喜你發佈遊戲！你有 1 次免費廣告機會，有助於提高遊戲曝光度。
-Feature.Build.Message.PublishedSuggestedRatingComing,遊戲已發佈。若分級需要變更，我們會通知你。
+Feature.Build.Message.PublishedSuggestedRatingComing,遊戲已發佈。我們很快就會提出分級建議，供你審核。
 Feature.Build.Message.QuestionnaireNeeded,此遊戲是在組建之外編輯的。請完成內容問卷以發佈。
 Feature.Build.Message.ReadyToPlay,你的遊戲已可在 Roblox 上遊玩！
 Feature.Build.Message.ResetHours,{HOURS} 小時後重置
@@ -2768,7 +2738,6 @@ Feature.Build.Message.TryAgain,再試一次。
 Feature.Build.Message.TurnToPortrait,將裝置切換為直放模式，以繼續進行遊戲。
 Feature.Build.Message.UpdateSettingsToPlaytest,若要玩此遊戲，請更新你的遊戲預覽設定。
 Feature.Build.Message.VersionHistoryLoad,無法載入版本歷史紀錄。
-Feature.Build.Message.Welcome,歡迎使用組建
 Feature.Build.Message.WhatToCreate,今天你想要建立什麼呢？
 Feature.Build.Message.WorkedMinutesSeconds,已運作 {MINUTES} 分 {REM_SECONDS} 秒
 Feature.Build.Message.WorkedSeconds,已運作 {SECONDS} 秒
@@ -2834,14 +2803,11 @@ Feature.Build.Title.PromoteGameFreePlural,你獲得了 {promotionCount} 則免�
 Feature.Build.Title.PromoteGameFreeSingular,你獲得了一則免費廣告
 Feature.Build.Title.PromoteGamePaid,更多玩家正在等著你
 Feature.Build.Title.PushNotifications,推播通知
-Feature.Build.Title.QueueTasks,任務
-Feature.Build.Title.QueueTasksPaused,任務（已暫停）
-Feature.Build.Title.RestoreVersionConfirmation,要還原 {VERSION} 嗎？
 Feature.Build.Title.RevertLastChange,是否要復原上次的變更？
 Feature.Build.Title.StopBuild,要停止這項請求嗎？
 Feature.Build.Title.Subscription,
 Feature.Build.Title.SuggestedRating,建議的分級：{displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,任務
 Feature.Build.Title.TurnActivity,活動
 Feature.Build.Title.UseYourAdCredits,使用廣告點數
 Feature.Build.Title.VersionHistory,版本歷史紀錄
@@ -3176,7 +3142,7 @@ Feature.Catalog.Label.ReportItem,檢舉道具
 Feature.Catalog.Label.ResaleFeePolicy,轉賣費政策
 Feature.Catalog.Label.Resellable,可轉售
 Feature.Catalog.Label.RobuxFee,扣除 {feePercentage}% 費用後：
-Feature.Catalog.Label.Sale,
+Feature.Catalog.Label.Sale,促銷
 Feature.Catalog.Label.SalePrice,售價：
 Feature.Catalog.Label.SaveAsCharacter,另存為角色
 Feature.Catalog.Label.SaveOptions,儲存選項
@@ -3716,6 +3682,7 @@ Feature.Friends.Label.ConnectedOneYear,已成為好友 1 年
 Feature.Friends.Label.ConnectionRequest,好友邀請
 Feature.Friends.Label.ContactsCaption,為了幫助您和好友在 Roblox 找到彼此，Roblox 將會定期同步您的聯絡人並儲存對應到的 Roblox 使用者。您可以隨時在設定頁面管理此設定。
 Feature.Friends.Label.FewestInteractions,互動最少
+Feature.Friends.Label.FindFriendsHintBody,尋找您認識的好友或結交新的朋友。
 Feature.Friends.Label.Followed,已追蹤
 Feature.Friends.Label.Follower,追蹤者
 Feature.Friends.Label.Followers,
@@ -3828,7 +3795,7 @@ Feature.GameDetails.Label.LearnMore,
 Feature.GameDetails.Label.LowercaseNumberPlaying,{numActivePlayers} 位活躍玩家
 Feature.GameDetails.Label.NineAndOver,9 歲以上
 Feature.GameDetails.Label.No,
-Feature.GameDetails.Label.ProvideFeedbackTitle,提供回饋
+Feature.GameDetails.Label.ProvideFeedbackTitle,
 Feature.GameDetails.Label.SomethingElse,
 Feature.GameDetails.Label.Store,
 Feature.GameDetails.Label.TellUsMorePlaceholder,請告訴我們詳情
@@ -4157,7 +4124,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,顯示詳細資訊
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,裁剪影片
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4195,6 +4161,7 @@ Feature.Moments.Description.NoMusicResults,找不到音樂
 Feature.Moments.Description.NonInfiniteScrollEndBody,我們已暫停你的饋送。你可以決定是否要繼續觀看。
 Feature.Moments.Description.NothingHereYet,這裡還沒有任何內容...
 Feature.Moments.Description.PublishMoment,描述你的「美好時光」
+Feature.Moments.Description.StayFriendly,讓我們保持友善的互動
 Feature.Moments.Description.TimeLimitReachedBody,上限是根據年齡而定。請明天再觀看「美好時光」。
 Feature.Moments.Description.TooManyUploads,你今天上傳了太多的影片，請明天再試。
 Feature.Moments.Disclaimer.EveryoneMoments,參與「美好時光」的所有人皆可檢視已發佈的內容
@@ -4235,7 +4202,7 @@ Feature.Moments.Label.DeleteMomentTitle,要刪除美好時光嗎？
 Feature.Moments.Label.DeleteVoiceoverBody,此操作會清除你的文字和旁白。你可以隨時重新開始。
 Feature.Moments.Label.DeleteVoiceoverTitle,要刪除旁白嗎？
 Feature.Moments.Label.DragHereToDelete,拖曳到此處即可刪除
-Feature.Moments.Label.DurationSeconds,
+Feature.Moments.Label.DurationSeconds,{seconds} 秒
 Feature.Moments.Label.Engagement,互動
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,超過字元上限
@@ -4268,11 +4235,6 @@ Feature.Moments.Label.MomentsOffTitle,「美好時光」已關閉
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,尚無留言
 Feature.Moments.Label.NonInfiniteScrollEndTitle,還有更多美好時光可供觀看
-Feature.Moments.Label.NotInterested.Boring,很無聊
-Feature.Moments.Label.NotInterested.Irrelevant,不相關
-Feature.Moments.Label.NotInterested.Misleading,誤導
-Feature.Moments.Label.NotInterested.Offensive,令人反感
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,美好時光已刪除
@@ -4325,7 +4287,6 @@ Feature.Moments.Label.VoicePlaceholder,輸入你希望旁白說的內容。
 Feature.Moments.Label.VoiceTimeoutBody,旁白生成逾時。
 Feature.Moments.Label.VoiceTooManyNumbersError,指令碼包含過多數字
 Feature.Moments.Label.WriteComment,撰寫留言
-Feature.Moments.Placeholder.NotInterested.TellUsMore,在此輸入你的訊息
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
@@ -4363,10 +4324,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,發生什麼問題了嗎？
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,要離開「美好時光」建立程序嗎？
 Feature.Moments.Title.MomentRemoved,「美好時光」已移除
-Feature.Moments.Title.NotInterested,為什麼你不感興趣？
-Feature.Moments.Title.NotInterested.TellUsMore,請分享詳細原因
 Feature.Moments.Title.ReportPost,檢舉貼文
 Feature.Moments.Title.UnfollowConfirmationDialog,要取消追蹤 @{username} 嗎？
+Feature.Moments.Tooltip.Creation,參與體驗的所有人皆可檢視你的「美好時光」。
 Feature.Moments.Tooltip.PostInsightsBody,查看瀏覽次數、觀看時間，以及受眾對於「美好時光」的反響。
 Feature.Moments.Tooltip.PostInsightsTitle,在此查看「美好時光」深入分析
 Feature.Moments.Tooltip.ShareFirstMomentBody,從截圖建立美好時光
@@ -4474,7 +4434,6 @@ Feature.PlayerSearchResults.Label.ThisIsYou,這是您
 Feature.PlayerSearchResults.Label.You,您自己
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,您們是好友
-Feature.PrivateServers.Action.AddAndInvite,新增並邀請
 Feature.PrivateServers.Action.CreatePrivateServer,建立私人伺服器
 Feature.PrivateServers.Action.FreeWithBlackbird,透過 Plus 免費使用
 Feature.PrivateServers.Action.Generate,
@@ -4645,7 +4604,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,使用醒目模式回報
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,錯誤：最多 5 個圓圈
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,選擇「繼續」來檢舉整個體驗。
+Feature.ReportAbuse.Label.CantSelectSubtitle,選擇「下一步」來檢舉整個體驗。
 Feature.ReportAbuse.Label.CantSelectTitle,無法醒目顯示某項物品嗎？
 Feature.ReportAbuse.Label.CategoryBullyingV2,霸凌、騷擾、歧視
 Feature.ReportAbuse.Label.CategoryContent,內容不當：地點、圖像、模型
@@ -4768,6 +4727,7 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,免費傳送 Robux
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,使用 Roblox Plus 可享 {discountPercentage}% 折扣
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,遊戲內物品、虛擬人偶等可享 {discountPercent}% 折扣
+Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,在 {periodIndex} {periodType}後，這些物品可享 {discountPercent}% 折扣
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,按一下「繼續」，即表示你同意 {linkStart}Roblox 訂閱條款{linkEnd}。
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,按一下「免費試用」，即表示您同意 {linkStart}Roblox 訂閱條款。{linkEnd}您的免費試用期將於 1 個月後結束，之後系統將每月自動向您收費。您可以隨時取消訂閱。
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,按一下「免費試用」，即表示您同意 {linkStart}Roblox 訂閱條款{linkEnd}。您的免費試用期將於 {trialDuration} {trialPeriodLabel}後結束，之後系統將每{billingPeriodLabel}自動向您收費。您可以隨時取消訂閱。
@@ -4810,7 +4770,7 @@ Feature.SettingsHub.Action.OpenSettings,
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,
-Feature.SettingsHub.Action.UnmuteAll,取消全面靜音
+Feature.SettingsHub.Action.UnmuteAll,解除全面靜音
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,聊天翻譯語言
 Feature.SettingsHub.Chat.TranslationSetting,自動翻譯聊天
 Feature.SettingsHub.Chat.TranslationToggleSetting,檢視未翻譯訊息的選項
@@ -5014,6 +4974,7 @@ Feature.SocialShare.Label.Copied,已複製
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,複製連結以便與認識的人分享
 Feature.SocialShare.Label.ShareServerLink,分享邀請連結
 Feature.SocialShare.ShareWithPeopleYouKnow,與認識的人分享
+Feature.SocialTab.Label.AddFriendHintBody,Roblox 跟朋友玩才好玩！
 Feature.SocialTab.Label.CreateAndExploreGroups,建立和探索社群
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5183,7 +5144,7 @@ Feature.Toast.VoteError.NotSaved,投票未儲存
 Feature.Toast.VoteError.PlayGame,若要評價，請先參訪此體驗。
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,由於你屢次違反我們的《社群標準》，目前無法驗證你的年齡。你可以在限制結束後重試。
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,年齡驗證已暫停
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,語音
 Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,由於屢次或嚴重違規，你已遭停權無法玩此遊戲。
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,你的行為違反了規範，因此無法玩此遊戲。
@@ -5218,13 +5179,11 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} 和另
 Feature.UniversalShareSheet.Response.SharedMessage,訊息已傳送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 和另外 {N} 人
-Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,收藏庫
-Feature.UserLibrary.Label.Saves,收藏
 Feature.VIPServer.Message.TooManyFreeServersOnGame,無法在此遊戲擁有更多免費私人伺服器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,無法啟用更多免費私人伺服器，請先停用其他伺服器。
 Feature.VerificationUpsell.Action.AddPhone,新增手機號碼
-Feature.VerificationUpsell.Action.AddPhoneNumber,新增電話號碼
+Feature.VerificationUpsell.Action.AddPhoneNumber,
 Feature.VerificationUpsell.Action.AddPhoneVoice,新增手機號碼以使用語音聊天
 Feature.VerificationUpsell.Action.ChangePhoneNumber,變更手機號碼
 Feature.VerificationUpsell.Action.CodeResent,驗證碼已傳送
@@ -5539,7 +5498,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,加入新伺服器
 InGame.ConnectionError.Action.JoinTheLine,加入佇列
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,
+InGame.ConnectionError.Action.Restart,重新啟動
 InGame.ConnectionError.Action.ViewCollaborators,檢視合夥人
 InGame.ConnectionError.AndroidAnticheatKick,Roblox 偵測到遺失或損毀的檔案。請先解除安裝，再從官方 App Store 中重新安裝 Roblox。
 InGame.ConnectionError.AndroidEmulatorKick,我們不允許沒有地點編輯權限的帳號使用模擬器。如未使用模擬器，請聯絡客服人員，並提供此錯誤代碼。

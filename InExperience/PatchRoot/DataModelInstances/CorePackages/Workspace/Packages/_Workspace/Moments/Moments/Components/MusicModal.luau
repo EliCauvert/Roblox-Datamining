@@ -1,6 +1,5 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -16,8 +15,8 @@ local SendAudioPlayerAnalyticsFunction = SongbirdModule.Analytics.sendAudioPlaye
 local AnalyticActions = SongbirdModule.Analytics.AnalyticActions
 local MusicThumbnailIcon = MomentsCommonModule.Components.MusicThumbnailIcon
 local MusicThumbnailIconSize = MomentsCommonModule.Enums.MusicThumbnailIconSize
-local FFlagMomentsAudioSaveButton = SharedFlagsModule.FFlagMomentsAudioSaveButton
-local FFlagMomentsAudioSaveSongbirdAnalytics = SharedFlagsModule.FFlagMomentsAudioSaveSongbirdAnalytics
+local FFlagMomentsAudioSaveButton = MomentsCommonModule.Flags.FFlagMomentsAudioSaveButton
+local FFlagMomentsAudioSaveSongbirdAnalyticsModule = require(Moments.Flags.FFlagMomentsAudioSaveSongbirdAnalytics)
 local _ = require(Moments.Hooks.useMusicInfo)
 local config = { title = "Feature.Moments.Label.Music" }
 
@@ -47,7 +46,7 @@ local function SaveButtonWithAnalytics(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Sheet (copy), Text (copy), View (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), FFlagMomentsAudioSaveButton (copy), FFlagMomentsAudioSaveSongbirdAnalytics (copy), SaveButtonWithAnalytics (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Sheet (copy), Text (copy), View (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), FFlagMomentsAudioSaveButton (copy), FFlagMomentsAudioSaveSongbirdAnalyticsModule (copy), SaveButtonWithAnalytics (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy)
 	local MusicInfo = p1.musicInfo
 	
 	return ReactModule.createElement(Sheet.Root, {
@@ -84,7 +83,7 @@ return function(p1)
 						Text = MusicInfo.Artist
 					}) else nil
 				}),
-				SaveButton = if FFlagMomentsAudioSaveButton and FFlagMomentsAudioSaveSongbirdAnalytics then ReactModule.createElement(SaveButtonWithAnalytics, { assetId = MusicInfo.AssetId }) elseif FFlagMomentsAudioSaveButton then ReactModule.createElement(IconButton, {
+				SaveButton = if FFlagMomentsAudioSaveButton and FFlagMomentsAudioSaveSongbirdAnalyticsModule then ReactModule.createElement(SaveButtonWithAnalytics, { assetId = MusicInfo.AssetId }) elseif FFlagMomentsAudioSaveButton then ReactModule.createElement(IconButton, {
 					LayoutOrder = 3,
 					testId = "MomentsMusicSaveButton",
 					icon = BuilderIconsModule.Icon.Bookmark,

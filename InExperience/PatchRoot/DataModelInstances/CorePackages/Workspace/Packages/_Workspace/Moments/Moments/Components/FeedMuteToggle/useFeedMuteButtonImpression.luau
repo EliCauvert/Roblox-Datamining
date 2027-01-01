@@ -2,7 +2,7 @@
 local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
-local FFlagMomentsFixOverlayRemountImpressions = require(Parent.SharedFlags).FFlagMomentsFixOverlayRemountImpressions
+local FFlagMomentsFixOverlayRemountImpressionsModule = require(Moments.Flags.FFlagMomentsFixOverlayRemountImpressions)
 local MomentImpressionMemoryModule = require(Moments.Components.Feed.Items.Moment.MomentImpressionMemory)
 local _ = require(script.Parent.getFeedMuteVariant)
 local UseIsSettledActiveMomentModule = require(script.Parent.useIsSettledActiveMoment)
@@ -10,9 +10,9 @@ local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
 
 return function(Placement, MomentId, p1)
-	-- upvalues: UseIsSettledActiveMomentModule (copy), FFlagMomentsFixOverlayRemountImpressions (copy), MomentImpressionMemoryModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
+	-- upvalues: UseIsSettledActiveMomentModule (copy), FFlagMomentsFixOverlayRemountImpressionsModule (copy), MomentImpressionMemoryModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
 	local UseIsSettledActiveMomentModuleResult = UseIsSettledActiveMomentModule()
-	local UseImpressionRefResult = if FFlagMomentsFixOverlayRemountImpressions and p1 ~= nil then MomentImpressionMemoryModule.useImpressionRef(p1) else ReactModule.useRef(false)
+	local UseImpressionRefResult = if FFlagMomentsFixOverlayRemountImpressionsModule and p1 ~= nil then MomentImpressionMemoryModule.useImpressionRef(p1) else ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseImpressionRefResult (copy), UseIsSettledActiveMomentModuleResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), Placement (copy), MomentId (copy)
 		local Current = UseImpressionRefResult.current

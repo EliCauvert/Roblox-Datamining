@@ -3,6 +3,7 @@ local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
+local FFlagAppChatExtendConversationListRowDividersModule = require(AppChat.Flags.FFlagAppChatExtendConversationListRowDividers)
 local FFlagAppChatRemoveConversationListDividerModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDivider)
 local View = FoundationModule.View
 local Skeleton = FoundationModule.Skeleton
@@ -12,7 +13,7 @@ local _UDim2 = UDim2.fromOffset(94, 12)
 local _UDim2_1 = UDim2.fromOffset(169, 12)
 
 return function(p1)
-	-- upvalues: UseChatPagePaddingModule (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), _UDim2 (copy), _UDim2_1 (copy), FFlagAppChatRemoveConversationListDividerModule (copy), FoundationModule (copy)
+	-- upvalues: UseChatPagePaddingModule (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagAppChatExtendConversationListRowDividersModule (copy), Skeleton (copy), Radius (copy), _UDim2 (copy), _UDim2_1 (copy), FFlagAppChatRemoveConversationListDividerModule (copy), FoundationModule (copy)
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
 	local UseTokensResult = UseTokensFunction()
 	local Elements = {}
@@ -22,7 +23,10 @@ return function(p1)
 			tag = "row align-y-center gap-small",
 			Size = UDim2.new(1, 0, 0, p1.entryHeight),
 			LayoutOrder = i,
-			padding = { left = UDim.new(0, UseChatPagePaddingModuleResult.left) }
+			padding = {
+				left = UDim.new(0, UseChatPagePaddingModuleResult.left),
+				right = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim.new(0, UseChatPagePaddingModuleResult.right)
+			}
 		}, {
 			Avatar = ReactModule.createElement(Skeleton, {
 				LayoutOrder = 1,
@@ -33,9 +37,9 @@ return function(p1)
 				Lines = ReactModule.createElement(View, {
 					tag = "col align-y-center fill gap-small size-full-0",
 					LayoutOrder = 1,
-					padding = {
+					padding = if FFlagAppChatExtendConversationListRowDividersModule then {
 						right = UDim.new(0, UseChatPagePaddingModuleResult.right)
-					}
+					} else nil
 				}, {
 					Title = ReactModule.createElement(Skeleton, { LayoutOrder = 1, Size = _UDim2 }),
 					Subtitle = ReactModule.createElement(Skeleton, { LayoutOrder = 2, Size = _UDim2_1 })

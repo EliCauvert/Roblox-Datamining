@@ -1,19 +1,61 @@
 ﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local _ = require(Parent.Squads.PartyStatesInChat)
+local UseCurrentSquadIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadId
+local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseStartPartyFromEndedCardModule = require(script.Parent.useStartPartyFromEndedCard)
+local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local LeaveSquadFunction = require(Parent.SquadsCore.Thunks).leaveSquad
+local SquadButtonClickIntentionEnum = require(Parent.Squads.Enums).SquadButtonClickIntentionEnum
+local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
+local EventNamesModule = require(Parent.SquadsCore.EventNames)
+local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
+local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = require(Parent.SharedFlags).FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
+local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), UseStartPartyFromEndedCardModule (copy), ReactModule (copy), FoundationModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalizationFunction (copy), UseNavigationFunction (copy), UseTokensFunction (copy), UseCurrentSquadIdFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseCanAccessPartyModule (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), SquadButtonClickIntentionEnum (copy), EventNamesModule (copy), SquadButtonSourceEnum (copy), FoundationModule (copy), LeaveSquadFunction (copy), SquadPromptType (copy)
+	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		partyEnded = "Feature.Squads.Label.PartyEndedText",
 		tapToStartNewParty = "Feature.Squads.Action.TapToStartNewParty"
 	})
+	local UseNavigationResult = UseNavigationFunction()
 	local UseTokensResult = UseTokensFunction()
-	local UseStartPartyFromEndedCardModuleResult = UseStartPartyFromEndedCardModule(p1.conversationId, p1.squadLocation, p1.analyticsInfo)
+	local UseCurrentSquadIdResult = UseCurrentSquadIdFunction()
+	local UseCurrentSquadParentChannelIdResult = UseCurrentSquadParentChannelIdFunction()
+	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
+	local UseParentChannelHasGroupUpResult = UseContextResult.useParentChannelHasGroupUp(p1.conversationId)
+	local UseParentChannelHasSquadAccessResult = UseContextResult.useParentChannelHasSquadAccess(p1.conversationId)
+	local UseParentChannelHasSquadAccessResult1 = UseCanAccessPartyModule() and UseParentChannelHasSquadAccessResult
+	local NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled = not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or UseContextResult.useIsChatEnabled()
+	local UseMemoResult = ReactModule.useMemo(function(): boolean
+		-- upvalues: UseCurrentSquadParentChannelIdResult (copy), p1 (copy)
+		return UseCurrentSquadParentChannelIdResult == p1.conversationId
+	end, { UseCurrentSquadParentChannelIdResult, p1.conversationId })
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseMemoResult (copy), SquadButtonClickIntentionEnum (upval), UseParentChannelHasGroupUpResult (copy)
+		return if UseMemoResult then SquadButtonClickIntentionEnum.View elseif UseParentChannelHasGroupUpResult then SquadButtonClickIntentionEnum.Join else SquadButtonClickIntentionEnum.Create
+	end, { UseMemoResult, UseParentChannelHasGroupUpResult })
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseContextResult (copy), EventNamesModule (upval), p1 (copy), SquadButtonSourceEnum (upval), UseCurrentSquadIdResult (copy), UseMemoResult1 (copy)
+		UseContextResult.fireSquadAnalytics(EventNamesModule.EnterSquadButtonPressed, {
+			conversationId = p1.conversationId,
+			squadButtonSource = SquadButtonSourceEnum.PartyEndedCard,
+			squadId = UseCurrentSquadIdResult,
+			squadLocation = p1.squadLocation,
+			userIntention = UseMemoResult1
+		})
+	end, {
+		UseMemoResult1,
+		UseCurrentSquadIdResult,
+		p1.conversationId,
+		p1.squadLocation,
+		UseContextResult.fireSquadAnalytics
+	})
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -26,7 +68,21 @@ return function(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder
 		},
 		selection = { Selectable = true },
-		onActivated = UseStartPartyFromEndedCardModuleResult.onActivated,
+		onActivated = if UseParentChannelHasSquadAccessResult1 then function()
+			-- upvalues: UseResult (copy), UseCurrentSquadIdResult (copy), p1 (copy), UseCurrentSquadParentChannelIdResult (copy), UseDispatchResult (copy), LeaveSquadFunction (upval), SquadPromptType (upval), UseContextResult (copy), UseNavigationResult (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (upval), NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy)
+			UseResult()
+			
+			if UseCurrentSquadIdResult and p1.conversationId ~= UseCurrentSquadParentChannelIdResult then
+				UseDispatchResult(LeaveSquadFunction(SquadPromptType.JoinAnotherSquad, UseContextResult.setSquadPrompt, function()
+					-- upvalues: UseNavigationResult (upval), p1 (upval)
+					UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
+				end, UseContextResult.squadLocation, not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled))
+				
+				return
+			else
+				UseNavigationResult.navigate("SquadLobby", { conversationId = p1.conversationId })
+			end
+		end else nil,
 		padding = {
 			bottom = UDim.new(0, UseTokensResult.Padding.Medium),
 			left = UDim.new(0, UseTokensResult.Padding.Large),
@@ -43,7 +99,7 @@ return function(p1)
 			textStyle = UseTokensResult.Color.Content.Emphasis,
 			TextTruncate = Enum.TextTruncate.AtEnd
 		}),
-		Status = if UseStartPartyFromEndedCardModuleResult.hasSquadAccess then ReactModule.createElement(FoundationModule.Text, {
+		Status = if UseParentChannelHasSquadAccessResult1 then ReactModule.createElement(FoundationModule.Text, {
 			LayoutOrder = 2,
 			AutomaticSize = Enum.AutomaticSize.XY,
 			backgroundStyle = UseTokensResult.Color.None,

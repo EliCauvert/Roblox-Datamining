@@ -1,8 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsFeedHeartReactions = require(Parent.SharedFlags).FFlagMomentsFeedHeartReactions
 local ReactionType = require(Parent.MomentsCommon).Enums.ReactionType
-local Heart = if FFlagMomentsFeedHeartReactions then ReactionType.Heart else ReactionType.ThumbsUp
+local Heart = if require(Moments.Flags.FFlagMomentsFeedHeartReactions) then ReactionType.Heart else ReactionType.ThumbsUp
 
 return {
 	DEFAULT_REACTION = Heart,

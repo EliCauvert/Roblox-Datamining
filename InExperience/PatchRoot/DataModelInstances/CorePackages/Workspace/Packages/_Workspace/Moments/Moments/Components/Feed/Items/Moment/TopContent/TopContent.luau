@@ -1,14 +1,19 @@
-﻿local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
+local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.MomentsTypes)
+local FFlagMomentsServeEDPVideos = require(Parent.SharedFlags).FFlagMomentsServeEDPVideos
 local FFlagMomentsPostFeedbackFeedStatus = require(Parent.SharedFlags).FFlagMomentsPostFeedbackFeedStatus
-local View = require(Parent.Foundation).View
+local FFlagMomentsReactionCountOpensPostInsightsModule = require(Moments.Flags.FFlagMomentsReactionCountOpensPostInsights)
+local FFlagMomentsReactionCountAnalyticsModule = require(Moments.Flags.FFlagMomentsReactionCountAnalytics)
+local View = FoundationModule.View
 local ActionRailModule = require(script.Parent.ActionRail)
 local MomentContextModule = require(script.Parent.Parent.MomentContext)
 local VideoInfoModule = require(script.Parent.VideoInfo)
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FFlagMomentsPostFeedbackFeedStatus (copy), MomentContextModule (copy), ReactModule (copy), View (copy), VideoInfoModule (copy), ActionRailModule (copy)
+	-- upvalues: FFlagMomentsPostFeedbackFeedStatus (copy), MomentContextModule (copy), ReactModule (copy), View (copy), VideoInfoModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), ActionRailModule (copy)
 	local Data = if FFlagMomentsPostFeedbackFeedStatus then MomentContextModule.useMoment().store.getData(false) else nil
 	local IsIsPending: boolean = Data ~= nil and (Data.kind == "experience" and Data.isPending == true)
 	
@@ -16,7 +21,10 @@ return ReactModule.memo(function(Frame)
 		tag = "row align-x-left align-y-bottom gap-large size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder
 	}, {
-		VideoInfo = ReactModule.createElement(VideoInfoModule, { LayoutOrder = 1, moment = Frame.moment }),
+		VideoInfo = ReactModule.createElement(VideoInfoModule, {
+			LayoutOrder = 1,
+			moment = if FFlagMomentsServeEDPVideos or FFlagMomentsReactionCountOpensPostInsightsModule or FFlagMomentsReactionCountAnalyticsModule then Frame.moment else nil
+		}),
 		ActionRail = if IsIsPending then nil else ReactModule.createElement(ActionRailModule, {
 			LayoutOrder = 2,
 			moment = Frame.moment,

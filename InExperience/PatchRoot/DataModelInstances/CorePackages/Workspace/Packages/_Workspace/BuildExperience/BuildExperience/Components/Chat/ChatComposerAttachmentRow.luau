@@ -6,7 +6,6 @@ local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatComposerImagesFirstModule = require(BuildExperience.Flags.FFlagBuildChatComposerImagesFirst)
 local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
-local FFlagBuildExperienceUseFoundationComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceUseFoundationComposer)
 local CaptureTileModule = require(script.Parent.ChatAttachmentTile.CaptureTile)
 local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
 local ScrollView = FoundationModule.ScrollView
@@ -14,7 +13,7 @@ local View = FoundationModule.View
 local Visibility = FoundationModule.Enums.Visibility
 
 return function(p1)
-	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy), FFlagBuildExperienceUseFoundationComposerModule (copy), FFlagBuildChatComposerImagesFirstModule (copy)
+	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy), FFlagBuildChatComposerImagesFirstModule (copy)
 	local TestId = p1.testId or "ChatComposerAttachmentRow"
 	local OnRetryImageFunction = p1.onRetryImage
 	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then "Composer" else nil) else nil
@@ -49,11 +48,7 @@ return function(p1)
 		testId = TestId
 	}, {
 		Content = ReactModule.createElement(View, {
-			tag = {
-				["row align-y-center gap-small auto-xy"] = true,
-				["padding-x-large padding-top-large"] = FFlagBuildExperienceUseFoundationComposerModule,
-				["padding-large"] = not FFlagBuildExperienceUseFoundationComposerModule
-			}
+			tag = "row align-y-center gap-small auto-xy padding-large"
 		}, {
 			ResourceList = if p1.resourceList == nil then nil else ReactModule.createElement(View, {
 				tag = "auto-xy",

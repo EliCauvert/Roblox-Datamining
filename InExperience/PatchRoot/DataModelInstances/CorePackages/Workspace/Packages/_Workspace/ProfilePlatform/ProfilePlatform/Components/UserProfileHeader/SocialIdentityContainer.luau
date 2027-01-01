@@ -10,11 +10,12 @@ local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local SignalsModule = require(Parent.Signals)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local SocialIdentityModule = require(ProfilePlatform.Components.UserProfileHeader.SocialIdentity)
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseLocalUserIdFunction (copy), AppStorageService (copy), ReactModule (copy), UseEffectOnceFunction (copy), UseIsRobloxSubscriberFunction (copy), SignalsModule (copy), GetResult (copy), UseSignalStateFunction (copy), SocialIdentityModule (copy), CryoModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseLocalUserIdFunction (copy), AppStorageService (copy), ReactModule (copy), UseEffectOnceFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), SignalsModule (copy), GetResult (copy), UseSignalStateFunction (copy), SocialIdentityModule (copy), CryoModule (copy)
 	local ProfileId = UseProfileWrapperContextModule().profileId
 	local IsProfileIdMatch = ProfileId == UseLocalUserIdFunction()
 	local NamesDisplayNameTooltipImpressionCount: string = if IsProfileIdMatch then "NamesDisplayNameTooltipImpressionCount" else "NamesProfileTooltip"
@@ -35,6 +36,7 @@ return function(p1)
 			UseResult(UseRefResult.current + 1)
 		end
 	end, false)
+	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(ProfileId or nil) else nil
 	
 	return ReactModule.createElement(SocialIdentityModule, (CryoModule.Dictionary.union(p1, {
 		isTooltipActive = false,
@@ -47,6 +49,6 @@ return function(p1)
 				return if ProfileId and ProfileId ~= "" then GetResult.getIsTrustedConnection(ProfileId).data(p2) else nil
 			end)
 		end, { ProfileId }))),
-		isRobloxSubscriber = UseIsRobloxSubscriberFunction(ProfileId or nil)
+		isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil
 	})))
 end

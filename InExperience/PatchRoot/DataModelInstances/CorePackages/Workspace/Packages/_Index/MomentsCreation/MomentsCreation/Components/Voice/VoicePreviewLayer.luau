@@ -1,15 +1,15 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
+local GetFFlagMomentsTTSStartTimePositioningModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSStartTimePositioning)
 local UseEffectFunction = ReactModule.useEffect
 local UseRefFunction = ReactModule.useRef
 local UseStateFunction = ReactModule.useState
 
 return function(p1)
-	-- upvalues: UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseRefFunction (copy), SharedFlagsModule (copy)
+	-- upvalues: UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseRefFunction (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy)
 	local Controller = p1.controller
 	local TtsAudio = Controller.ttsAudio
 	assert(TtsAudio ~= nil, "VoicePreviewLayer requires controller.ttsAudio")
@@ -55,7 +55,7 @@ return function(p1)
 		end)
 	end, { Controller })
 	UseEffectFunction(function()
-		-- upvalues: HasUseStateResult (copy), UseStateResult1 (copy), TtsAudio (copy), Controller (copy), UseStateResult4 (copy), UseRefResult (copy), SharedFlagsModule (upval)
+		-- upvalues: HasUseStateResult (copy), UseStateResult1 (copy), TtsAudio (copy), Controller (copy), UseStateResult4 (copy), UseRefResult (copy), GetFFlagMomentsTTSStartTimePositioningModule (upval)
 		if not HasUseStateResult or UseStateResult1 == nil then return end
 		if not TtsAudio.getIsLoaded(false) then return end
 		local TimeLength: number = TtsAudio.getTimeLength(false)
@@ -73,7 +73,7 @@ return function(p1)
 			end
 			TtsAudio.play()
 			UseRefResult.current = true
-		elseif (not UseStateResult4 or SharedFlagsModule.FFlagMomentsTTSStartTimePositioning) and UseRefResult.current then
+		elseif (not UseStateResult4 or GetFFlagMomentsTTSStartTimePositioningModule) and UseRefResult.current then
 			TtsAudio.pause()
 			UseRefResult.current = false
 		end
@@ -92,12 +92,12 @@ return function(p1)
 		UseStateResult3
 	})
 	UseEffectFunction(function()
-		-- upvalues: HasUseStateResult (copy), UseStateResult1 (copy), SignalsModule (upval), Controller (copy), UseRefResult1 (copy), TtsAudio (copy), UseRefResult (copy), SharedFlagsModule (upval)
+		-- upvalues: HasUseStateResult (copy), UseStateResult1 (copy), SignalsModule (upval), Controller (copy), UseRefResult1 (copy), TtsAudio (copy), UseRefResult (copy), GetFFlagMomentsTTSStartTimePositioningModule (upval)
 		if not HasUseStateResult or UseStateResult1 == nil then return end
 		local StartTime = UseStateResult1.startTime or 0
 		
 		return SignalsModule.createEffect(function(p2)
-			-- upvalues: Controller (upval), UseRefResult1 (upval), TtsAudio (upval), StartTime (copy), UseRefResult (upval), SharedFlagsModule (upval)
+			-- upvalues: Controller (upval), UseRefResult1 (upval), TtsAudio (upval), StartTime (copy), UseRefResult (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval)
 			local Position: number = Controller.preview.playback.getPosition(p2)
 			local Current: number = UseRefResult1.current
 			UseRefResult1.current = Position
@@ -116,13 +116,13 @@ return function(p1)
 					
 					return
 				end
-				if SharedFlagsModule.FFlagMomentsTTSStartTimePositioning then
+				if GetFFlagMomentsTTSStartTimePositioningModule then
 					TtsAudio.pause()
 					UseRefResult.current = false
 					
 					return
 				end
-			elseif SharedFlagsModule.FFlagMomentsTTSStartTimePositioning and Current < StartTime and IsPositionBelow then
+			elseif GetFFlagMomentsTTSStartTimePositioningModule and Current < StartTime and IsPositionBelow then
 				TtsAudio.seek(Position - StartTime)
 				TtsAudio.play()
 				UseRefResult.current = true

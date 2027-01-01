@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("EnableRobuxTransferSubscriptionUpsellV2Listener", false)

@@ -16,6 +16,7 @@ local UseNavigateToGameDetailsFunction = require(Parent.GameTile).useNavigateToG
 local _ = require(Parent.HoldToPlay)
 local _ = require(Parent.VideoUtils)
 local FFlagLuaAppContinueSortInstantPlay = require(Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay
+local FFlagLuaAppEnableReportExperience = require(Parent.SharedFlags).FFlagLuaAppEnableReportExperience
 local FFlagLuaAppNarrowTileHideRating = require(Parent.SharedFlags).FFlagLuaAppNarrowTileHideRating
 local FFlagLuaAppNarrowTileHidePlayerCount = require(Parent.SharedFlags).FFlagLuaAppNarrowTileHidePlayerCount
 local FFlagLuaAppEnableNxMRoduxApportioning = require(Parent.SharedFlags).FFlagLuaAppEnableNxMRoduxApportioning
@@ -24,8 +25,8 @@ local FFlagLuaAppSduiGameTileInteractionFeedback = require(Parent.SharedFlags).F
 local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
 local GameCollectionItemType = require(Parent.DiscoveryTypes).GameCollectionItemTypes.GameCollectionItemType
 
-return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1, FriendFooterEnabled, ShowFriendActivity, ImpressionsTag, p1, ReportGameDetailOpened, ReportExperienceLaunched, LaunchExperienceEventContext, ReferralSource, Source, OnActivated, TopicId, Index, HideGameStats, PlayButtonStyle, IsContained, HideTitle, HideMetadata, OnSelectionGained, OnSelectionLost, Callback, TextSizeOffset: number, ContentTextLineCount, UseExperienceTileMetadata, ForceHideAgeRatings, VideoAnalytics, OnPeekViewClosed, p2, EnableExplicitFeedback, p3, SetGameHidden, AppPage, SponsoredUserCohort, EnableSponsoredFeedback, EnableReportAd, EnableReportExperience, MaxItemIndex, IsSponsoredRatingFooterAllowed, _, _, _, CompactMetadataFormat, p4, p5, VideoPlaybackContext, p6, p7, p8)
-	-- upvalues: UsePreferredInputFunction (copy), UseNavigateToGameDetailsFunction (copy), FFlagLuaAppSduiGameTileInteractionFeedback (copy), UseTriggerFeedbackFunction (copy), UseTriggerGameTileFeedbackCallbacksModule (copy), ResponsiveModule (copy), FFlagLuaAppContinueSortInstantPlay (copy), UseBreakpointXOrSmallerFunction (copy), FFlagLuaAppNarrowTileHideRating (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), GameTileConstants (copy), GameTileLayoutType (copy), ReactModule (copy), SeeAllTileModule (copy), GameCollectionItemType (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GetTileBadgeByPositionConfigFromEntryFunction (copy), AppGameTile (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy)
+return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1, FriendFooterEnabled, ShowFriendActivity, ImpressionsTag, p1, ReportGameDetailOpened, ReportExperienceLaunched, LaunchExperienceEventContext, ReferralSource, Source, OnActivated, TopicId, Index, HideGameStats, PlayButtonStyle, IsContained, HideTitle, HideMetadata, OnSelectionGained, OnSelectionLost, Callback, TextSizeOffset: number, ContentTextLineCount, UseExperienceTileMetadata, ForceHideAgeRatings, VideoAnalytics, OnPeekViewClosed, p2, EnableExplicitFeedback, p3, SetGameHidden, AppPage, SponsoredUserCohort, EnableSponsoredFeedback, EnableReportAd, p4, MaxItemIndex, IsSponsoredRatingFooterAllowed, _, _, _, CompactMetadataFormat, p5, p6, VideoPlaybackContext, p7, p8, p9)
+	-- upvalues: UsePreferredInputFunction (copy), UseNavigateToGameDetailsFunction (copy), FFlagLuaAppSduiGameTileInteractionFeedback (copy), UseTriggerFeedbackFunction (copy), UseTriggerGameTileFeedbackCallbacksModule (copy), ResponsiveModule (copy), FFlagLuaAppContinueSortInstantPlay (copy), UseBreakpointXOrSmallerFunction (copy), FFlagLuaAppNarrowTileHideRating (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), GameTileConstants (copy), GameTileLayoutType (copy), ReactModule (copy), SeeAllTileModule (copy), GameCollectionItemType (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GetTileBadgeByPositionConfigFromEntryFunction (copy), AppGameTile (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy)
 	local UsePreferredInputResult = UsePreferredInputFunction()
 	local UseNavigateToGameDetailsResult = UseNavigateToGameDetailsFunction()
 	local UseTriggerFeedbackResult = if FFlagLuaAppSduiGameTileInteractionFeedback then UseTriggerFeedbackFunction() else nil
@@ -38,10 +39,10 @@ return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1,
 	local LargeMetadataTextLines = nil
 	local UseBreakpointXOrSmallerResult = UseBreakpointXOrSmallerFunction(ResponsiveModule.Keys.Small)
 	local UseBreakpointXOrSmallerResult1 = UseBreakpointXOrSmallerFunction(ResponsiveModule.Keys.XSmall)
-	LargeMetadataTextLines = if UseBreakpointXOrSmallerResult and (TextSizeOffset > 0 and not (FFlagLuaAppNarrowTileHideRating and p4 or FFlagLuaAppNarrowTileHidePlayerCount and p5)) then GameTileConstants.TileTextLines[GameTileLayoutType1 or GameTileLayoutType.Narrow].largeMetadataTextLines else GameTileConstants.TileTextLines[GameTileLayoutType1 or GameTileLayoutType.Narrow].metadataTextLines
+	LargeMetadataTextLines = if UseBreakpointXOrSmallerResult and (TextSizeOffset > 0 and not (FFlagLuaAppNarrowTileHideRating and p5 or FFlagLuaAppNarrowTileHidePlayerCount and p6)) then GameTileConstants.TileTextLines[GameTileLayoutType1 or GameTileLayoutType.Narrow].largeMetadataTextLines else GameTileConstants.TileTextLines[GameTileLayoutType1 or GameTileLayoutType.Narrow].metadataTextLines
 	
 	return (ReactModule.useCallback(function(Entry, Index1, Size, RowNum)
-		-- upvalues: Index (copy), OnActivated (copy), ReactModule (upval), SeeAllTileModule (upval), GameCollectionItemType (upval), Callback (copy), p3 (copy), p2 (copy), MaxItemIndex (copy), OnSelectionGained (copy), OnSelectionLost (copy), TopicId (copy), Source (copy), ReferralSource (copy), PlayerCountStyle (copy), HideGameStats (copy), GameTileLayoutType1 (copy), IsUsePreferredInputResultMatch (copy), IsContained (copy), ReportGameDetailOpened (copy), ReportExperienceLaunched (copy), LaunchExperienceEventContext (copy), OnPeekViewClosed (copy), UseNavigateToGameDetailsResult (copy), ImpressionsTag (copy), TextSizeOffset (copy), AppPage (copy), SetGameHidden (copy), SponsoredUserCohort (copy), EnableSponsoredFeedback (copy), EnableReportAd (copy), EnableReportExperience (copy), EnableExplicitFeedback (copy), VideoPlaybackContext (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), VideoAnalytics (copy), GetTileBadgeByPositionConfigFromEntryFunction (upval), AppGameTile (upval), FriendFooterEnabled (copy), ShowFriendActivity (copy), IsWide (copy), IsSponsoredFooterAllowed (copy), PlayButtonStyle (copy), HideTitle (copy), HideMetadata (copy), UseTriggerGameTileFeedbackCallbacksModuleResult (ref), UseTriggerGameTileFeedbackCallbacksModuleResult2 (ref), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (upval), ContentTextLineCount (copy), LargeMetadataTextLines (ref), UseExperienceTileMetadata (copy), ForceHideAgeRatings (copy), UseBreakpointXOrSmallerResult1 (copy), IsSponsoredRatingFooterAllowed (copy), CompactMetadataFormat (copy), FFlagLuaAppNarrowTileHideRating (upval), p4 (copy), FFlagLuaAppNarrowTileHidePlayerCount (upval), p5 (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (upval), p6 (copy), FFlagLuaAppContinueSortInstantPlay (upval), p7 (copy), p8 (copy), IsUsePreferredInputResultMatch1 (copy)
+		-- upvalues: Index (copy), OnActivated (copy), ReactModule (upval), SeeAllTileModule (upval), GameCollectionItemType (upval), Callback (copy), p3 (copy), p2 (copy), MaxItemIndex (copy), OnSelectionGained (copy), OnSelectionLost (copy), TopicId (copy), Source (copy), ReferralSource (copy), PlayerCountStyle (copy), HideGameStats (copy), GameTileLayoutType1 (copy), IsUsePreferredInputResultMatch (copy), IsContained (copy), ReportGameDetailOpened (copy), ReportExperienceLaunched (copy), LaunchExperienceEventContext (copy), OnPeekViewClosed (copy), UseNavigateToGameDetailsResult (copy), ImpressionsTag (copy), TextSizeOffset (copy), AppPage (copy), SetGameHidden (copy), SponsoredUserCohort (copy), EnableSponsoredFeedback (copy), EnableReportAd (copy), FFlagLuaAppEnableReportExperience (upval), p4 (copy), EnableExplicitFeedback (copy), VideoPlaybackContext (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), VideoAnalytics (copy), GetTileBadgeByPositionConfigFromEntryFunction (upval), AppGameTile (upval), FriendFooterEnabled (copy), ShowFriendActivity (copy), IsWide (copy), IsSponsoredFooterAllowed (copy), PlayButtonStyle (copy), HideTitle (copy), HideMetadata (copy), UseTriggerGameTileFeedbackCallbacksModuleResult (ref), UseTriggerGameTileFeedbackCallbacksModuleResult2 (ref), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (upval), ContentTextLineCount (copy), LargeMetadataTextLines (ref), UseExperienceTileMetadata (copy), ForceHideAgeRatings (copy), UseBreakpointXOrSmallerResult1 (copy), IsSponsoredRatingFooterAllowed (copy), CompactMetadataFormat (copy), FFlagLuaAppNarrowTileHideRating (upval), p5 (copy), FFlagLuaAppNarrowTileHidePlayerCount (upval), p6 (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (upval), p7 (copy), FFlagLuaAppContinueSortInstantPlay (upval), p8 (copy), p9 (copy), IsUsePreferredInputResultMatch1 (copy)
 		if Index and Index1 == Index and OnActivated then
 			return ReactModule.createElement(SeeAllTileModule, {
 				onActivated = OnActivated,
@@ -86,7 +87,7 @@ return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1,
 				sponsoredUserCohort = SponsoredUserCohort,
 				enableSponsoredFeedback = EnableSponsoredFeedback,
 				enableReportAd = EnableReportAd,
-				enableReportExperience = EnableReportExperience,
+				enableReportExperience = if FFlagLuaAppEnableReportExperience then p4 else nil,
 				enableExplicitFeedback = EnableExplicitFeedback,
 				videoPlaybackContext = VideoPlaybackContext,
 				videoAnalytics = if FFlagLuaAppEnableNxMRoduxApportioning then VideoAnalytics else nil
@@ -141,16 +142,16 @@ return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1,
 				sponsoredUserCohort = SponsoredUserCohort,
 				enableSponsoredFeedback = EnableSponsoredFeedback,
 				enableReportAd = EnableReportAd,
-				enableReportExperience = EnableReportExperience,
+				enableReportExperience = if FFlagLuaAppEnableReportExperience then p4 else nil,
 				isSponsoredRatingFooterAllowed = IsSponsoredRatingFooterAllowed,
 				badgeOverride = GetTileBadgeByPositionConfigFromEntryFunction(Entry),
 				compactMetadataFormat = CompactMetadataFormat,
-				hideRating = if FFlagLuaAppNarrowTileHideRating then p4 else nil,
-				hidePlayerCount = if FFlagLuaAppNarrowTileHidePlayerCount then p5 else nil,
-				hasPrevalidatedVideoGamePlayability = if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p6 else nil,
+				hideRating = if FFlagLuaAppNarrowTileHideRating then p5 else nil,
+				hidePlayerCount = if FFlagLuaAppNarrowTileHidePlayerCount then p6 else nil,
+				hasPrevalidatedVideoGamePlayability = if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p7 else nil,
 				videoPlaybackContext = VideoPlaybackContext,
-				enableInstantPlay = if FFlagLuaAppContinueSortInstantPlay then p7 else nil,
-				instantPlayTreatment = if FFlagLuaAppContinueSortInstantPlay then p8 else nil,
+				enableInstantPlay = if FFlagLuaAppContinueSortInstantPlay then p8 else nil,
+				instantPlayTreatment = if FFlagLuaAppContinueSortInstantPlay then p9 else nil,
 				isTouchPreferredInput = if FFlagLuaAppContinueSortInstantPlay then IsUsePreferredInputResultMatch1 else nil
 			}), GameCollectionItemType.GameTile
 		end
@@ -166,13 +167,13 @@ return function(PlayerCountStyle, IsSponsoredFooterAllowed, GameTileLayoutType1,
 		ForceHideAgeRatings, VideoAnalytics, OnPeekViewClosed, p2,
 		LargeMetadataTextLines, EnableExplicitFeedback, p3, SetGameHidden, AppPage,
 		UseBreakpointXOrSmallerResult1, SponsoredUserCohort, EnableSponsoredFeedback,
-		EnableReportAd, EnableReportExperience, UseNavigateToGameDetailsResult,
-		IsSponsoredRatingFooterAllowed, CompactMetadataFormat,
-		if FFlagLuaAppNarrowTileHideRating then p4 else nil,
-		if FFlagLuaAppNarrowTileHidePlayerCount then p5 else nil,
-		if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p6 else nil,
-		VideoPlaybackContext, if FFlagLuaAppContinueSortInstantPlay then p7 else nil,
-		if FFlagLuaAppContinueSortInstantPlay then p8 else nil,
+		EnableReportAd, if FFlagLuaAppEnableReportExperience then p4 else nil,
+		UseNavigateToGameDetailsResult, IsSponsoredRatingFooterAllowed,
+		CompactMetadataFormat, if FFlagLuaAppNarrowTileHideRating then p5 else nil,
+		if FFlagLuaAppNarrowTileHidePlayerCount then p6 else nil,
+		if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p7 else nil,
+		VideoPlaybackContext, if FFlagLuaAppContinueSortInstantPlay then p8 else nil,
+		if FFlagLuaAppContinueSortInstantPlay then p9 else nil,
 		if FFlagLuaAppContinueSortInstantPlay then IsUsePreferredInputResultMatch1 else nil
 	}))
 end

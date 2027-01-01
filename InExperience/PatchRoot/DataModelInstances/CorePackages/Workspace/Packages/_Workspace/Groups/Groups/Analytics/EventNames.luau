@@ -19,6 +19,5 @@
 	CommunitySidebarExploreClicked = "CommunitySidebarExploreClicked",
 	CommunitySidebarSearchClicked = "CommunitySidebarSearchClicked",
 	CommunitySidebarCreateClicked = "CommunitySidebarCreateClicked",
-	GroupHeaderMembersClicked = "GroupHeaderMembersClicked",
-	GroupHeaderRankClicked = "GroupHeaderRankClicked"
+	GroupHeaderMembersClicked = "GroupHeaderMembersClicked"
 }

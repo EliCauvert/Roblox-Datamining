@@ -12,16 +12,11 @@ local View = FoundationModule.View
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconName = FoundationModule.Enums.IconName
 local InputSize = FoundationModule.Enums.InputSize
-local SpatialLayer = FoundationModule.Enums.SpatialLayer
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SearchEmptyStateModule (copy), View (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), SearchBarContainerModule (copy), HeaderBar (copy), SpatialLayer (copy), RefreshScrollingFrame (copy)
+	-- upvalues: ReactModule (copy), SearchEmptyStateModule (copy), View (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), SearchBarContainerModule (copy), HeaderBar (copy), RefreshScrollingFrame (copy)
 	return ReactModule.createElement(View, { tag = "col size-full", testId = "SearchPage" }, {
-		Header = ReactModule.createElement(HeaderBar.Root, {
-			LayoutOrder = 1,
-			testId = "SearchPage.Header",
-			spatialLayer = SpatialLayer.Base
-		}, {
+		Header = ReactModule.createElement(HeaderBar.Root, { LayoutOrder = 1, testId = "SearchPage.Header" }, {
 			Content = ReactModule.createElement(HeaderBar.Content, nil, {
 				Layout = ReactModule.createElement(View, {
 					tag = "composition-layout-detail size-full",

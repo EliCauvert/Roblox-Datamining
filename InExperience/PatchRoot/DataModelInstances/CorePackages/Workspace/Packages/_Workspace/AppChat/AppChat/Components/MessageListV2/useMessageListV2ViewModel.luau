@@ -7,8 +7,6 @@ local ViewRecyclerModule = require(Parent.ViewRecycler)
 local EnumMessageTypesModule = require(AppChat.Components.ChatConversation.EnumMessageTypes)
 local IsScrolledAwayFromLatestModule = require(AppChat.Components.ChatConversation.ScrollToLatest.isScrolledAwayFromLatest)
 local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
-local UsePartyExposureAnchorIdsModule = require(AppChat.Components.ChatConversation.PartyCards.usePartyExposureAnchorIds)
-local IsPartyExposureAnchorEnabledModule = require(AppChat.Components.ChatConversation.PartyCards.isPartyExposureAnchorEnabled)
 local ListItemsModule = require(script.Parent.ListItems)
 local _ = require(script.Parent.MessageListContext)
 local MessageRowTypesModule = require(script.Parent.MessageRowTypes)
@@ -18,9 +16,15 @@ local UseMessageListLayoutModule = require(script.Parent.useMessageListLayout)
 local UseViewportResizeCompensationModule = require(script.Parent.useViewportResizeCompensation)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateScrollIntervalTrackerModule = require(AppChat.Telemetry.createScrollIntervalTracker)
+local FFlagAppChatConversationLoadingSkeletonModule = require(AppChat.Flags.FFlagAppChatConversationLoadingSkeleton)
+local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local FFlagAppChatScrollToLatestModule = require(AppChat.Flags.FFlagAppChatScrollToLatest)
 local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
 local FIntAppChatInitialMessageFetchLimitModule = require(AppChat.Flags.FIntAppChatInitialMessageFetchLimit)
+local FFlagAppChatMessageListV2ScrollToStartOnOpenModule = require(AppChat.Flags.FFlagAppChatMessageListV2ScrollToStartOnOpen)
+local FFlagAppChatMessageListV2StableRowCallbacksModule = require(AppChat.Flags.FFlagAppChatMessageListV2StableRowCallbacks)
+local FFlagAppChatMessageListV2ScrollParityModule = require(AppChat.Flags.FFlagAppChatMessageListV2ScrollParity)
+local FFlagAppChatMessageListV2FollowIncomingModule = require(AppChat.Flags.FFlagAppChatMessageListV2FollowIncoming)
 local FFlagAppChatMessageListV2ShowBeforeMeasuredModule = require(AppChat.Flags.FFlagAppChatMessageListV2ShowBeforeMeasured)
 local FIntAppChatMessageListV2OverscanRowsModule = require(AppChat.Flags.FIntAppChatMessageListV2OverscanRows)
 local FIntAppChatMessageInitialFetchMinMessagesModule = require(AppChat.Flags.FIntAppChatMessageInitialFetchMinMessages)
@@ -123,7 +127,7 @@ local function useStableRowCallbacks(UseRefResult, HasOpenMomentsDeepLink)
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), ListItemsModule (copy), EnumMessageTypesModule (copy), AppChatPerfTrackerModule (copy), SignalsModule (copy), GetConversationMessageViewModelStoreModule (copy), SignalsReactModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), FIntAppChatMessageInitialFetchMinMessagesModule (copy), FIntAppChatInitialMessageFetchLimitModule (copy), UseViewportResizeCompensationModule (copy), CreateScrollIntervalTrackerModule (copy), IsScrolledAwayFromLatestModule (copy), FFlagAppChatScrollToLatestModule (copy), ViewRecyclerModule (copy), UseInitialScrollAlignmentModule (copy), UseDelayedScrollToStartModule (copy), UseMessageListLayoutModule (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule (copy), StartReachedThreshold (copy), MessageRowTypesModule (copy), FIntAppChatMessageListV2OverscanRowsModule (copy), useStableRowCallbacks (copy), IsPartyExposureAnchorEnabledModule (copy), UsePartyExposureAnchorIdsModule (copy), noop (copy)
+	-- upvalues: ReactModule (copy), ListItemsModule (copy), EnumMessageTypesModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), SignalsModule (copy), GetConversationMessageViewModelStoreModule (copy), SignalsReactModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), FIntAppChatMessageInitialFetchMinMessagesModule (copy), FIntAppChatInitialMessageFetchLimitModule (copy), FFlagAppChatMessageListV2ScrollParityModule (copy), UseViewportResizeCompensationModule (copy), CreateScrollIntervalTrackerModule (copy), IsScrolledAwayFromLatestModule (copy), FFlagAppChatScrollToLatestModule (copy), ViewRecyclerModule (copy), FFlagAppChatMessageListV2FollowIncomingModule (copy), FFlagAppChatMessageListV2ScrollToStartOnOpenModule (copy), UseInitialScrollAlignmentModule (copy), UseDelayedScrollToStartModule (copy), UseMessageListLayoutModule (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule (copy), StartReachedThreshold (copy), MessageRowTypesModule (copy), FIntAppChatMessageListV2OverscanRowsModule (copy), FFlagAppChatMessageListV2StableRowCallbacksModule (copy), useStableRowCallbacks (copy), noop (copy), FFlagAppChatConversationLoadingSkeletonModule (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local ConversationId = Current.conversationId
@@ -154,8 +158,8 @@ return function(Current)
 	local Current1 = UseRefResult2.current
 	local UseRefResult3 = ReactModule.useRef(CountItems)
 	ReactModule.useEffect(function()
-		-- upvalues: CountItems (copy), UseRefResult3 (copy), AppChatPerfTrackerModule (upval), ConversationId (copy)
-		if UseRefResult3.current < CountItems then
+		-- upvalues: FFlagAppChatPerfTrackingModule (upval), CountItems (copy), UseRefResult3 (copy), AppChatPerfTrackerModule (upval), ConversationId (copy)
+		if FFlagAppChatPerfTrackingModule and UseRefResult3.current < CountItems then
 			AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.PaginationMessageList, { conversationId = ConversationId })
 		end
 		UseRefResult3.current = CountItems
@@ -190,7 +194,7 @@ return function(Current)
 		end
 	end, { UseSignalStateResult })
 	local UseResult = ReactModule.useCallback(function(Enabled)
-		-- upvalues: UseRefResult (copy), FFlagAppChatRefreshHistoryOnPush (upval), GetConversationMessageViewModelStoreModule (upval), ConversationId (copy), UseRefResult1 (copy), ListItemsModule (upval), UseRefResult6 (copy), AppChatPerfTrackerModule (upval)
+		-- upvalues: UseRefResult (copy), FFlagAppChatRefreshHistoryOnPush (upval), GetConversationMessageViewModelStoreModule (upval), ConversationId (copy), UseRefResult1 (copy), ListItemsModule (upval), UseRefResult6 (copy), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval)
 		local LoadNextFunction: () -> () = UseRefResult.current.loadNext
 		
 		if LoadNextFunction == nil then return end
@@ -199,13 +203,13 @@ return function(Current)
 		local Item = Items[1]
 		local Text: string = `{#Items}:{if Item == nil then "" else ListItemsModule.getKey(Item)}`
 		
-		if UseRefResult6.current ~= Text then
-			UseRefResult6.current = Text
+		if UseRefResult6.current == Text then return end
+		UseRefResult6.current = Text
+		
+		if FFlagAppChatPerfTrackingModule then
 			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.PaginationMessageList, { conversationId = ConversationId })
-			LoadNextFunction()
-			
-			return
 		end
+		LoadNextFunction()
 	end, { ConversationId })
 	local IsOpenAtStart = Current.openAtStart == true
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
@@ -264,12 +268,10 @@ return function(Current)
 	local UseRefResult10 = ReactModule.useRef(nil)
 	local UseRefResult11 = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-	local UseViewportResizeCompensationModuleResult = UseViewportResizeCompensationModule(UseRefResult10, UseStateResult1)
+	local UseViewportResizeCompensationModuleResult = if FFlagAppChatMessageListV2ScrollParityModule then UseViewportResizeCompensationModule(UseRefResult10, UseStateResult1) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult1 (copy), CreateScrollIntervalTrackerModule (upval), AppChatPerfTrackerModule (upval), ConversationId (copy), UseRefResult11 (copy)
-		if UseStateResult1 == nil then
-			return nil
-		else
+		-- upvalues: FFlagAppChatPerfTrackingModule (upval), UseStateResult1 (copy), CreateScrollIntervalTrackerModule (upval), AppChatPerfTrackerModule (upval), ConversationId (copy), UseRefResult11 (copy)
+		if FFlagAppChatPerfTrackingModule and UseStateResult1 ~= nil then
 			local ScrollIntervalTrackerModule = CreateScrollIntervalTrackerModule(AppChatPerfTrackerModule.Events.ScrollMessageList, UseStateResult1, { conversationId = ConversationId })
 			UseRefResult11.current = ScrollIntervalTrackerModule
 			
@@ -278,6 +280,8 @@ return function(Current)
 				ScrollIntervalTrackerModule.cleanup()
 				UseRefResult11.current = nil
 			end
+		else
+			return nil
 		end
 	end, { UseStateResult1, ConversationId })
 	local UseRefResult12 = ReactModule.useRef(false)
@@ -319,7 +323,7 @@ return function(Current)
 		end
 	end, { ScrollToLatestRef })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult11 (copy), UseRefResult10 (copy), UseRefResult4 (copy), UseViewportResizeCompensationModuleResult (copy), UseRefResult1 (copy), UseRefResult (copy), FFlagAppChatScrollToLatestModule (upval), UseResult1 (copy)
+		-- upvalues: UseRefResult11 (copy), UseRefResult10 (copy), UseRefResult4 (copy), UseViewportResizeCompensationModuleResult (ref), UseRefResult1 (copy), UseRefResult (copy), FFlagAppChatScrollToLatestModule (upval), UseResult1 (copy)
 		if UseRefResult11.current ~= nil then
 			UseRefResult11.current.onScrollTick()
 		end
@@ -349,7 +353,7 @@ return function(Current)
 		end
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: UseViewportResizeCompensationModuleResult (copy), UseResult3 (copy)
+		-- upvalues: UseViewportResizeCompensationModuleResult (ref), UseResult3 (copy)
 		if UseViewportResizeCompensationModuleResult ~= nil then
 			UseViewportResizeCompensationModuleResult.onContentLengthChanged()
 		end
@@ -368,7 +372,7 @@ return function(Current)
 	end, { ReadingMessagesIsEnabled })
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
 	local UseResult5 = ReactModule.useCallback(function(Vector)
-		-- upvalues: UseStateResult2_2 (copy), UseViewportResizeCompensationModuleResult (copy), FFlagAppChatScrollToLatestModule (upval), UseResult3 (copy)
+		-- upvalues: UseStateResult2_2 (copy), UseViewportResizeCompensationModuleResult (ref), FFlagAppChatScrollToLatestModule (upval), UseResult3 (copy)
 		UseStateResult2_2(Vector.X)
 		
 		if UseViewportResizeCompensationModuleResult ~= nil then
@@ -379,7 +383,7 @@ return function(Current)
 		end
 	end, { UseViewportResizeCompensationModuleResult })
 	local UseResult6 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseViewportResizeCompensationModuleResult (copy), UseStateResult2_1 (copy)
+		-- upvalues: UseViewportResizeCompensationModuleResult (ref), UseStateResult2_1 (copy)
 		if p2 ~= nil then
 			p2.Selectable = false
 		end
@@ -394,19 +398,19 @@ return function(Current)
 	if UseRefResult14.current == nil and not IsIsInitialMessageLoading then
 		UseRefResult14.current = if IsOpenAtStart then ViewRecyclerModule.ScrollAlignment.Start else ViewRecyclerModule.ScrollAlignment.End
 	end
-	local UseInitialScrollAlignmentModuleResult = UseRefResult14.current
+	local Current2 = UseRefResult14.current
 	local UseRefResult15 = ReactModule.useRef(UseMemoResult.byKey)
 	local UseRefResult16 = ReactModule.useRef(false)
 	local UseRefResult17 = ReactModule.useRef(nil)
 	local UseRefResult18 = ReactModule.useRef(nil)
 	
-	if UseRefResult18.current ~= UseMemoResult then
+	if FFlagAppChatMessageListV2FollowIncomingModule and UseRefResult18.current ~= UseMemoResult then
 		UseRefResult18.current = UseMemoResult
-		local Current2 = UseRefResult10.current
-		UseRefResult17.current = if Current2 == nil then nil else Current2.getScrollState().distanceFromEnd
+		local Current3 = UseRefResult10.current
+		UseRefResult17.current = if Current3 == nil then nil else Current3.getScrollState().distanceFromEnd
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult15 (copy), UseMemoResult (copy), UseRefResult16 (copy), IsIsInitialMessageLoading (copy), UseRefResult10 (copy), ListItemsModule (upval), UseRefResult17 (copy)
+		-- upvalues: UseRefResult15 (copy), UseMemoResult (copy), UseRefResult16 (copy), IsIsInitialMessageLoading (copy), UseRefResult10 (copy), ListItemsModule (upval), UseRefResult17 (copy), FFlagAppChatMessageListV2FollowIncomingModule (upval)
 		local Current = UseRefResult15.current
 		UseRefResult15.current = UseMemoResult.byKey
 		local Current1 = UseRefResult16.current
@@ -422,13 +426,18 @@ return function(Current)
 				
 				return
 			end
-			if Current3 ~= nil and Current3 < 33 then
+			if FFlagAppChatMessageListV2FollowIncomingModule and Current3 ~= nil and Current3 < 33 then
 				Current2.scrollToEnd()
 			end
 		end
 	end, { UseMemoResult, IsIsInitialMessageLoading })
-	UseInitialScrollAlignmentModuleResult = UseInitialScrollAlignmentModule(IsOpenAtStart, IsIsInitialMessageLoading, UseRefResult10, UseStateResult1)
-	UseDelayedScrollToStartModule(IsOpenAtStart, IsIsInitialMessageLoading, UseRefResult10)
+	
+	if FFlagAppChatMessageListV2ScrollToStartOnOpenModule then
+		Current2 = UseInitialScrollAlignmentModule(IsOpenAtStart, IsIsInitialMessageLoading, UseRefResult10, UseStateResult1)
+	end
+	if FFlagAppChatMessageListV2ScrollParityModule then
+		UseDelayedScrollToStartModule(IsOpenAtStart, IsIsInitialMessageLoading, UseRefResult10)
+	end
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
 	local UseResult7 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_3 (copy)
@@ -441,49 +450,11 @@ return function(Current)
 	if not IsIsInitialMessageLoading then
 		UseRefResult19.current = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
 	end
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ViewRecyclerModule (upval), StartReachedThreshold (upval), UseInitialScrollAlignmentModuleResult (ref), Items (copy), ListItemsModule (upval), UseMessageListLayoutModuleResult (copy), MessageRowTypesModule (upval), UseRefResult10 (copy), FIntAppChatMessageListV2OverscanRowsModule (upval), HasLoadNext (copy), UseResult (copy), UseResult2 (copy), UseViewportResizeCompensationModuleResult (copy), FFlagAppChatScrollToLatestModule (upval), UseResult4 (copy), UseResult5 (copy), UseResult6 (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule1 (copy)
-		local Copy = table.clone(ViewRecyclerModule.ChatPreset.create({ startReachedThreshold = StartReachedThreshold }))
-		Copy.initialScrollAlignment = UseInitialScrollAlignmentModuleResult or Copy.initialScrollAlignment
-		Copy.data = { items = Items, getItemKey = ListItemsModule.getKey }
-		Copy.layout = UseMessageListLayoutModuleResult
-		Copy.axis = ViewRecyclerModule.Axis.Y
-		Copy.itemType = MessageRowTypesModule.MessageRowType
-		Copy.pinnedEndItem = MessageRowTypesModule.EndSpacerItem
-		Copy.listRef = UseRefResult10
-		Copy.overscan = FIntAppChatMessageListV2OverscanRowsModule
-		Copy.onStartReached = if HasLoadNext then UseResult else nil
-		Copy.onScrollOffsetChanged = UseResult2
-		
-		if UseViewportResizeCompensationModuleResult ~= nil then
-			Copy.onContentLengthChanged = UseViewportResizeCompensationModuleResult.onContentLengthChanged
-		end
-		if FFlagAppChatScrollToLatestModule then
-			Copy.onContentLengthChanged = UseResult4
-		end
-		Copy.onViewportChanged = UseResult5
-		Copy.scrollingFrameRef = UseResult6
-		Copy.scrollingFrameProps = {
-			Name = "MessageList",
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			ScrollBarThickness = 0,
-			Visible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
-		}
-		
-		return Copy
-	end, {
-		UseResult6, HasLoadNext, UseInitialScrollAlignmentModuleResult,
-		FFlagAppChatMessageListV2ShowBeforeMeasuredModule1, Items,
-		UseMessageListLayoutModuleResult, UseResult4, UseResult2, UseResult5,
-		UseResult, UseViewportResizeCompensationModuleResult
-	})
-	local UseStableRowCallbacksResult = useStableRowCallbacks(UseRefResult, Current.openMomentsDeepLink ~= nil)
-	local UsePartyExposureAnchorIdsModuleResult = if IsPartyExposureAnchorEnabledModule() then UsePartyExposureAnchorIdsModule(ConversationId) else nil
+	local UseStableRowCallbacksResult = if FFlagAppChatMessageListV2StableRowCallbacksModule then useStableRowCallbacks(UseRefResult, Current.openMomentsDeepLink ~= nil) else Current
 	
 	return {
 		contextValue = ReactModule.useMemo(function()
-			-- upvalues: ConversationId (copy), UseStateResult3 (copy), Current (copy), Current1 (copy), UseStableRowCallbacksResult (copy), noop (upval), UsePartyExposureAnchorIdsModuleResult (copy)
+			-- upvalues: ConversationId (copy), UseStateResult3 (copy), Current (copy), Current1 (copy), UseStableRowCallbacksResult (ref), noop (upval)
 			return {
 				conversationId = ConversationId,
 				width = UseStateResult3,
@@ -501,8 +472,7 @@ return function(Current)
 				messageDefaultNoticeText = Current.messageDefaultNoticeText,
 				messageModeratedNoticeText = Current.messageModeratedNoticeText,
 				messageHiddenNoticeText = Current.messageHiddenNoticeText,
-				unknownUserText = Current.unknownUserText,
-				partyExposureAnchorIds = UsePartyExposureAnchorIdsModuleResult
+				unknownUserText = Current.unknownUserText
 			}
 		end, {
 			ConversationId, UseStateResult3, Current1, Current.wideMode,
@@ -513,11 +483,47 @@ return function(Current)
 			UseStableRowCallbacksResult.openMomentsDeepLink,
 			UseStableRowCallbacksResult.openViewProfile, Current.invalidMessageTypeText,
 			Current.messageDefaultNoticeText, Current.messageModeratedNoticeText,
-			Current.messageHiddenNoticeText, Current.unknownUserText,
-			UsePartyExposureAnchorIdsModuleResult
+			Current.messageHiddenNoticeText, Current.unknownUserText
 		}),
-		listProps = UseMemoResult1,
+		listProps = ReactModule.useMemo(function()
+			-- upvalues: ViewRecyclerModule (upval), StartReachedThreshold (upval), Current2 (ref), Items (copy), ListItemsModule (upval), UseMessageListLayoutModuleResult (copy), MessageRowTypesModule (upval), UseRefResult10 (copy), FIntAppChatMessageListV2OverscanRowsModule (upval), HasLoadNext (copy), UseResult (copy), UseResult2 (copy), UseViewportResizeCompensationModuleResult (ref), FFlagAppChatScrollToLatestModule (upval), UseResult4 (copy), UseResult5 (copy), UseResult6 (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule1 (copy)
+			local Copy = table.clone(ViewRecyclerModule.ChatPreset.create({ startReachedThreshold = StartReachedThreshold }))
+			Copy.initialScrollAlignment = Current2 or Copy.initialScrollAlignment
+			Copy.data = { items = Items, getItemKey = ListItemsModule.getKey }
+			Copy.layout = UseMessageListLayoutModuleResult
+			Copy.axis = ViewRecyclerModule.Axis.Y
+			Copy.itemType = MessageRowTypesModule.MessageRowType
+			Copy.pinnedEndItem = MessageRowTypesModule.EndSpacerItem
+			Copy.listRef = UseRefResult10
+			Copy.overscan = FIntAppChatMessageListV2OverscanRowsModule
+			Copy.onStartReached = if HasLoadNext then UseResult else nil
+			Copy.onScrollOffsetChanged = UseResult2
+			
+			if UseViewportResizeCompensationModuleResult ~= nil then
+				Copy.onContentLengthChanged = UseViewportResizeCompensationModuleResult.onContentLengthChanged
+			end
+			if FFlagAppChatScrollToLatestModule then
+				Copy.onContentLengthChanged = UseResult4
+			end
+			Copy.onViewportChanged = UseResult5
+			Copy.scrollingFrameRef = UseResult6
+			Copy.scrollingFrameProps = {
+				Name = "MessageList",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 0,
+				Visible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
+			}
+			
+			return Copy
+		end, {
+			UseResult6, HasLoadNext, Current2,
+			FFlagAppChatMessageListV2ShowBeforeMeasuredModule1, Items,
+			UseMessageListLayoutModuleResult, UseResult4, UseResult2, UseResult5,
+			UseResult, UseViewportResizeCompensationModuleResult
+		}),
 		isLoading = IsIsInitialMessageLoading,
-		isListVisible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
+		isListVisible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1,
+		showLoadingSkeleton = FFlagAppChatConversationLoadingSkeletonModule
 	}
 end

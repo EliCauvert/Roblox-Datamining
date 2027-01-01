@@ -1,10 +1,12 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local ClassifyTTSErrorModule = require(MomentsCreation.Audio.classifyTTSError)
 local NormalizeWaveformModule = require(MomentsCreation.Audio.normalizeWaveform)
+local GetFIntMomentsTTSWaveformSamplesPerSecondModule = require(MomentsCreation.Flags.GetFIntMomentsTTSWaveformSamplesPerSecond)
+local GetFIntMomentsTTSWaveformMinSamplesModule = require(MomentsCreation.Flags.GetFIntMomentsTTSWaveformMinSamples)
+local GetFIntMomentsTTSWaveformMaxSamplesModule = require(MomentsCreation.Flags.GetFIntMomentsTTSWaveformMaxSamples)
 local AudioDuckingFastInts = require(Parent.MomentsCommon).Media.audioDuckingFastInts
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -44,7 +46,7 @@ local function defaultCreateTtsInstance(PlayerGui)
 end
 
 return function(p1, PlayerGui)
-	-- upvalues: defaultCreateTtsInstance (copy), CreateSignalFunction (copy), RunService (copy), ClassifyTTSErrorModule (copy), SharedFlagsModule (copy), NormalizeWaveformModule (copy)
+	-- upvalues: defaultCreateTtsInstance (copy), CreateSignalFunction (copy), RunService (copy), ClassifyTTSErrorModule (copy), GetFIntMomentsTTSWaveformSamplesPerSecondModule (copy), GetFIntMomentsTTSWaveformMinSamplesModule (copy), GetFIntMomentsTTSWaveformMaxSamplesModule (copy), NormalizeWaveformModule (copy)
 	local Callback = p1 or function()
 		-- upvalues: defaultCreateTtsInstance (upval), PlayerGui (copy)
 		return (defaultCreateTtsInstance(PlayerGui))
@@ -135,7 +137,7 @@ return function(p1, PlayerGui)
 		getLoadedVoiceId = Signal6,
 		getWaveform = Signal7,
 		generate = function(Text, p2)
-			-- upvalues: Flag (ref), Signal5 (copy), Signal6 (copy), Idle (copy), v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref), Signal2 (copy), Count (ref), Signal2_6 (copy), Signal2_4 (copy), Signal2_5 (copy), failGeneration (copy), ClassifyTTSErrorModule (upval), SharedFlagsModule (upval), Signal2_1 (copy), Signal2_3 (copy), NormalizeWaveformModule (upval)
+			-- upvalues: Flag (ref), Signal5 (copy), Signal6 (copy), Idle (copy), v1 (ref), Callback (copy), Parent (ref), EndedConnection (ref), Idle2 (copy), Signal2_2 (copy), RenderSteppedConnection (ref), Signal2 (copy), Count (ref), Signal2_6 (copy), Signal2_4 (copy), Signal2_5 (copy), failGeneration (copy), ClassifyTTSErrorModule (upval), GetFIntMomentsTTSWaveformSamplesPerSecondModule (upval), GetFIntMomentsTTSWaveformMinSamplesModule (upval), GetFIntMomentsTTSWaveformMaxSamplesModule (upval), Signal2_1 (copy), Signal2_3 (copy), NormalizeWaveformModule (upval)
 			if Flag then return end
 			if Text == Signal5(false) and p2 == Signal6(false) and Idle(false) ~= "error" then return end
 			local Sound = nil
@@ -184,7 +186,7 @@ return function(p1, PlayerGui)
 			Signal2_4("")
 			Signal2_5(0)
 			task.spawn(function()
-				-- upvalues: Flag (upval), Sound (copy), Text (copy), p2 (copy), Count (upval), Count1 (copy), failGeneration (upval), ClassifyTTSErrorModule (upval), SharedFlagsModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_1 (upval), Signal2_3 (upval), Signal2_2 (upval), Signal2_6 (upval), NormalizeWaveformModule (upval), Idle2 (upval)
+				-- upvalues: Flag (upval), Sound (copy), Text (copy), p2 (copy), Count (upval), Count1 (copy), failGeneration (upval), ClassifyTTSErrorModule (upval), GetFIntMomentsTTSWaveformSamplesPerSecondModule (upval), GetFIntMomentsTTSWaveformMinSamplesModule (upval), GetFIntMomentsTTSWaveformMaxSamplesModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_1 (upval), Signal2_3 (upval), Signal2_2 (upval), Signal2_6 (upval), NormalizeWaveformModule (upval), Idle2 (upval)
 				if Flag then return end
 				Sound.Text = Text
 				Sound.VoiceId = tostring(p2)
@@ -204,7 +206,7 @@ return function(p1, PlayerGui)
 					
 					return
 				end
-				local ClampedValue = math.clamp(math.round(Sound.TimeLength * SharedFlagsModule.FIntMomentsTTSWaveformSamplesPerSecond), SharedFlagsModule.FIntMomentsTTSWaveformMinSamples, SharedFlagsModule.FIntMomentsTTSWaveformMaxSamples)
+				local ClampedValue = math.clamp(math.round(Sound.TimeLength * GetFIntMomentsTTSWaveformSamplesPerSecondModule()), GetFIntMomentsTTSWaveformMinSamplesModule(), GetFIntMomentsTTSWaveformMaxSamplesModule())
 				local Success1, Result1 = pcall(function()
 					-- upvalues: Sound (upval), ClampedValue (copy)
 					return Sound:GetWaveformAsync(NumberRange.new(0, Sound.TimeLength), ClampedValue)

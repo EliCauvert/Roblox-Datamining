@@ -1,9 +1,8 @@
 ﻿local CoreGui = game:GetService("CoreGui")
-local CorePackages = game:GetService("CorePackages")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GuiService = game:GetService("GuiService")
 local AppStorageService = game:GetService("AppStorageService")
-local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
+local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
 local T = InGameMenuDependenciesModule.t
@@ -18,8 +17,6 @@ local UserLocalStoreModule = require(Parent.Utility.UserLocalStore)
 local GetFIntFullscreenTitleBarTriggerDelayMillisModule = require(Parent.Flags.GetFIntFullscreenTitleBarTriggerDelayMillis)
 local GetFFlagFullscreenTitleBarInjectGameServicesModule = require(Parent.Flags.GetFFlagFullscreenTitleBarInjectGameServices)
 local GetFFlagFixFullscreenTitleBarPromiseCancelModule = require(Parent.Flags.GetFFlagFixFullscreenTitleBarPromiseCancel)
-local WindowFullscreen = require(CorePackages.Workspace.Packages.AppCommonLib).WindowFullscreen
-local FFlagLuaAppWindowProtocolFullscreen = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaAppWindowProtocolFullscreen
 local FullscreenTitleBar1 = Roact.PureComponent:extend("FullscreenTitleBar")
 FullscreenTitleBar1.validateProps = T.strictInterface({
 	titleText = T.optional(T.string),
@@ -41,7 +38,7 @@ FullscreenTitleBar1.defaultProps = {
 }
 
 function FullscreenTitleBar1.init(p1)
-	-- upvalues: GetFFlagFullscreenTitleBarInjectGameServicesModule (copy), UserGameSettings (copy), GuiService (copy), AppStorageService (copy), GetFIntFullscreenTitleBarTriggerDelayMillisModule (copy), Promise (copy), FFlagLuaAppWindowProtocolFullscreen (copy), WindowFullscreen (copy), UserLocalStoreModule (copy), GetFFlagFixFullscreenTitleBarPromiseCancelModule (copy)
+	-- upvalues: GetFFlagFullscreenTitleBarInjectGameServicesModule (copy), UserGameSettings (copy), GuiService (copy), AppStorageService (copy), GetFIntFullscreenTitleBarTriggerDelayMillisModule (copy), Promise (copy), UserLocalStoreModule (copy), GetFFlagFixFullscreenTitleBarPromiseCancelModule (copy)
 	p1.userGameSettings = GetFFlagFullscreenTitleBarInjectGameServicesModule() and p1.props.userGameSettings or UserGameSettings
 	p1.guiService = GetFFlagFullscreenTitleBarInjectGameServicesModule() and p1.props.guiService or GuiService
 	p1.appStorageService = GetFFlagFullscreenTitleBarInjectGameServicesModule() and p1.props.appStorageService or AppStorageService
@@ -95,16 +92,9 @@ function FullscreenTitleBar1.init(p1)
 	end
 	
 	function p1.exitFullscreen()
-		-- upvalues: p1 (copy), FFlagLuaAppWindowProtocolFullscreen (upval), WindowFullscreen (upval)
+		-- upvalues: p1 (copy)
 		p1.hideTitleBar()
-		
-		if FFlagLuaAppWindowProtocolFullscreen then
-			WindowFullscreen.requestMainWindowFullscreen(false, "TitleBar")
-			
-			return
-		else
-			p1.guiService:ToggleFullscreen()
-		end
+		p1.guiService:ToggleFullscreen()
 	end
 	
 	function p1.closeRoblox()

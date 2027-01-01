@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("TiltLoadingScreenEnterExitHoldMs", 1000)

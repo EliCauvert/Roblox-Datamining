@@ -8,13 +8,14 @@ local GetSpacingAfterFeedItemFunction = require(Parent.SduiSharedUtilities).getS
 local SduiVerticalFeedRules = require(Parent.SduiSharedUtilities).SduiVerticalFeedRules
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSduiCollectionGridRevealRows = SharedFlagsModule.FFlagSduiCollectionGridRevealRows
+local FFlagAppPageShellScrollToTopFocus = SharedFlagsModule.FFlagAppPageShellScrollToTopFocus
 local FFlagSduiIndividualFeedItemSpacing = SharedFlagsModule.FFlagSduiIndividualFeedItemSpacing
 local FFlagSduiSamePoolFeedItemSpacing = SharedFlagsModule.FFlagSduiSamePoolFeedItemSpacing
 local SORTINDEXSELECTIONORDERMULTIPLIER = DiscoveryTypesModule.Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER
 local t = {}
 
 return function(p1)
-	-- upvalues: FFlagSduiIndividualFeedItemSpacing (copy), SduiVerticalFeedRules (copy), GetSduiComponentWrapperFunction (copy), CryoModule (copy), t (copy), FFlagSduiCollectionGridRevealRows (copy), SORTINDEXSELECTIONORDERMULTIPLIER (copy), ReactModule (copy), GetSpacingAfterFeedItemFunction (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiFeedItem (copy)
+	-- upvalues: FFlagSduiIndividualFeedItemSpacing (copy), SduiVerticalFeedRules (copy), GetSduiComponentWrapperFunction (copy), CryoModule (copy), t (copy), FFlagSduiCollectionGridRevealRows (copy), FFlagAppPageShellScrollToTopFocus (copy), SORTINDEXSELECTIONORDERMULTIPLIER (copy), ReactModule (copy), GetSpacingAfterFeedItemFunction (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiFeedItem (copy)
 	local Elements = {}
 	local SduiContext = p1.sduiContext
 	local StartRow = p1.extraLocalProps and p1.extraLocalProps.startRow
@@ -41,7 +42,7 @@ return function(p1)
 			setDisplayedRowCount = if FFlagSduiCollectionGridRevealRows then config.setDisplayedRowCount else nil
 		}), { index = Index })
 		
-		if p1.selectionOrderBase ~= nil then
+		if FFlagAppPageShellScrollToTopFocus and p1.selectionOrderBase ~= nil then
 			JoinResult = CryoModule.Dictionary.join(JoinResult, {
 				selectionOrderBase = p1.selectionOrderBase + Index * SORTINDEXSELECTIONORDERMULTIPLIER
 			})
@@ -79,7 +80,7 @@ return function(p1)
 			impressionsTag = p1.impressionsTag,
 			selectionBehaviorLeft = p1.selectionBehaviorLeft,
 			selectionBehaviorRight = p1.selectionBehaviorRight,
-			defaultFocusRef = if Index == 1 then p1.defaultFocusRef else nil
+			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus and Index == 1 then p1.defaultFocusRef else nil
 		}, { Item = Element })
 	end
 	return Elements

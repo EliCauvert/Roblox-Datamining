@@ -1,10 +1,7 @@
 ﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
-local CorePackages = game:GetService("CorePackages")
 local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local IsInSelectInSceneReportMenuOverrideListModule = require(AbuseReportMenu.Utility.isInSelectInSceneReportMenuOverrideList)
-local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
-local FFlagAbuseReportHideSceneSelectionInVR = require(CorePackages.Workspace.Packages.SharedFlags).FFlagAbuseReportHideSceneSelectionInVR
 local v1 = false
 task.defer(function()
 	-- upvalues: v1 (ref), IsInSelectInSceneReportMenuOverrideListModule (copy)
@@ -12,10 +9,7 @@ task.defer(function()
 end)
 
 return function(Callback: (any) -> ()): boolean
-	-- upvalues: FFlagAbuseReportHideSceneSelectionInVR (copy), IsSpatialFunction (copy), ExperienceStateCaptureService (copy), ConstantsModule (copy), v1 (ref)
-	if FFlagAbuseReportHideSceneSelectionInVR and IsSpatialFunction() then
-		return false
-	end
+	-- upvalues: ExperienceStateCaptureService (copy), ConstantsModule (copy), v1 (ref)
 	if not game:GetEngineFeature("SafetyServiceCaptureModeReportProp") then
 		return false
 	end

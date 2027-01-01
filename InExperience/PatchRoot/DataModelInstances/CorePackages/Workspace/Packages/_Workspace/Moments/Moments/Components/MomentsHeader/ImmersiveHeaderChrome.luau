@@ -1,23 +1,22 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
 local ConstantsModule = require(Moments.Constants)
 local UseChromeRatioModule = require(Moments.Hooks.useChromeRatio)
-local FFlagMomentsImmersiveHeaderFadeOut = SharedFlagsModule.FFlagMomentsImmersiveHeaderFadeOut
+local FFlagMomentsImmersiveHeaderFadeOutModule = require(Moments.Flags.FFlagMomentsImmersiveHeaderFadeOut)
 
 return function(p1)
-	-- upvalues: UseChromeRatioModule (copy), FFlagMomentsImmersiveHeaderFadeOut (copy), ReactModule (copy), ConstantsModule (copy), View (copy)
+	-- upvalues: UseChromeRatioModule (copy), FFlagMomentsImmersiveHeaderFadeOutModule (copy), ReactModule (copy), ConstantsModule (copy), View (copy)
 	local UseChromeRatioModuleResult = UseChromeRatioModule()
-	local NoFFlagMomentsImmersiveHeaderFadeOut = not FFlagMomentsImmersiveHeaderFadeOut
+	local NoFFlagMomentsImmersiveHeaderFadeOutModule = not FFlagMomentsImmersiveHeaderFadeOutModule
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
-		-- upvalues: FFlagMomentsImmersiveHeaderFadeOut (copy), UseChromeRatioModuleResult (copy)
-		return FFlagMomentsImmersiveHeaderFadeOut and UseChromeRatioModuleResult:getValue() < 1
+		-- upvalues: FFlagMomentsImmersiveHeaderFadeOutModule (copy), UseChromeRatioModuleResult (copy)
+		return FFlagMomentsImmersiveHeaderFadeOutModule and UseChromeRatioModuleResult:getValue() < 1
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagMomentsImmersiveHeaderFadeOut (copy), UseStateResult2 (copy), UseChromeRatioModuleResult (copy), ReactModule (upval)
-		if not FFlagMomentsImmersiveHeaderFadeOut then return end
+		-- upvalues: FFlagMomentsImmersiveHeaderFadeOutModule (copy), UseStateResult2 (copy), UseChromeRatioModuleResult (copy), ReactModule (upval)
+		if not FFlagMomentsImmersiveHeaderFadeOutModule then return end
 		local function applyRatio(p2: number)
 			-- upvalues: UseStateResult2 (upval)
 			local v1 = p2 < 1
@@ -36,7 +35,7 @@ return function(p1)
 		return ReactModule.__subscribeToBinding(UseChromeRatioModuleResult, applyRatio)
 	end, {
 		UseChromeRatioModuleResult,
-		FFlagMomentsImmersiveHeaderFadeOut
+		FFlagMomentsImmersiveHeaderFadeOutModule
 	})
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
@@ -62,13 +61,13 @@ return function(p1)
 		[ReactModule.Tag] = "data-testid=--moments-immersive-header-chrome"
 	}
 	
-	if NoFFlagMomentsImmersiveHeaderFadeOut then
+	if NoFFlagMomentsImmersiveHeaderFadeOutModule then
 		config.Position = MapResult
 		config[ReactModule.Change.AbsoluteSize] = UseResult
 	end
 	local v1 = "Frame"
 	
-	if FFlagMomentsImmersiveHeaderFadeOut and UseStateResult then
+	if FFlagMomentsImmersiveHeaderFadeOutModule and UseStateResult then
 		v1 = "CanvasGroup"
 		config.GroupTransparency = UseChromeRatioModuleResult:map(function(p2: number): number
 			return 1 - p2

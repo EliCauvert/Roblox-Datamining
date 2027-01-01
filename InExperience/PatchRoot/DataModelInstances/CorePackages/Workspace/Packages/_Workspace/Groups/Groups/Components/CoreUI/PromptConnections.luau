@@ -7,6 +7,7 @@ local UserLibModule = require(Parent.UserLib)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = UserLibModule.Utils.Constants
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local FFlagAddCommunityDeactivatedToJoinPrompt = require(Parent.SharedFlags).FFlagAddCommunityDeactivatedToJoinPrompt
 local UseContextFunction = ReactModule.useContext
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 local EnumsModule = require(Parent.ProfilePlatform.Enums)
@@ -61,7 +62,7 @@ local function buildGroupJoinPromptData(p1)
 end
 
 return function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseContextFunction (copy), ServiceOverrideContextModule (copy), UseLocalizationFunction (copy), ReactModule (copy), PostJoinGroupModule (copy), FetchGroupActionsModule (copy), parseMembershipStatusFromActions (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), THUMBNAILSIZE (copy), FetchGroupDetailsModule (copy), buildGroupJoinPromptData (copy), UseEventConnectionFunction (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseContextFunction (copy), ServiceOverrideContextModule (copy), UseLocalizationFunction (copy), FFlagAddCommunityDeactivatedToJoinPrompt (copy), ReactModule (copy), PostJoinGroupModule (copy), FetchGroupActionsModule (copy), parseMembershipStatusFromActions (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), THUMBNAILSIZE (copy), FetchGroupDetailsModule (copy), buildGroupJoinPromptData (copy), UseEventConnectionFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseContextResult = UseContextFunction(ServiceOverrideContextModule)
 	local GroupService = UseContextResult.groupService
@@ -75,7 +76,7 @@ return function(p1)
 		notificationFailedToFollow = "Feature.Groups.Notification.FailedToFollow",
 		notificationGroupDoesNotExist = "Feature.Groups.Notification.GroupDoesNotExist",
 		notificationGroupModerated = "Feature.Groups.Notification.GroupModerated",
-		notificationGroupDeactivated = "Feature.Groups.Notification.GroupDeactivated"
+		notificationGroupDeactivated = if FFlagAddCommunityDeactivatedToJoinPrompt then "Feature.Groups.Notification.GroupDeactivated" else nil
 	})
 	local UseRefResult = ReactModule.useRef(nil)
 	
@@ -162,7 +163,7 @@ return function(p1)
 		end
 	end, { GroupService, p1.closePrompt })
 	UseEventConnectionFunction(GroupService.ShowJoinPrompt, (ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult (copy), UseResult2 (copy), UseResult3 (copy), p1 (copy), FetchGroupDetailsModule (upval), UseRoactServiceResult (copy), UseResult1 (copy), UseResult (copy), UseLocalizationResult (copy), buildGroupJoinPromptData (upval)
+		-- upvalues: UseRefResult (copy), UseResult2 (copy), UseResult3 (copy), p1 (copy), FetchGroupDetailsModule (upval), UseRoactServiceResult (copy), FFlagAddCommunityDeactivatedToJoinPrompt (upval), UseResult1 (copy), UseResult (copy), UseLocalizationResult (copy), buildGroupJoinPromptData (upval)
 		local Current = {}
 		UseRefResult.current = Current
 		p1.openGroupJoinPrompt(p2, nil, {
@@ -170,12 +171,12 @@ return function(p1)
 			onClose = UseResult3(p2, nil)
 		})
 		FetchGroupDetailsModule(UseRoactServiceResult, p2):andThen(function(Result)
-			-- upvalues: UseRefResult (upval), Current (copy), UseResult1 (upval), p2 (copy), UseResult (upval), UseLocalizationResult (upval), buildGroupJoinPromptData (upval), UseResult2 (upval), UseResult3 (upval), p1 (upval)
+			-- upvalues: UseRefResult (upval), Current (copy), FFlagAddCommunityDeactivatedToJoinPrompt (upval), UseResult1 (upval), p2 (copy), UseResult (upval), UseLocalizationResult (upval), buildGroupJoinPromptData (upval), UseResult2 (upval), UseResult3 (upval), p1 (upval)
 			if UseRefResult.current ~= Current then return end
 			local Components = Result.components or {}
 			local HasNextEntry = next(Components) ~= nil
 			local HasCommunityLocked = Components.CommunityLocked ~= nil
-			local HasCommunityDeactivated = Components.CommunityDeactivated ~= nil
+			local HasCommunityDeactivated: boolean = FFlagAddCommunityDeactivatedToJoinPrompt and Components.CommunityDeactivated ~= nil
 			local CommunityProfileHeader = Components.CommunityProfileHeader or {}
 			local NoHasSocialModules = CommunityProfileHeader.hasSocialModules == nil or CommunityProfileHeader.hasSocialModules
 			

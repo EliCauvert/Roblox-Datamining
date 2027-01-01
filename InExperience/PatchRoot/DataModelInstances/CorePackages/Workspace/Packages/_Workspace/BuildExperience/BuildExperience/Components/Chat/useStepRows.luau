@@ -7,7 +7,6 @@ local _ = require(BuildExperience.Chat.chatTypes)
 local LocalToolStepsModule = require(BuildExperience.Chat.localToolSteps)
 local StepSentencesModule = require(BuildExperience.Chat.stepSentences)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
-local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
 local ActivityLabelHelpersModule = require(script.Parent.activityLabelHelpers)
 local DevProductSummaryModule = require(BuildExperience.Components.AgentCard.devProductSummary)
 local StepListToolLabelsModule = require(script.Parent.stepListToolLabels)
@@ -101,7 +100,6 @@ return {
 	buildStepRows = buildStepRows,
 	STEP_ROW_STRINGS = config,
 	getNamedStep = function(SegmentKey, p2)
-		-- upvalues: FFlagBuildExperienceStepTimerServerTimeModule (copy)
 		local v3 = p2[#p2]
 		
 		for i = #p2, 1, -1 do
@@ -116,8 +114,7 @@ return {
 			key = v3.key,
 			title = v3.title,
 			isRunning = v3.isRunning == true,
-			isFailed = v3.isFailed == true,
-			startEmittedTime = if FFlagBuildExperienceStepTimerServerTimeModule then v3.startEmittedTime else nil
+			isFailed = v3.isFailed == true
 		}
 	end,
 	localizeStepLabel = localizeStepLabel,

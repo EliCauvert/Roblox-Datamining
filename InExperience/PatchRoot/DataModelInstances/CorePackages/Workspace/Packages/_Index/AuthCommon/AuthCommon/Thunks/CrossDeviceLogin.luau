@@ -2,7 +2,6 @@
 local Parent = AuthCommon.Parent
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
-local PromiseModule = require(Parent.Promise)
 local PostEnterLoginCodeModule = require(AuthCommon.Http.Requests.PostEnterLoginCode)
 local PostConfirmLoginCodeModule = require(AuthCommon.Http.Requests.PostConfirmLoginCode)
 local PostCreateLoginCodeModule = require(AuthCommon.Http.Requests.PostCreateLoginCode)
@@ -10,22 +9,16 @@ local PostLoginCodeStatusModule = require(AuthCommon.Http.Requests.PostLoginCode
 local PostCancelLoginCodeModule = require(AuthCommon.Http.Requests.PostCancelLoginCode)
 local GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction = require(Parent.SharedFlags).GetFFlagEnableCrossDeviceLoginUsingQRCodes
 local FFlagEnableCrossDeviceApproverDialogModule = require(AuthCommon.Flags.FFlagEnableCrossDeviceApproverDialog)
-local FFlagCrossDeviceLoginRejectEmptyResponseModule = require(AuthCommon.Flags.FFlagCrossDeviceLoginRejectEmptyResponse)
-
-local function rejectEmptyResponse()
-	-- upvalues: PromiseModule (copy)
-	return PromiseModule.reject({})
-end
 
 return {
 	EnterCode = function(p1, p2)
-		-- upvalues: PostEnterLoginCodeModule (copy), FFlagEnableCrossDeviceApproverDialogModule (copy), FFlagCrossDeviceLoginRejectEmptyResponseModule (copy), rejectEmptyResponse (copy)
+		-- upvalues: PostEnterLoginCodeModule (copy), FFlagEnableCrossDeviceApproverDialogModule (copy)
 		return function(_)
-			-- upvalues: PostEnterLoginCodeModule (upval), p1 (copy), p2 (copy), FFlagEnableCrossDeviceApproverDialogModule (upval), FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
+			-- upvalues: PostEnterLoginCodeModule (upval), p1 (copy), p2 (copy), FFlagEnableCrossDeviceApproverDialogModule (upval)
 			return PostEnterLoginCodeModule(p1, p2):andThen(function(Result)
-				-- upvalues: FFlagEnableCrossDeviceApproverDialogModule (upval), FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
+				-- upvalues: FFlagEnableCrossDeviceApproverDialogModule (upval)
 				if not Result or not Result.responseBody then
-					return if FFlagCrossDeviceLoginRejectEmptyResponseModule then rejectEmptyResponse() else nil
+					return nil
 				end
 				local config = {
 					DeviceInfo = string.format("%s\n%s", Result.responseBody.deviceInfo or "", Result.responseBody.location or "")
@@ -40,27 +33,26 @@ return {
 		end
 	end,
 	FetchDeviceCode = function(p1)
-		-- upvalues: PostCreateLoginCodeModule (copy), GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (copy), FFlagCrossDeviceLoginRejectEmptyResponseModule (copy), rejectEmptyResponse (copy)
+		-- upvalues: PostCreateLoginCodeModule (copy), GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (copy)
 		return function(_)
-			-- upvalues: PostCreateLoginCodeModule (upval), p1 (copy), GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (upval), FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
+			-- upvalues: PostCreateLoginCodeModule (upval), p1 (copy), GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (upval)
 			return PostCreateLoginCodeModule(p1):andThen(function(Result)
-				-- upvalues: GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (upval), FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
+				-- upvalues: GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction (upval)
 				local ResponseBody = Result and Result.responseBody
 				
 				return if ResponseBody then {
 					DeviceCode = ResponseBody.code,
 					PrivateKey = ResponseBody.privateKey,
 					QrCodePath = if GetFFlagEnableCrossDeviceLoginUsingQRCodesFunction() then ResponseBody.imagePath else nil
-				} elseif FFlagCrossDeviceLoginRejectEmptyResponseModule then rejectEmptyResponse() else nil
+				} else nil
 			end)
 		end
 	end,
 	GetLoginStatus = function(p1, p2, p3)
-		-- upvalues: PostLoginCodeStatusModule (copy), FFlagCrossDeviceLoginRejectEmptyResponseModule (copy), rejectEmptyResponse (copy)
+		-- upvalues: PostLoginCodeStatusModule (copy)
 		return function(_)
-			-- upvalues: PostLoginCodeStatusModule (upval), p1 (copy), p2 (copy), p3 (copy), FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
+			-- upvalues: PostLoginCodeStatusModule (upval), p1 (copy), p2 (copy), p3 (copy)
 			return PostLoginCodeStatusModule(p1, p2, p3):andThen(function(Result)
-				-- upvalues: FFlagCrossDeviceLoginRejectEmptyResponseModule (upval), rejectEmptyResponse (upval)
 				local ResponseBody = Result and Result.responseBody
 				
 				return if ResponseBody then {
@@ -68,7 +60,7 @@ return {
 					AccountName = ResponseBody.accountName,
 					AccountPictureUrl = ResponseBody.accountPictureUrl,
 					ExpirationTime = ResponseBody.expirationTime
-				} elseif FFlagCrossDeviceLoginRejectEmptyResponseModule then rejectEmptyResponse() else nil
+				} else nil
 			end)
 		end
 	end,

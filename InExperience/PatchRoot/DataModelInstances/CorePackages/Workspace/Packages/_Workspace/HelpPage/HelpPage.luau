@@ -1,10 +1,5 @@
-﻿local FFlagLazyHelpReactViewModule = require(script.Flags.FFlagLazyHelpReactView)
-
-return {
-	HelpReactView = if FFlagLazyHelpReactViewModule then nil else require(script.HelpReactView),
-	getHelpReactView = function()
-		return require(script.HelpReactView)
-	end,
+﻿return {
+	HelpReactView = require(script.HelpReactView),
 	Constants = require(script.Constants),
 	Flags = {
 		FFlagRefactorHelpPage = require(script.Flags.FFlagRefactorHelpPage),
@@ -12,8 +7,7 @@ return {
 		FFlagHelpPageIXPExposure = require(script.Flags.FFlagHelpPageIXPExposure),
 		FFlagHelpPageCCL = require(script.Flags.FFlagHelpPageCCL),
 		FFlagHelpPageGamepadScroll = require(script.Flags.FFlagHelpPageGamepadScroll),
-		FStringHelpPageIXPLayer = require(script.Flags.FStringHelpPageIXPLayer),
-		FFlagLazyHelpReactView = FFlagLazyHelpReactViewModule
+		FStringHelpPageIXPLayer = require(script.Flags.FStringHelpPageIXPLayer)
 	},
 	["jest.config"] = script["jest.config"]
 }

@@ -15,11 +15,7 @@ return {
 			squadButtonSource = DashModule.identity,
 			squadId = DashModule.identity,
 			squadLocation = DashModule.identity,
-			userIntention = DashModule.identity,
-			partyState = DashModule.identity,
-			cardVariant = DashModule.identity,
-			surface = DashModule.identity,
-			partyStatesCell = DashModule.identity
+			userIntention = DashModule.identity
 		}
 	},
 	[EventNamesModule.MultiInviteMenuActionStatus] = {
@@ -155,7 +151,6 @@ return {
 			partyAttemptId = DashModule.identity,
 			nudgeId = DashModule.identity,
 			nudgeType = DashModule.identity,
-			skipReason = DashModule.identity,
 			squadId = DashModule.identity,
 			squadLocation = DashModule.identity,
 			toastAction = DashModule.identity,
@@ -255,20 +250,6 @@ return {
 			experienceInviteId = DashModule.identity,
 			button = DashModule.identity,
 			entryPoint = DashModule.identity
-		}
-	},
-	[EventNamesModule.PartyStateImpression] = {
-		context = Contexts.Squads,
-		eventType = EventTypes.PartyStateImpression,
-		formatRulesForAdditionalInfo = {
-			conversationId = DashModule.identity,
-			groupUpId = DashModule.identity,
-			squadId = DashModule.identity,
-			partyState = DashModule.identity,
-			cardVariant = DashModule.identity,
-			surface = DashModule.identity,
-			partyStatesCell = DashModule.identity,
-			squadLocation = DashModule.identity
 		}
 	},
 	[EventNamesModule.SquadExperienceInviteImpression] = {
