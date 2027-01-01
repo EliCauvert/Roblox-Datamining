@@ -1,12 +1,13 @@
-Production channels (4 flag change(s))
-Checked 2027-01-01T11:07:25Z
+Production channels (5 flag change(s))
+Checked 2027-01-01T19:58:32Z
 
-  zproduction : Zproduction, 27782 flag(s), flipped 2026-12-31T20:02:46.449Z, flag repo 47e1f45d559f
+  zproduction : Zproduction, 27783 flag(s), flipped 2027-01-01T19:51:10.167Z, flag repo 8b41dec5f058
 
 Flag changes
-  ~ zproduction DFStringFlagRepoGitHashDynamicString: f266bf4715782573a968f29c90962507a4d71e7c -> 47e1f45d559fd6a02f39c6335d98d1f6127ad89b
-  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-31T04:02:45.558Z -> 2026-12-31T20:02:46.449Z
-  ~ zproduction FStringFlagRepoGitHashFastString: f266bf4715782573a968f29c90962507a4d71e7c -> 47e1f45d559fd6a02f39c6335d98d1f6127ad89b
-  ~ zproduction FStringFlipTimeStampFastString: 2026-12-31T04:02:45.558Z -> 2026-12-31T20:02:46.449Z
+  ~ zproduction DFStringFlagRepoGitHashDynamicString: 47e1f45d559fd6a02f39c6335d98d1f6127ad89b -> 8b41dec5f0583c606527683fa83b6621dbd0884f
+  ~ zproduction DFStringFlipTimeStampDynamicString: 2026-12-31T20:02:46.449Z -> 2027-01-01T19:51:10.167Z
+  + zproduction FFlagDeferInstanceDestruction3_Staged = True;SteadyState;10;15;Rollout;100;30;SteadyState;100;75;Promote;true;1969015910;2027-01-01T19:51:09
+  ~ zproduction FStringFlagRepoGitHashFastString: 47e1f45d559fd6a02f39c6335d98d1f6127ad89b -> 8b41dec5f0583c606527683fa83b6621dbd0884f
+  ~ zproduction FStringFlipTimeStampFastString: 2026-12-31T20:02:46.449Z -> 2027-01-01T19:51:10.167Z
 
 Channel list: 234 channel(s), list in channel-list.json / channels.txt
